@@ -1,6 +1,7 @@
 ﻿﻿﻿﻿﻿﻿﻿# Changelog - Void Runner
 
 ## [Unreleased]
+ - I703: No visible change - the closing check for the small quality pass: the automated playthroughs, install checks, and model checks all agree the game is exactly as it was before the pass, the download stays at 7,069,862 bytes across 209 files, and all 1,291 automated tests pass.
  - I702: On the shortest phone screens, the first-wave control hint and the score flourish used to stand in the same spot, so now the flourish quietly steps aside while the hint is on screen and is right back the moment the hint is gone. The download grew by 69 bytes, and all 1,291 automated tests pass.
  - I701b: The first time a boss appears in an endless run, the game now gives one short heads-up: how much it can take, that it telegraphs each ring, and a reminder to keep moving. It says this once per run, in all three languages. The download grew by 487 bytes, and all 1,291 automated tests pass.
  - I700: The mobile instructions finally match the controls they describe: drag the left half to thrust, drag the right half to aim, and hold the fire button to shoot - drag it while held to steer the gun. The tutorial screens and the first-wave hint say the same thing now, in all three languages.

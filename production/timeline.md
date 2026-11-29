@@ -495,3 +495,7 @@ The first-boss teaching line had already been written once, but the tool that ca
 ## I702 - E113: The hint gets the floor.
 
 On the shortest phone screens the game had a habit of talking over itself: the first-wave hint stood at the bottom of the frame, and the moment a pilot built a combo, the score flourish stood up in the very same spot, two lines of words printed on top of each other. Now the flourish has manners - while the hint is on the floor it stays in the wings, and the moment the hint steps off it is right back. A new pilot on a small screen reads one thing at a time, and on every other screen nothing at all changes.
+
+## I703 - E113: The quiet audit.
+
+The ship has now received all three courtesies - the honest manual, the warning before the first boss, and the flourish that knows its place on a small screen. This round builds nothing and changes nothing; it only checks. The automated pilots fly the ship again, the install checks inspect the hangar, and all thirty-four models are weighed one by one, and every result matches the record kept before the pass began, to the last byte. The download has not grown by a single byte. The ship is exactly as it was, and now the record says so - and the next round is a bigger one: how the ship sounds, and how it holds up across screens.
