@@ -538,3 +538,7 @@ A fast computer and a phone are very different places to fly, and no lab can fly
 
 A pass that changes how the game feels but not what it is can only be closed by checking - so this round built nothing. The ship has its volume dial per instrument, the music bed no longer stops at pause, and the sharp sounds are no longer swallowed by the storm. Then the automated pilots flew the ship again, the install checks re-inspected the hangar, and all 34 models were weighed one by one: every result matches the pre-pass record to the last byte, and the download has not grown a single byte. Next round is the first big build since the remaster: new enemies in the arena, and a new shape of boss at the end of a longer flight.
 
+
+## I712 - E115: The new crew gets a design on paper.
+
+Before building a single ship, the specs went on paper. Three new enemies fill the holes in the current fleet: a long-range gunner that never comes closer than it should, a small escort that stands in front of a wingmate and soaks its bullets, and a disruptor whose expanding ring makes your ship sluggish for a moment. The new boss is a stalker - it chases, it leads its shots, and it telegraphs a blink before it vanishes a short distance away. And from wave 20 on, the waves stop being "more of the same": each one draws a role from a small, deliberate set of named encounters. The first minutes of every run play exactly as before - every new ship appears only when the arena is ready for it - and the download has not grown a single byte yet.
