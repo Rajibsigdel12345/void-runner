@@ -1,6 +1,7 @@
 ﻿﻿﻿﻿﻿﻿﻿# Changelog - Void Runner
 
 ## [Unreleased]
+ - I704: No gameplay changes - this one locks the plan for the next small quality pass: the settings will grow two new volume sliders (music and sound effects, separately), the background music will hush quietly instead of restarting from the beginning when the game is paused, and the game will prove with measurements that a run starts smoothly and that playing run after run does not slowly eat memory. The parts that need a real phone in a real hand are written down as an honest checklist.
  - I703: No visible change - the closing check for the small quality pass: the automated playthroughs, install checks, and model checks all agree the game is exactly as it was before the pass, the download stays at 7,069,862 bytes across 209 files, and all 1,291 automated tests pass.
  - I702: On the shortest phone screens, the first-wave control hint and the score flourish used to stand in the same spot, so now the flourish quietly steps aside while the hint is on screen and is right back the moment the hint is gone. The download grew by 69 bytes, and all 1,291 automated tests pass.
  - I701b: The first time a boss appears in an endless run, the game now gives one short heads-up: how much it can take, that it telegraphs each ring, and a reminder to keep moving. It says this once per run, in all three languages. The download grew by 487 bytes, and all 1,291 automated tests pass.
