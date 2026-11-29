@@ -1,6 +1,7 @@
 ﻿﻿﻿﻿﻿﻿﻿# Changelog - Void Runner
 
 ## [Unreleased]
+ - I708: No gameplay changes - we verified that the very first moment of a new game (the jump from the menu into the arena) renders without a stutter: the graphics programs the arena needs are all compiled while you are still at the menu, and the first frames of combat compile nothing new. The smooth start is now a measurement, not an assumption.
  - I707: At the climax of a fight the background music no longer swells loud enough to bury the heaviest hits under it. Now, when the music climbs, it gets brighter and tenser but stays the same volume, so big impacts (like the bomb) punch right through on top.
  - I706: Pausing no longer cuts the music off and restarts it - while the game is paused the track keeps playing softly in the background, and when you resume it comes right back, in the same place it left off. (When a run ends, the music still stops for good.)
  - I705: The two volume sliders the last update promised are in the settings now: one for the background music, one for everything else the ship makes - guns, hits, explosions, the hum around you. Both start at the loudness you already have, so nothing sounds different until you move them, and you can finally let the music breathe with the guns down, or the other way around.

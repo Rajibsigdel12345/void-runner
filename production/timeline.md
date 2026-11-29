@@ -518,3 +518,8 @@ Pause a run and the ship's music used to stop - then, the moment you came back, 
 
 At the height of a fight the background music used to swell - and at its loudest it could swallow the biggest hits right under it, so a bomb could land and you would barely feel it in the sound. Now, when the music climbs, it gets brighter and tenser but stays the same volume, and the heavy impacts hit right on top instead of getting buried. The music stops competing with the moments that matter.
 
+
+## I708 - E114: The first frame, measured.
+
+When you press start, the game jumps from the menu straight into the arena. That first moment is the one place a hiccup would hurt most - and now we can prove there is none: the graphics programs the arena needs are all compiled while you are still at the menu, and the first frames of combat compile nothing new. A smooth start is no longer an assumption - it is a measurement.
+
