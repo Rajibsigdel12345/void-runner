@@ -337,7 +337,7 @@ export const CONFIG = {
     spin: 0.4,         // body tumble rad/s (visual)
     enterTime: 1.2,    // entrance seconds - no bolts until the intro plays
     arms: 2,           // spiral arms (2 = two-arm spiral)
-    armSpin: 1.2,      // rad/s the arm rotates (spiral tightness)
+    armSpin: 0.9,       // E107 (ST-638) K1b: 1.2 -> 0.9 rad/s the arm rotates (spiral tightness; wider spiral spacing - the geometry axis after TTK)
     spiralEvery: 0.7,  // I144: seconds between spiral shots (gap 7x0.6 = 4.2u ~ 1.9x the ship's 2.24u effective obstacle - threadable; was 0.26 = 1.82u < obstacle, an unthreadable wall; phase 2: x0.65)
     boltSpeed: 6.0,    // undestroyable bolt u/s (== radial burst speed, dodgeable)
     aimEvery: 2.6,     // seconds between aimed bolts (phase 2: x0.7)
