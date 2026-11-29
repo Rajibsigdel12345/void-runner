@@ -44,6 +44,7 @@ const ASSETS = {
   beacon: 'assets/enemy_beacon.glb', // ST-518 (E75): signal island (I552: procedural until the GLB lands)
   batter: 'assets/enemy_batter.glb', // ST-665 (E115): artillery kiter (procedural until the GLB lands)
   aegis: 'assets/enemy_aegis.glb', // ST-666 (E115): shield escort (procedural until the GLB lands)
+  pulse: 'assets/enemy_pulse.glb', // ST-667 (E115): disruptor (procedural until the GLB lands)
   bossArchon: 'assets/boss_archon.glb', // ST-519 (E75): the Archon throne (I553: monolith fallback until the GLB loads)
 };
 

@@ -43,6 +43,7 @@ export function createKillFeed(root) {
     if (d.size === 'pod') return t('feed.pod');
 if (d.size === 'batter') return t('feed.batter'); // ST-665 (E115)
 if (d.size === 'aegis') return t('feed.aegis'); // ST-666 (E115)
+  if (d.size === 'pulse') return t('feed.pulse'); // ST-667 (E115)
     if (d.golden) return t('feed.golden_rock');
     const s = String(d.size || 'M').toUpperCase();
     return t('feed.rock',{size:s});
@@ -59,6 +60,7 @@ if (d.size === 'aegis') return t('feed.aegis'); // ST-666 (E115)
     if (d.size === 'pod') return '#7fd0c0';
 if (d.size === 'batter') return '#ff9ac0'; // ST-665 (E115)
 if (d.size === 'aegis') return '#8fd8e8'; // ST-666 (E115)
+  if (d.size === 'pulse') return '#c5cc66'; // ST-667 (E115)
     if (d.golden) return '#ffe08a';
     return '#cfe4ff';
   }

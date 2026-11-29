@@ -550,3 +550,7 @@ The first of the four new ships is flying. A long-range artillery kiter - a rose
 ## I714 - E115: The escort arrives.
 
 The second of the four new ships is flying. A small ice-cyan shield escort appears from wave 22 on, flying in on the wing of one of the enemy ships and deflecting your shots through a visible 60-degree arc. Hit the arc eight times and the shield overloads: the escort stutters in place for a couple of seconds and looses a slow bolt, which is your opening. When it goes down it panics and flies itself apart - a flash, no damage. The disruptor and the pursuit boss are next.
+
+## I715 - E115: The disruptor hums.
+
+The third of the four new ships is flying. From wave 24 on, a small olive disruptor drifts into the arena and stops, glowing with a ring that grows until it lets a wave of distortion roll outward. When that wave crosses your ship your engines run sluggish for a moment - no damage, just a bad second or two. It takes two shots to bring down, and only one of its waves can ever be in the air at a time, so there is a rhythm to it: let it hum, or put it out before it does. The pursuit boss is next.

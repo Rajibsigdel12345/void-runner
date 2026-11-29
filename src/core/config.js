@@ -806,6 +806,33 @@ export const CONFIG = {
     maxAge: 45,
   },
 
+  pulse: {  // ST-667 (E115): PULSE - disruptor (wave 24+; W24 % boss.everyWave 5 = 4, a valid non-boss debut).
+    // Drift in at 1.2 u/s -> anchor at 5 u from centre. 1.4 s telegraph -> ring 10 u/s out to 14 u;
+    // a ring crossing the ship slows it (accel x0.55 for 1.3 s, NO damage - one ship state).
+    // Cooldown 4.5 s, at most ONE ring in flight (field-level: a second pulse telegraph HOLDS
+    // while any ring expands). 2 hits (+250). No RNG in step().
+    firstWave: 24,
+    perWave: 1,
+    maxConcurrent: 2,
+    palette: { body: { color: 0x99a03c }, dark: 0x3d4020, telegraph: 0xff3b30 },
+    renderLumaGain: 1.75,          // I715 FROZEN WITH MEASUREMENT (ladder audit .evidence/I715/luma_g1.json, full 18-target fleet re-measured on the post-I714 tree, SwiftShader): olive 0x99a03c rendered sky p50 151.35 / hue 51.6 - PALETTE GATE passed on the luma axis (p50 151.35 in [150,158]; hue axis 51.6 < 81, not the pass axis) + E57 rule-1 AND test clean vs every fleet target (closest luma = aegis dluma 4.29 / dhue 134.8 - clean on hue; closest hue = wasp dluma 12.01 / dhue 2.7 - clean on luma, 2.01 over the <= 10 threshold; hunter dluma 11.05 / dhue 38.7 - clean on luma; warden dluma 14.16 / dhue 120). Single-point freeze: the placeholder rung passes as measured, no extrapolation (the I712-rejected 0x8a8f3a sat in the sentry AND-collision corner; 0x99a03c confirmed in-game)
+    radius: 0.8,
+    hp: 2,
+    score: 250,
+    driftSpeed: 1.2,
+    spawnMin: 14,
+    spawnMax: 18,
+    anchorR: 5,
+    telegraphDur: 1.4,
+    ringSpeed: 10,
+    ringMax: 14,
+    cooldown: 4.5,
+    slowFactor: 0.55,
+    slowDur: 1.3,
+    enterDur: 1.0,
+    maxAge: 45,
+  },
+
   flyer: {
     // ST-232: FLYER - evasive sine-weave crosser (wave 9+). The game one pure
     // lead-shot skill target: it never homes, never fires, never rams - you must
@@ -921,6 +948,7 @@ export const CONFIG = {
       beaconDeath: 0.9,     // ST-518 (E75): signal kill (0.85 gunshipDeath < 0.9 < 1.0 bossDeath)
       batterDeath: 0.88,    // ST-665 (E115): artillery kill (0.85 gunshipDeath < 0.88 < 0.9 beaconDeath)
       aegisDeath: 0.72,    // ST-666 (E115): escort kill (0.7 bossSpawn < 0.72 < 0.75 podDeath)
+      pulseDeath: 0.72,    // ST-667 (E115): disruptor kill (0.7 bossSpawn < 0.72 < 0.75 podDeath)
       bossSpawn: 0.7,        // boss arrival
       bossDeath: 1.0,        // boss death
       wardenSpawn: 0.5,      // mini-boss arrival
@@ -936,6 +964,7 @@ export const CONFIG = {
       beaconDeath: 0.4,     // ST-518 (E75): signal kill flash (wardenDeath/gunshipDeath/podDeath 0.4 rung)
       batterDeath: 0.4,      // ST-665 (E115): artillery kill flash (0.4 shared rung)
       aegisDeath: 0.4,      // ST-666 (E115): escort kill flash (0.4 shared rung)
+      pulseDeath: 0.4,      // ST-667 (E115): disruptor kill flash (0.4 shared rung)
       bomb: 0.35,            // bomb blast
       mineExplode: 0.25,     // mine detonation
       wardenSpawn: 0.25,     // mini-boss arrival
@@ -972,6 +1001,7 @@ export const CONFIG = {
       beacon: 0.3,          // ST-518 (E75): signal kill (0.3 shared max rung)
       batter: 0.3,           // ST-665 (E115): artillery kill (0.3 shared max rung)
       aegis: 0.22,          // ST-666 (E115): escort kill (0.22 shared rung with hunter)
+      pulse: 0.22,          // ST-667 (E115): disruptor kill (0.22 shared rung with hunter)
       overdriveBoost: 0.5,    // combo-heat: x1.5 while overdrive is active
       max: 0.3                // hard cap (L + overdrive 0.27 stays under the fanfare rung)
     },
@@ -999,6 +1029,7 @@ export const CONFIG = {
         beacon: 3.6,        // ST-518 (E75): signal island (radius 1.4)
         batter: 3.4,         // ST-665 (E115): artillery kiter (radius 1.3)
         aegis: 2.4,         // ST-666 (E115): shield escort (radius 0.9)
+        pulse: 2.4,          // ST-667 (E115): disruptor (radius 0.8)
       }
     },
     punch: {                  // ST-081: camera punch - brief directed jolt (boss death / bomb)
@@ -1114,7 +1145,8 @@ export const CONFIG = {
       sweeper:  [0xe8f4ff, 0x8ec8ff, 0x4a7ac8],  // ST-518 (E75): ice-cobalt (SWEEPER kill - arc family)
       beacon:   [0xf0d8ff, 0xc07aff, 0x7a3ca8],   // ST-518 (E75): orchid (BEACON kill - signal family)
       batter:   [0xfff0f6, 0xff9ac0, 0xe280a8],   // ST-665 (E115): rose (artillery family)
-      aegis:   [0xf0fbff, 0x9ad8e8, 0x66a8bc]   // ST-666 (E115): ice-cyan (escort family)
+      aegis:   [0xf0fbff, 0x9ad8e8, 0x66a8bc],   // ST-666 (E115): ice-cyan (escort family)
+      pulse:   [0xf2f5d8, 0xbcc45f, 0x99a03c],   // ST-667 (E115): olive (disruptor family)
     },
     enemyBullet: { base: 0x5a1410, emissive: 0xff4a2a, emissiveIntensity: 1.2 }, // ST-248: hot red-orange threat bolt (data-driven; values unchanged)
     // I460/ST-429 A2: shared fresnel silhouette rim on enemy hulls (the I278
@@ -1142,7 +1174,8 @@ export const CONFIG = {
         sweeper: { color: 0x4a86c8, strength: 0.22 },  // ST-518 (E75): dark cobalt (peak rim luma 27.7 <= 29)
         beacon:  { color: 0x9a5ac8, strength: 0.22 },   // ST-518 (E75): dark orchid (peak rim luma 24.5 <= 29)
         batter:  { color: 0x7a3a55, strength: 0.22 },   // ST-665 (E115): dark rose (peak rim luma ~16.2 <= 29)
-        aegis:  { color: 0x2c4a55, strength: 0.22 }   // ST-666 (E115): dark ice-cyan
+        aegis:  { color: 0x2c4a55, strength: 0.22 },   // ST-666 (E115): dark ice-cyan
+        pulse:  { color: 0x3d4020, strength: 0.22 }   // ST-667 (E115): dark olive
       }
     },
     // I460/ST-429 A3: shader-stable ship damage flash - a pre-created unlit
@@ -1334,6 +1367,7 @@ skill: {            // ST-303 (E33): skill-model telemetry (pure core, E33 adapt
       beacon:  { count: 12, speed: 8, life: 0.75, scaleMin: 0.55, scaleMax: 1.10 },  // ST-518 (E75): island debris (heavy square)
       batter: { count: 11, speed: 9, life: 0.72, scaleMin: 0.55, scaleMax: 1.15 },  // ST-665 (E115): artillery fragments
       aegis: { count: 9, speed: 8, life: 0.65, scaleMin: 0.50, scaleMax: 1.00 },  // ST-666 (E115): escort fragments
+      pulse: { count: 7, speed: 7, life: 0.60, scaleMin: 0.45, scaleMax: 0.95 },  // ST-667 (E115): disruptor fragments
       boss: { count: 14, speed: 10, life: 0.80, scaleMin: 1.20, scaleMax: 1.80 }
     }
   },

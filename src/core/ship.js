@@ -9,6 +9,7 @@ export class Ship {
     this.vel = v2(0, 0);
     this.aim = -Math.PI / 2; // default nose-up
     this.invuln = 0;
+    this.slowFactor = 1; this.slowUntil = 0; // ST-667 (E115): PULSE slow (1 = unslowed; bit-identical when inactive)
   }
 
   /**
@@ -19,8 +20,9 @@ export class Ship {
    */
   step(dt, thrust = v2(), aimPoint = null) {
     const c = this.cfg.ship;
-    this.vel.x += thrust.x * c.accel * dt;
-    this.vel.y += thrust.y * c.accel * dt;
+    const accel = this.slowUntil > 0 ? c.accel * this.slowFactor : c.accel; // ST-667 (E115): PULSE slow (bit-identical when inactive)
+    this.vel.x += thrust.x * accel * dt;
+    this.vel.y += thrust.y * accel * dt;
     const k = Math.exp(-c.damping * dt);
     this.vel.x *= k;
     this.vel.y *= k;
@@ -48,6 +50,7 @@ export class Ship {
       this.aim = dampAngle(this.aim, target, c.aimEase, dt);
     }
     if (this.invuln > 0) this.invuln = Math.max(0, this.invuln - dt);
+    if (this.slowUntil > 0) this.slowUntil = Math.max(0, this.slowUntil - dt); // ST-667 (E115)
     return this;
   }
 
@@ -68,6 +71,9 @@ export class Ship {
     this.invuln = c.invulnTime;
     return Math.atan2(knockDir.y, knockDir.x);
   }
+
+  /** ST-667 (E115): PULSE slow - scale accel while slowUntil > 0 (no damage). */
+  applySlow(factor, dur) { this.slowFactor = factor; if (dur > this.slowUntil) this.slowUntil = dur; }
 
   aimError(targetAngle) { return angDiff(this.aim, targetAngle); }
 }
