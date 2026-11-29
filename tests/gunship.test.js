@@ -31,7 +31,7 @@ test('gunship: config sanity', () => {
   assert.equal(s.maxConcurrent, 1, 'cap 1 concurrent');
   assert.ok(s.radius > 0 && s.score > 0, 'radius/score');
   assert.equal(s.hp, 10, '10 hits to kill');
-  assert.equal(s.boltSpeed, 5.5, 'slow heavy bolt');
+  assert.equal(s.boltSpeed, 5.0, 'slow heavy bolt');
   assert.equal(s.boltRadius, 0.5, 'big bolt');
   assert.ok(s.boltSpeed < CONFIG.ship.maxSpeed, 'bolt dodgeable');
   assert.ok(s.boltSpeed < CONFIG.enemyBullets.speed, 'slower than a normal enemy bolt');

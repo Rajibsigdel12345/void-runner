@@ -37,9 +37,9 @@ test('endless: content capped from wave 10, plain ramp before (seed 67)', () => 
   const dir = new WaveDirector(new RNG(67), field);
   dir.start();
   assert.equal(dir.contentFor(9), 13);            // 4 + 1*9, no cap
-  assert.equal(dir.contentFor(10), 14);           // below the cap yet
+  assert.equal(dir.contentFor(10), 9);           // below the cap yet; boss wave: round(14 x 0.67) = 9 (E101/ST-620)
   assert.equal(dir.contentFor(32), 36);           // 4+32 = cap boundary
-  assert.equal(dir.contentFor(50), CONFIG.waveEndless.contentCap); // capped
+  assert.equal(dir.contentFor(50), 24); // capped (36) then boss taper: round(36 x 0.67) = 24 (E101/ST-620)
   dir.wave = 40; dir.state = 'intermission'; dir.intermission = 0;
   const ev = dir.step(DT);
   assert.equal(ev.startedWave, 41);
@@ -108,5 +108,5 @@ test('endless: wave event carries the endless flag (seed 70)', () => {
   assert.equal(waveEv.data.n, 10);
   assert.equal(waveEv.data.endless, true, 'wave 10 is endless');
   assert.equal(w.waves.endless(), true);
-  assert.equal(w.field.rocks.filter(r => !r.belt).length, 14, 'wave 10 content = min(cap, 4+10) all spawned (belt rocks excluded)');
+  assert.equal(w.field.rocks.filter(r => !r.belt).length, 9, 'wave 10 content = round(min(cap, 4+10) x bossContentFrac 0.67) = 9 all spawned (belt rocks excluded; E101/ST-620 AMENDMENT)');
 });

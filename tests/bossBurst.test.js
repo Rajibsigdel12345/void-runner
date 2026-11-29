@@ -25,7 +25,7 @@ test("config: boss.burst shape and values", () => {
   const b = CONFIG.boss.burst;
   assert.equal(b.every, 4.0);
   assert.equal(b.count, 12);
-  assert.equal(b.speed, 7.0);
+  assert.equal(b.speed, 6.0);
   assert.equal(b.offsetSpin, 0.45);
   assert.equal(b.everyMult, 0.65);
 });
@@ -34,8 +34,8 @@ test("burst geometry: count, speed, even spacing", () => {
   const vecs = bossBurstVectors(CONFIG, 0);
   assert.equal(vecs.length, CONFIG.boss.burst.count);
   for (let i = 0; i < vecs.length; i++) {
-    const ex = Math.cos((i / 12) * TAU) * 7.0;
-    const ey = Math.sin((i / 12) * TAU) * 7.0;
+    const ex = Math.cos((i / 12) * TAU) * 6.0;
+    const ey = Math.sin((i / 12) * TAU) * 6.0;
     assert.ok(Math.abs(vecs[i].x - ex) < 1e-12, "x at " + i);
     assert.ok(Math.abs(vecs[i].y - ey) < 1e-12, "y at " + i);
   }
@@ -45,8 +45,8 @@ test("burst geometry: offset rotates the volley (spiral)", () => {
   const v0 = bossBurstVectors(CONFIG, 0);
   const v1 = bossBurstVectors(CONFIG, 0.45);
   for (const i of [0, 5, 11]) {
-    const ex = Math.cos(0.45 + (i / 12) * TAU) * 7.0;
-    const ey = Math.sin(0.45 + (i / 12) * TAU) * 7.0;
+    const ex = Math.cos(0.45 + (i / 12) * TAU) * 6.0;
+    const ey = Math.sin(0.45 + (i / 12) * TAU) * 6.0;
     assert.ok(Math.abs(v1[i].x - ex) < 1e-12, "x at " + i);
     assert.ok(Math.abs(v1[i].y - ey) < 1e-12, "y at " + i);
   }

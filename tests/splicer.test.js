@@ -26,7 +26,7 @@ function drainToDeath(w) {
 
 test("config: splicer block shape and values", () => {
   const s = CONFIG.splicer;
-  assert.equal(s.maxHp, 30);
+  assert.equal(s.maxHp, 24);
   assert.equal(s.radius, 2.6);
   assert.equal(s.score, 600);
   assert.equal(s.splitCount, 2);

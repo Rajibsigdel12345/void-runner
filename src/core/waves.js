@@ -46,6 +46,15 @@ export class WaveDirector {
     return !!(b && b.everyWave && wave - 1 >= b.everyWave && (wave - 1) % b.everyWave === 0);
   }
 
+  /** E101 (ST-620): is `wave` a boss wave (the Monolith/Splicer beat, every cfg.boss.everyWave)?
+   *  Sits under the S1 content taper (CONFIG.wave.bossContentFrac). Breather waves
+   *  (wave-1 of a multiple of everyWave) are NOT boss waves -> untouched.
+   */
+  isBossWave(wave) {
+    const b = this.cfg.boss;
+    return !!(b && b.everyWave && wave > 0 && wave % b.everyWave === 0);
+  }
+
   /** ST-242: opening-batch budget for `wave` - null = no budget (bit-identical to pre-ST-242),
    *  integer = the wave's first burst capped at that many rocks (rest trickle in as before).
    *  Breather: max(breatherMinRocks, floor(normalOpen * breatherOpenFrac)), normalOpen =
@@ -86,8 +95,10 @@ export class WaveDirector {
   /** ST-058: total content for a wave - base ramp, capped once endless is on. */
   contentFor(wave) {
     const c = this.cfg.wave;
-    const raw = c.base + c.growth * wave;
-    return wave >= this.cfg.waveEndless.first ? Math.min(this.cfg.waveEndless.contentCap, raw) : raw;
+    let raw = c.base + c.growth * wave;
+    if (wave >= this.cfg.waveEndless.first) raw = Math.min(this.cfg.waveEndless.contentCap, raw);
+    if (c.bossContentFrac != null && this.isBossWave(wave)) raw = Math.round(raw * c.bossContentFrac); // E101 (ST-620): S1 boss-wave post-cap taper
+    return raw;
   }
 
   /** ST-058: intermission before `wave` - base, shrinking toward a floor once endless. */

@@ -212,7 +212,8 @@ export const CONFIG = {
     clearBonus: { base: 150, perWave: 25, cap: 500 }, // I631: clear reward beat - flat bonus on a true clear (doubled under overdrive via bonus()); stall/grace advances pay nothing
     spawnMinPlayerDist: 8, // I34: rim spawn keeps at least this far from the ship
     breatherOpenFrac: 0.5, // ST-242: a breather wave (right after a boss, ST-092) opens with this fraction of the normal open batch
-    breatherMinRocks: 3 // ST-242: floor on a breather open batch
+    breatherMinRocks: 3, // ST-242: floor on a breather open batch
+    bossContentFrac: 0.67 // E101 (ST-620): boss-wave (w % boss.everyWave == 0) content taper - post-cap raw x frac, rounded (WaveDirector.contentFor)
   },
 
   waveEndless: {
@@ -278,7 +279,7 @@ export const CONFIG = {
     // beatability wall (sweep564r30: H = 0.600 EXACT, MONOLITH-dominant); 20% slower burst cadence
     ringCount: 8,    // S rocks per burst (capped by the field's maxConcurrent)
     splitCount: 4,   // M rocks on death
-    fireEvery: 2.2,  // ST-056: seconds between aimed bolts
+    fireEvery: 2.6,  // ST-056: seconds between aimed bolts
     enterTime: 0.8,  // I325/ST-301: was 1.2 (R1b: P1 threat vacuum - boss fires from t=0.8 s; ST-135 intro)
     rim: {            // ST-252: silhouette rim (onBeforeCompile, I257 pattern) - the obelisk's edges
                        // separate from the warm E18 world at distance. Hull + crown only; the core
@@ -303,7 +304,7 @@ export const CONFIG = {
     burst: {          // ST-134: radial bolt burst - fast, undestroyable (forces dodging)
       every: 4.0,        // seconds between volleys (phase 2: x0.65)
       count: 12,         // bolts per volley, evenly spaced around the circle
-      speed: 7.0,        // u/s (slower than the aimed bolt's 9 - reaction time)
+      speed: 6.0,        // u/s (slower than the aimed bolt's 9 - reaction time)
       offsetSpin: 0.45,  // rad of circle rotation added per volley (spiral drift)
       everyMult: 0.65    // phase-2 cadence multiplier (4.0 -> 2.6 s)
     },
@@ -323,7 +324,7 @@ export const CONFIG = {
     // orbit around the arena center and emits a continuous two-arm spiral of
     // undestroyable bolts (a spinning sun the ship weaves through) + an aimed
     // bolt. No rock rings, no radial burst. Spawned in alternation with the Monolith.
-    maxHp: 30,         // base HP (Monolith 40); scaled up by wave
+    maxHp: 24,         // E104 (ST-629) T1: 30 -> 24 TTK (wave-10 Splicer wall: -20% total spiral exposure, -21% enrage exposure)
     hpFirstWave: 15,   // HP scale engages at this endless-curve wave
     hpStep: 8,         // +HP per boss wave beyond hpFirstWave
     hpCap: 72,         // ceiling (keeps the fight beatable)
@@ -337,8 +338,8 @@ export const CONFIG = {
     enterTime: 1.2,    // entrance seconds - no bolts until the intro plays
     arms: 2,           // spiral arms (2 = two-arm spiral)
     armSpin: 1.2,      // rad/s the arm rotates (spiral tightness)
-    spiralEvery: 0.6,  // I144: seconds between spiral shots (gap 7x0.6 = 4.2u ~ 1.9x the ship's 2.24u effective obstacle - threadable; was 0.26 = 1.82u < obstacle, an unthreadable wall; phase 2: x0.65)
-    boltSpeed: 7.0,    // undestroyable bolt u/s (== radial burst speed, dodgeable)
+    spiralEvery: 0.7,  // I144: seconds between spiral shots (gap 7x0.6 = 4.2u ~ 1.9x the ship's 2.24u effective obstacle - threadable; was 0.26 = 1.82u < obstacle, an unthreadable wall; phase 2: x0.65)
+    boltSpeed: 6.0,    // undestroyable bolt u/s (== radial burst speed, dodgeable)
     aimEvery: 2.6,     // seconds between aimed bolts (phase 2: x0.7)
     phase2: {          // enrage below the HP threshold (one-way)
       hpFrac: 0.5,
@@ -493,7 +494,7 @@ export const CONFIG = {
     hp: 10,             // hits to kill (high-HP heavy)
     fireEvery: 2.6,     // s between shots (slow cadence)
     armDur: 0.9,        // s: arm telegraph before each shot (payload-bay glow ramps)
-    boltSpeed: 5.5,     // u/s heavy bolt (slower than the normal 9 - lobbed, dodgeable)
+    boltSpeed: 5.0,     // u/s heavy bolt (slower than the normal 9 - lobbed, dodgeable)
     boltRadius: 0.5,    // heavy bolt radius (bigger than the normal 0.22)
     maxAge: 30,         // s: self-destructs after this even if unhit (seeker maxAge precedent)
     rimDist: 14,        // spawn: hold point at least this far from the ship
@@ -767,7 +768,7 @@ export const CONFIG = {
   enemyBullets: {     // ST-056: enemy bolts - separate pool, always slower than the ship
     maxConcurrent: 24,
     radius: 0.22,
-    life: 4.0,        // self-destructs after this many seconds
+    life: 3.0,        // self-destructs after this many seconds
     speed: 9,         // boss bolt u/s (ship maxSpeed is 14 - dodgeable)
     mineSpeed: 8      // mine bolt u/s (a touch softer)
   },

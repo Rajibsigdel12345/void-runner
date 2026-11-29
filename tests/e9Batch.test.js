@@ -69,16 +69,17 @@ test('enemyBullets: fire returns null at maxConcurrent', () => {
 test('enemyBullets: a bolt dies at exactly cfg life', () => {
   const f = new EnemyBulletField();
   f.fire({ x: 0, y: 0 }, { x: 0, y: 1 }, 1);
-  for (let i = 0; i < 39; i++) f.step(0.1); // 3.9 s
+  const steps = Math.ceil(CONFIG.enemyBullets.life / 0.1) - 1; // one step short of cfg life (29 at 3.0 s)
+  for (let i = 0; i < steps; i++) f.step(0.1);
   assert.equal(f.count, 1, 'died early');
-  f.step(0.1); // 4.0 s
+  f.step(0.1); // at/just past cfg life
   assert.equal(f.count, 0, 'survived its life');
 });
 
-test('enemyBullets: outward bolts are culled at the rim before their life expires', () => {
+test('enemyBullets: outward bolts are gone by the rim (life or rim cull, whichever first)', () => {
   const f = new EnemyBulletField();
   f.fire({ x: 0, y: 0 }, { x: 0, y: 1 }, 9);
-  const rimSec = (CONFIG.arena.radius + 2) / 9; // ~3.11 s < life 4 s
+  const rimSec = (CONFIG.arena.radius + 2) / 9; // ~3.11 s > life 3 s: life now expires before the rim (assert holds either way)
   for (let i = 0; i < Math.ceil(rimSec / 0.05); i++) f.step(0.05);
   assert.equal(f.count, 0, 'not culled at the rim');
 });
