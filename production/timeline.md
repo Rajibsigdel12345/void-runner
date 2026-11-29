@@ -528,3 +528,8 @@ When you press start, the game jumps from the menu straight into the arena. That
 
 We started, died, and restarted the game ten times in a row and weighed the memory after every round. The scale never kept rising: after the very first round of play lays the arena down, each comeback weighs exactly the same as the last. Long sessions and endless comebacks stay as snappy as your first minutes - now with a number behind it.
 
+
+## I710 - E114: The machine you play on now has a checklist.
+
+A fast computer and a phone are very different places to fly, and no lab can fly on your screen. So we wrote a short guide: open the game with one extra word in the address bar to switch on the built-in speed meter, play one focused fifteen minutes, and note down what you saw - how fast the frames are, whether the phone gets warm, whether turning the screen keeps everything in place. If the game ever feels slow on your device, you will know exactly what to check, and we will know exactly what to fix.
+
