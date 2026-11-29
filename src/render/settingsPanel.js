@@ -149,8 +149,8 @@ export function createSettingsPanel(storage, onChange, onFxPreview) {
 
   const ctRow = row(t('settings.cockpit_thrust'), visCard); // ST-587 (I627, E91 D3): cockpit thrust basis (nose = stable / view = pointer)
   const ctSel = document.createElement('select');
-  for (const b of ['nose', 'view']) { const o = document.createElement('option'); o.value = b; o.textContent = t('settings.cockpit_thrust.' + b); ctSel.appendChild(o); }
-  ctSel.value = s0.cockpitThrust || 'nose';
+  for (const b of ['nose', 'screen', 'view']) { const o = document.createElement('option'); o.value = b; o.textContent = t('settings.cockpit_thrust.' + b); ctSel.appendChild(o); }
+  ctSel.value = s0.cockpitThrust || 'screen'; // I692: default screen
   ctSel.setAttribute('aria-label', t('settings.cockpit_thrust_aria'));
   ctSel.addEventListener('change', () => emit({ cockpitThrust: ctSel.value }));
   visCard.appendChild(styleCtl(ctSel));
@@ -235,7 +235,7 @@ export function createSettingsPanel(storage, onChange, onFxPreview) {
     cbPreview.checked = s.colorblindPreview; // I158
     smHint.checked = s.slowmoHint; // I158
     camMode.value = s.cameraMode || 'chase'; // ST-416
-    ctSel.value = s.cockpitThrust || 'nose'; // ST-587 (I627)
+    ctSel.value = s.cockpitThrust || 'screen'; // ST-587 (I627) + I692: default screen
     aimSens.value = String(s.touchAimSens); // I685 (side patch 3)
     langSel.value = s.locale; // ST-375
   }

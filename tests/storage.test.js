@@ -423,6 +423,23 @@ test('storage: ST-416 cameraMode default + round-trip + unknown rejected + no cl
   assert.equal(a.getSettings().cameraMode, 'chase'); // corrupt -> default, no throw
 });
 
+test('storage: I692 cockpitThrust 3-way - default screen, round-trip each value, unknown rejected, no clobber', () => {
+  assert.equal(DEFAULT_SETTINGS.cockpitThrust, 'screen'); // I692 default flip (nose -> screen)
+  const store = memStore();
+  const a = new Storage(store);
+  assert.equal(a.getSettings().cockpitThrust, 'screen');
+  assert.equal(a.setSettings({ cockpitThrust: 'nose' }).cockpitThrust, 'nose'); // round-trip nose
+  assert.equal(JSON.parse(store.get(a.settingsKey)).cockpitThrust, 'nose'); // a saved 'nose' survives
+  assert.equal(a.setSettings({ volume: 0.5 }).cockpitThrust, 'nose'); // an unrelated change must NOT clobber it
+  assert.equal(new Storage(store).getSettings().cockpitThrust, 'nose'); // read-back across a new instance
+  assert.equal(a.setSettings({ cockpitThrust: 'view' }).cockpitThrust, 'view'); // round-trip view
+  assert.equal(JSON.parse(store.get(a.settingsKey)).cockpitThrust, 'view');
+  assert.equal(a.setSettings({ cockpitThrust: 'warp' }).cockpitThrust, 'screen'); // unknown -> default (same fallback semantics as every other field)
+  assert.equal(JSON.parse(store.get(a.settingsKey)).cockpitThrust, 'screen'); // rejected value persists as the default (setSettings re-validates the whole object)
+  store.set(a.settingsKey, JSON.stringify({ version: STORE_VERSION, cockpitThrust: 123 }));
+  assert.equal(a.getSettings().cockpitThrust, 'screen'); // corrupt -> default, no throw
+});
+
 // ST-457 (E64): campaign highest-level continue persistence
 test('storage: campaign progress round-trips as {version,level}', () => {
   const store = memStore();

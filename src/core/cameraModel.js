@@ -193,8 +193,16 @@ export function cockpitAim(shipPos, aimPoint, fallbackAim) {
 // (|d| >= PI/2 reverts to the nose) means W can never read as back, and the exactly-90deg
 // tie goes to the nose deterministically. `d` is wrapped to (-PI, PI] first so the seam at
 // +/-180deg compares correctly. out.aim written in place (no per-frame alloc).
-export function cockpitThrustBasis(basis, noseAim, viewAim, out) {
-  if (basis === 'view') {
+export function cockpitThrustBasis(basis, noseAim, viewAim, out, screenAim = null) {
+  // I692 (side patch 4): 'screen' = the I685 chase standard applied in the cockpit: key the
+  // thrust on the damped FINAL view azimuth (screenAim = main.js heldViewAz) so W =
+  // away-from-camera mid-turn. Same flip guard as 'view' (|d| >= PI/2 reverts to the nose;
+  // exactly-90deg tie -> nose); a null screenAim (degenerate view frames) -> nose.
+  if (basis === 'screen') {
+    if (screenAim == null) { out.aim = noseAim; return out; }
+    viewAim = screenAim;
+  }
+  if (basis === 'view' || basis === 'screen') {
     let d = viewAim - noseAim;
     while (d > Math.PI) d -= 2 * Math.PI;
     while (d <= -Math.PI) d += 2 * Math.PI;

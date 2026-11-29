@@ -1127,11 +1127,11 @@ export const CONFIG = {
     },
     overviewHeight: 56,    // ST-416 (I446): OVERVIEW height above arena center (fixed 3/4 view; whole arena |NDC|<=0.85 @16:9/fov60)
     overviewBack: 20,      // ST-416 (I446): OVERVIEW dolly-back (3/4 angle, not straight down)
-    cockpitHeight: 1.90,   // ST-416 (I446); I504 (ST-470); I626 (ST-586, E91 D2): 1.02 -> 1.25 -> 1.80 -> 1.90 (model y 1.50 at seat z 0.15: 0.12 above the deck top ~1.38, and the eye->gun line clears the canopy top 1.29 at its apex)
-    cockpitSetback: 0.15,  // ST-416 (I446); I504 (ST-470); I626 (ST-586, E91 D2): 0.15 -> 0.30 -> 0.20 -> 0.15 (seat z 0.15, on the deck centerline just behind the canopy (z 0.40); the gun tower frames the seat ahead)
+    cockpitHeight: 2.20,   // ST-416 (I446); I504 (ST-470); I626 (ST-586, E91 D2); I692 (side patch 4) D2 reframe 1.90 -> 2.20 (the eye sits ON the deck -> the deck is the white blob; 2.20 puts the eye ~0.3 above the deck top and the bow reads as a bottom silhouette; horizon NDC invariant per framing692b.mjs)
+    cockpitSetback: 0.35,  // ST-416 (I446); I504 (ST-470); I626 (ST-586, E91 D2); I692 (side patch 4) D2 reframe 0.15 -> 0.35 (the seat pulls back so the gun tower becomes a proper bottom-third view-model: gun NDC -0.24 -> -0.58 per framing692b.mjs)
     cockpitLookFar: 60,    // ST-416 (I446): COCKPIT look-ahead along the heading (horizon)
     cockpitLookSpeed: 40,   // ST-444 (I477): extra COCKPIT look-ahead at full speed (lean into the motion; spdFrac 0 -> exactly cockpitLookFar, bit-identical to the legacy fixed 60)
-    cockpitLookDrop: 4.0,   // I550 (ST-516): G-c cockpit bow framing - look point drops this far below the eye (~3.8 deg down-pitch at lookFar 60; 2405-vert bow sweep: 644 in-frame, yMin -0.967, centerBand 12, horizonY 0.109, minD 0.433 -> bow frames the bottom, crosshair zone clean; supersedes I504 1.2 which left the nose below the frame)
+    cockpitLookDrop: 2.4,   // I550 (ST-516); I692 (side patch 4) D2 reframe 4.0 -> 2.4 - gentler down-pitch so the bow frames the bottom third instead of the frame center (horizon NDC +0.01 INARIANT vs the 1.90/4.0 framing per framing692b.mjs; supersedes the I550 sweep measurement for the re-framed seat)
 cockpitFovSpeed: 9,    // ST-416 (I446): extra COCKPIT FOV at full speed (motion-gated seat kick)
   // ST-219: state-tied camera feel (I221) - subtle, motion-gated, view stays dodge-readable
   aimLeadFrac: 0.03,     // camera lead toward the aim point (2-5% of the ship->aim offset)

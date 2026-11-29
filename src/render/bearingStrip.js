@@ -33,6 +33,10 @@ export function createBearingStrip() {
   canvas.height = Math.round(H * dpr);
   canvas.style.cssText = 'position:fixed;left:50%;bottom:11%;transform:translateX(-50%) scale(var(--vr-fs,1));z-index:55;width:' + W + 'px;height:' + H + 'px;opacity:0;transition:opacity .3s;pointer-events:none;';
   document.body.appendChild(canvas);
+  const sightRing = document.createElement('div'); // I692 (side patch 4): gun-sight RING (static CSS circle; the user's "that line" critique -> a real sight). DOM order: ring FIRST so the dot + ticks overlay it (equal z-index). Same translate(-50%,-50%) anchor as the dot/ticks -> setAim repositions it identically; update()/fade loops pick it up via xh. 0 per-frame JS beyond the existing left/top writes, 0 new 3D draw calls.
+  sightRing.setAttribute('aria-hidden', 'true');
+  sightRing.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:55;width:36px;height:36px;border:1.5px solid rgba(235,245,255,0.50);border-radius:50%;opacity:0;transition:opacity .3s;pointer-events:none;';
+  document.body.appendChild(sightRing);
   const dot = document.createElement('div'); // I504 (ST-470): small screen-center aiming dot (replaces the 3D fire-line in cockpit)
   dot.id = 'vr-cockpit-dot';
   dot.setAttribute('aria-hidden', 'true');
@@ -50,10 +54,11 @@ export function createBearingStrip() {
     document.body.appendChild(t);
     return t;
   };
-  // 11px ticks, 1.5px thick, 3px gap around the 4px dot (dot edge 2px, tick inner edge
-  // 5px, tick center 10.5px, tick outer edge 16px from screen center).
-  const xhTicks = [mkTick(1.5, 11, 0, -10.5), mkTick(1.5, 11, 0, 10.5), mkTick(11, 1.5, -10.5, 0), mkTick(11, 1.5, 10.5, 0)];
-  const xh = [dot].concat(xhTicks); // the crosshair surface: dot + 4 ticks
+  // I692 (side patch 4): 14px ticks, 2px thick, 4px gap (dot edge 2px, tick inner edge
+  // 6px, tick center 13px, tick outer edge 20px from screen center) - the ticks cross
+  // the sight ring (ring inner edge 16.5px, outer 19.5px): a real gun sight, not a line.
+  const xhTicks = [mkTick(2, 14, 0, -13), mkTick(2, 14, 0, 13), mkTick(14, 2, -13, 0), mkTick(14, 2, 13, 0)];
+  const xh = [sightRing, dot].concat(xhTicks); // the crosshair surface: sight ring + dot + 4 ticks (I692)
   const ctx = canvas.getContext('2d');
   ctx.scale(dpr, dpr);
   const rimOut = { x: 0, y: 0, ok: false };

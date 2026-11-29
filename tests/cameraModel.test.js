@@ -438,6 +438,25 @@ test('cockpitThrustBasis: flip guard reverts to the nose at/past +/-90deg (deter
   assert.equal(CTB('view', 0.3, 0.3 + 2.0), 0.3); // non-zero nose, offset past 90deg
 });
 
+// I692 (side patch 4): 'screen' basis = the damped FINAL view azimuth (main.js heldViewAz) with the same flip guard
+const CTBS = (nose, screenAim) => cockpitThrustBasis('screen', nose, 0, { aim: 0 }, screenAim).aim;
+
+test('cockpitThrustBasis: screen follows the damped view azimuth while inside +/-90deg of the nose', () => {
+  assert.equal(CTBS(0, 0.2), 0.2);
+  assert.equal(CTBS(0, -0.9), -0.9); // just inside 90deg
+  assert.equal(CTBS(0.5, 0.5), 0.5); // identity: screen == nose
+  assert.equal(CTBS(Math.PI - 0.01, -Math.PI + 0.02), -Math.PI + 0.02); // wrap seam, |d| < 90deg
+});
+
+test('cockpitThrustBasis: screen flip guard reverts at/past +/-90deg (deterministic tie); null screenAim -> nose', () => {
+  assert.equal(CTBS(0, Math.PI / 2), 0); // exactly +90deg -> nose (tie)
+  assert.equal(CTBS(0, -Math.PI / 2), 0); // exactly -90deg -> nose (tie)
+  assert.equal(CTBS(0, 1.5708), 0); // just past +90deg
+  assert.equal(CTBS(0.3, 0.3 + 2.0), 0.3); // non-zero nose, offset past 90deg
+  assert.equal(CTBS(0.4, null), 0.4); // degenerate view frame (null) -> nose
+  assert.equal(cockpitThrustBasis('screen', 0.4, 0.1, { aim: 0 }).aim, 0.4); // 4-arg call: screenAim defaults to null -> nose (legacy callers bit-identical)
+});
+
 test('I685 (side patch 3): camViewAzimuth = on-plane view azimuth (rad); null when degenerate', () => {
   const out = { a: null };
   assert.ok(Math.abs(camViewAzimuth({ x: 0, y: 9, z: 13 }, { x: 0, y: 0, z: 0 }, out).a - (-Math.PI / 2)) < 1e-12); // view (0,-9,-13): atan2(-13, 0) = -PI/2

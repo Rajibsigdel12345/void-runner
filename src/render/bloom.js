@@ -34,6 +34,7 @@ export function createBloom(renderer, scene, camera, cfg = CONFIG) {
   let enabled = false;
   return {
     setEnabled(on) { enabled = on === true; },
+    setCockpit(on) { bloomPass.threshold = on ? 1.0 : cfg.fx.bloom.threshold; }, // I692 (side patch 4): in the cockpit the re-framed deck is bright PBR hull -> its speculars bloom into the white blob; at threshold 1.0 only emissives above 1.0 bloom (cockpitSignal 1.4, flame core, bullets). main.js already calls this on every mode change (existence-guarded; was a no-op in this wrapper). Restores cfg on leaving the cockpit.
     get gradePass() { return gradeRef; },
     get enabled() { return enabled; },
     get composer() { return composer; }, // I497: gate RT capture access (pixel-neutral)
