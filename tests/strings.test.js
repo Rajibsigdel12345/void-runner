@@ -174,3 +174,23 @@ test('strings: ST-420 banner.stage placeholder + Prime proper noun', () => {
     assert.equal(STRINGS[l]['boss.monolith_prime'], l === 'en' ? 'MONOLITH PRIME' : 'THE MONOLITH PRIME', l + ' prime HUD name');
   }
 });
+
+// ST-653 (I700): real touch-control model - value pins for every reworded/new key
+// (left drag = thrust, right drag = aim, FIRE button hold + drag-to-aim, 2-finger = pause).
+const ST653 = [
+  ['ctrl.drag_fly', 'en', 'drag to thrust'],
+  ['ctrl.aim_fire', 'en', 'drag to aim'],
+  ['ctrl.fire_hold', 'en', 'hold to fire \u00b7 drag to aim'],
+  ['ctrl.drag_fly', 'zh', '\u62d6\u62fd\u63a8\u8fdb'],
+  ['ctrl.aim_fire', 'zh', '\u62d6\u62fd\u7784\u51c6'],
+  ['ctrl.fire_hold', 'zh', '\u6309\u4f4f\u5f00\u706b \u00b7 \u62d6\u62fd\u7784\u51c6'],
+  ['ctrl.drag_fly', 'ja', '\u30c9\u30e9\u30c3\u30b0\u3067\u63a8\u9032'],
+  ['ctrl.aim_fire', 'ja', '\u30c9\u30e9\u30c3\u30b0\u3067\u30a8\u30a4\u30e0'],
+  ['ctrl.fire_hold', 'ja', '\u9577\u30aa\u30b7\u3067\u5c04\u6487 \u00b7 \u30c9\u30e9\u30c3\u30b0\u3067\u30a8\u30a4\u30e0'],
+];
+test('strings: ST-653 touch control strings match the real model (3 locales)', () => {
+  for (const [k, l, v] of ST653) assert.equal(STRINGS[l][k], v, l + ' ' + k);
+  assert.equal(KEYCAPS.en['fire_btn'], 'FIRE');
+  assert.equal(KEYCAPS.zh['fire_btn'], '\u5f00\u706b');
+  assert.equal(KEYCAPS.ja['fire_btn'], '\u767a\u5c04');
+});

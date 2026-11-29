@@ -94,7 +94,7 @@ export function createScreens(root, settings = {}) {
   controls.style.cssText = 'display:grid;grid-template-columns:auto auto auto auto;gap:5px 16px;font-size:calc(13px * var(--vr-fs,1));padding:10px 16px;border:1px solid rgba(120,170,255,0.18);border-radius:12px;background:rgba(10,20,45,0.35);'; // I65: controls card; ST-279: two keycap pairs per row
   function controlRows() { // ST-375: re-resolvable for locale re-emit
     return settings.touch // I71: touch vs keyboard instructions
-      ? [[kcap('left_zone'), tr('ctrl.drag_fly')], [kcap('right_zone'), tr('ctrl.aim_fire')], [kcap('two_fingers'), tr('ctrl.pause')]] // ST-268 dual-zone
+      ? [[kcap('left_zone'), tr('ctrl.drag_fly')], [kcap('right_zone'), tr('ctrl.aim_fire')], [kcap('fire_btn'), tr('ctrl.fire_hold')], [kcap('two_fingers'), tr('ctrl.pause')]] // ST-653: real touch model (thrust / aim / FIRE hold+drag / pause)
       : [[kcap('wasd_arrows'), tr('ctrl.thrust')], [kcap('mouse'), tr('ctrl.aim')], [kcap('click_space'), tr('ctrl.fire')], [kcap('p_esc'), tr('ctrl.pause')], [kcap('m'), tr('ctrl.mute')], [kcap('f'), tr('ctrl.fx')], [kcap('n'), tr('ctrl.music')], [kcap('v'), tr('ctrl.camera')]];
   }
   const CONTROL_ROWS = controlRows();

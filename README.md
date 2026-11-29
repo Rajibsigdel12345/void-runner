@@ -33,7 +33,7 @@ serve/build/test/vendor entry points.
 | O | record this run (watch it back at game over) |
 | 1 / 2 / 3 | replay speed x1 / x2 / x4 (during a replay) |
 
-Basic touch fallback: tap = fire, drag = thrust, two-finger tap = pause.
+Touch controls: drag on the left half = thrust, drag on the right half = aim, FIRE button (hold to fire, drag to aim), two-finger tap = pause.
 
 ## Gameplay
 

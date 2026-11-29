@@ -60,7 +60,7 @@ export function createTutorialOverlay(root, opts = {}) {
   grid.style.cssText = 'display:grid;grid-template-columns:auto auto;gap:8px 22px;font-size:calc(14px * var(--vr-fs,1));padding:16px 22px;box-sizing:border-box;border:1px solid rgba(120,170,255,0.18);border-radius:12px;background:rgba(10,20,45,0.35);';
   function rows() { // ST-375: re-resolvable for locale re-emit
     return touch
-      ? [[kcap('left_zone'), t('ctrl.drag_fly')], [kcap('right_zone'), t('ctrl.aim_fire')], [kcap('two_fingers'), t('ctrl.pause')]] // ST-268 dual-zone
+      ? [[kcap('left_zone'), t('ctrl.drag_fly')], [kcap('right_zone'), t('ctrl.aim_fire')], [kcap('fire_btn'), t('ctrl.fire_hold')], [kcap('two_fingers'), t('ctrl.pause')]] // ST-653: real touch model (thrust / aim / FIRE hold+drag / pause)
       : [[kcap('wasd_arrows'), t('ctrl.thrust')], [kcap('mouse'), t('ctrl.aim')], [kcap('click_space'), t('ctrl.fire')], [kcap('p_esc'), t('ctrl.pause')], [kcap('m'), t('ctrl.mute')], [kcap('n'), t('ctrl.music')], [kcap('v'), t('ctrl.camera')]];
   }
   const gridCells = []; // ST-375: [keycap span, value line] pairs for locale re-emit

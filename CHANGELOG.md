@@ -1,6 +1,7 @@
 ﻿﻿﻿﻿﻿﻿﻿# Changelog - Void Runner
 
 ## [Unreleased]
+ - I700: The mobile instructions finally match the controls they describe: drag the left half to thrust, drag the right half to aim, and hold the fire button to shoot - drag it while held to steer the gun. The tutorial screens and the first-wave hint say the same thing now, in all three languages.
 - I699: No gameplay changes - this one locks the plan for the next small quality pass: the mobile control instructions will finally match what the game actually does (there is a real fire button, and the game will say so), the game will briefly explain the first boss the first time it appears, and on the shortest phone screens a score-effect display will step aside while the control hints are on screen.
 - I698: We audited the difficulty jump right after the first boss (wave 5) with 30 fresh automated playthroughs. The wave after the boss already was the calmest of the run, and the boss announces itself before it arrives, so nothing changed: every run plays out exactly as before. Next, the game will briefly explain the first boss when it appears for the first time.
 - I696: Your ship now shows a small muzzle flash each time it fires, colored by weapon level and white-hot during Overdrive. The download grew by just 358 bytes, and all 1,289 automated tests pass.
