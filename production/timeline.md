@@ -492,3 +492,6 @@ The ship had grown a fire button and a new way of aiming, but the instruction ca
 ## I701b - E113: The heads-up that broke on its way in.
 
 The first-boss teaching line had already been written once, but the tool that carried it into the ship broke on the way in: a comment landed where a closing brace was needed, and the whole file stopped reading. Rather than argue with the tool a second time, this round set down the corrected file line by line and checked every one of the four edits against the original intent. The heads-up now reaches the pilot exactly once per endless run - how much the boss can take, that it telegraphs its rings, and that standing still is not a plan. A fresh automated flight to the wave-five Monolith confirms the words arrive on schedule, and the rest of the ship flies exactly as before.
+## I702 - E113: The hint gets the floor.
+
+On the shortest phone screens the game had a habit of talking over itself: the first-wave hint stood at the bottom of the frame, and the moment a pilot built a combo, the score flourish stood up in the very same spot, two lines of words printed on top of each other. Now the flourish has manners - while the hint is on the floor it stays in the wings, and the moment the hint steps off it is right back. A new pilot on a small screen reads one thing at a time, and on every other screen nothing at all changes.

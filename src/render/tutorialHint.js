@@ -33,5 +33,5 @@ export function createTutorialHint(root, opts = {}) {
     el.style.opacity = String(a);
   }
 
-  return { el, show, hide, sync };
+  return { el, show, hide, sync, get active() { return on; } }; // ST-655 (I702): expose visibility for the short-viewport combo-mute gate
 }

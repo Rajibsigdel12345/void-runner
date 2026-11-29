@@ -200,7 +200,7 @@ export function createHUD(root) {
 
     const c = world.scoreKeeper.combo;
     if (c > 1) {
-      heatWrap.style.opacity = '1';
+      heatWrap.style.opacity = (opts.comboMuted === true) ? '0' : '1'; // ST-655 (I702): short-viewport gate - the heat bar hides while the tutorial hint occupies the same bottom band
       // I160: multiplier rides the score line (top-left); big bottom text removed.
       if (mult.style.display === 'none') mult.style.display = 'inline-block';
       set('mult', mult, '\u00d7' + world.scoreKeeper.multiplier.toFixed(1));

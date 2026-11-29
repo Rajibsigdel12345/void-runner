@@ -1293,6 +1293,7 @@ function syncVisuals(dt) {
   killFeed.setVisible(st === STATE.PLAYING || st === STATE.REPLAY); // I153: feed while playing; ST-190: + replay
   // I36: reuse opts objects instead of allocating per frame
   hudOpts.best = bestScore;
+  hudOpts.comboMuted = hint.active; // ST-655 (I702): per-frame - mute the combo heat bar while the tutorial hint is on screen
   screenOpts.muted = muted;
   screenOpts.fx = liveSettings.fx; // I157: pause screen F row
   screenOpts.music = liveSettings.music !== false; // I171: menu status row N part
