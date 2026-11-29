@@ -194,3 +194,10 @@ test('strings: ST-653 touch control strings match the real model (3 locales)', (
   assert.equal(KEYCAPS.zh['fire_btn'], '\u5f00\u706b');
   assert.equal(KEYCAPS.ja['fire_btn'], '\u767a\u5c04');
 });
+
+// ST-654 (I701): first-boss teaching toast - value pin, 3 locales (same {hp} placeholder).
+test('strings: ST-654 boss teaching toast values (3 locales)', () => {
+  assert.equal(STRINGS.en['toast.boss_teach'], 'BOSS \u00b7 {hp} HP \u00b7 IT TELEGRAPHS BEFORE EACH RING \u00b7 KEEP MOVING');
+  assert.equal(STRINGS.zh['toast.boss_teach'], 'BOSS \u00b7 {hp} HP \u00b7 \u5b83\u5728\u6bcf\u6b21\u73af\u5f62\u5f39\u5e18\u524d\u4f1a\u9884\u8b66 \u00b7 \u4fdd\u6301\u79fb\u52a8');
+  assert.equal(STRINGS.ja['toast.boss_teach'], 'BOSS \u00b7 {hp} HP \u00b7 \u74b0\u72b6\u5f31\u5e55\u306e\u524d\u306b\u983c\u544a\u8868\u793a \u00b7 \u52d5\u304d\u7d9a\u3051\u3088\u3046');
+});

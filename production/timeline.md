@@ -489,3 +489,6 @@ The two roadmaps that arrived with the last release both said the same thing in 
 ## I700 - E113: The manual learns to describe the ship.
 
 The ship had grown a fire button and a new way of aiming, but the instruction cards had not noticed. Four places - the tutorial, the menu, the first-wave hint, the readme - still described the old two-handed drag. This round wrote the real controls down in all of them, in all three languages, and taught the test to check every word. Nothing in a run changed; a new pilot will finally be told the truth before the first wave arrives.
+## I701b - E113: The heads-up that broke on its way in.
+
+The first-boss teaching line had already been written once, but the tool that carried it into the ship broke on the way in: a comment landed where a closing brace was needed, and the whole file stopped reading. Rather than argue with the tool a second time, this round set down the corrected file line by line and checked every one of the four edits against the original intent. The heads-up now reaches the pilot exactly once per endless run - how much the boss can take, that it telegraphs its rings, and that standing still is not a plan. A fresh automated flight to the wave-five Monolith confirms the words arrive on schedule, and the rest of the ship flies exactly as before.

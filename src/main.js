@@ -640,10 +640,11 @@ function toggleRecording() { // ST-191: O key + __vr.toggleRecording drive this 
   } else if (act === 'stop') { recStopped = true; recChip.hide(); toast(tr('toast.recording_stopped')); }
 }
 
+let _bossTeachShown = false; // ST-654 (I701): first-boss teaching toast shows once per run
 function startRun(mode) {
   replayView = null; // ST-190
   recorder = null; recStopped = false; watchSavedRun = false; recChip.hide(); // ST-191: a new run has no recording
-  newBest = false; popups.clear(); killFeed.clear(); dailyNewBest = false; juiceTally.reset(); touchAimPt = null; touchDeadRemain = 0; // ST-183 + I685 (side patch 3): a new run starts with no locked touch aim
+  newBest = false; popups.clear(); killFeed.clear(); dailyNewBest = false; juiceTally.reset(); touchAimPt = null; touchDeadRemain = 0; _bossTeachShown = false; // ST-183 + I685 (side patch 3): a new run starts with no locked touch aim; ST-654 (I701): one boss teaching toast per run
   const firstRun = !storage.getTutorialSeen(); // I151: first entry to PLAYING
   if (firstRun) { tutorialActive = true; tutorial.show(); } // gate the sim while reading
   else hint.show(); // passive 6s hint on subsequent runs
@@ -662,7 +663,7 @@ function restartRun() {
   const wasCampaign = world.mode === 'campaign'; // ST-457 (E64): restart keeps the continue level
   replayView = null; // ST-190
   recorder = null; recStopped = false; watchSavedRun = false; recChip.hide(); // ST-191: a restart has no recording
-  newBest = false; popups.clear(); killFeed.clear(); hint.show(); dailyNewBest = false; juiceTally.reset(); touchAimPt = null; touchDeadRemain = 0; // ST-183 + I685 (side patch 3): a restart starts with no locked touch aim
+  newBest = false; popups.clear(); killFeed.clear(); hint.show(); dailyNewBest = false; juiceTally.reset(); touchAimPt = null; touchDeadRemain = 0; _bossTeachShown = false; // ST-183 + I685 (side patch 3): a restart starts with no locked touch aim; ST-654 (I701): one boss teaching toast per run
   if (dailyMode) { runSeed = dailySeedVal; world.reseed(dailySeedVal); } // ST-141: same seed -> reproduce today's run; ST-191
   else { runSeed = freshRunSeed(); world.reseed(runSeed); } // ST-191: fresh, reproducible layout per run
   applyTheme(null); // ST-420 (I450): restart at stage-1 identity (reset puts currentStage=1 but emits no themeSwap)
@@ -1117,7 +1118,7 @@ function tick(dt, intent) {
     if (haptic) haptics.pulse(haptic);
     if (e.type === 'wave') banner.showWave(e.data.n, e.data.mod, e.data.endless);
     else if (e.type === 'waveCleared') banner.showCleared(e.data.n, e.data.bonus);
-    else if (e.type === 'bossSpawn') { const _prime = !!(world.boss && world.boss.prime); const _archon = !!(world.boss && world.boss.archon); _lastBossPrime = _prime; _lastBossArchon = _archon; bossMesh.setBossGeometry(_archon ? 'archon' : 'monolith'); banner.showBossWarn(); banner.showBoss(e.data.wave, e.data.hp, _archon ? tr('banner.boss.archon') : _prime ? tr('banner.boss.prime') : (e.data.kind === 'splicer' ? tr('banner.boss.splicer') : tr('banner.boss.monolith')), _archon ? 'archon' : _prime ? 'prime' : e.data.kind); if (e.data.kind === 'splicer') toast(tr('toast.splicer')); } // I154: kind for variant glow; ST-420 (I450): Prime gold identity (flag on world.boss; payload has no prime); ST-519 (E75): archon remesh + label // I465/ST-433 B2: showBossWarn() pre-card leads the intro; ST-135/143: boss intro
+    else if (e.type === 'bossSpawn') { const _prime = !!(world.boss && world.boss.prime); const _archon = !!(world.boss && world.boss.archon); _lastBossPrime = _prime; _lastBossArchon = _archon; bossMesh.setBossGeometry(_archon ? 'archon' : 'monolith'); banner.showBossWarn(); banner.showBoss(e.data.wave, e.data.hp, _archon ? tr('banner.boss.archon') : _prime ? tr('banner.boss.prime') : (e.data.kind === 'splicer' ? tr('banner.boss.splicer') : tr('banner.boss.monolith')), _archon ? 'archon' : _prime ? 'prime' : e.data.kind); if (e.data.kind === 'splicer') toast(tr('toast.splicer')); if (world.mode === 'endless' && !_bossTeachShown) { _bossTeachShown = true; toast(tr('toast.boss_teach', { hp: e.data.hp })); } } // I154: kind for variant glow; ST-420 (I450): Prime gold identity (flag on world.boss; payload has no prime); ST-519 (E75): archon remesh + label // I465/ST-433 B2: showBossWarn() pre-card leads the intro; ST-135/143: boss intro
     else if (e.type === 'wardenSpawn') toast(tr('toast.warden')); // ST-137: mini-boss callout
     else if (e.type === 'stingerSpawn') toast(tr('toast.stinger')); // ST-229: first spawn of the run calls out the charger
 else if (e.type === 'flyerSpawn') toast(tr('toast.flyer')); // ST-232: first spawn of the run calls out the evasive target
