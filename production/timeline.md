@@ -523,3 +523,8 @@ At the height of a fight the background music used to swell - and at its loudest
 
 When you press start, the game jumps from the menu straight into the arena. That first moment is the one place a hiccup would hurt most - and now we can prove there is none: the graphics programs the arena needs are all compiled while you are still at the menu, and the first frames of combat compile nothing new. A smooth start is no longer an assumption - it is a measurement.
 
+
+## I709 - E114: Ten rounds in, ten rounds out - nothing lost.
+
+We started, died, and restarted the game ten times in a row and weighed the memory after every round. The scale never kept rising: after the very first round of play lays the arena down, each comeback weighs exactly the same as the last. Long sessions and endless comebacks stay as snappy as your first minutes - now with a number behind it.
+

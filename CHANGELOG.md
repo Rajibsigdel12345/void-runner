@@ -1,6 +1,7 @@
 ﻿﻿﻿﻿﻿﻿﻿# Changelog - Void Runner
 
 ## [Unreleased]
+ - I709: No gameplay changes - we stress-tested starting, dying, and restarting a game ten times in a row to make sure memory does not quietly balloon with every round. It does not: after the very first round of play lays everything down, each start-and-quit cycle leaves no extra memory behind, so long sessions and comebacks stay as snappy as your first minutes.
  - I708: No gameplay changes - we verified that the very first moment of a new game (the jump from the menu into the arena) renders without a stutter: the graphics programs the arena needs are all compiled while you are still at the menu, and the first frames of combat compile nothing new. The smooth start is now a measurement, not an assumption.
  - I707: At the climax of a fight the background music no longer swells loud enough to bury the heaviest hits under it. Now, when the music climbs, it gets brighter and tenser but stays the same volume, so big impacts (like the bomb) punch right through on top.
  - I706: Pausing no longer cuts the music off and restarts it - while the game is paused the track keeps playing softly in the background, and when you resume it comes right back, in the same place it left off. (When a run ends, the music still stops for good.)
