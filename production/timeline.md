@@ -474,3 +474,7 @@ The screenshot asked the quiet question: what is that black strip under the menu
 ## I695 - ST-650: The ships that stopped being silhouettes.
 
 The four small enemies had been placeholders - a drone, a stinger, a flyer, and a warden that were more suggestion than ship. This round rebuilt each one as a real vessel: a hull with a spine, armor that reads as armor, engines that looked like they burned something. The models were compressed down with no loss and slotted into place; each ship's geometry names, its reach, and where it sat in the sky were all left exactly where they were, so nothing else moved. Two of the parts had been nudged off-center, and centering them stopped the whole group from aiming a fraction askew. The gate ran six for six; five of the six markers were byte-for-byte the same as before, and the sixth differed by exactly the number of new triangles. The download gained 92,824 bytes.
+
+## I696 - ST-651: The first flash at the end of your own gun.
+
+Every enemy you ever shot had a flash; you had none. Now, when your gun speaks, its muzzle answers for a split second - four small sparks, gone before the next shot - the color of your current weapon, white-hot while Overdrive is burning. It changes nothing the game plays by: every shot, score, and wave is byte-identical to before, and the gate's six markers came back exactly the same. The download grew by 358 bytes.

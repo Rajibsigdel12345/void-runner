@@ -142,3 +142,12 @@ test('config: starfield - v6 knot-correlation tunables (ST-334)', () => {
   assert.ok(sec.bright > 1 && sec.bright <= 1.5, 'secondary.bright in (1,1.5]');
   assert.ok(kn.p + sec.p <= 1, 'mix weights sum <= 1');
 });
+test('config: fx.muzzle pin (I696/ST-651)', () => {
+  const m = CONFIG.fx.muzzle;
+  assert.ok(m, 'fx.muzzle exists');
+  assert.equal(m.count, 4, 'muzzle.count');
+  assert.ok(Number.isFinite(m.speed) && m.speed > 0, 'muzzle.speed positive finite');
+  assert.equal(m.speed, 4, 'muzzle.speed');
+  assert.ok(Number.isFinite(m.life) && m.life > 0, 'muzzle.life positive finite');
+  assert.equal(m.life, 0.18, 'muzzle.life');
+});
