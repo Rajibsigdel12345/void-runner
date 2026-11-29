@@ -1,6 +1,7 @@
 ﻿﻿﻿﻿﻿﻿﻿# Changelog - Void Runner
 
 ## [Unreleased]
+- I699: No gameplay changes - this one locks the plan for the next small quality pass: the mobile control instructions will finally match what the game actually does (there is a real fire button, and the game will say so), the game will briefly explain the first boss the first time it appears, and on the shortest phone screens a score-effect display will step aside while the control hints are on screen.
 - I698: We audited the difficulty jump right after the first boss (wave 5) with 30 fresh automated playthroughs. The wave after the boss already was the calmest of the run, and the boss announces itself before it arrives, so nothing changed: every run plays out exactly as before. Next, the game will briefly explain the first boss when it appears for the first time.
 - I696: Your ship now shows a small muzzle flash each time it fires, colored by weapon level and white-hot during Overdrive. The download grew by just 358 bytes, and all 1,289 automated tests pass.
 - I695: The four smaller enemy ships (the drone, stinger, flyer, and the armored warden) are now detailed models instead of low-poly placeholders. Each was rebuilt in a 3D tool and compressed with no visual loss; the download grew by 92,824 bytes, to 7,068,526 bytes across 209 files, and all 1,288 automated tests pass.
