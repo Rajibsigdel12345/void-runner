@@ -324,7 +324,7 @@ export const CONFIG = {
     // orbit around the arena center and emits a continuous two-arm spiral of
     // undestroyable bolts (a spinning sun the ship weaves through) + an aimed
     // bolt. No rock rings, no radial burst. Spawned in alternation with the Monolith.
-    maxHp: 24,         // E104 (ST-629) T1: 30 -> 24 TTK (wave-10 Splicer wall: -20% total spiral exposure, -21% enrage exposure)
+    maxHp: 18,         // E108 (ST-641) T1b: 24 -> 18 TTK (wave-10 Splicer wall 6/30 plateau: -25% spiral+aimed exposure on every boss wave; enrage threshold 12 -> 9; cheapness documented in scope-check-E108.md)
     hpFirstWave: 15,   // HP scale engages at this endless-curve wave
     hpStep: 8,         // +HP per boss wave beyond hpFirstWave
     hpCap: 72,         // ceiling (keeps the fight beatable)
