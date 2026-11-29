@@ -1,4 +1,4 @@
-﻿��﻿﻿﻿﻿# Iteration Log - Void Runner
+﻿﻿��﻿﻿﻿﻿# Iteration Log - Void Runner
 
 One entry per iteration. Format:
 ## I<nn> - <title>
@@ -8397,3 +8397,23 @@ Gates + budget (PRE-REGISTERED): G115.0 = 5 gameplay + pwa491 EXACT + fleet628 d
 Quality bar: npm test 1,298/1,298 (unchanged - docs-only), zero src, dist byte-identical 7,072,771 B / 209.
 
 NEXT I713 = BATTER (ST-665): first GLB landing (Blender build -> I609 encode -> assets/ swap -> per-asset pins WITH MEASUREMENT -> core + config + strings + tests -> npm test + build + dist B0/B1 WITH MEASUREMENT -> headless probe -> ceiling check per the pre-registered rule).
+
+## I713 - ST-665 (E115 P1): BATTER (artillery kiter) - first GLB landing SHIP
+
+E115 phase 1 lands the first of the four new ships: the BATTER, a long-range artillery kiter that holds a 17-22 u strafe band around the ship and fires heavy aimed bolts from a charged telegraph (scope-check-E115.md FROZEN at I712; this iteration = asset + behavior + wiring + pins + smoke).
+
+Asset (WITH MEASUREMENT): Blender 5.2.3 headless (.evidence/I713/build_batter.py) -> I609 encode609.cjs pattern (INDICES mode only for index views, byteStride on all views, logical main bufferView fields, double-encode determinism check) -> assets/enemy_batter.glb 42,164 B / 2,176 t [VR_Batter_Hull 1,796 t: X1.3173 Y0.89 Z2.05, cx 0 cz 0.0250, facets 0.5777/1.0172/1.4073, maxR 1.0744; VR_Batter_Barrel 380 t: X0.3733 Y0.3733 Z1.24, cz 0.6000, facets 0.6639/1.1049/1.5163, maxR 1.2895; per-prim COLOR_0 grayscale in [0.25, 1.55]; probe713.cjs contract PASS; node names / tri split / flat node set / Y-up / no rig / 2 materials per the house GLB contract].
+
+Core behavior (src/core/batter.js, DOM-free, no three.js): BatterField with spawn(shipPos) [3 FROZEN rng draws: bearing / orbitR / strafeDir, arena-rim spawn], step(dt, shipPos) with NO rng [enter -> hover at |d - orbitR| < 1.2 u or t >= 6 s; hover clamps radius 15-26 u; 1.1 s charge telegraph -> fire event], hit(id) [lethal = dead-only, no event; game.js bullet path does scoring], destroy(id) [contact], drainEvents(), count, clear(). config.batter: firstWave 20 / perWave 1 / maxConcurrent 1 / hp 8 / radius 1.3 / score 450 / bandMin 17 / bandMax 22 / backoffSpeed 4.0 / reapproachBeyond 24 / enterDur 1.0 / enterSpeed 6 / chargeTime 1.1 / boltEvery 2.8 / boltSpeed 7.0 / boltRadius 0.45 / strafeOmega 0.35 / yawRate 0.9 / maxAge 40 / renderLumaGain 2.6 (FROZEN) / palette body 0xe280a8 rose + barrel 0x5c3346 + telegraph 0xff3b30.
+
+Pin safety (why the 5 gameplay markers + pwa491 stay EXACT): _spawnBatter zone-gates at wave >= 20 with early-return-before-rng + no rng in step -> waves 1-18 sim + rng bit-identical; boss.everyWave 5 makes wave 20 a boss wave, so the effective debut is wave 21; causal483 pilot dies wave 2 (13,350 pts); 10-lever set FROZEN at E110 untouched (P2 6.0 / P3 2.6 / Q1 0.7 / R1 3.0 / S1 0.67 / G1 5.0 / K1 6.0 / T1b 18 / K1b 0.9, enrage 9).
+
+Luma audit + gain freeze (WITH MEASUREMENT): cloned the I552 audit to .evidence/I713/luma_audit713.mjs (+ 'batter' ready key, POOLS vr.batterRenders, TARGETS {name 'batter', pool 'batterRenders', y 0.5, worldR 1.4}) and ran it on the dev server (SwiftShader, 0 console errors per run). Ladder 1.4 / 1.65 / 2.2 / 2.5 / 2.6 (sky backdrop, current post-I695 fleet): p50 150.39 / 158.59 / 170.46 / 176.24 / 178.25 (final hue 348.8; floor 158.73). At 1.4 the battery would have failed the E57 rule-1 AND test vs the hunter (dluma 10.17 < 13 AND dhue 24.1 < 40) and sat only 12.97 from the wasp on luma; at 2.6: wasp (163.36 / hue 48.9) dluma 14.89 >= 13 pre-registered margin with the AND test clean on both axes, and the AND test is clean vs all 15 fleet targets (next-closest drone dluma 26.29; hue-adjacent sentry / gunship / beacon all dluma >= 121). The gain relation is SUB-LINEAR (ACES tonemapping; slope 32.8 / 21.6 / 19.3 p50 per gain point) - recorded so future re-bakes do not linearly extrapolate. renderLumaGain FROZEN at 2.6 (was placeholder 1.4).
+
+Test re-pins (WITH MEASUREMENT): assetGlbs.test.js +batter 2,176 t budget pin [Hull 1,796 + Barrel 380]; assetPerf.test.js count 34 -> 35 (assert.equal(glbs.length, 35)) + BUDGET totalFilesKB 4,496 -> 4,537 (measured 4,536.74) / totalGeoKB 7,512 -> 7,565 (measured 7,564.01) / totalTris 206,655 -> 208,831; shakeTable.test.js +batterDeath 0.88 [22 entries]; flashTable.test.js +batterDeath 0.4 [13 entries] [LESSON: a new juice event re-pins BOTH tables].
+
+Quality bar: npm test 1,312/1,312 green; npm run build exit 0 (vendor 4/4 sha256-16 EXACT: three A65DE049A7F38B40 / core 7AB0784CD2532367 / webgpu F549248412C62B9A / tsl 7FF9ACF50F006017 + decoder D428E73A000057C6 / 29,256 B EXACT); dist B0 7,072,771 B / 209 -> B1 7,124,332 B / 212 (+51,561 B / +3 files: assets/enemy_batter.glb + dist/src/core/batter.js + dist/src/render/batterMesh.js) WITH MEASUREMENT; SMOKE713 PASS 11/11 (headless Chrome SwiftShader, dist arm :4200 ?fx=webgl: spawn 'enter' state orbitR 20.118 hp 8 -> hover within 20 s -> pool render visible [GLB renders] -> charge telegraph observed -> fire observed [charged dropped + enemyBullets >= 1] -> 7 field hits -> hp 1 -> 8th hit -> field empty + pool re-hidden -> ship finite + 0 real console errors + 0 NaN).
+
+Ceiling decision (pre-registered rule, WITH MEASUREMENT): BATTER = 42,164 B / 2,176 t = 19.4 B/tri calibration; projecting the 3 remaining GLBs (AEGIS ~1,600-2,200 t / PULSE ~1,400-2,000 t / WRAITH ~2,800-3,600 t + per-landing code) ~210 KB total < ~225 KB pre-registered threshold -> projected final ~7,283,052 B < close target 7,297,600 B (~14.5 KB margin) -> CEILING STAYS 7,400,000 B; re-verify the projection at each subsequent landing (I714 / I715 / I716); re-pin 7,400,000 -> 7,600,000 ONLY if a GLB lands above projection such that running dist > 7,297,600.
+
+ONE atomic commit (21 files) + push. NEXT I714 = AEGIS (ST-666, shield escort, W22).

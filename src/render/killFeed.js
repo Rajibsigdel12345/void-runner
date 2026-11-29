@@ -41,6 +41,7 @@ export function createKillFeed(root) {
     if (d.size === 'sentry') return t('feed.sentry');
     if (d.size === 'wasp') return t('feed.wasp');
     if (d.size === 'pod') return t('feed.pod');
+if (d.size === 'batter') return t('feed.batter'); // ST-665 (E115)
     if (d.golden) return t('feed.golden_rock');
     const s = String(d.size || 'M').toUpperCase();
     return t('feed.rock',{size:s});
@@ -55,6 +56,7 @@ export function createKillFeed(root) {
     if (d.size === 'sentry') return '#ffcf9a';
     if (d.size === 'wasp') return '#d8e86a';
     if (d.size === 'pod') return '#7fd0c0';
+if (d.size === 'batter') return '#ff9ac0'; // ST-665 (E115)
     if (d.golden) return '#ffe08a';
     return '#cfe4ff';
   }

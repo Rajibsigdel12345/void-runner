@@ -744,6 +744,40 @@ export const CONFIG = {
     maxAge: 40,
   },
 
+  batter: {  // ST-665 (E115 P1): BATTER - artillery kiter (wave 20+; W20 is a boss wave
+    // so the effective debut is W21). Arena-rim spawn -> fly in to a strafe band 17-22 u
+    // from the ship (the slot tracks the ship): hover (circle at strafeOmega; back off
+    // at <= 15 u at backoffSpeed 4.0 u/s - catchable vs the ship's 14 u/s; re-approach
+    // from >= 24 u) -> every boltEvery 2.8 s charge (1.1 s telegraph - the barrel IS
+    // the warning) -> ONE heavy aimed bolt (7.0 u/s, r 0.45). 8 hits (+450). Contact
+    // costs a life. No RNG in step().
+    firstWave: 20,
+    perWave: 1,
+    maxConcurrent: 1,
+    palette: {
+      body: { color: 0xe280a8 },  // I713 FROZEN WITH MEASUREMENT: rose (artillery family) - the I713 ladder audit fixed the gain below
+      barrel: 0x5c3346,           // dark-rose barrel base
+      telegraph: 0xff3b30,        // charge glow (the barrel brightens red)
+    },
+    renderLumaGain: 2.6,          // I713 FROZEN WITH MEASUREMENT (ladder audit .evidence/I713/luma_i713g4.json, sky backdrop, full fleet re-measured on the post-I695 tree): rose 0xe280a8 rendered p50 178.25 / hue 348.8 - clears wasp 163.36 by dluma 14.89 >= 13 (pre-registered margin) and passes the E57 rule-1 AND test vs all 15 fleet targets (worst = wasp dluma 14.89 / dhue 60.1, clean on both axes; next-closest drone dluma 26.29; hue-adjacent sentry/gunship/beacon all dluma >= 121). Gain ladder (sub-linear, ACES): 1.4->150.39 / 1.65->158.59 / 2.2->170.46 / 2.5->176.24 / 2.6->178.25; the low side is hunter-adjacent (at 1.4: dluma 10.17 / dhue 24.1 - one luma step from an AND collision) so the high side (above wasp) is the only rung with the >= 13 margin
+    radius: 1.3,
+    hp: 8,
+    score: 450,          // kill reward (400 warden/flyer/hauler < 450 < 600 gunship)
+    bandMin: 17,         // u: strafe band home radius (from the ship)
+    bandMax: 22,         // u
+    backoffSpeed: 4.0,   // u/s: back off when the ship closes under 15 u (catchable vs 14 u/s)
+    reapproachBeyond: 24, // u: re-approach when the ship is beyond this
+    enterDur: 1.0,       // s: materialize (render)
+    enterSpeed: 6,       // u/s: fly-in speed
+    chargeTime: 1.1,     // s: telegraph before each shot
+    boltEvery: 2.8,      // s: shot cadence
+    boltSpeed: 7.0,      // u/s: heavy bolt
+    boltRadius: 0.45,    // u: heavy bolt radius
+    strafeOmega: 0.35,   // rad/s: hover circle rate
+    yawRate: 0.9,        // rad/s: yaw slew toward the ship
+    maxAge: 40,
+  },
+
   flyer: {
     // ST-232: FLYER - evasive sine-weave crosser (wave 9+). The game one pure
     // lead-shot skill target: it never homes, never fires, never rams - you must
@@ -857,6 +891,7 @@ export const CONFIG = {
       bulwarkDeath: 0.8,    // ST-484 (E69): enforcer kill (0.75 podDeath < 0.8 < 0.85 gunshipDeath)
       sweeperDeath: 0.45,   // ST-518 (E75): arc kill (0.4 mineExplode < 0.45 < 0.55 hunterDeath)
       beaconDeath: 0.9,     // ST-518 (E75): signal kill (0.85 gunshipDeath < 0.9 < 1.0 bossDeath)
+      batterDeath: 0.88,    // ST-665 (E115): artillery kill (0.85 gunshipDeath < 0.88 < 0.9 beaconDeath)
       bossSpawn: 0.7,        // boss arrival
       bossDeath: 1.0,        // boss death
       wardenSpawn: 0.5,      // mini-boss arrival
@@ -870,6 +905,7 @@ export const CONFIG = {
       gunshipDeath: 0.4,    // ST-418: heavy bomber death flash (wardenDeath 0.4)
       podDeath: 0.4,       // ST-448: splitter death flash (wardenDeath 0.4; sentry/wasp deaths: none)
       beaconDeath: 0.4,     // ST-518 (E75): signal kill flash (wardenDeath/gunshipDeath/podDeath 0.4 rung)
+      batterDeath: 0.4,      // ST-665 (E115): artillery kill flash (0.4 shared rung)
       bomb: 0.35,            // bomb blast
       mineExplode: 0.25,     // mine detonation
       wardenSpawn: 0.25,     // mini-boss arrival
@@ -904,6 +940,7 @@ export const CONFIG = {
       gunship: 0.3,          // ST-418: heavy bomber kill (0.25 flyer < 0.3 = the max rung)
       sweeper: 0.19,        // ST-518 (E75): arc kill (0.18 l < 0.19 < 0.2 stinger)
       beacon: 0.3,          // ST-518 (E75): signal kill (0.3 shared max rung)
+      batter: 0.3,           // ST-665 (E115): artillery kill (0.3 shared max rung)
       overdriveBoost: 0.5,    // combo-heat: x1.5 while overdrive is active
       max: 0.3                // hard cap (L + overdrive 0.27 stays under the fanfare rung)
     },
@@ -929,6 +966,7 @@ export const CONFIG = {
         bulwark: 3.4,       // ST-484 (E69): enforcer (radius 1.2)
         sweeper: 2.2,       // ST-518 (E75): arc triangle (radius 0.9)
         beacon: 3.6,        // ST-518 (E75): signal island (radius 1.4)
+        batter: 3.4,         // ST-665 (E115): artillery kiter (radius 1.3)
       }
     },
     punch: {                  // ST-081: camera punch - brief directed jolt (boss death / bomb)
@@ -1042,7 +1080,8 @@ export const CONFIG = {
       hauler:   [0xffe0b0, 0xffb45e, 0x975a2d],  // ST-485 (E69): ore-bronze (HAULER kill - truck family)
       bulwark:  [0xffd0f8, 0xff7de8, 0xaa3c96],   // ST-485 (E69): shield-magenta (BULWARK kill - enforcer family)
       sweeper:  [0xe8f4ff, 0x8ec8ff, 0x4a7ac8],  // ST-518 (E75): ice-cobalt (SWEEPER kill - arc family)
-      beacon:   [0xf0d8ff, 0xc07aff, 0x7a3ca8]   // ST-518 (E75): orchid (BEACON kill - signal family)
+      beacon:   [0xf0d8ff, 0xc07aff, 0x7a3ca8],   // ST-518 (E75): orchid (BEACON kill - signal family)
+      batter:   [0xfff0f6, 0xff9ac0, 0xe280a8]   // ST-665 (E115): rose (artillery family)
     },
     enemyBullet: { base: 0x5a1410, emissive: 0xff4a2a, emissiveIntensity: 1.2 }, // ST-248: hot red-orange threat bolt (data-driven; values unchanged)
     // I460/ST-429 A2: shared fresnel silhouette rim on enemy hulls (the I278
@@ -1068,7 +1107,8 @@ export const CONFIG = {
         hauler:  { color: 0x5a3a1a, strength: 0.30 }, // ST-485 (E69): dark ore-bronze (peak rim luma 18.8)
         bulwark: { color: 0x5a2a52, strength: 0.30 },  // ST-485 (E69): dark shield-magenta (peak rim luma 16.5)
         sweeper: { color: 0x4a86c8, strength: 0.22 },  // ST-518 (E75): dark cobalt (peak rim luma 27.7 <= 29)
-        beacon:  { color: 0x9a5ac8, strength: 0.22 }   // ST-518 (E75): dark orchid (peak rim luma 24.5 <= 29)
+        beacon:  { color: 0x9a5ac8, strength: 0.22 },   // ST-518 (E75): dark orchid (peak rim luma 24.5 <= 29)
+        batter:  { color: 0x7a3a55, strength: 0.22 }   // ST-665 (E115): dark rose (peak rim luma ~16.2 <= 29)
       }
     },
     // I460/ST-429 A3: shader-stable ship damage flash - a pre-created unlit
@@ -1258,6 +1298,7 @@ skill: {            // ST-303 (E33): skill-model telemetry (pure core, E33 adapt
       bulwark: { count: 12, speed: 9, life: 0.75, scaleMin: 0.60, scaleMax: 1.20 },  // ST-485 (E69): enforcer chaff (heaviest)
       sweeper: { count: 7, speed: 9, life: 0.55, scaleMin: 0.45, scaleMax: 0.85 },   // ST-518 (E75): arc chaff (wide + flat)
       beacon:  { count: 12, speed: 8, life: 0.75, scaleMin: 0.55, scaleMax: 1.10 },  // ST-518 (E75): island debris (heavy square)
+      batter: { count: 11, speed: 9, life: 0.72, scaleMin: 0.55, scaleMax: 1.15 },  // ST-665 (E115): artillery fragments
       boss: { count: 14, speed: 10, life: 0.80, scaleMin: 1.20, scaleMax: 1.80 }
     }
   },

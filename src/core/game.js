@@ -17,6 +17,7 @@ import { HaulerField } from './hauler.js'; // ST-484 (E69)
 import { BulwarkField } from './bulwark.js'; // ST-484 (E69)
 import { SweeperField } from './sweeper.js'; // ST-518 (E75)
 import { BeaconField } from './beacon.js'; // ST-518 (E75)
+import { BatterField } from './batter.js'; // ST-665 (E115)
 import { Monolith, bossHpForWave, bossBurstVectors } from './boss.js';
 import { Splicer, splicerHpForWave } from './splicer.js';
 import { CampaignBoss } from './campaignBoss.js'; // ST-456 (E64): the campaign end-of-level boss
@@ -57,6 +58,7 @@ this.haulers = new HaulerField(rng, cfg); // ST-484 (E69)
 this.bulwarks = new BulwarkField(rng, cfg); // ST-484 (E69)
 this.sweepers = new SweeperField(rng, cfg); // ST-518 (E75)
 this.beacons = new BeaconField(rng, cfg); // ST-518 (E75)
+this.batters = new BatterField(rng, cfg); // ST-665 (E115)
     this.boss = null; // ST-055
     this.bossRelease = 0; // ST-241: 1 -> 0 over music.intensity.releaseTime after a boss death
     this.enemyBullets = new EnemyBulletField(cfg); // ST-056
@@ -272,6 +274,7 @@ this.spawnHaulerForWave(wv.startedWave); // ST-484 (E69)
 this.spawnBulwarkForWave(wv.startedWave); // ST-484 (E69)
 this.spawnSweeperForWave(wv.startedWave); // ST-518 (E75)
 this.spawnBeaconForWave(wv.startedWave); // ST-518 (E75)
+this.spawnBatterForWave(wv.startedWave); // ST-665 (E115)
       this.scoreKeeper.setCap(capFor(wv.startedWave, this.cfg)); // ST-233: combo cap wave-scaling (W1-2 capLow / W3+ capHigh)
     }
     const wl = this.weaponLevel(); // ST-122: weapon progression by wave
@@ -296,6 +299,7 @@ this.haulers.step(edt); // ST-484 (E69; closed-form plod; no shipPos, no RNG)
 this.bulwarks.step(edt, this.ship.pos); // ST-484 (E69; no RNG in step)
 this.sweepers.step(edt, this.ship.pos); // ST-518 (E75; no RNG in step)
 this.beacons.step(edt, this.ship.pos); // ST-518 (E75; no RNG in step)
+this.batters.step(edt, this.ship.pos); // ST-665 (E115; no RNG in step)
     if (this.warden) this.warden.step(edt, this.ship.pos); // ST-136 (ST-115: scaled under slow-mo)
     for (const dc of this.drones.decayed) { // I129: seeker battery expired -> self-destruct event (render FX in main.js)
       this.emit('droneDecay', { pos: { x: dc.pos.x, y: dc.pos.y } });
@@ -377,6 +381,14 @@ this.beacons.step(edt, this.ship.pos); // ST-518 (E75; no RNG in step)
       } else if (bc.kind === 'charge') this.emit('beaconCharge', { pos: p });
       else this.emit('beaconDeath', { pos: p, self: bc.self });
     }
+    for (const bt of this.batters.drainEvents()) { // ST-665 (E115): charge / fire(no dir) / death(self-expiry)
+      const p = { x: bt.pos.x, y: bt.pos.y };
+      if (bt.kind === 'fire') {
+        const b = this.fireAimedBolt(bt.pos, this.cfg.batter.boltSpeed, this.cfg.batter.boltRadius);
+        if (b) this.emit('batterFire', { pos: p });
+      } else if (bt.kind === 'charge') this.emit('batterCharge', { pos: p });
+      else this.emit('batterDeath', { pos: p, self: bt.self });
+    }
 
     for (const f of this.mines.takeFires()) { // ST-056
       const b = this.fireAimedBolt(f, this.cfg.enemyBullets.mineSpeed);
@@ -439,6 +451,7 @@ this.beacons.step(edt, this.ship.pos); // ST-518 (E75; no RNG in step)
     this.resolveBulletBulwarks(); // ST-484 (E69)
     this.resolveBulletSweepers(); // ST-518 (E75)
     this.resolveBulletBeacons(); // ST-518 (E75)
+    this.resolveBulletBatters(); // ST-665 (E115)
     this.resolveShipSentries(); // ST-448
     this.resolveShipWasps(); // ST-448
     this.resolveShipPods(); // ST-448
@@ -447,6 +460,7 @@ this.beacons.step(edt, this.ship.pos); // ST-518 (E75; no RNG in step)
     this.resolveShipBulwarks(); // ST-484 (E69)
     this.resolveShipSweepers(); // ST-518 (E75)
     this.resolveShipBeacons(); // ST-518 (E75)
+    this.resolveShipBatters(); // ST-665 (E115)
     this.resolveShipBoss(); // ST-055
     this.resolveShipWarden(); // ST-136
     this.resolveShipEnemyBullets(); // ST-056
@@ -886,6 +900,7 @@ this.beacons.step(edt, this.ship.pos); // ST-518 (E75; no RNG in step)
     this.bulwarks.clear(); // ST-484 (E69)
     this.sweepers.clear(); // ST-518 (E75)
     this.beacons.clear(); // ST-518 (E75)
+    this.batters.clear(); // ST-665 (E115)
     this.enemyBullets.clear();
     this.boss = null;
     this.warden = null;
@@ -929,10 +944,10 @@ this.beacons.step(edt, this.ship.pos); // ST-518 (E75; no RNG in step)
     }
   }
   /** ST-056: fire an enemy bolt from fromPos aimed at the ship's current position. */
-  fireAimedBolt(fromPos, speed) {
+  fireAimedBolt(fromPos, speed, radius) {
     const dx = this.ship.pos.x - fromPos.x, dy = this.ship.pos.y - fromPos.y;
     const d = Math.hypot(dx, dy) || 1;
-    return this.enemyBullets.fire(fromPos, { x: dx / d, y: dy / d }, speed);
+    return this.enemyBullets.fire(fromPos, { x: dx / d, y: dy / d }, speed, radius);
   }
 
   /** ST-134: radial bolt burst - `count` undestroyable bolts evenly on a circle,
@@ -1436,6 +1451,23 @@ this.beacons.step(edt, this.ship.pos); // ST-518 (E75; no RNG in step)
     }
   }
 
+  /** ST-665 (E115): spawn the wave's batter once eligible (wave >= 20, never
+   * boss waves - W20 is a boss wave so the effective debut is W21). The first
+   * spawn of a run emits 'batterSpawn'. */
+  spawnBatterForWave(wave) {
+    const s = this.cfg.batter;
+    if (wave < s.firstWave || wave % this.cfg.boss.everyWave === 0) return;
+    if (!this._zoneAllows("batter")) return; // ST-665 (E115): zone mix gate
+    const n = Math.max(0, Math.round(s.perWave * this._hazardRate("enemyRate"))); // ST-453 (E64)
+    for (let i = 0; i < n; i++) {
+      const q = this.batters.spawn(this.ship.pos);
+      if (q && !this._batterToasted) {
+        this._batterToasted = true;
+        this.emit('batterSpawn', { pos: { x: q.pos.x, y: q.pos.y }, wave });
+      }
+    }
+  }
+
   /** ST-448: bullets damage sentries (3 hits). The kill pays +350 and feeds the combo. */
   resolveBulletSentries() {
     for (const b of this.weapons.bullets) {
@@ -1630,6 +1662,31 @@ this.beacons.step(edt, this.ship.pos); // ST-518 (E75; no RNG in step)
     this.weapons.compact();
   }
 
+  /** ST-665 (E115): bullets damage batters (8 hits). The kill pays +450 and
+   * feeds the combo. */
+  resolveBulletBatters() {
+    const s = this.cfg.batter;
+    for (const b of this.weapons.bullets) {
+      if (b.dead) continue;
+      const hit = this.batters.batters.find(pm => !pm.dead &&
+        Math.hypot(pm.pos.x - b.pos.x, pm.pos.y - b.pos.y) < pm.radius + b.radius);
+      if (!hit) continue;
+      this.onPlayerBulletHit(b.id);
+      const q = this.batters.hit(hit.id);
+      for (const be of this.batters.drainEvents()) {
+        const p = { x: be.pos.x, y: be.pos.y };
+        if (be.kind === 'hit') this.emit('batterHit', { pos: p });
+      }
+      if (q.dead) {
+        const points = this.scoreKeeper.kill(s.score, this.time);
+        this.emit('kill', { pos: { x: q.pos.x, y: q.pos.y }, size: 'batter', points,
+          combo: this.scoreKeeper.combo, multiplier: this.scoreKeeper.multiplier, overdrive: this.powerups.active('overdrive'), batter: true });
+        this.emit('batterDeath', { pos: { x: q.pos.x, y: q.pos.y }, self: false });
+      }
+    }
+    this.weapons.compact();
+  }
+
   /** ST-448: a sentry touching the ship costs a life (NO score) and is lost. */
   resolveShipSentries() {
     if (this.ship.isInvulnerable || this.lives <= 0) return;
@@ -1761,6 +1818,23 @@ this.beacons.step(edt, this.ship.pos); // ST-518 (E75; no RNG in step)
     if (livesLeft <= 0) this._onLivesZero(); // ST-453 (E64)
   }
 
+  /** ST-665 (E115): a batter touching the ship costs a life (NO score) and
+   * is lost. */
+  resolveShipBatters() {
+    if (this.ship.isInvulnerable || this.lives <= 0) return;
+    const hit = this.batters.batters.find(pm => !pm.dead &&
+      Math.hypot(pm.pos.x - this.ship.pos.x, pm.pos.y - this.ship.pos.y) < pm.radius + this.cfg.ship.radius);
+    if (!hit) return;
+    this.batters.destroy(hit.id);
+    this.emit('batterDeath', { pos: { x: hit.pos.x, y: hit.pos.y }, self: false });
+    const livesLeft = this.shipDamage();
+    this.scoreKeeper.onDamage();
+    const nx = this.ship.pos.x - hit.pos.x, ny = this.ship.pos.y - hit.pos.y, n = Math.hypot(nx, ny) || 1;
+    this.emit('hit', { pos: { x: this.ship.pos.x, y: this.ship.pos.y }, knock: { x: nx / n, y: ny / n }, lives: livesLeft, source: 'batter' });
+    this.ship.damage(v2(nx / n, ny / n));
+    if (livesLeft <= 0) this._onLivesZero(); // ST-453 (E64)
+  }
+
   reset() {
     this.warp = null; this.victory = false; this.currentStage = 1; // ST-419: reset campaign state (mode persists via begin)
     this.levelState = { level: 1, distance: 0, zone: 1, phase: 'zone' }; this._levelStartScore = 0; this._lastZone = 0; // ST-453 (E64)
@@ -1785,6 +1859,7 @@ this.beacons.step(edt, this.ship.pos); // ST-518 (E75; no RNG in step)
     this.bulwarks.clear(); // ST-484 (E69)
     this.sweepers.clear(); // ST-518 (E75)
     this.beacons.clear(); // ST-518 (E75)
+    this.batters.clear(); // ST-665 (E115)
     this._sentryToasted = false; // ST-448
     this._waspToasted = false; // ST-448
     this._podToasted = false; // ST-448
@@ -1793,6 +1868,7 @@ this.beacons.step(edt, this.ship.pos); // ST-518 (E75; no RNG in step)
     this._bulwarkToasted = false; // ST-484 (E69)
     this._sweeperToasted = false; // ST-518 (E75)
     this._beaconToasted = false; // ST-518 (E75)
+    this._batterToasted = false; // ST-665 (E115)
     this.boss = null; // ST-055
     this.bossRelease = 0; // ST-241
     this.warden = null; // ST-136

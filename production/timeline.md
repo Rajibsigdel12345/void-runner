@@ -1,4 +1,4 @@
-﻿﻿﻿# Timeline - Void Runner
+﻿﻿﻿﻿# Timeline - Void Runner
 
 - 2026-11-09  Stage: concept -> pre-production. Brainstorm + systems map + GDD done.
 - 2026-11-09  Epics E1-E6, stories ST-001..ST-050, sprint plan written.
@@ -542,3 +542,7 @@ A pass that changes how the game feels but not what it is can only be closed by 
 ## I712 - E115: The new crew gets a design on paper.
 
 Before building a single ship, the specs went on paper. Three new enemies fill the holes in the current fleet: a long-range gunner that never comes closer than it should, a small escort that stands in front of a wingmate and soaks its bullets, and a disruptor whose expanding ring makes your ship sluggish for a moment. The new boss is a stalker - it chases, it leads its shots, and it telegraphs a blink before it vanishes a short distance away. And from wave 20 on, the waves stop being "more of the same": each one draws a role from a small, deliberate set of named encounters. The first minutes of every run play exactly as before - every new ship appears only when the arena is ready for it - and the download has not grown a single byte yet.
+
+## I713 - E115: The first of the new ships takes the field.
+
+The first of the four new ships is flying. A long-range artillery kiter - a rose-hulled gunship with a glowing barrel - flies in from the arena rim and holds a wide strafe band around you; when it charges, the barrel tells you exactly when the heavy bolt is coming. It only appears from wave 20 on, so the first minutes of every run play exactly as before. When it does arrive, there is a new shape to respect: answer its bolt with distance of your own, and take it down before it settles into the strafe. The rest of the new crew - a shield escort, a disruptor, and the pursuit boss - follows.
