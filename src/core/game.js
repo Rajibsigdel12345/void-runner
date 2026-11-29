@@ -18,6 +18,7 @@ import { BulwarkField } from './bulwark.js'; // ST-484 (E69)
 import { SweeperField } from './sweeper.js'; // ST-518 (E75)
 import { BeaconField } from './beacon.js'; // ST-518 (E75)
 import { BatterField } from './batter.js'; // ST-665 (E115)
+import { AegisField } from './aegis.js'; // ST-666 (E115)
 import { Monolith, bossHpForWave, bossBurstVectors } from './boss.js';
 import { Splicer, splicerHpForWave } from './splicer.js';
 import { CampaignBoss } from './campaignBoss.js'; // ST-456 (E64): the campaign end-of-level boss
@@ -59,6 +60,7 @@ this.bulwarks = new BulwarkField(rng, cfg); // ST-484 (E69)
 this.sweepers = new SweeperField(rng, cfg); // ST-518 (E75)
 this.beacons = new BeaconField(rng, cfg); // ST-518 (E75)
 this.batters = new BatterField(rng, cfg); // ST-665 (E115)
+this.aegises = new AegisField(rng, cfg); // ST-666 (E115)
     this.boss = null; // ST-055
     this.bossRelease = 0; // ST-241: 1 -> 0 over music.intensity.releaseTime after a boss death
     this.enemyBullets = new EnemyBulletField(cfg); // ST-056
@@ -275,6 +277,7 @@ this.spawnBulwarkForWave(wv.startedWave); // ST-484 (E69)
 this.spawnSweeperForWave(wv.startedWave); // ST-518 (E75)
 this.spawnBeaconForWave(wv.startedWave); // ST-518 (E75)
 this.spawnBatterForWave(wv.startedWave); // ST-665 (E115)
+this.spawnAegisForWave(wv.startedWave); // ST-666 (E115)
       this.scoreKeeper.setCap(capFor(wv.startedWave, this.cfg)); // ST-233: combo cap wave-scaling (W1-2 capLow / W3+ capHigh)
     }
     const wl = this.weaponLevel(); // ST-122: weapon progression by wave
@@ -300,6 +303,7 @@ this.bulwarks.step(edt, this.ship.pos); // ST-484 (E69; no RNG in step)
 this.sweepers.step(edt, this.ship.pos); // ST-518 (E75; no RNG in step)
 this.beacons.step(edt, this.ship.pos); // ST-518 (E75; no RNG in step)
 this.batters.step(edt, this.ship.pos); // ST-665 (E115; no RNG in step)
+this.aegises.step(edt, (k) => this._aegisEscort(k)); // ST-666 (E115; no RNG in step)
     if (this.warden) this.warden.step(edt, this.ship.pos); // ST-136 (ST-115: scaled under slow-mo)
     for (const dc of this.drones.decayed) { // I129: seeker battery expired -> self-destruct event (render FX in main.js)
       this.emit('droneDecay', { pos: { x: dc.pos.x, y: dc.pos.y } });
@@ -389,6 +393,10 @@ this.batters.step(edt, this.ship.pos); // ST-665 (E115; no RNG in step)
       } else if (bt.kind === 'charge') this.emit('batterCharge', { pos: p });
       else this.emit('batterDeath', { pos: p, self: bt.self });
     }
+    for (const ag of this.aegises.drainEvents()) { // ST-666 (E115): selfdestruct / death(self-expiry)
+      const p = { x: ag.pos.x, y: ag.pos.y };
+      this.emit('aegisDeath', { pos: p, self: ag.self });
+    }
 
     for (const f of this.mines.takeFires()) { // ST-056
       const b = this.fireAimedBolt(f, this.cfg.enemyBullets.mineSpeed);
@@ -452,6 +460,7 @@ this.batters.step(edt, this.ship.pos); // ST-665 (E115; no RNG in step)
     this.resolveBulletSweepers(); // ST-518 (E75)
     this.resolveBulletBeacons(); // ST-518 (E75)
     this.resolveBulletBatters(); // ST-665 (E115)
+    this.resolveBulletAegis(); // ST-666 (E115)
     this.resolveShipSentries(); // ST-448
     this.resolveShipWasps(); // ST-448
     this.resolveShipPods(); // ST-448
@@ -461,6 +470,7 @@ this.batters.step(edt, this.ship.pos); // ST-665 (E115; no RNG in step)
     this.resolveShipSweepers(); // ST-518 (E75)
     this.resolveShipBeacons(); // ST-518 (E75)
     this.resolveShipBatters(); // ST-665 (E115)
+    this.resolveShipAegis(); // ST-666 (E115)
     this.resolveShipBoss(); // ST-055
     this.resolveShipWarden(); // ST-136
     this.resolveShipEnemyBullets(); // ST-056
@@ -901,6 +911,7 @@ this.batters.step(edt, this.ship.pos); // ST-665 (E115; no RNG in step)
     this.sweepers.clear(); // ST-518 (E75)
     this.beacons.clear(); // ST-518 (E75)
     this.batters.clear(); // ST-665 (E115)
+    this.aegises.clear(); // ST-666 (E115)
     this.enemyBullets.clear();
     this.boss = null;
     this.warden = null;
@@ -1468,6 +1479,52 @@ this.batters.step(edt, this.ship.pos); // ST-665 (E115; no RNG in step)
     }
   }
 
+  /** ST-666 (E115): the nearest living non-boss enemy, or null (the aegis
+   * guard). First-seen strict-< on the distance; no rng; returns
+   * { fk, id } into the world enemy arrays (warden is EXCLUDED - it is
+   * not a guard target). */
+  _nearestLivingEnemy() {
+    const fks = ["drones", "stingers", "flyers", "hunters", "gunships", "sentries", "wasps", "pods", "phantoms", "haulers", "bulwarks", "sweepers", "beacons", "batters"];
+    let best = null, bd = Infinity;
+    for (const fk of fks) {
+      const arr = this[fk][fk];
+      for (const e of arr) {
+        if (e.dead) continue;
+        const d = Math.hypot(e.pos.x - this.ship.pos.x, e.pos.y - this.ship.pos.y);
+        if (d < bd) { bd = d; best = { fk: fk, id: e.id }; }
+      }
+    }
+    return best;
+  }
+  /** ST-666 (E115): resolve a { fk, id } key to the live enemy's
+   * { x, y, vx, vy }, or null (dead/gone). */
+  _aegisEscort(key) {
+    const arr = this[key.fk][key.fk];
+    const e = arr.find(x => x.id === key.id && !x.dead);
+    return e ? { x: e.pos.x, y: e.pos.y, vx: e.vel ? e.vel.x : 0, vy: e.vel ? e.vel.y : 0 } : null;
+  }
+  /** ST-666 (E115): spawn the wave's aegis once eligible (wave >= 22, never
+   * boss waves). Guard = the nearest living non-boss enemy; none alive ->
+   * no spawn (BEFORE any rng draw). The first spawn of a run emits
+   * 'aegisSpawn'. */
+  spawnAegisForWave(wave) {
+    const s = this.cfg.aegis;
+    if (wave < s.firstWave || wave % this.cfg.boss.everyWave === 0) return;
+    if (!this._zoneAllows("aegis")) return; // ST-666 (E115): zone mix gate (aegis in NO zone mix)
+    const escort = this._nearestLivingEnemy();
+    if (!escort) return; // no escort -> no spawn (before any rng draw)
+    const ep = this._aegisEscort(escort);
+    if (!ep) return;
+    const n = Math.max(0, Math.round(s.perWave * this._hazardRate("enemyRate"))); // ST-453 (E64)
+    for (let i = 0; i < n; i++) {
+      const q = this.aegises.spawn(escort, ep);
+      if (q && !this._aegisToasted) {
+        this._aegisToasted = true;
+        this.emit('aegisSpawn', { pos: { x: q.pos.x, y: q.pos.y }, wave });
+      }
+    }
+  }
+
   /** ST-448: bullets damage sentries (3 hits). The kill pays +350 and feeds the combo. */
   resolveBulletSentries() {
     for (const b of this.weapons.bullets) {
@@ -1687,6 +1744,51 @@ this.batters.step(edt, this.ship.pos); // ST-665 (E115; no RNG in step)
     this.weapons.compact();
   }
 
+  /** ST-666 (E115): bullets are NEGATED by the shield arc (no combo
+   * credit); direct body hits damage (3). Kill pays +350 and feeds the
+   * combo. */
+  resolveBulletAegis() {
+    const s = this.cfg.aegis;
+    for (const b of this.weapons.bullets) {
+      if (b.dead) continue;
+      for (const ae of this.aegises.aegises) {
+        if (ae.dead || ae.stunT > 0 || ae.state !== 'orbit') continue;
+        const esc = this._aegisEscort(ae.escortKey);
+        if (!esc) continue;
+        if (this.aegises.tryNegate(b.pos.x, b.pos.y, esc) != null) {
+          b.dead = true;
+          for (const ne of this.aegises.drainEvents()) {
+            const p = { x: ne.pos.x, y: ne.pos.y };
+            if (ne.kind === 'negate') this.emit('aegisNegate', { pos: p });
+            else if (ne.kind === 'stun') this.emit('aegisStun', { pos: p });
+            else if (ne.kind === 'fire') {
+              const blt = this.fireAimedBolt(ne.pos, s.stunBoltSpeed, s.stunBoltRadius);
+              if (blt) this.emit('aegisFire', { pos: p });
+            }
+          }
+          break; // bullet consumed (negation != combo credit: NO onPlayerBulletHit)
+        }
+      }
+      if (b.dead) continue;
+      const hit = this.aegises.aegises.find(pm => !pm.dead &&
+        Math.hypot(pm.pos.x - b.pos.x, pm.pos.y - b.pos.y) < pm.radius + b.radius);
+      if (!hit) continue;
+      this.onPlayerBulletHit(b.id);
+      const q = this.aegises.hit(hit.id);
+      for (const he of this.aegises.drainEvents()) {
+        const p = { x: he.pos.x, y: he.pos.y };
+        if (he.kind === 'hit') this.emit('aegisHit', { pos: p });
+      }
+      if (q.dead) {
+        const points = this.scoreKeeper.kill(s.score, this.time);
+        this.emit('kill', { pos: { x: q.pos.x, y: q.pos.y }, size: 'aegis', points,
+          combo: this.scoreKeeper.combo, multiplier: this.scoreKeeper.multiplier, overdrive: this.powerups.active('overdrive'), aegis: true });
+        this.emit('aegisDeath', { pos: { x: q.pos.x, y: q.pos.y }, self: false });
+      }
+    }
+    this.weapons.compact();
+  }
+
   /** ST-448: a sentry touching the ship costs a life (NO score) and is lost. */
   resolveShipSentries() {
     if (this.ship.isInvulnerable || this.lives <= 0) return;
@@ -1835,6 +1937,23 @@ this.batters.step(edt, this.ship.pos); // ST-665 (E115; no RNG in step)
     if (livesLeft <= 0) this._onLivesZero(); // ST-453 (E64)
   }
 
+  /** ST-666 (E115): an aegis touching the ship costs a life (NO score)
+   * and is lost. */
+  resolveShipAegis() {
+    if (this.ship.isInvulnerable || this.lives <= 0) return;
+    const hit = this.aegises.aegises.find(pm => !pm.dead &&
+      Math.hypot(pm.pos.x - this.ship.pos.x, pm.pos.y - this.ship.pos.y) < pm.radius + this.cfg.ship.radius);
+    if (!hit) return;
+    this.aegises.destroy(hit.id);
+    this.emit('aegisDeath', { pos: { x: hit.pos.x, y: hit.pos.y }, self: false });
+    const livesLeft = this.shipDamage();
+    this.scoreKeeper.onDamage();
+    const nx = this.ship.pos.x - hit.pos.x, ny = this.ship.pos.y - hit.pos.y, n = Math.hypot(nx, ny) || 1;
+    this.emit('hit', { pos: { x: this.ship.pos.x, y: this.ship.pos.y }, knock: { x: nx / n, y: ny / n }, lives: livesLeft, source: 'aegis' });
+    this.ship.damage(v2(nx / n, ny / n));
+    if (livesLeft <= 0) this._onLivesZero(); // ST-453 (E64)
+  }
+
   reset() {
     this.warp = null; this.victory = false; this.currentStage = 1; // ST-419: reset campaign state (mode persists via begin)
     this.levelState = { level: 1, distance: 0, zone: 1, phase: 'zone' }; this._levelStartScore = 0; this._lastZone = 0; // ST-453 (E64)
@@ -1860,6 +1979,7 @@ this.batters.step(edt, this.ship.pos); // ST-665 (E115; no RNG in step)
     this.sweepers.clear(); // ST-518 (E75)
     this.beacons.clear(); // ST-518 (E75)
     this.batters.clear(); // ST-665 (E115)
+    this.aegises.clear(); // ST-666 (E115)
     this._sentryToasted = false; // ST-448
     this._waspToasted = false; // ST-448
     this._podToasted = false; // ST-448
@@ -1869,6 +1989,7 @@ this.batters.step(edt, this.ship.pos); // ST-665 (E115; no RNG in step)
     this._sweeperToasted = false; // ST-518 (E75)
     this._beaconToasted = false; // ST-518 (E75)
     this._batterToasted = false; // ST-665 (E115)
+    this._aegisToasted = false; // ST-666 (E115)
     this.boss = null; // ST-055
     this.bossRelease = 0; // ST-241
     this.warden = null; // ST-136

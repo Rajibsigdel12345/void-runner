@@ -32,9 +32,10 @@ const PREVIOUS = {
   sweeperDeath: 0.45,   // ST-518 (E75): arc kill rung (0.4 mineExplode < 0.45 < 0.55 hunterDeath)
   beaconDeath: 0.9,     // ST-518 (E75): signal kill rung (0.85 gunshipDeath < 0.9 < 1.0 bossDeath)
   batterDeath: 0.88,    // ST-665 (E115): artillery kill rung (0.85 gunshipDeath < 0.88 < 0.9 beaconDeath)
+  aegisDeath: 0.72,    // ST-666 (E115): escort kill rung (0.7 bossSpawn < 0.72 < 0.75 podDeath)
 };
 
-test('the table is exactly the twenty-two shaking events', () => {
+test('the table is exactly the twenty-three shaking events', () => {
   assert.deepEqual(Object.keys(T).sort(), Object.keys(PREVIOUS).sort());
 });
 
