@@ -41,6 +41,7 @@ import { createShake, createPunch, createFovKick } from './core/fx.js'; // ST-08
 import { chaseTargets, overviewTargets, cockpitTargets, flightPathCam, cockpitThrust, cockpitAim, cockpitThrustBasis, radialDollyDir, camViewAzimuth } from './core/cameraModel.js'; // ST-572 (I606, E87): azimuthDamp -> radialDollyDir (G2 damped dolly direction; azimuthDamp stays exported, now used inside radialDollyDir) // ST-415 + ST-416 (I445/I446): pure camera targets (chase dolly + overview + cockpit) + ST-525 (I559)
 import { touchAimStep } from './core/touchAim.js'; // I685 (side patch 3): relative-drag touch aim step (pure core)
 import { pickAimSource } from './core/fireAim.js'; // I693 (side patch 5): fire-button drag aim source (pure core)
+import { rectChanged } from './core/viewportRect.js'; // I694 (side patch 6): visual-viewport rect change compare (pure core)
 import { pathPoint } from './core/flightPath.js'; // ST-454 (I487): race-line path point (pure core)
 import { levelStartDistance } from './core/level.js'; // ST-454 (I487): campaign cumulative path distance
 import { createFlightPathLine } from './render/flightPathLine.js'; // ST-454 (I487): visible race-line ribbon
@@ -118,6 +119,7 @@ function placeApp(v) {
   document.body.style.height = v.h + "px";
   document.body.style.transform = "translate3d(" + v.x + "px," + v.y + "px,0)";
 }
+let lastVV = null; // I694 (side patch 6): the last visual-viewport rect APPLIED to the DOM; the reconcile compares the live rect against this (boot records the applied rect explicitly)
 
 // ST-461 (I495): dual-path renderer boot (factory: src/render/rendererFactory.js). default =
 // WebGPURenderer w/ auto WebGL2 fallback, ?fx=webgl = frozen classic WebGLRenderer (byte-identical
@@ -137,7 +139,7 @@ renderer.outputColorSpace = THREE.SRGBColorSpace; // explicit - the r152+ defaul
 // I36: keep per-frame GPU stats across all composer passes (autoReset would zero them per pass)
 renderer.info.autoReset = false;
 const _vs = viewSize(); // mobile (side patch): visual-viewport size (desktop: visualViewport == inner dims, offset 0 -> bit-identical)
-renderer.setSize(_vs.w, _vs.h); placeApp(_vs);
+renderer.setSize(_vs.w, _vs.h); placeApp(_vs); lastVV = _vs; // I694 (side patch 6): remember the rect actually applied at boot (the reconcile baseline - on mobile the URL bar may still be shown here, i.e. short)
 app.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
@@ -919,6 +921,7 @@ window.addEventListener('keydown', markAudioReady, { once: true });
 function onViewportChange() { // mobile (side patch): visual-viewport-aware resize (re-flows when the mobile URL bar shows/hides)
   setUiScale(); // I71: re-derive UI scale on viewport change
   const v = viewSize();
+  lastVV = v; // I694 (side patch 6): record the applied rect (the reconcile no-ops while the live rect matches it)
   placeApp(v);
   camera.aspect = v.w / v.h;
   camera.updateProjectionMatrix();
@@ -929,6 +932,16 @@ window.addEventListener('resize', onViewportChange);
 if (window.visualViewport) { // mobile (side patch): the visual viewport resizes on URL-bar show/hide; keep the canvas pinned to it
   window.visualViewport.addEventListener('resize', onViewportChange);
   window.visualViewport.addEventListener('scroll', onViewportChange);
+}
+// I694 (side patch 6): reconcile safety net. On some mobile browsers the visualViewport resize event is
+// missed when the URL bar collapses right after boot - body then keeps the short boot rect and the strip
+// below it shows the html #04060f background (the user-reported black band). Poll the live rect and
+// re-apply ONLY when it actually changed. Desktop: visualViewport == full window, the rect is stable -> no-op.
+if (window.visualViewport) {
+  setInterval(() => {
+    const v = viewSize();
+    if (rectChanged(lastVV, v)) onViewportChange();
+  }, 500);
 }
 // I43: auto-pause when the tab is hidden (rAF stalls anyway; pausing gives the
 // player the pause screen instead of a dt spike on return).
