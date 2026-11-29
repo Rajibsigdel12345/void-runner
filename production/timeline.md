@@ -513,3 +513,8 @@ The crew has been listening through one fader for the whole life of the ship - t
 
 Pause a run and the ship's music used to stop - then, the moment you came back, it started over from the first chord, like a radio that resets every time you glance at the time. Now a pause just turns the music way down: the track keeps going under the pause screen, and when you resume it swells right back up, exactly where it left off. The quiet is quieter, and the music never loses its place.
 
+
+## I707 - E114: The impact that punches through.
+
+At the height of a fight the background music used to swell - and at its loudest it could swallow the biggest hits right under it, so a bomb could land and you would barely feel it in the sound. Now, when the music climbs, it gets brighter and tenser but stays the same volume, and the heavy impacts hit right on top instead of getting buried. The music stops competing with the moments that matter.
+

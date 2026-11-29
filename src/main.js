@@ -1045,6 +1045,7 @@ window.__vr.sfxVol = (v) => (v === undefined ? audio.sfxVol() : audio.setSfxVol(
 window.__vr.musicVol = (v) => (v === undefined ? audio.musicVol() : audio.setMusicVol(v)); // ST-657 (I705)
 window.__vr.pauseGain = () => audio.pauseGain(); // ST-658 (I706): probe (PAUSED duck node gain; null pre-init)
 window.__vr.meter = () => audio.meter(); // ST-658 (I706): probe (post-limiter master-chain meter {peak, rms}; null pre-init)
+window.__vr.sfx = (n) => audio.sfx(n, null); // ST-659 (I707): probe (fire a named cue for the masking measurement; null pos = center)
 window.__vr.timeWarp = (x, o) => audio.timeWarp(x, o); window.__vr.warpCents = () => audio.warpCents(); // I172: probes
 window.__vr.deathWarpT = () => _deathWarpT; // I174: probe (seconds left of the death-slow-mo window)
 window.__vr.shakeEnergy = (t) => shakeEnergy(t, CONFIG.fx.shakeTable); // ST-175: probe (table energy for an event type)

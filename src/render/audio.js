@@ -255,7 +255,7 @@ export function createAudio() {
     const f = PLUCK[(Math.random() * PLUCK.length) | 0];
     const t = ctx.currentTime;
     const o = ctx.createOscillator(); o.type = 'triangle'; o.frequency.value = f; o.detune.value = musicWarpCents; // I172: pluck inherits warp so the melody doesn't stick out
-    const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.11, t + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.1);
+    const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.07, t + 0.03); // ST-659 I707: pluck peak nudge - the pluck (bypasses the intensity bus) set the bed-alone peak floor g.gain.exponentialRampToValueAtTime(0.0001, t + 1.1);
     o.connect(g); g.connect(musicGain); o.start(t); o.stop(t + 1.2); // ST-657 (I705): pluck is part of the bed
   }
   function stopMusic() {
@@ -284,7 +284,7 @@ export function createAudio() {
     if (!musicBus) return;
     const it = ctx.currentTime;
     musicFilter.frequency.setTargetAtTime(1200 + 1400 * musicIntensityVal, it, 1.0); // open the filter as tension rises
-    musicBus.gain.setTargetAtTime(MUSIC_BASE + 0.05 * musicIntensityVal, it, 0.8); // +~38% headroom at full intensity
+    musicBus.gain.setTargetAtTime(MUSIC_BASE, it, 0.8); // ST-659 I707: bed level held flat across intensity (tension carried by the filter opening + warp, not loudness) so impact-tier cues stay above the bed at peak
   }
   function timeWarp(x, opts = {}) { // I172: ST-172 bullet-time seam - 0 (normal time) .. 1 (fully dilated). Smooth retargets; call anytime.
     const centsMax = (opts && opts.centsMax > 0) ? opts.centsMax : 700;
