@@ -155,6 +155,17 @@ export function createSettingsPanel(storage, onChange, onFxPreview) {
   ctSel.addEventListener('change', () => emit({ cockpitThrust: ctSel.value }));
   visCard.appendChild(styleCtl(ctSel));
 
+  // I685 (side patch 3): CONTROLS card (touch aim sensitivity - the right-zone relative-drag aim)
+  const ctlCard = card(t('settings.controls'));
+  const aimSensRow = row(t('settings.aim_sens'), ctlCard); // I685 (side patch 3): captured for locale re-emit
+  const aimSens = document.createElement('input');
+  aimSens.type = 'range'; aimSens.min = '0.05'; aimSens.max = '0.5'; aimSens.step = '0.01';
+  aimSens.value = String(s0.touchAimSens);
+  aimSens.style.width = 'calc(170px * var(--vr-fs,1))';
+  aimSens.setAttribute('aria-label', t('settings.aim_sens_aria'));
+  aimSens.addEventListener('input', () => emit({ touchAimSens: Number(aimSens.value) }));
+  ctlCard.appendChild(styleCtl(aimSens));
+
   // ST-375: LANGUAGE card (3-way EN/zh/ja; locale content tables land in ST-376 - options keep NATIVE names)
   const langCard = card(t('settings.language'));
   const langSel = document.createElement('select');
@@ -173,7 +184,7 @@ export function createSettingsPanel(storage, onChange, onFxPreview) {
   const groups = document.createElement('div');
   groups.style.cssText = 'display:grid;grid-template-columns:auto auto;gap:14px;align-items:start;';
   groups.className = 'vr-settings-groups'; // ST-279: menu scopes this to a single column
-  groups.append(audioCard, visCard, langCard); // ST-375
+  groups.append(audioCard, visCard, ctlCard, langCard); // ST-375 + I685 (side patch 3): + CONTROLS card
   wrap.appendChild(groups);
 
   const hint = document.createElement('div'); // ST-067: key-nav hint
@@ -181,7 +192,7 @@ export function createSettingsPanel(storage, onChange, onFxPreview) {
   hint.style.cssText = 'font-size:calc(11px * var(--vr-fs,1));letter-spacing:2px;opacity:0.55;';
   wrap.appendChild(hint);
 
-  const order = [vol, sfx, music, fxSel, rm, fontSel, cues, cbPreview, smHint, camMode, ctSel, langSel]; // I158; ST-375: + language select; ST-416: + camera mode (matches DOM order)
+  const order = [vol, sfx, music, fxSel, rm, fontSel, cues, cbPreview, smHint, camMode, ctSel, aimSens, langSel]; // I158; ST-375: + language select; ST-416: + camera mode (matches DOM order)
 
   function moveFocus(from, dir) {
     const i = order.indexOf(from);
@@ -196,7 +207,7 @@ export function createSettingsPanel(storage, onChange, onFxPreview) {
     const t = e.target;
     if (order.indexOf(t) < 0) return;
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-      if (t === vol || t === fxSel || t === fontSel || t === camMode || t === langSel) return; // native consumption (ST-416: + camera select)
+      if (t === vol || t === fxSel || t === fontSel || t === camMode || t === aimSens || t === langSel) return; // native consumption (ST-416: + camera select; I685: + touch aim range)
       e.preventDefault();
       e.stopPropagation();
       moveFocus(t, e.key === 'ArrowDown' ? 1 : -1);
@@ -225,6 +236,7 @@ export function createSettingsPanel(storage, onChange, onFxPreview) {
     smHint.checked = s.slowmoHint; // I158
     camMode.value = s.cameraMode || 'chase'; // ST-416
     ctSel.value = s.cockpitThrust || 'nose'; // ST-587 (I627)
+    aimSens.value = String(s.touchAimSens); // I685 (side patch 3)
     langSel.value = s.locale; // ST-375
   }
 
@@ -247,6 +259,7 @@ export function createSettingsPanel(storage, onChange, onFxPreview) {
     smRow.textContent = t('settings.slowmo_hint'); smHint.setAttribute('aria-label', t('settings.slowmo_hint_aria'));
     camModeRow.textContent = t('settings.camera_mode'); camMode.setAttribute('aria-label', t('settings.camera_mode_aria')); for (const o of camMode.options) o.textContent = t('settings.camera_mode.' + o.value); // ST-416
     ctRow.textContent = t('settings.cockpit_thrust'); ctSel.setAttribute('aria-label', t('settings.cockpit_thrust_aria')); for (const o of ctSel.options) o.textContent = t('settings.cockpit_thrust.' + o.value); // ST-587 (I627)
+    ctlCard.firstChild.textContent = t('settings.controls'); aimSensRow.textContent = t('settings.aim_sens'); aimSens.setAttribute('aria-label', t('settings.aim_sens_aria')); // I685 (side patch 3)
     langSel.setAttribute('aria-label', t('settings.language_aria'));
     hint.textContent = t('settings.kbd_hint');
   }); // ST-375

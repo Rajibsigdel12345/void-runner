@@ -479,3 +479,16 @@ test('storage: campaign progress does not touch the scoreboard keys', () => {
   for (const [k, v] of store._map) if (k !== a.campaignKey) assert.equal(v, before[k], 'key untouched: ' + k);
   assert.equal(a.getBest(), 1234); // best untouched
 })
+
+test('I685 (side patch 3): touchAimSens default 0.15 + validation (number, 0.05..0.5)', () => {
+  const store = memStore();
+  const a = new Storage(store);
+  assert.equal(a.getSettings().touchAimSens, 0.15); // default
+  assert.equal(a.setSettings({ touchAimSens: 0.3 }).touchAimSens, 0.3); // in-range kept
+  assert.equal(a.getSettings().touchAimSens, 0.3);
+  const store2 = memStore();
+  const b = new Storage(store2);
+  assert.equal(b.setSettings({ touchAimSens: 0.01 }).touchAimSens, 0.15); // below range -> default
+  assert.equal(b.setSettings({ touchAimSens: 2 }).touchAimSens, 0.15); // above range -> default
+  assert.equal(b.setSettings({ touchAimSens: 'high' }).touchAimSens, 0.15); // non-number -> default
+});

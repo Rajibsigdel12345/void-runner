@@ -159,6 +159,17 @@ export function cockpitThrust(tx, ty, aim, out) {
   return out;
 }
 
+// I685 (side patch 3): on-plane camera view azimuth (rad). view = camLook - camPos; the
+// on-plane components are (view.x, view.z) (world y = up). out.a = atan2(view.z, view.x),
+// or null when degenerate (length < 1e-9, e.g. looking straight up/down) so the caller
+// falls back to the nose. Feeds the camera-relative chase thrust + touch aim basis (main.js).
+export function camViewAzimuth(camPos, camLook, out) {
+  const vx = camLook.x - camPos.x, vz = camLook.z - camPos.z;
+  if (vx*vx + vz*vz < 1e-9) { out.a = null; return out; }
+  out.a = Math.atan2(vz, vx);
+  return out;
+}
+
 // ST-525 (I559, D3 C-1): the UNDAMPED cockpit aim direction. cockpitThrust must
 // follow the pilot's INTENDED view direction, not the damped nose: while the view
 // swings, world.ship.aim lags by ship.aimEase and the WASD basis rotates with the

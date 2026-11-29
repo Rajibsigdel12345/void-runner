@@ -146,7 +146,7 @@ test('ST-268 left-only drag = thrust WITHOUT firing; auto-centres on release', (
   h.pointerdown(T(1, 100, 200));
   assert.deepEqual(thrustXY(input), { x: 0, y: 0 }); // at the stick origin
   assert.equal(input.state.firing, false);
-  assert.equal(input.rightAimActive, false);
+  assert.equal(input.rightAimDown, false); // I685 (side patch 3)
   h.pointermove(T(1, 120, 200)); // dx = 20 <= 24 dead-zone
   assert.deepEqual(thrustXY(input), { x: 0, y: 0 });
   assert.equal(input.touchDrag, null);
@@ -168,14 +168,16 @@ test('side patch (2026-11-29): right zone = aim ONLY (camera slide); the explici
   const h = w.handlers;
   h.pointerdown(T(2, 600, 100));
   assert.equal(input.state.firing, false); // the right-zone finger NO LONGER fires (PUBG-style slide aims the camera/nozzle)
-  assert.equal(input.rightAimActive, true);
-  assert.ok(Math.abs(input.pointer.ndc.x - 0.5) < 1e-12);
-  assert.ok(Math.abs(input.pointer.ndc.y - (1 - 2 * ((100 - 48) / 450))) < 1e-12); // ST-322 (I352): aim 48 px ABOVE the fingertip (documented spec delta vs the ST-268 touch-position contract)
-  h.pointermove(T(2, 650, 120));
-  assert.ok(Math.abs(input.pointer.ndc.x - 0.625) < 1e-12); // aim follows the right finger (x is unaffected by the offset)
-  assert.ok(Math.abs(input.pointer.ndc.y - (1 - 2 * ((120 - 48) / 450))) < 1e-12); // ST-322: still 48 px above after the move
+  assert.equal(input.rightAimDown, true); // I685 (side patch 3): right-zone finger down
+  assert.equal(input.pointer.ndc.x, 0); // I685 (side patch 3): touch no longer writes pointer.ndc (mouse-owned)
+  assert.deepEqual(input.takeRightDragDelta(), { dx: 0, dy: 0 }); // I685 (side patch 3): nothing accumulated yet
+  h.pointermove(T(2, 650, 120)); // dx = 50, dy = 20
+  const d1 = input.takeRightDragDelta();
+  assert.deepEqual(d1, { dx: 50, dy: 20 }); // I685 (side patch 3): relative drag accumulated in px
+  assert.equal(input.pointer.ndc.x, 0); // I685 (side patch 3): still no pointer write after the move
+  assert.deepEqual(input.takeRightDragDelta(), { dx: 0, dy: 0 }); // I685 (side patch 3): delta zeroed on consume
   h.pointerup(T(2, 650, 120));
-  assert.equal(input.rightAimActive, false);
+  assert.equal(input.rightAimDown, false); // I685 (side patch 3)
   assert.equal(input.state.firing, false); // releasing the aim finger does not fire
   assert.equal(input.pointer.active, false); // the touch no longer owns the aim
   input.setTouchFire(true); // the explicit on-screen FIRE button (fireButton.js)
@@ -218,7 +220,7 @@ test('side patch (2026-11-29): cross-zone fingers = thrust + aim together (NO pa
   h.pointermove(T(1, 140, 200)); // left drag dx = 40 -> f = 16/66
   assert.ok(Math.abs(input.state.thrust.x - 16 / 66) < 1e-12);
   assert.equal(input.state.firing, false);
-  assert.ok(Math.abs(input.pointer.ndc.x - 0.5) < 1e-12); // aim still from the right finger
+  assert.equal(input.pointer.ndc.x, 0); // I685 (side patch 3): touch no longer writes pointer.ndc (mouse-owned)
   input.setTouchFire(true);
   assert.equal(input.state.firing, true); // thrust + aim + fire simultaneously
   input.setTouchFire(false);
@@ -274,7 +276,7 @@ test('ST-268 extra (3rd) fingers ignored; onBlur clears everything', () => {
   assert.deepEqual(thrustXY(input), { x: 0, y: 0 });
   assert.equal(input.state.firing, false);
   assert.equal(input.pointer.active, false);
-  assert.equal(input.rightAimActive, false);
+  assert.equal(input.rightAimDown, false); // I685 (side patch 3)
   assert.equal(input.touchDrag, null);
   h.pointerup(T(1, 100, 200)); // no-ops after blur
   h.pointerup(T(2, 600, 100));

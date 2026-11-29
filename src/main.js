@@ -38,7 +38,8 @@ import { createParticles } from './render/particles.js';
 import { createShockwaves } from './render/shockwave.js'; // ST-238 (I245): pooled additive shockwave ring
 import { createDebrisField } from './render/debrisField.js'; // ST-381 (I411): transient 3D death-shatter pool
 import { createShake, createPunch, createFovKick } from './core/fx.js'; // ST-081/ST-082
-import { chaseTargets, overviewTargets, cockpitTargets, flightPathCam, cockpitThrust, cockpitAim, cockpitThrustBasis, radialDollyDir } from './core/cameraModel.js'; // ST-572 (I606, E87): azimuthDamp -> radialDollyDir (G2 damped dolly direction; azimuthDamp stays exported, now used inside radialDollyDir) // ST-415 + ST-416 (I445/I446): pure camera targets (chase dolly + overview + cockpit) + ST-525 (I559)
+import { chaseTargets, overviewTargets, cockpitTargets, flightPathCam, cockpitThrust, cockpitAim, cockpitThrustBasis, radialDollyDir, camViewAzimuth } from './core/cameraModel.js'; // ST-572 (I606, E87): azimuthDamp -> radialDollyDir (G2 damped dolly direction; azimuthDamp stays exported, now used inside radialDollyDir) // ST-415 + ST-416 (I445/I446): pure camera targets (chase dolly + overview + cockpit) + ST-525 (I559)
+import { touchAimStep } from './core/touchAim.js'; // I685 (side patch 3): relative-drag touch aim step (pure core)
 import { pathPoint } from './core/flightPath.js'; // ST-454 (I487): race-line path point (pure core)
 import { levelStartDistance } from './core/level.js'; // ST-454 (I487): campaign cumulative path distance
 import { createFlightPathLine } from './render/flightPathLine.js'; // ST-454 (I487): visible race-line ribbon
@@ -245,6 +246,8 @@ const railBackDir = { x: 0, y: -1 }; // ST-525 D3c (I559): rail back = AGAINST t
 const heldRadialAzR2 = { a: Math.PI / 2 }; // ST-569 (I604, E87): endless banded radial dolly - held camera azimuth (rad); init = the legacy +Z dolly azimuth so band entry is continuous; damped via azimuthDamp (tau = dolly.azTau)
 const endlessBackDirR2 = { x: 0, y: 1 }; // ST-569 (I604, E87): radial backDir out (no per-frame alloc)
 const endlessRadialOutR2 = { a: Math.PI / 2, backDir: null, bd: endlessBackDirR2 }; // ST-572 (I606, E87): radialDollyDir persistent out (no per-frame alloc)
+let heldViewAz = null; const viewAzOut = { a: null }; // I685 (side patch 3): held on-plane camera view azimuth (rad) + persistent out (no per-frame alloc)
+let touchAimPt = null; const touchAimOut = { x: 0, y: 0 }; let touchDeadRemain = 0; // I685 (side patch 3): persistent touch aim cursor (arena units; null = no touch aim yet) + persistent out + px deadzone remainder
 const SHIP_HOVER = 0.4; // ST-454 (I487): base ship hover height (matches shipMesh.js)
 const vista = createVistaRing(scene, CONFIG.vista); // ST-455 (I488): background vista silhouettes (deterministic; 1 draw call; campaign-gated)
 scene.add(vista.group);
@@ -637,7 +640,7 @@ function toggleRecording() { // ST-191: O key + __vr.toggleRecording drive this 
 function startRun(mode) {
   replayView = null; // ST-190
   recorder = null; recStopped = false; watchSavedRun = false; recChip.hide(); // ST-191: a new run has no recording
-  newBest = false; popups.clear(); killFeed.clear(); dailyNewBest = false; juiceTally.reset(); // ST-183
+  newBest = false; popups.clear(); killFeed.clear(); dailyNewBest = false; juiceTally.reset(); touchAimPt = null; touchDeadRemain = 0; // ST-183 + I685 (side patch 3): a new run starts with no locked touch aim
   const firstRun = !storage.getTutorialSeen(); // I151: first entry to PLAYING
   if (firstRun) { tutorialActive = true; tutorial.show(); } // gate the sim while reading
   else hint.show(); // passive 6s hint on subsequent runs
@@ -656,7 +659,7 @@ function restartRun() {
   const wasCampaign = world.mode === 'campaign'; // ST-457 (E64): restart keeps the continue level
   replayView = null; // ST-190
   recorder = null; recStopped = false; watchSavedRun = false; recChip.hide(); // ST-191: a restart has no recording
-  newBest = false; popups.clear(); killFeed.clear(); hint.show(); dailyNewBest = false; juiceTally.reset(); // ST-183
+  newBest = false; popups.clear(); killFeed.clear(); hint.show(); dailyNewBest = false; juiceTally.reset(); touchAimPt = null; touchDeadRemain = 0; // ST-183 + I685 (side patch 3): a restart starts with no locked touch aim
   if (dailyMode) { runSeed = dailySeedVal; world.reseed(dailySeedVal); } // ST-141: same seed -> reproduce today's run; ST-191
   else { runSeed = freshRunSeed(); world.reseed(runSeed); } // ST-191: fresh, reproducible layout per run
   applyTheme(null); // ST-420 (I450): restart at stage-1 identity (reset puts currentStage=1 but emits no themeSwap)
@@ -1051,11 +1054,27 @@ const clock = createClock({ step: STEP, maxFrameDt: 0.25, maxSubsteps: MAX_SUBST
 let prevState = null; // ST-078: detect PAUSED->PLAYING to reset the clock on resume
 
 function resolveAimPoint() {
-  if (input.rightAimActive) { // ST-268: the right-zone finger owns the aim (touch position)
-    raycaster.setFromCamera(input.pointer.ndc, camera);
-    if (raycaster.ray.intersectPlane(groundPlane, aimWorld)) return { x: aimWorld.x, y: aimWorld.z };
-    return null;
+  if (input.rightAimDown) { // I685 (side patch 3): the right-zone finger = RELATIVE-DRAG aim (PUBG-style); the cursor lives in arena units and LOCKS on release (no reset - the documented anti-pattern)
+    const a = heldViewAz != null ? heldViewAz : world.ship.aim; // camera view azimuth (falls back to the nose when degenerate)
+    if (!touchAimPt) { touchAimPt = { x: world.ship.pos.x + Math.cos(a) * 40, y: world.ship.pos.y + Math.sin(a) * 40 }; touchDeadRemain = 6; } // seed ~40u ahead of the ship in the camera-facing direction on a fresh down
+    const d = input.takeRightDragDelta();
+    const mag = Math.hypot(d.dx, d.dy);
+    if (mag > 0) {
+      const consumed = Math.min(touchDeadRemain, mag); // ~6px deadzone on the first movement after down
+      touchDeadRemain -= consumed;
+      const remain = mag - consumed;
+      if (remain > 0) {
+        const k = remain / mag;
+        touchAimStep(touchAimPt, a, d.dx * k, d.dy * k, liveSettings.touchAimSens, touchAimOut);
+        touchAimPt.x = touchAimOut.x; touchAimPt.y = touchAimOut.y;
+      }
+    }
+    const lim = CONFIG.arena.radius + 6; // I685 (side patch 3): clamp so the cursor cannot run away from the arena
+    const dd = Math.hypot(touchAimPt.x, touchAimPt.y);
+    if (dd > lim) { touchAimPt.x *= lim / dd; touchAimPt.y *= lim / dd; }
+    return { x: touchAimPt.x, y: touchAimPt.y };
   }
+  if (touchAimPt) return { x: touchAimPt.x, y: touchAimPt.y }; // I685 (side patch 3): the aim LOCKS on lift - the ship keeps aiming at the last reticle
   if (!input.pointer.active) return null; // side patch (2026-11-29): the left-zone stick THRUSTS only - it no longer steers the aim (the right-zone finger / mouse owns the aim, PUBG-style)
   raycaster.setFromCamera(input.pointer.ndc, camera);
   if (raycaster.ray.intersectPlane(groundPlane, aimWorld)) {
@@ -1069,7 +1088,7 @@ function tick(dt, intent) {
   if (!intent) input.tick(dt); // ST-033: decay touch fire-tail / pause cooldown
   const ap559 = intent ? null : resolveAimPoint(); // ST-525 (I559): one raycast per substep (was inline in the literal below; scripted-intent path still skips it)
   const ctAim = (intent || camMode !== 'cockpit') ? world.ship.aim : cockpitThrustBasis(liveSettings.cockpitThrust, world.ship.aim, cockpitAim(world.ship.pos, ap559, world.ship.aim), cockpitBasisOut).aim; // ST-587 (I627, E91 D3): cockpit thrust basis - 'nose' (default) = the I599 damped-nose behavior bit-identical; 'view' = the pointer aim while it stays within +/-90deg of the nose (flip guard; exactly-90deg tie -> nose, deterministic). Scripted-intent path bypasses (causal harness untouched).
-  const it = intent || { thrust: camMode === 'cockpit' ? cockpitThrust(input.state.thrust.x, input.state.thrust.y, ctAim, cockpitThrustOut) : cockpitThrust(input.state.thrust.x, input.state.thrust.y, world.ship.aim, chaseThrustOut), aimPoint: ap559, firing: input.state.firing }; // I504 (ST-470) + ST-564 (I599): cockpit thrust basis = the DAMPED nose = the cockpit camera view direction (the seat looks along ship.aim, so screen-up is always nose-forward; the I559 undamped-pointer basis could flip 180deg when the pointer raycast landed behind the ship, making W read as back / S as forward). ap559 STAYS the aimPoint (firing/aiming intent); touch path already used ship.aim. side patch (2026-11-29): chase thrust is now NOSE-RELATIVE - the same cockpitThrust rotation keyed on world.ship.aim, so W = the ship's nose at ANY heading (the 180deg inversion is gone); identity at the default aim -PI/2 keeps the common case bit-identical; the thrust MAGNITUDE is rotation-invariant so flame/engine-trail are untouched; scripted-intent path bypasses this line (causal harness untouched)
+  const it = intent || { thrust: camMode === 'cockpit' ? cockpitThrust(input.state.thrust.x, input.state.thrust.y, ctAim, cockpitThrustOut) : cockpitThrust(input.state.thrust.x, input.state.thrust.y, (heldViewAz != null ? heldViewAz : world.ship.aim), chaseThrustOut), aimPoint: ap559, firing: input.state.firing }; // I504 (ST-470) + ST-564 (I599): cockpit thrust basis = the DAMPED nose = the cockpit camera view direction (the seat looks along ship.aim, so screen-up is always nose-forward; the I559 undamped-pointer basis could flip 180deg when the pointer raycast landed behind the ship, making W read as back / S as forward). ap559 STAYS the aimPoint (firing/aiming intent); touch path already used ship.aim. side patch (2026-11-29): chase thrust is now NOSE-RELATIVE - the same cockpitThrust rotation keyed on world.ship.aim, so W = the ship's nose at ANY heading (the 180deg inversion is gone); identity at the default aim -PI/2 keeps the common case bit-identical; the thrust MAGNITUDE is rotation-invariant so flame/engine-trail are untouched; scripted-intent path bypasses this line (causal harness untouched) I685 (side patch 3): the chase basis is the on-plane CAMERA view azimuth (heldViewAz), not the nose - W = away from the camera (PUBG/mobile TPS standard; desktop WASD benefits too); the cockpit branch is untouched
   if (intent) { input.state.thrust.x = it.thrust.x; input.state.thrust.y = it.thrust.y; input.state.firing = it.firing; } // I213: mirror scripted intent into the live input state so the render layer (flame, engine trail) tracks the pilot
   if (recorder && !recStopped && world.simActive) recorder.record(it); // ST-191: record exactly the intent the sim receives (one per substep; freezes at stop/death/tutorial)
   world.step(dt, it);
@@ -1428,6 +1447,8 @@ beaconRenders.sync(world.beacons, simT, motionOff); // ST-518 (E75): lamp charge
   camLook.x = damp(camLook.x, lookTX, 6, dt);
   camLook.y = damp(camLook.y, lookTY, 6, dt); // ST-261: MENU look target on the ship line
   camLook.z = damp(camLook.z, lookTZ, 6, dt);
+  camViewAzimuth(camPos, camLook, viewAzOut); // I685 (side patch 3): the damped final view azimuth (before boss zoom/shake) - camera-relative basis for chase thrust + touch aim
+  if (viewAzOut.a != null) heldViewAz = viewAzOut.a; // I685 (side patch 3): hold the last good azimuth (degenerate frames keep the previous basis)
   // ST-219: boss-approach zoom-out (a few degrees, eased in and out; a boss is only alive during play)
   const boss = world.boss;
   const zoomTX = (boss && boss.alive) ? Math.max(0, 1 - Math.hypot(boss.pos.x - ship.pos.x, boss.pos.y - ship.pos.y) / CONFIG.camera.bossZoomRange) * CONFIG.camera.bossZoomFov : 0;

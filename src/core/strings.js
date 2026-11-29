@@ -170,6 +170,9 @@ export const STRINGS = {
     'settings.cockpit_thrust.nose': 'NOSE (STABLE)',
     'settings.cockpit_thrust.view': 'VIEW (POINTER)',
     'settings.cockpit_thrust_aria': 'Cockpit thrust basis',
+    'settings.controls': 'CONTROLS',
+    'settings.aim_sens': 'TOUCH AIM',
+    'settings.aim_sens_aria': 'Touch aim sensitivity', // I685 (side patch 3)
     'settings.reduced_motion_aria': 'Reduced motion',
     'settings.font_scale': 'FONT SCALE',
     'settings.font_scale_aria': 'Font scale',
@@ -403,6 +406,9 @@ export const STRINGS = {
     'settings.cockpit_thrust.nose': '机头（稳定）',
     'settings.cockpit_thrust.view': '视角（指针）',
     'settings.cockpit_thrust_aria': '座舱推力基准',
+    'settings.controls': '控制',
+    'settings.aim_sens': '触屏视准',
+    'settings.aim_sens_aria': '触屏视准灵敏度', // I685 (side patch 3)
     'settings.reduced_motion_aria': '减弱动态',
     'settings.font_scale': '字体缩放',
     'settings.font_scale_aria': '字体缩放',
@@ -632,6 +638,9 @@ export const STRINGS = {
     'settings.cockpit_thrust.nose': '機首（安定）',
     'settings.cockpit_thrust.view': '视点（ポインタ）',
     'settings.cockpit_thrust_aria': 'コックピット推力基准',
+    'settings.controls': 'ココトール',
+    'settings.aim_sens': 'タッチエイム',
+    'settings.aim_sens_aria': 'タッチエイムの感度', // I685 (side patch 3)
     'settings.reduced_motion_aria': 'モーション軽減',
     'settings.font_scale': 'フォントサイズ',
     'settings.font_scale_aria': 'フォントサイズ',

@@ -42,7 +42,6 @@ function _detachResize() {
 }
 export function stickGeom() { return _geom; } // shared responsive { maxPx, deadzone }
 
-const AIM_OFFSET_PX = 48; // ST-322 (I352): the right-zone touch aims 48 px ABOVE the fingertip (fingertip occlusion ~30-50 px) so the reticle renders above the finger (closes I281 gap #3); touch-only - mouse/keyboard byte-identical
 const FIRE_TAIL = 0.22; // s of firing kept after the explicit FIRE button release so a tap always launches >=1 bullet (fire interval ~0.18s)
 const PAUSE_COOLDOWN = 0.45;
 
@@ -55,12 +54,13 @@ export function createInput(opts = {}) {
   const state = { thrust: v2(0, 0), firing: false };
   let mouseHeld = false;
   let leftTouch = null;  // { id, x, y, sx, sy } - thrust stick (sx/sy = floating origin at down-point)
-  let rightTouch = null; // { id, x, y } - aim (camera slide; no longer fires)
+  let rightTouch = null; // { id, x, y, lx, ly, dx, dy } - relative-drag aim (I685 side patch 3: main.js owns the persistent cursor; the aim LOCKS on release; no longer fires)
   let touchFireHeld = false; // true while the explicit FIRE button is down (fireButton.js)
   let touchFireTail = 0;     // seconds of post-release firing (tap guarantee)
   let pauseCd = 0;         // two-finger pause cooldown
   const touches = new Map(); // pointerId -> tracked touch object (leftTouch/rightTouch)
   const leftStickOut = { active: false, sx: 0, sy: 0, dx: 0, dy: 0 }; // ST-321 (I351): reused per-frame (no alloc) for the on-screen stick visual
+  const rightDragDeltaOut = { dx: 0, dy: 0 }; // I685 (side patch 3): reused (no per-frame alloc) right-zone relative-drag delta accumulator out
 
   function leftThrust() {
     if (!leftTouch) return v2(0, 0);
@@ -108,9 +108,6 @@ export function createInput(opts = {}) {
     pointer.active = true;
   }
 
-  function aimFromTouch(cx, cy) { // ST-322 (I352): the right-zone FINGER sits on the aim point, so aim 48 px ABOVE it (screen up = smaller clientY); the mouse path keeps aimFromPoint (byte-identical)
-    aimFromPoint(cx, cy - AIM_OFFSET_PX);
-  }
 
   const onKeyDown = (e) => {
     if (!TRACKED.includes(e.code)) return;
@@ -124,8 +121,7 @@ export function createInput(opts = {}) {
       if (leftTouch && e.pointerId === leftTouch.id) {
         leftTouch.x = e.clientX; leftTouch.y = e.clientY;
       } else if (rightTouch && e.pointerId === rightTouch.id) {
-        rightTouch.x = e.clientX; rightTouch.y = e.clientY;
-        aimFromTouch(e.clientX, e.clientY); // ST-268: the right-zone finger owns the aim (left drags never write pointer.ndc); ST-322 (I352): 48 px above the fingertip
+        rightTouch.dx += e.clientX - rightTouch.lx; rightTouch.dy += e.clientY - rightTouch.ly; rightTouch.lx = e.clientX; rightTouch.ly = e.clientY; // I685 (side patch 3): relative-drag aim - accumulate px deltas (PUBG-style); no pointer write (pointer.* is mouse-owned now)
       }
       refresh();
       return;
@@ -153,9 +149,8 @@ export function createInput(opts = {}) {
         leftTouch = { id: e.pointerId, x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY };
         touches.set(e.pointerId, leftTouch);
       } else if (zone === ZONE.RIGHT && !rightTouch) {
-        rightTouch = { id: e.pointerId, x: e.clientX, y: e.clientY };
+        rightTouch = { id: e.pointerId, x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, dx: 0, dy: 0 }; // I685 (side patch 3): relative-drag aim - lx/ly = last pos, dx/dy = accumulated px (main.js seeds the aim cursor on down)
         touches.set(e.pointerId, rightTouch);
-        aimFromTouch(e.clientX, e.clientY); // ST-322 (I352): 48 px above the fingertip (aim only; firing is the explicit FIRE button)
       }
       // else: that zone already has a tracked finger -> the extra finger is ignored
       refresh();
@@ -167,8 +162,7 @@ export function createInput(opts = {}) {
     if (!touches.delete(id)) return;
     if (leftTouch && leftTouch.id === id) leftTouch = null; // auto-centre: thrust returns to zero on release
     if (rightTouch && rightTouch.id === id) {
-      rightTouch = null;
-      pointer.active = false; // the touch no longer owns the aim (a mouse move re-sets it)
+      rightTouch = null; // I685 (side patch 3): the aim LOCKS - main.js owns the persistent cursor (pointer.* is mouse-owned now)
     }
     refresh();
   }
@@ -205,7 +199,8 @@ export function createInput(opts = {}) {
     state,
     pointer,
     get touchDrag() { return leftDragDir(); },          // ST-268: left-zone drag direction (null inside the dead-zone)
-    get rightAimActive() { return rightTouch !== null; }, // the right-zone finger owns the aim (camera slide)
+    get rightAimDown() { return rightTouch !== null; }, // I685 (side patch 3): the right-zone finger is down (relative-drag aim)
+    takeRightDragDelta() { if (!rightTouch) { rightDragDeltaOut.dx = 0; rightDragDeltaOut.dy = 0; return rightDragDeltaOut; } rightDragDeltaOut.dx = rightTouch.dx; rightDragDeltaOut.dy = rightTouch.dy; rightTouch.dx = 0; rightTouch.dy = 0; return rightDragDeltaOut; }, // I685 (side patch 3): consume + zero the accumulated px delta
     get leftStick() { // ST-321 (I351): the floating-stick geometry for the on-screen visual (read-only; origin sx/sy + drag dx/dy)
       if (!leftTouch) { leftStickOut.active = false; leftStickOut.sx = 0; leftStickOut.sy = 0; leftStickOut.dx = 0; leftStickOut.dy = 0; }
       else { leftStickOut.active = true; leftStickOut.sx = leftTouch.sx; leftStickOut.sy = leftTouch.sy; leftStickOut.dx = leftTouch.x - leftTouch.sx; leftStickOut.dy = leftTouch.y - leftTouch.sy; }

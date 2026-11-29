@@ -1,7 +1,7 @@
 // ST-415 (I445): chase-camera model tests (pure math, DOM-free)
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { clamp01, smoothstep01, dollyFactor, chaseTargets, projectNdc, overviewTargets, cockpitTargets, cockpitThrust, cockpitAim, cockpitThrustBasis, azimuthDamp, radialDollyDir } from '../src/core/cameraModel.js'; // ST-572 (I606, E87): +radialDollyDir
+import { clamp01, smoothstep01, dollyFactor, chaseTargets, projectNdc, overviewTargets, cockpitTargets, cockpitThrust, cockpitAim, cockpitThrustBasis, azimuthDamp, radialDollyDir, camViewAzimuth } from '../src/core/cameraModel.js'; // ST-572 (I606, E87): +radialDollyDir; I685 (side patch 3): +camViewAzimuth
 import { CONFIG } from '../src/core/config.js';
 
 const CFG = CONFIG.camera; // real config keeps these tests honest
@@ -436,4 +436,20 @@ test('cockpitThrustBasis: flip guard reverts to the nose at/past +/-90deg (deter
   assert.equal(CTB('view', 0, -2.1), 0); // past -90deg
   assert.equal(CTB('view', 0, Math.PI), 0); // 180deg behind -> nose
   assert.equal(CTB('view', 0.3, 0.3 + 2.0), 0.3); // non-zero nose, offset past 90deg
+});
+
+test('I685 (side patch 3): camViewAzimuth = on-plane view azimuth (rad); null when degenerate', () => {
+  const out = { a: null };
+  assert.ok(Math.abs(camViewAzimuth({ x: 0, y: 9, z: 13 }, { x: 0, y: 0, z: 0 }, out).a - (-Math.PI / 2)) < 1e-12); // view (0,-9,-13): atan2(-13, 0) = -PI/2
+  assert.ok(Math.abs(camViewAzimuth({ x: 13, y: 9, z: 0 }, { x: 0, y: 0, z: 0 }, out).a - Math.PI) < 1e-12); // view (-13,-9,0): atan2(0, -13) = PI
+  assert.equal(camViewAzimuth({ x: 0, y: 9, z: 0 }, { x: 0, y: 5, z: 0 }, out).a, null); // vertical view: on-plane length 0 -> degenerate
+});
+
+test('I685 (side patch 3): cockpitThrust(0,-1,a) = (cos a, sin a) at any azimuth (camera-relative thrust basis)', () => {
+  const o = { x: 0, y: 0 };
+  for (const a of [-Math.PI / 2, 0, Math.PI / 3, Math.PI, -Math.PI + 0.4]) {
+    cockpitThrust(0, -1, a, o);
+    assert.ok(Math.abs(o.x - Math.cos(a)) < 1e-12, 'x at a=' + a);
+    assert.ok(Math.abs(o.y - Math.sin(a)) < 1e-12, 'y at a=' + a);
+  }
 });
