@@ -74,7 +74,7 @@ test('init() builds the master chain gain->comp->makeup->limiter->analyser/dest'
   a.init();
   const c = ctx();
   assert.equal(a.state(), 'running');
-  assert.equal(c.gains.length, 2);       // master + makeup
+  assert.equal(c.gains.length, 4);       // ST-657 (I705): master + sfxBus + musicGain + makeup
   assert.equal(c.compressors.length, 2); // compressor + true-peak limiter
   assert.equal(c.analysers.length, 1);
   assert.equal(c.analysers[0].fftSize, 1024);
@@ -83,8 +83,8 @@ test('init() builds the master chain gain->comp->makeup->limiter->analyser/dest'
   assert.equal(c.buffers[0].len, Math.floor(c.sampleRate * 0.5));
   const master = c.gains[0];
   assert.equal(master.__connections[0], c.compressors[0]);
-  assert.equal(c.compressors[0].__connections[0], c.gains[1]);
-  assert.equal(c.gains[1].__connections[0], c.compressors[1]);
+  assert.equal(c.compressors[0].__connections[0], c.gains[3]);
+  assert.equal(c.gains[3].__connections[0], c.compressors[1]);
   assert.ok(c.compressors[1].__connections.includes(c.analysers[0]));
   assert.ok(c.compressors[1].__connections.includes(c.destination));
   // compressor/limiter settings (ST-029 / ST-087)
@@ -100,7 +100,7 @@ test('init() is idempotent and resumes a suspended context', (t) => {
   a.init();
   a.init();
   assert.equal(stub.instances.length, 1);
-  assert.equal(ctx().gains.length, 2);
+  assert.equal(ctx().gains.length, 4);
   ctx().state = 'suspended';
   a.init();
   assert.equal(ctx().resumeCalls, 1);
@@ -255,4 +255,42 @@ test('cue node creation: single-tone+noise vs 4-note stinger', (t) => {
   assert.equal(c.oscillators.length, 5);
   assert.equal(c.bufferSources.length, 1, 'notes-only cue adds no buffer source');
   assert.equal(c.panners.length, 2);
+});
+// ST-657 (I705): separate music/SFX volume buses - defaults, clamps, pre-init storage, routing.
+test('ST-657: per-bus volumes default to 1.0 (= legacy loudness) and cues route via the SFX bus', (t) => {
+  const { a, ctx } = fresh(t);
+  a.init();
+  const c = ctx();
+  assert.equal(a.sfxVol(), 1);
+  assert.equal(a.musicVol(), 1);
+  assert.equal(c.gains[1].gain.value, 1); // sfxBus
+  assert.equal(c.gains[2].gain.value, 1); // musicGain
+  assert.equal(c.gains[1].__connections[0], c.gains[0]); // sfxBus -> master
+  assert.equal(a.sfx('shoot'), true);
+  assert.ok(c.panners[0].__connections.includes(c.gains[1]));
+  assert.ok(!c.panners[0].__connections.includes(c.gains[0]));
+});
+
+test('ST-657: setSfxVol/setMusicVol clamp to [0,1] and retarget the bus gains', (t) => {
+  const { a, ctx } = fresh(t);
+  a.init();
+  const c = ctx();
+  a.setSfxVol(5); assert.equal(a.sfxVol(), 1); assert.equal(c.gains[1].gain.__lastTarget, 1);
+  a.setSfxVol(-1); assert.equal(a.sfxVol(), 0); assert.equal(c.gains[1].gain.__lastTarget, 0);
+  a.setSfxVol(0.35); assert.equal(a.sfxVol(), 0.35); assert.equal(c.gains[1].gain.__lastTarget, 0.35);
+  a.setMusicVol(2); assert.equal(a.musicVol(), 1); assert.equal(c.gains[2].gain.__lastTarget, 1);
+  a.setMusicVol(-0.5); assert.equal(a.musicVol(), 0); assert.equal(c.gains[2].gain.__lastTarget, 0);
+  a.setMusicVol(0.5); assert.equal(a.musicVol(), 0.5); assert.equal(c.gains[2].gain.__lastTarget, 0.5);
+  assert.equal(c.gains[0].gain.__lastTarget, 0.7); // master volume untouched
+});
+
+test('ST-657: pre-init setSfxVol/setMusicVol are stored and applied at init', (t) => {
+  const { a, ctx } = fresh(t);
+  a.setSfxVol(0.4);
+  a.setMusicVol(0.6);
+  a.init();
+  const c = ctx();
+  assert.equal(c.gains[1].gain.value, 0.4); // sfxBus created with the stored value
+  assert.equal(c.gains[2].gain.value, 0.6); // musicGain created with the stored value
+  assert.equal(c.gains[0].gain.__lastTarget, 0.7); // master default untouched
 });

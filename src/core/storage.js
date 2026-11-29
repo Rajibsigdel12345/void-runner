@@ -18,6 +18,8 @@ export const STORE_VERSION = 1;
 
 export const DEFAULT_SETTINGS = Object.freeze({
   volume: 0.7,      // master audio volume 0..1 (I27 consumes)
+  sfxVol: 1.0,      // ST-657 (I705): SFX bus volume 0..1 - cues + ambience (1.0 = legacy loudness exact)
+  musicVol: 1.0,    // ST-657 (I705): music bus volume 0..1 - generative bed only (1.0 = legacy loudness exact)
   sfx: true,        // sound effects on/off (I27 consumes)
   fx: 'high',       // 'high' | 'low' | 'off' particle/fx tier (I26 panel, I25 particles honor, ST-224 off)
   reducedMotion: false, // disable shake/flash (I25 honors)
@@ -136,12 +138,14 @@ this.campaignKey = keys.campaignKey || 'voidrunner.campaign'; // ST-457 (E64): c
     return this._write(this.bestKey, { version: STORE_VERSION, value: s });
   }
 
-  /** @returns {{volume:number, sfx:boolean, fx:string, cameraMode:string, cockpitThrust:string, reducedMotion:boolean, fontScale:number, shapeCues:boolean, music:boolean, colorblindPreview:boolean, slowmoHint:boolean, locale:string, touchAimSens:number}} saved settings merged over defaults. */
+  /** @returns {{volume:number, sfxVol:number, musicVol:number, sfx:boolean, fx:string, cameraMode:string, cockpitThrust:string, reducedMotion:boolean, fontScale:number, shapeCues:boolean, music:boolean, colorblindPreview:boolean, slowmoHint:boolean, locale:string, touchAimSens:number}} saved settings merged over defaults. */
   getSettings() {
     const d = this._readVersioned(this.settingsKey);
     const out = { ...DEFAULT_SETTINGS };
     if (!d || typeof d !== 'object') return out;
     if (typeof d.volume === 'number' && isFinite(d.volume)) out.volume = Math.min(1, Math.max(0, d.volume));
+    if (typeof d.sfxVol === 'number' && isFinite(d.sfxVol)) out.sfxVol = Math.min(1, Math.max(0, d.sfxVol)); // ST-657 (I705)
+    if (typeof d.musicVol === 'number' && isFinite(d.musicVol)) out.musicVol = Math.min(1, Math.max(0, d.musicVol)); // ST-657 (I705)
     if (typeof d.sfx === 'boolean') out.sfx = d.sfx;
     if (d.fx === 'high' || d.fx === 'low' || d.fx === 'off') out.fx = d.fx; // ST-224: 3-tier
     if (d.cameraMode === 'chase' || d.cameraMode === 'overview' || d.cameraMode === 'cockpit') out.cameraMode = d.cameraMode; // ST-416 (I446)
@@ -163,6 +167,8 @@ this.campaignKey = keys.campaignKey || 'voidrunner.campaign'; // ST-457 (E64): c
     // re-validate merged values the same way getSettings does
     const clean = { ...DEFAULT_SETTINGS };
     if (typeof merged.volume === 'number' && isFinite(merged.volume)) clean.volume = Math.min(1, Math.max(0, merged.volume));
+    if (typeof merged.sfxVol === 'number' && isFinite(merged.sfxVol)) clean.sfxVol = Math.min(1, Math.max(0, merged.sfxVol)); // ST-657 (I705)
+    if (typeof merged.musicVol === 'number' && isFinite(merged.musicVol)) clean.musicVol = Math.min(1, Math.max(0, merged.musicVol)); // ST-657 (I705)
     if (typeof merged.sfx === 'boolean') clean.sfx = merged.sfx;
     if (merged.fx === 'high' || merged.fx === 'low' || merged.fx === 'off') clean.fx = merged.fx; // ST-224: 3-tier
     if (merged.cameraMode === 'chase' || merged.cameraMode === 'overview' || merged.cameraMode === 'cockpit') clean.cameraMode = merged.cameraMode; // ST-416 (I446)

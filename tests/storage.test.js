@@ -179,6 +179,23 @@ test('storage: fontScale defaults to 1, validates, and round-trips (I70)', () =>
   assert.equal(a.setSettings({ fontScale: 1 }).fontScale, 1); // valid min
 });
 
+test('storage: ST-657 sfxVol/musicVol default 1.0, clamp [0,1], round-trip (I705)', () => {
+  const store = memStore();
+  const a = new Storage(store);
+  assert.equal(a.getSettings().sfxVol, 1);
+  assert.equal(a.getSettings().musicVol, 1);
+  assert.equal(a.setSettings({ sfxVol: 0.35 }).sfxVol, 0.35);
+  assert.equal(a.getSettings().sfxVol, 0.35);
+  assert.equal(new Storage(store).getSettings().sfxVol, 0.35); // persists across instances
+  assert.equal(a.setSettings({ sfxVol: 2 }).sfxVol, 1); // out of range -> default
+  assert.equal(a.setSettings({ sfxVol: -3 }).sfxVol, 0); // below range -> clamped to 0
+  assert.equal(a.setSettings({ sfxVol: 'loud' }).sfxVol, 1); // wrong type -> default
+  assert.equal(a.setSettings({ musicVol: 0.5 }).musicVol, 0.5);
+  assert.equal(a.getSettings().musicVol, 0.5);
+  assert.equal(a.setSettings({ musicVol: NaN }).musicVol, 1); // non-finite -> default
+  assert.equal(a.setSettings({ musicVol: -0.5 }).musicVol, 0); // below range -> clamped to 0
+});
+
 
 // I79: versioning + migration + corruption guards
 test('migratePayload: current version passes through unchanged', () => {

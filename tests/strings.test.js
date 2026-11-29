@@ -201,3 +201,21 @@ test('strings: ST-654 boss teaching toast values (3 locales)', () => {
   assert.equal(STRINGS.zh['toast.boss_teach'], 'BOSS \u00b7 {hp} HP \u00b7 \u5b83\u5728\u6bcf\u6b21\u73af\u5f62\u5f39\u5e18\u524d\u4f1a\u9884\u8b66 \u00b7 \u4fdd\u6301\u79fb\u52a8');
   assert.equal(STRINGS.ja['toast.boss_teach'], 'BOSS \u00b7 {hp} HP \u00b7 \u74b0\u72b6\u5f31\u5e55\u306e\u524d\u306b\u983c\u544a\u8868\u793a \u00b7 \u52d5\u304d\u7d9a\u3051\u3088\u3046');
 });
+// ST-657 (I705): per-bus volume settings - value pins, 3 locales.
+const ST657 = [
+  ['settings.music_vol', 'en', 'MUSIC VOL'],
+  ['settings.music_vol_aria', 'en', 'Music volume'],
+  ['settings.sfx_vol', 'en', 'SFX VOL'],
+  ['settings.sfx_vol_aria', 'en', 'Sound effects volume'],
+  ['settings.music_vol', 'zh', '\u97f3\u4e50\u97f3\u91cf'],
+  ['settings.music_vol_aria', 'zh', '\u97f3\u4e50\u97f3\u91cf'],
+  ['settings.sfx_vol', 'zh', '\u97f3\u6548\u97f3\u91cf'],
+  ['settings.sfx_vol_aria', 'zh', '\u97f3\u6548\u97f3\u91cf'],
+  ['settings.music_vol', 'ja', '\u97f3\u697d\u97f3\u91cf'],
+  ['settings.music_vol_aria', 'ja', '\u97f3\u697d\u97f3\u91cf'],
+  ['settings.sfx_vol', 'ja', '\u52b9\u679c\u97f3\u97f3\u91cf'],
+  ['settings.sfx_vol_aria', 'ja', '\u52b9\u679c\u97f3\u306e\u91cf'],
+];
+test('strings: ST-657 per-bus volume strings (3 locales)', () => {
+  for (const [k, l, v] of ST657) assert.equal(STRINGS[l][k], v, l + ' ' + k);
+});

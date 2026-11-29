@@ -504,3 +504,7 @@ The ship has now received all three courtesies - the honest manual, the warning 
 ## I704 - E114: Tuning the ears.
 
 The ship's voice is the last thing nobody has tuned by hand. For a long while the crew has heard through a single fader, and the plan is to give them two of their own - one for the music, one for the guns. And the round asks the ship an uncomfortable question: what happens to the music when the player closes their eyes? The answer is written into the plan. When the ship goes still, the music should hush, not vanish; when it moves again, the song should pick up where it left off instead of starting over from the first note. And because a promise on paper is not a kept promise, every part of this round must be proven with a measurement, not a feeling - the quiet ones with the automated listeners, and the ones that need real hands and a real phone are written down as an honest list for a human to fly.
+
+## I705 - E114: Two faders.
+
+The crew has been listening through one fader for the whole life of the ship - turn it down and the guns go quiet along with the music, turn it up and both come back together. Now the settings have two of their own: one for the music, one for everything the ship says out loud. Neither fader moves from where it stands, so the ship sounds exactly as it always did until somebody reaches for one - and then a pilot can finally let the music breathe while the guns keep talking, or hush the music and listen to the field.

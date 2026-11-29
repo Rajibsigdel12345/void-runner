@@ -470,6 +470,8 @@ const SFX_CUES = { fire: 'shoot', kill: 'kill', hit: 'hit', powerup: 'powerup', 
 const audio = createAudio();
 audio.setVolume(liveSettings.volume);
 audio.setSfx(liveSettings.sfx);
+audio.setSfxVol(liveSettings.sfxVol); // ST-657 (I705): stored pre-init; the bus is created with it
+audio.setMusicVol(liveSettings.musicVol); // ST-657 (I705)
 let audioReady = false;
 function markAudioReady() {
   if (audioReady) return;
@@ -525,7 +527,7 @@ if (bloom && bloom.setCockpit) bloom.setCockpit(camMode === 'cockpit'); // D2 (S
   slowmoHintEl.style.transition = motionOff ? 'none' : 'opacity .2s'; // I161: no fade under reduced motion
   setUiScale(); // I70+I71: UI scale = fontScale x viewport (cascades to DOM overlays only; canvas unaffected)
 
-  if (audio.state() !== 'uninitialized') { audio.setVolume(s.volume); audio.setSfx(s.sfx); }
+  if (audio.state() !== 'uninitialized') { audio.setVolume(s.volume); audio.setSfx(s.sfx); audio.setSfxVol(s.sfxVol); audio.setMusicVol(s.musicVol); } // ST-657 (I705): per-bus volumes
   audio.setMusic(s.music !== false); // I158: music bed toggle (ctx-free; bed driven in syncVisuals)
   applyColorblindPreview(s.colorblindPreview); // I158: deuteranopia canvas preview
   rockRenders.setShapeCues(s.shapeCues !== false); // I155: colorblind-friendly silhouette cues
@@ -1039,6 +1041,8 @@ window.__vr.musicOn = () => audio.musicOn(); // I158: probe
 window.__vr.musicChord = () => audio.musicChord(); // I169: probe
 window.__vr.musicIntensity = (x) => audio.musicIntensity(x); // I169: probe
 window.__vr.musicIntensityVal = () => audio.musicIntensityVal(); // I170: probe
+window.__vr.sfxVol = (v) => (v === undefined ? audio.sfxVol() : audio.setSfxVol(v)); // ST-657 (I705): probe + drive
+window.__vr.musicVol = (v) => (v === undefined ? audio.musicVol() : audio.setMusicVol(v)); // ST-657 (I705)
 window.__vr.timeWarp = (x, o) => audio.timeWarp(x, o); window.__vr.warpCents = () => audio.warpCents(); // I172: probes
 window.__vr.deathWarpT = () => _deathWarpT; // I174: probe (seconds left of the death-slow-mo window)
 window.__vr.shakeEnergy = (t) => shakeEnergy(t, CONFIG.fx.shakeTable); // ST-175: probe (table energy for an event type)

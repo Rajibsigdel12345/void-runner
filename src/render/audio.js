@@ -70,6 +70,8 @@ export function createAudio() {
   let sfxOn = true;
   let muted = false;
   let musicOn = true; // I158: music bed user toggle (main also gates the bed on PLAYING)
+  let sfxVol = 1.0, musicVol = 1.0; // ST-657 (I705): per-bus volumes - default 1.0 = legacy loudness EXACT (series gains under master)
+  let sfxBus = null, musicGain = null; // ST-657 (I705): cues + ambience -> sfxBus -> master; musicBus -> musicGain -> musicFilter -> master
   const lastPlay = {};
   const played = {}; // probe counter: { cueName: timesScheduled }
   let lastPan = 0;    // probe: last pan applied (-1..1)
@@ -88,6 +90,8 @@ export function createAudio() {
     if (!AC) return; // no WebAudio: all sfx no-op
     ctx = new AC();
     master = ctx.createGain();
+    sfxBus = ctx.createGain(); sfxBus.gain.value = sfxVol; sfxBus.connect(master); // ST-657 (I705): SFX bus (cues + ambience)
+    musicGain = ctx.createGain(); musicGain.gain.value = musicVol; // ST-657 (I705): music bus gain; wired in startMusic
     const comp = ctx.createDynamicsCompressor(); // ST-029: keeps stacked cues from clipping
     comp.threshold.value = -18;
     comp.knee.value = 20;
@@ -115,6 +119,8 @@ export function createAudio() {
   }
 
   function setVolume(v) { volume = Math.min(1, Math.max(0, v)); applyGain(); }
+  function setSfxVol(v) { sfxVol = Math.min(1, Math.max(0, v)); if (sfxBus) sfxBus.gain.setTargetAtTime(sfxVol, ctx.currentTime, 0.02); } // ST-657 (I705): safe pre-init (stores; bus created with it)
+  function setMusicVol(v) { musicVol = Math.min(1, Math.max(0, v)); if (musicGain) musicGain.gain.setTargetAtTime(musicVol, ctx.currentTime, 0.02); } // ST-657 (I705)
   function setSfx(on) { sfxOn = on === true; }
   function setMuted(m) { muted = m === true; applyGain(); }
   function state() { return ctx ? ctx.state : 'uninitialized'; }
@@ -138,7 +144,7 @@ export function createAudio() {
     if (!ctx || ambBus) return;
     ambBus = ctx.createGain();
     ambBus.gain.value = ambBase;
-    ambBus.connect(master);
+    ambBus.connect(sfxBus); // ST-657 (I705): ambience under the SFX bus
     const mk = (type, f, g) => {
       const o = ctx.createOscillator(); o.type = type; o.frequency.value = f;
       const og = ctx.createGain(); og.gain.value = g;
@@ -206,7 +212,7 @@ export function createAudio() {
     if (!ctx || musicBus) return;
     musicBus = ctx.createGain(); musicBus.gain.value = 0.0001;
     musicFilter = ctx.createBiquadFilter(); musicFilter.type = 'lowpass'; musicFilter.frequency.value = 1200; musicFilter.Q.value = 0.6;
-    musicBus.connect(musicFilter); musicFilter.connect(master);
+    musicBus.connect(musicGain); musicGain.connect(musicFilter); musicFilter.connect(master); // ST-657 (I705)
     const t = ctx.currentTime;
     musicBus.gain.setTargetAtTime(MUSIC_BASE, t, 1.4);
     musicChordIdx = 0; musicIntensityVal = 0; musicWarpCents = 0; // I172
@@ -248,7 +254,7 @@ export function createAudio() {
     const t = ctx.currentTime;
     const o = ctx.createOscillator(); o.type = 'triangle'; o.frequency.value = f; o.detune.value = musicWarpCents; // I172: pluck inherits warp so the melody doesn't stick out
     const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.11, t + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.1);
-    o.connect(g); g.connect(musicFilter); o.start(t); o.stop(t + 1.2);
+    o.connect(g); g.connect(musicGain); o.start(t); o.stop(t + 1.2); // ST-657 (I705): pluck is part of the bed
   }
   function stopMusic() {
     if (!musicBus) return;
@@ -301,7 +307,7 @@ export function createAudio() {
     // ST-029: stereo pan from world x (centered arena)
     const panner = ctx.createStereoPanner();
     panner.pan.value = pan;
-    panner.connect(master);
+    panner.connect(sfxBus); // ST-657 (I705): cues via the SFX bus
     if (spec.notes) {
       for (const n of spec.notes) scheduleNote(spec.type, n[0], n[1], n[2], n[4], t + n[3], panner);
     } else {
@@ -333,5 +339,5 @@ export function createAudio() {
     return true;
   }
 
-  return { init, setVolume, setSfx, setMuted, state, sfx, ambience, ambOn: () => !!ambBus, music, setMusic, musicOn: () => !!musicBus, musicChord: () => ({ i: musicChordIdx, f: MUSIC_CHORDS[musicChordIdx], sub: MUSIC_ROOTS[musicChordIdx] }), musicIntensity, musicIntensityVal: () => musicIntensityVal, timeWarp, warpCents: () => musicWarpCents, ambLevel: () => (ambBus ? ambBus.gain.value : null), meter, played, lastPan: () => lastPan, weights: () => Object.fromEntries(Object.entries(CUES).map(([k, s]) => [k, s.gain])), get volume() { return volume; } }; // I172: +timeWarp/warpCents seam
+  return { init, setVolume, setSfxVol, setMusicVol, sfxVol: () => sfxVol, musicVol: () => musicVol, setSfx, setMuted, state, sfx, ambience, ambOn: () => !!ambBus, music, setMusic, musicOn: () => !!musicBus, musicChord: () => ({ i: musicChordIdx, f: MUSIC_CHORDS[musicChordIdx], sub: MUSIC_ROOTS[musicChordIdx] }), musicIntensity, musicIntensityVal: () => musicIntensityVal, timeWarp, warpCents: () => musicWarpCents, ambLevel: () => (ambBus ? ambBus.gain.value : null), meter, played, lastPan: () => lastPan, weights: () => Object.fromEntries(Object.entries(CUES).map(([k, s]) => [k, s.gain])), get volume() { return volume; } }; // I172: +timeWarp/warpCents seam; ST-657 (I705): +setSfxVol/setMusicVol per-bus volumes
 }

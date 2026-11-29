@@ -62,6 +62,23 @@ export function createSettingsPanel(storage, onChange, onFxPreview) {
   vol.setAttribute('aria-label', t('settings.volume_aria'));
   vol.addEventListener('input', () => emit({ volume: Number(vol.value) }));
   audioCard.appendChild(styleCtl(vol));
+  const musicVolRow = row(t('settings.music_vol'), audioCard); // ST-657 (I705)
+  const musicVol = document.createElement('input');
+  musicVol.type = 'range'; musicVol.min = '0'; musicVol.max = '1'; musicVol.step = '0.05';
+  musicVol.value = String(s0.musicVol);
+  musicVol.style.width = 'calc(170px * var(--vr-fs,1))';
+  musicVol.setAttribute('aria-label', t('settings.music_vol_aria'));
+  musicVol.addEventListener('input', () => emit({ musicVol: Number(musicVol.value) }));
+  audioCard.appendChild(styleCtl(musicVol));
+
+  const sfxVolRow = row(t('settings.sfx_vol'), audioCard); // ST-657 (I705)
+  const sfxVol = document.createElement('input');
+  sfxVol.type = 'range'; sfxVol.min = '0'; sfxVol.max = '1'; sfxVol.step = '0.05';
+  sfxVol.value = String(s0.sfxVol);
+  sfxVol.style.width = 'calc(170px * var(--vr-fs,1))';
+  sfxVol.setAttribute('aria-label', t('settings.sfx_vol_aria'));
+  sfxVol.addEventListener('input', () => emit({ sfxVol: Number(sfxVol.value) }));
+  audioCard.appendChild(styleCtl(sfxVol));
 
   const sfxRow = row(t('settings.sfx'), audioCard); // ST-375
   const sfx = document.createElement('input');
@@ -192,7 +209,7 @@ export function createSettingsPanel(storage, onChange, onFxPreview) {
   hint.style.cssText = 'font-size:calc(11px * var(--vr-fs,1));letter-spacing:2px;opacity:0.55;';
   wrap.appendChild(hint);
 
-  const order = [vol, sfx, music, fxSel, rm, fontSel, cues, cbPreview, smHint, camMode, ctSel, aimSens, langSel]; // I158; ST-375: + language select; ST-416: + camera mode (matches DOM order)
+  const order = [vol, musicVol, sfxVol, sfx, music, fxSel, rm, fontSel, cues, cbPreview, smHint, camMode, ctSel, aimSens, langSel]; // I158; ST-657 (I705): + music/sfx volume sliders; ST-375: + language select; ST-416: + camera mode (matches DOM order)
 
   function moveFocus(from, dir) {
     const i = order.indexOf(from);
@@ -207,7 +224,7 @@ export function createSettingsPanel(storage, onChange, onFxPreview) {
     const t = e.target;
     if (order.indexOf(t) < 0) return;
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-      if (t === vol || t === fxSel || t === fontSel || t === camMode || t === aimSens || t === langSel) return; // native consumption (ST-416: + camera select; I685: + touch aim range)
+      if (t === vol || t === musicVol || t === sfxVol || t === fxSel || t === fontSel || t === camMode || t === aimSens || t === langSel) return; // native consumption (ST-416: + camera select; I685: + touch aim range)
       e.preventDefault();
       e.stopPropagation();
       moveFocus(t, e.key === 'ArrowDown' ? 1 : -1);
@@ -226,6 +243,8 @@ export function createSettingsPanel(storage, onChange, onFxPreview) {
   function sync() {
     const s = storage.getSettings();
     vol.value = String(s.volume);
+    musicVol.value = String(s.musicVol); // ST-657 (I705)
+    sfxVol.value = String(s.sfxVol); // ST-657 (I705)
     sfx.checked = s.sfx;
     fxSel.value = s.fx;
     rm.checked = s.reducedMotion;
@@ -247,6 +266,8 @@ export function createSettingsPanel(storage, onChange, onFxPreview) {
     visCard.firstChild.textContent = t('settings.visuals');
     langCard.firstChild.textContent = t('settings.language');
     volRow.textContent = t('settings.volume'); vol.setAttribute('aria-label', t('settings.volume_aria'));
+    musicVolRow.textContent = t('settings.music_vol'); musicVol.setAttribute('aria-label', t('settings.music_vol_aria')); // ST-657 (I705)
+    sfxVolRow.textContent = t('settings.sfx_vol'); sfxVol.setAttribute('aria-label', t('settings.sfx_vol_aria')); // ST-657 (I705)
     sfxRow.textContent = t('settings.sfx'); sfx.setAttribute('aria-label', t('settings.sfx_aria'));
     musicRow.textContent = t('settings.music'); music.setAttribute('aria-label', t('settings.music_aria'));
     fxRow.firstChild.data = t('settings.fx'); // firstChild = the label text node (the fxAuto marker span is a child)
