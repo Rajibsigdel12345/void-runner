@@ -96,6 +96,21 @@ import { initFxArm, isWebGPU, getFxState } from './render/fxArm.js'; // I497 (ST
 import { deathWarpX } from './core/deathWarp.js'; // I174
 
 const app = document.getElementById('app');
+// mobile (side patch, 2026-11-29): size the canvas to the VISUAL viewport, not the layout viewport.
+// Desktop: visualViewport === {innerWidth, innerHeight, offset 0} -> bit-identical (K3 pixel-stable). Mobile:
+// the layout viewport extends under the URL bar / home-indicator; the visual viewport is the visible
+// rectangle, so sizing to it + re-anchoring #app removes the black band that hid the game bottom.
+function viewSize() {
+  const vv = (typeof window !== "undefined" && window.visualViewport) ? window.visualViewport : null;
+  if (vv) return { w: vv.width, h: vv.height, x: vv.offsetLeft, y: vv.offsetTop };
+  return { w: window.innerWidth, h: window.innerHeight, x: 0, y: 0 };
+}
+function placeApp(v) {
+  app.style.left = v.x + "px";
+  app.style.top = v.y + "px";
+  app.style.width = v.w + "px";
+  app.style.height = v.h + "px";
+}
 
 // ST-461 (I495): dual-path renderer boot (factory: src/render/rendererFactory.js). default =
 // WebGPURenderer w/ auto WebGL2 fallback, ?fx=webgl = frozen classic WebGLRenderer (byte-identical
@@ -114,7 +129,8 @@ renderer.toneMappingExposure = CONFIG.render.tone.exposure;
 renderer.outputColorSpace = THREE.SRGBColorSpace; // explicit - the r152+ default, made visible (the ST-236 contract names it)
 // I36: keep per-frame GPU stats across all composer passes (autoReset would zero them per pass)
 renderer.info.autoReset = false;
-renderer.setSize(window.innerWidth, window.innerHeight);
+const _vs = viewSize(); // mobile (side patch): visual-viewport size (desktop: visualViewport == inner dims, offset 0 -> bit-identical)
+renderer.setSize(_vs.w, _vs.h); placeApp(_vs);
 app.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
@@ -161,7 +177,8 @@ const skybox = createSkybox(scene, 'assets/skybox_equirect.jpg', (tex) => { // I
   }
 });
 
-const camera = new THREE.PerspectiveCamera(CONFIG.camera.fovBase, window.innerWidth / window.innerHeight, 0.1, 400); // ST-082: base FOV from config
+const _vsCam = viewSize(); // mobile (side patch): visual-viewport aspect
+const camera = new THREE.PerspectiveCamera(CONFIG.camera.fovBase, _vsCam.w / _vsCam.h, 0.1, 400); // ST-082: base FOV from config
 
 // I36: opt-in FPS meter - ?fps=1 (fps + ms) or ?fps=2 (+ draw calls/tris).
 const fpsParam = new URLSearchParams(window.location.search).get('fps');
@@ -560,8 +577,9 @@ function applyDprForTier(label) {
   const cur = renderer.getPixelRatio();
   if (Math.abs(target - cur) < 1e-6) return false;
   renderer.setPixelRatio(target);
-  renderer.setSize(window.innerWidth, window.innerHeight); // three.js: pixel-ratio change needs a setSize to take effect
-  bloom.resize(window.innerWidth, window.innerHeight);
+  const _v = viewSize(); // mobile (side patch): visual-viewport size
+  renderer.setSize(_v.w, _v.h); placeApp(_v); // three.js: pixel-ratio change needs a setSize to take effect
+  bloom.resize(_v.w, _v.h);
   console.info('[voidrunner] DPR ' + cur.toFixed(2) + ' -> ' + target.toFixed(2) + ' (FX ' + effectiveTier + ', ' + label + ')');
   return true;
 }
@@ -886,13 +904,20 @@ window.__vr = { world, eventTally, juiceTally: () => juiceTally.snapshot(), inpu
 
 window.addEventListener('pointerdown', markAudioReady, { once: true });
 window.addEventListener('keydown', markAudioReady, { once: true });
-window.addEventListener('resize', () => {
+function onViewportChange() { // mobile (side patch): visual-viewport-aware resize (re-flows when the mobile URL bar shows/hides)
   setUiScale(); // I71: re-derive UI scale on viewport change
-  camera.aspect = window.innerWidth / window.innerHeight;
+  const v = viewSize();
+  placeApp(v);
+  camera.aspect = v.w / v.h;
   camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  bloom.resize(window.innerWidth, window.innerHeight);
-});
+  renderer.setSize(v.w, v.h);
+  bloom.resize(v.w, v.h);
+}
+window.addEventListener('resize', onViewportChange);
+if (window.visualViewport) { // mobile (side patch): the visual viewport resizes on URL-bar show/hide; keep the canvas pinned to it
+  window.visualViewport.addEventListener('resize', onViewportChange);
+  window.visualViewport.addEventListener('scroll', onViewportChange);
+}
 // I43: auto-pause when the tab is hidden (rAF stalls anyway; pausing gives the
 // player the pause screen instead of a dt spike on return).
 // I189: decision moved to the pure core visibilityAction (unit-tested in tests/visibilityPause.test.js);
@@ -949,8 +974,9 @@ function onCtxLost(e) {
 }
 function onCtxRestored() {
   clearTimeout(ctxRestoreTimer); // I75
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  bloom.resize(window.innerWidth, window.innerHeight); // composer render targets died with the GL context; resize re-creates them (three.js re-uploads geoms/texs/programs lazily on the first post-restore render)
+  const _v = viewSize(); // mobile (side patch): visual-viewport size
+  renderer.setSize(_v.w, _v.h); placeApp(_v);
+  bloom.resize(_v.w, _v.h); // composer render targets died with the GL context; resize re-creates them (three.js re-uploads geoms/texs/programs lazily on the first post-restore render)
   renderer.info.reset();
   clock.reset(performance.now()); // I187: re-init path - stall time discarded, no dt spike on the first restored frame (ST-078 clamp is the backstop)
   ctxLost = false;
