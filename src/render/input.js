@@ -7,8 +7,9 @@ const TRACKED = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowL
 // Touch tuning (ST-033 -> ST-268 dual-zone):
 //  - LEFT-zone drag = thrust on a floating stick (origin = down-point): dead-zone px dead-zone,
 //    linear ramp to full thrust at maxPx, auto-centre (zero thrust) on release.
-//  - RIGHT-zone touch = aim (touch position) + fire while down; release keeps FIRE_TAIL so a
-//    tap still launches >=1 bullet (ST-033 tap guarantee, fire interval ~0.18 s).
+//  - RIGHT-zone touch = camera/nozzle aim (PUBG-style slide on the right side); it does NOT fire.
+//  - Firing on touch is the EXPLICIT FIRE button (fireButton.js -> setTouchFire); its release keeps
+//    FIRE_TAIL so a tap still launches >=1 bullet (tap guarantee, fire interval ~0.18 s).
 //  - Silent move = left-only (no fire).
 //  - Two-finger pause: a SECOND finger down in the SAME zone as the existing one (cooldown-gated,
 //    + visual-confirmation callback). Cross-zone fingers (left thrust + right fire) are the core
@@ -42,7 +43,7 @@ function _detachResize() {
 export function stickGeom() { return _geom; } // shared responsive { maxPx, deadzone }
 
 const AIM_OFFSET_PX = 48; // ST-322 (I352): the right-zone touch aims 48 px ABOVE the fingertip (fingertip occlusion ~30-50 px) so the reticle renders above the finger (closes I281 gap #3); touch-only - mouse/keyboard byte-identical
-const FIRE_TAIL = 0.22; // s of firing kept after right-zone release so a tap always launches >=1 bullet (fire interval ~0.18s)
+const FIRE_TAIL = 0.22; // s of firing kept after the explicit FIRE button release so a tap always launches >=1 bullet (fire interval ~0.18s)
 const PAUSE_COOLDOWN = 0.45;
 
 export function createInput(opts = {}) {
@@ -54,9 +55,9 @@ export function createInput(opts = {}) {
   const state = { thrust: v2(0, 0), firing: false };
   let mouseHeld = false;
   let leftTouch = null;  // { id, x, y, sx, sy } - thrust stick (sx/sy = floating origin at down-point)
-  let rightTouch = null; // { id, x, y } - aim + fire
-  let rightFiring = false; // true while a right-zone touch is down
-  let fireTail = 0;        // seconds of post-release firing (tap guarantee)
+  let rightTouch = null; // { id, x, y } - aim (camera slide; no longer fires)
+  let touchFireHeld = false; // true while the explicit FIRE button is down (fireButton.js)
+  let touchFireTail = 0;     // seconds of post-release firing (tap guarantee)
   let pauseCd = 0;         // two-finger pause cooldown
   const touches = new Map(); // pointerId -> tracked touch object (leftTouch/rightTouch)
   const leftStickOut = { active: false, sx: 0, sy: 0, dx: 0, dy: 0 }; // ST-321 (I351): reused per-frame (no alloc) for the on-screen stick visual
@@ -87,12 +88,18 @@ export function createInput(opts = {}) {
   }
 
   function computeFiring() {
-    return keys.has('Space') || mouseHeld || rightFiring || fireTail > 0;
+    return keys.has('Space') || mouseHeld || touchFireHeld || touchFireTail > 0;
   }
 
   function refresh() {
     state.thrust = computeThrust();
     state.firing = computeFiring();
+  }
+
+  function setTouchFire(down) { // side patch (2026-11-29): the explicit on-screen FIRE button (fireButton.js) owns touch firing; the right-zone finger aims only
+    touchFireHeld = !!down;
+    if (!touchFireHeld) touchFireTail = FIRE_TAIL; // a tap still launches >=1 bullet
+    refresh();
   }
 
   function aimFromPoint(cx, cy) {
@@ -148,8 +155,7 @@ export function createInput(opts = {}) {
       } else if (zone === ZONE.RIGHT && !rightTouch) {
         rightTouch = { id: e.pointerId, x: e.clientX, y: e.clientY };
         touches.set(e.pointerId, rightTouch);
-        rightFiring = true;
-        aimFromTouch(e.clientX, e.clientY); // ST-322 (I352): 48 px above the fingertip
+        aimFromTouch(e.clientX, e.clientY); // ST-322 (I352): 48 px above the fingertip (aim only; firing is the explicit FIRE button)
       }
       // else: that zone already has a tracked finger -> the extra finger is ignored
       refresh();
@@ -162,8 +168,6 @@ export function createInput(opts = {}) {
     if (leftTouch && leftTouch.id === id) leftTouch = null; // auto-centre: thrust returns to zero on release
     if (rightTouch && rightTouch.id === id) {
       rightTouch = null;
-      rightFiring = false;
-      fireTail = FIRE_TAIL; // a right-zone tap still launches at least one bullet
       pointer.active = false; // the touch no longer owns the aim (a mouse move re-sets it)
     }
     refresh();
@@ -176,15 +180,15 @@ export function createInput(opts = {}) {
   const onBlur = () => {
     keys.clear(); mouseHeld = false;
     leftTouch = null; rightTouch = null; touches.clear();
-    rightFiring = false; fireTail = 0; pointer.active = false;
+    touchFireHeld = false; touchFireTail = 0; pointer.active = false;
     refresh();
   };
 
   // Per-frame timer decay (called by main each sim substep).
   function tick(dt) {
     if (pauseCd > 0) pauseCd = Math.max(0, pauseCd - dt);
-    if (fireTail > 0) {
-      fireTail = Math.max(0, fireTail - dt);
+    if (touchFireTail > 0) {
+      touchFireTail = Math.max(0, touchFireTail - dt);
       if (!computeFiring()) state.firing = false;
     }
   }
@@ -201,13 +205,14 @@ export function createInput(opts = {}) {
     state,
     pointer,
     get touchDrag() { return leftDragDir(); },          // ST-268: left-zone drag direction (null inside the dead-zone)
-    get rightAimActive() { return rightTouch !== null; }, // ST-268: the right-zone finger owns the aim + fire
+    get rightAimActive() { return rightTouch !== null; }, // the right-zone finger owns the aim (camera slide)
     get leftStick() { // ST-321 (I351): the floating-stick geometry for the on-screen visual (read-only; origin sx/sy + drag dx/dy)
       if (!leftTouch) { leftStickOut.active = false; leftStickOut.sx = 0; leftStickOut.sy = 0; leftStickOut.dx = 0; leftStickOut.dy = 0; }
       else { leftStickOut.active = true; leftStickOut.sx = leftTouch.sx; leftStickOut.sy = leftTouch.sy; leftStickOut.dx = leftTouch.x - leftTouch.sx; leftStickOut.dy = leftTouch.y - leftTouch.sy; }
       return leftStickOut;
     },
     tick,
+    setTouchFire, // side patch (2026-11-29): explicit on-screen FIRE button (fireButton.js)
     dispose() {
       _detachResize(); // ST-511: release the shared resize listener
       window.removeEventListener('keydown', onKeyDown);

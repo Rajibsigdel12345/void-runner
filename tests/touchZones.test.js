@@ -162,12 +162,12 @@ test('ST-268 left-only drag = thrust WITHOUT firing; auto-centres on release', (
   w.restore();
 });
 
-test('ST-268 right zone = aim + fire; tap tail keeps the release shot alive', () => {
+test('side patch (2026-11-29): right zone = aim ONLY (camera slide); the explicit FIRE button fires, tap tail keeps the release shot alive', () => {
   const w = installWindow(800, 450);
   const input = createInput({});
   const h = w.handlers;
   h.pointerdown(T(2, 600, 100));
-  assert.equal(input.state.firing, true);
+  assert.equal(input.state.firing, false); // the right-zone finger NO LONGER fires (PUBG-style slide aims the camera/nozzle)
   assert.equal(input.rightAimActive, true);
   assert.ok(Math.abs(input.pointer.ndc.x - 0.5) < 1e-12);
   assert.ok(Math.abs(input.pointer.ndc.y - (1 - 2 * ((100 - 48) / 450))) < 1e-12); // ST-322 (I352): aim 48 px ABOVE the fingertip (documented spec delta vs the ST-268 touch-position contract)
@@ -176,14 +176,37 @@ test('ST-268 right zone = aim + fire; tap tail keeps the release shot alive', ()
   assert.ok(Math.abs(input.pointer.ndc.y - (1 - 2 * ((120 - 48) / 450))) < 1e-12); // ST-322: still 48 px above after the move
   h.pointerup(T(2, 650, 120));
   assert.equal(input.rightAimActive, false);
-  assert.equal(input.state.firing, true); // FIRE_TAIL: a tap still launches >=1 bullet
+  assert.equal(input.state.firing, false); // releasing the aim finger does not fire
   assert.equal(input.pointer.active, false); // the touch no longer owns the aim
+  input.setTouchFire(true); // the explicit on-screen FIRE button (fireButton.js)
+  assert.equal(input.state.firing, true);
+  input.setTouchFire(false); // tap: FIRE_TAIL keeps the release shot alive
+  assert.equal(input.state.firing, true);
   input.tick(0.3); // tail (0.22 s) decays
   assert.equal(input.state.firing, false);
   w.restore();
 });
 
-test('ST-268 cross-zone fingers = thrust + fire together (NO pause)', () => {
+test('side patch (2026-11-29): setTouchFire held keeps firing; tail only on release; blur clears both', () => {
+  const w = installWindow(800, 450);
+  const input = createInput({});
+  input.setTouchFire(true);
+  assert.equal(input.state.firing, true);
+  input.tick(1.0); // held: no decay, still firing well past the 0.22 s tail
+  assert.equal(input.state.firing, true);
+  input.setTouchFire(false);
+  assert.equal(input.state.firing, true); // tail (0.22 s)
+  input.tick(0.1);
+  assert.equal(input.state.firing, true);
+  input.tick(0.2); // 0.3 s total > 0.22 s tail
+  assert.equal(input.state.firing, false);
+  input.setTouchFire(true);
+  w.handlers.blur();
+  assert.equal(input.state.firing, false); // blur drops the held fire (no stuck trigger)
+  w.restore();
+});
+
+test('side patch (2026-11-29): cross-zone fingers = thrust + aim together (NO pause); fire is the explicit button', () => {
   const w = installWindow(800, 450);
   let paused = 0;
   const input = createInput({ onPause: () => paused++ });
@@ -191,11 +214,14 @@ test('ST-268 cross-zone fingers = thrust + fire together (NO pause)', () => {
   h.pointerdown(T(1, 100, 200)); // left
   h.pointerdown(T(2, 600, 100)); // right
   assert.equal(paused, 0); // the core dual-zone loop must not pause
-  assert.equal(input.state.firing, true);
+  assert.equal(input.state.firing, false); // thrust + aim only; no firing without the FIRE button
   h.pointermove(T(1, 140, 200)); // left drag dx = 40 -> f = 16/66
   assert.ok(Math.abs(input.state.thrust.x - 16 / 66) < 1e-12);
-  assert.equal(input.state.firing, true); // thrust + fire simultaneously
+  assert.equal(input.state.firing, false);
   assert.ok(Math.abs(input.pointer.ndc.x - 0.5) < 1e-12); // aim still from the right finger
+  input.setTouchFire(true);
+  assert.equal(input.state.firing, true); // thrust + aim + fire simultaneously
+  input.setTouchFire(false);
   w.restore();
 });
 
@@ -241,9 +267,9 @@ test('ST-268 extra (3rd) fingers ignored; onBlur clears everything', () => {
   h.pointerdown(T(2, 600, 100));
   h.pointerdown(T(3, 500, 100)); // 3rd finger: ignored, not tracked, no pause
   assert.equal(paused, 0);
-  assert.equal(input.state.firing, true);
+  assert.equal(input.state.firing, false); // side patch: the right finger aims only
   h.pointerup(T(3, 500, 100)); // no-op
-  assert.equal(input.state.firing, true);
+  assert.equal(input.state.firing, false);
   h.blur();
   assert.deepEqual(thrustXY(input), { x: 0, y: 0 });
   assert.equal(input.state.firing, false);

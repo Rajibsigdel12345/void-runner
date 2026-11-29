@@ -43,6 +43,7 @@ import { pathPoint } from './core/flightPath.js'; // ST-454 (I487): race-line pa
 import { levelStartDistance } from './core/level.js'; // ST-454 (I487): campaign cumulative path distance
 import { createFlightPathLine } from './render/flightPathLine.js'; // ST-454 (I487): visible race-line ribbon
 import { createVistaRing } from './render/vistaRing.js'; // ST-455 (I488): background vista silhouettes (1 draw call)
+import { createFireButton } from './render/fireButton.js'; // side patch (2026-11-29): explicit mobile FIRE button (the right-zone finger aims only)
 import { createZoneTheme } from './render/zoneTheme.js'; // ST-455 (I488): zone palette crossfade driver
 import { zoneThemeFor } from './core/zonePalette.js'; // ST-455 (I488): palette id -> sanitized theme (pure core)
 import { createJuiceTally } from './core/juiceTally.js'; // ST-183: per-run juice-channel tally (feel telemetry)
@@ -105,11 +106,15 @@ function viewSize() {
   if (vv) return { w: vv.width, h: vv.height, x: vv.offsetLeft, y: vv.offsetTop };
   return { w: window.innerWidth, h: window.innerHeight, x: 0, y: 0 };
 }
+// mobile (side patch, 2026-11-29 v2): anchor the WHOLE UI to the visual viewport by transforming document.body.
+// A transformed element becomes the containing block for ALL position:fixed descendants (#app canvas,
+// HUD screens, touch stick, fire/pause buttons, vignette/flash), so canvas and HUD can never desync -
+// this is what removes the black band that sat above the mobile nav pane. Desktop: v = {innerWidth,
+// innerHeight, 0, 0} -> translate3d(0,0,0) + body sized to the viewport = bit-identical layout.
 function placeApp(v) {
-  app.style.left = v.x + "px";
-  app.style.top = v.y + "px";
-  app.style.width = v.w + "px";
-  app.style.height = v.h + "px";
+  document.body.style.width = v.w + "px";
+  document.body.style.height = v.h + "px";
+  document.body.style.transform = "translate3d(" + v.x + "px," + v.y + "px,0)";
 }
 
 // ST-461 (I495): dual-path renderer boot (factory: src/render/rendererFactory.js). default =
@@ -785,6 +790,8 @@ pauseBtn.addEventListener('pointerdown', (e) => { e.stopPropagation(); });
 pauseBtn.addEventListener('click', (e) => { e.stopPropagation(); togglePause(); pauseBtn.blur(); });
 document.body.appendChild(pauseBtn);
 const touchStick = coarse ? createTouchStick() : { sync: function () {} }; // ST-321 (I351): on-screen thrust stick - created ONLY on touch (zero DOM on mouse/keyboard)
+const fireBtn = coarse ? createFireButton(() => input.setTouchFire(true), () => input.setTouchFire(false)) : null; // side patch (2026-11-29): explicit FIRE button (the right-zone finger aims only)
+if (fireBtn) document.body.appendChild(fireBtn.el);
 const rotateHint = coarse ? createRotateHint(document.body) : { setLabel() {}, el: null, visible: false, dispose() {} }; // ST-511 (I545) D2: rotate-to-landscape hint (touch + portrait only)
 rotateHint.setLabel(tr('ui.rotate_hint'));
 onLocale(() => rotateHint.setLabel(tr('ui.rotate_hint'))); // ST-375: live re-emit
@@ -857,6 +864,7 @@ const gunNdc = new THREE.Vector3();   // I626 (ST-586): nose-gun NDC scratch
 
 // follow-camera state
 const shipFwd = { x: 0, y: 0 }; // ST-074: scratch for ship.forward()
+const chaseThrustOut = { x: 0, y: 0 }; // side patch (2026-11-29): chase nose-relative thrust scratch (no per-frame alloc)
 const cockpitThrustOut = { x: 0, y: 0 }; const cockpitDragOut = { x: 0, y: 0 }; const cockpitBasisOut = { aim: 0 }; // I504 (ST-470) + ST-587 (I627): scratch for cockpit camera-relative thrust/aim rotation + thrust basis (no per-frame alloc)
 const camModelOut = { camX: 0, camY: 0, camZ: 0, lookX: 0, lookY: 0, lookZ: 0, s: 1, ahead: 0 }; // ST-415 (I445): chase-target scratch (no per-frame alloc)
 const camPos = { x: 0, y: 9, z: 13 };
@@ -1048,12 +1056,7 @@ function resolveAimPoint() {
     if (raycaster.ray.intersectPlane(groundPlane, aimWorld)) return { x: aimWorld.x, y: aimWorld.z };
     return null;
   }
-  if (input.touchDrag) { // ST-268 (ST-033 carryover): while left-drag-thrusting, aim along the drag (fire forward)
-    const sp = world.ship.pos;
-    const drag = camMode === 'cockpit' ? cockpitThrust(input.touchDrag.x, input.touchDrag.y, cockpitThrustBasis(liveSettings.cockpitThrust, world.ship.aim, world.ship.aim, cockpitBasisOut).aim, cockpitDragOut) : input.touchDrag; // I504 (ST-470) + ST-587 (I627): camera-relative in cockpit via the settings thrust basis; touch has no separate pointer view aim, so both bases resolve to the nose (parity); chase keeps the screen-basis identity
-    return { x: sp.x + drag.x * 10, y: sp.y + drag.y * 10 };
-  }
-  if (!input.pointer.active) return null;
+  if (!input.pointer.active) return null; // side patch (2026-11-29): the left-zone stick THRUSTS only - it no longer steers the aim (the right-zone finger / mouse owns the aim, PUBG-style)
   raycaster.setFromCamera(input.pointer.ndc, camera);
   if (raycaster.ray.intersectPlane(groundPlane, aimWorld)) {
     return { x: aimWorld.x, y: aimWorld.z };
@@ -1066,7 +1069,7 @@ function tick(dt, intent) {
   if (!intent) input.tick(dt); // ST-033: decay touch fire-tail / pause cooldown
   const ap559 = intent ? null : resolveAimPoint(); // ST-525 (I559): one raycast per substep (was inline in the literal below; scripted-intent path still skips it)
   const ctAim = (intent || camMode !== 'cockpit') ? world.ship.aim : cockpitThrustBasis(liveSettings.cockpitThrust, world.ship.aim, cockpitAim(world.ship.pos, ap559, world.ship.aim), cockpitBasisOut).aim; // ST-587 (I627, E91 D3): cockpit thrust basis - 'nose' (default) = the I599 damped-nose behavior bit-identical; 'view' = the pointer aim while it stays within +/-90deg of the nose (flip guard; exactly-90deg tie -> nose, deterministic). Scripted-intent path bypasses (causal harness untouched).
-  const it = intent || { thrust: camMode === 'cockpit' ? cockpitThrust(input.state.thrust.x, input.state.thrust.y, ctAim, cockpitThrustOut) : input.state.thrust, aimPoint: ap559, firing: input.state.firing }; // I504 (ST-470) + ST-564 (I599): cockpit thrust basis = the DAMPED nose = the cockpit camera view direction (the seat looks along ship.aim, so screen-up is always nose-forward; the I559 undamped-pointer basis could flip 180deg when the pointer raycast landed behind the ship, making W read as back / S as forward). ap559 STAYS the aimPoint (firing/aiming intent); touch path already used ship.aim; chase screen-basis unchanged; scripted-intent path bypasses this line (causal harness untouched)
+  const it = intent || { thrust: camMode === 'cockpit' ? cockpitThrust(input.state.thrust.x, input.state.thrust.y, ctAim, cockpitThrustOut) : cockpitThrust(input.state.thrust.x, input.state.thrust.y, world.ship.aim, chaseThrustOut), aimPoint: ap559, firing: input.state.firing }; // I504 (ST-470) + ST-564 (I599): cockpit thrust basis = the DAMPED nose = the cockpit camera view direction (the seat looks along ship.aim, so screen-up is always nose-forward; the I559 undamped-pointer basis could flip 180deg when the pointer raycast landed behind the ship, making W read as back / S as forward). ap559 STAYS the aimPoint (firing/aiming intent); touch path already used ship.aim. side patch (2026-11-29): chase thrust is now NOSE-RELATIVE - the same cockpitThrust rotation keyed on world.ship.aim, so W = the ship's nose at ANY heading (the 180deg inversion is gone); identity at the default aim -PI/2 keeps the common case bit-identical; the thrust MAGNITUDE is rotation-invariant so flame/engine-trail are untouched; scripted-intent path bypasses this line (causal harness untouched)
   if (intent) { input.state.thrust.x = it.thrust.x; input.state.thrust.y = it.thrust.y; input.state.firing = it.firing; } // I213: mirror scripted intent into the live input state so the render layer (flame, engine trail) tracks the pilot
   if (recorder && !recStopped && world.simActive) recorder.record(it); // ST-191: record exactly the intent the sim receives (one per substep; freezes at stop/death/tutorial)
   world.step(dt, it);
@@ -1271,7 +1274,7 @@ function syncVisuals(dt) {
   screenOpts.victory = _victory; // ST-420 (I450): gold VICTORY title on the campaign game-over screen
   replayHud.update({ visible: st === STATE.REPLAY, meta: replayView ? replayView.data.meta : null, idx: replayView ? replayView.idx : 0, length: replayView ? replayView.player.length : 0, speed: replayView ? replayView.speed : 1, reducedMotion: motionOff }); // ST-190
   hud.render(world, hudOpts);
-  if (coarse && st === STATE.PLAYING) { if (pauseBtn.style.display !== 'flex') pauseBtn.style.display = 'flex'; } else if (pauseBtn.style.display !== 'none') pauseBtn.style.display = 'none'; // I71: on-screen pause button (touch, PLAYING only)
+  if (coarse && st === STATE.PLAYING) { if (pauseBtn.style.display !== 'flex') pauseBtn.style.display = 'flex'; fireBtn.show(true); } else { if (pauseBtn.style.display !== 'none') pauseBtn.style.display = 'none'; if (fireBtn) fireBtn.show(false); } // I71: on-screen pause button (touch, PLAYING only) + side patch: explicit FIRE button
   touchStick.sync(input, dt, st === STATE.PLAYING); // ST-321 (I351): on-screen thrust stick (fades out on non-PLAYING / pointercancel / blur)
   screens.update(st, world, screenOpts);
 installPrompt.setMenuVisible(st === STATE.MENU); // ST-512 (I546, E74 D4): install button only on the menu (no-op guard keeps per-frame free)
