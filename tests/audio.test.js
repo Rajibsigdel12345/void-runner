@@ -74,7 +74,7 @@ test('init() builds the master chain gain->comp->makeup->limiter->analyser/dest'
   a.init();
   const c = ctx();
   assert.equal(a.state(), 'running');
-  assert.equal(c.gains.length, 4);       // ST-657 (I705): master + sfxBus + musicGain + makeup
+  assert.equal(c.gains.length, 5);       // ST-658 (I706): master + sfxBus + musicGain + pauseGain + makeup
   assert.equal(c.compressors.length, 2); // compressor + true-peak limiter
   assert.equal(c.analysers.length, 1);
   assert.equal(c.analysers[0].fftSize, 1024);
@@ -83,8 +83,8 @@ test('init() builds the master chain gain->comp->makeup->limiter->analyser/dest'
   assert.equal(c.buffers[0].len, Math.floor(c.sampleRate * 0.5));
   const master = c.gains[0];
   assert.equal(master.__connections[0], c.compressors[0]);
-  assert.equal(c.compressors[0].__connections[0], c.gains[3]);
-  assert.equal(c.gains[3].__connections[0], c.compressors[1]);
+  assert.equal(c.compressors[0].__connections[0], c.gains[4]); // ST-658 (I706): makeup index shifted by pauseGain
+  assert.equal(c.gains[4].__connections[0], c.compressors[1]); // ST-658 (I706): makeup index shifted by pauseGain
   assert.ok(c.compressors[1].__connections.includes(c.analysers[0]));
   assert.ok(c.compressors[1].__connections.includes(c.destination));
   // compressor/limiter settings (ST-029 / ST-087)
@@ -100,7 +100,7 @@ test('init() is idempotent and resumes a suspended context', (t) => {
   a.init();
   a.init();
   assert.equal(stub.instances.length, 1);
-  assert.equal(ctx().gains.length, 4);
+  assert.equal(ctx().gains.length, 5); // ST-658 (I706): + pauseGain
   ctx().state = 'suspended';
   a.init();
   assert.equal(ctx().resumeCalls, 1);
@@ -293,4 +293,30 @@ test('ST-657: pre-init setSfxVol/setMusicVol are stored and applied at init', (t
   assert.equal(c.gains[1].gain.value, 0.4); // sfxBus created with the stored value
   assert.equal(c.gains[2].gain.value, 0.6); // musicGain created with the stored value
   assert.equal(c.gains[0].gain.__lastTarget, 0.7); // master default untouched
+});
+
+// ST-658 (I706): the PAUSED duck - pauseMusic stores pre-init, then ducks the persistent pauseGain (the per-bus music gain is untouched).
+test('ST-658: pauseMusic is safe pre-init and stores for init', (t) => {
+  const { a, ctx } = fresh(t);
+  assert.equal(a.pauseGain(), null); // no node before init
+  a.pauseMusic(true);
+  a.init();
+  const c = ctx();
+  assert.equal(c.gains.length, 5); // master + sfxBus + musicGain + pauseGain + makeup
+  assert.equal(c.gains[3].gain.value, 0.0001); // pauseGain created with the stored ducked state
+  assert.equal(a.pauseGain(), 0.0001);
+});
+
+test('ST-658: pauseMusic ducks/un-ducks the bed via the persistent pauseGain (tc 0.25, change-guarded)', (t) => {
+  const { a, ctx } = fresh(t);
+  a.init();
+  const c = ctx();
+  assert.equal(c.gains[3].gain.value, 1); // un-ducked at init
+  a.pauseMusic(true);
+  assert.equal(c.gains[3].gain.__lastTarget, 0.0001);
+  assert.equal(c.gains[3].gain.__lastTargetTc, 0.25);
+  a.pauseMusic(true); // per-frame re-call: no-op (change-guarded) - same target
+  a.pauseMusic(false);
+  assert.equal(c.gains[3].gain.__lastTarget, 1);
+  assert.equal(c.gains[2].gain.value, 1); // the per-bus music gain is untouched by the pause duck
 });

@@ -508,3 +508,8 @@ The ship's voice is the last thing nobody has tuned by hand. For a long while th
 ## I705 - E114: Two faders.
 
 The crew has been listening through one fader for the whole life of the ship - turn it down and the guns go quiet along with the music, turn it up and both come back together. Now the settings have two of their own: one for the music, one for everything the ship says out loud. Neither fader moves from where it stands, so the ship sounds exactly as it always did until somebody reaches for one - and then a pilot can finally let the music breathe while the guns keep talking, or hush the music and listen to the field.
+
+## I706 - E114: The pause that listens.
+
+Pause a run and the ship's music used to stop - then, the moment you came back, it started over from the first chord, like a radio that resets every time you glance at the time. Now a pause just turns the music way down: the track keeps going under the pause screen, and when you resume it swells right back up, exactly where it left off. The quiet is quieter, and the music never loses its place.
+

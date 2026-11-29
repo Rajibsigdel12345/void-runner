@@ -54,7 +54,7 @@ export function installAudioStub() {
       this.currentTime = 0; // tests advance this manually to exercise rate limits
       this.sampleRate = 48000;
       this.destination = { __kind: 'destination', connect: function () {}, disconnect: function () {} };
-      this.gains = [];         // creation order per init: [0] master, [1] sfxBus, [2] musicGain, [3] makeup (ST-657 I705)
+      this.gains = [];         // creation order per init: [0] master, [1] sfxBus, [2] musicGain, [3] pauseGain, [4] makeup (ST-657 I705 + ST-658 I706)
       this.compressors = [];   // [0] compressor, [1] true-peak limiter
       this.analysers = [];
       this.oscillators = [];

@@ -72,6 +72,7 @@ export function createAudio() {
   let musicOn = true; // I158: music bed user toggle (main also gates the bed on PLAYING)
   let sfxVol = 1.0, musicVol = 1.0; // ST-657 (I705): per-bus volumes - default 1.0 = legacy loudness EXACT (series gains under master)
   let sfxBus = null, musicGain = null; // ST-657 (I705): cues + ambience -> sfxBus -> master; musicBus -> musicGain -> musicFilter -> master
+  let pauseGain = null, musicPaused = false, pauseApplied = false; // ST-658 (I706): PAUSED duck node (persistent; the bed stays alive, ducked) + stored state (created at init)
   const lastPlay = {};
   const played = {}; // probe counter: { cueName: timesScheduled }
   let lastPan = 0;    // probe: last pan applied (-1..1)
@@ -92,6 +93,7 @@ export function createAudio() {
     master = ctx.createGain();
     sfxBus = ctx.createGain(); sfxBus.gain.value = sfxVol; sfxBus.connect(master); // ST-657 (I705): SFX bus (cues + ambience)
     musicGain = ctx.createGain(); musicGain.gain.value = musicVol; // ST-657 (I705): music bus gain; wired in startMusic
+    pauseGain = ctx.createGain(); pauseGain.gain.value = musicPaused ? 0.0001 : 1.0; pauseApplied = musicPaused; // ST-658 (I706): PAUSED duck (created with the stored state)
     const comp = ctx.createDynamicsCompressor(); // ST-029: keeps stacked cues from clipping
     comp.threshold.value = -18;
     comp.knee.value = 20;
@@ -212,7 +214,7 @@ export function createAudio() {
     if (!ctx || musicBus) return;
     musicBus = ctx.createGain(); musicBus.gain.value = 0.0001;
     musicFilter = ctx.createBiquadFilter(); musicFilter.type = 'lowpass'; musicFilter.frequency.value = 1200; musicFilter.Q.value = 0.6;
-    musicBus.connect(musicGain); musicGain.connect(musicFilter); musicFilter.connect(master); // ST-657 (I705)
+    musicBus.connect(musicGain); musicGain.connect(pauseGain); pauseGain.connect(musicFilter); musicFilter.connect(master); // ST-658 (I706): PAUSED duck between the bed gain and the filter (pad + pluck both duck)
     const t = ctx.currentTime;
     musicBus.gain.setTargetAtTime(MUSIC_BASE, t, 1.4);
     musicChordIdx = 0; musicIntensityVal = 0; musicWarpCents = 0; // I172
@@ -243,7 +245,7 @@ export function createAudio() {
     musicLfoGain = ctx.createGain(); musicLfoGain.gain.value = 320;
     musicLfo.connect(musicLfoGain); musicLfoGain.connect(musicFilter.frequency); musicLfo.start();
     musicNodes.push(musicLfo, musicLfoGain);
-    const chordTick = () => { if (!musicBus) return; musicChordIdx = (musicChordIdx + 1) % MUSIC_CHORDS.length; const ct = ctx.currentTime; for (let i = 0; i < musicPad.length; i++) musicPad[i].frequency.setTargetAtTime(MUSIC_CHORDS[musicChordIdx][i], ct, MUSIC_GLIDE); musicSub.frequency.setTargetAtTime(MUSIC_ROOTS[musicChordIdx], ct, MUSIC_GLIDE * 1.5); musicTimers.push(setTimeout(chordTick, MUSIC_CHORD_SEC * 1000)); };
+    const chordTick = () => { if (!musicBus) return; if (ctx.state === 'running') { musicChordIdx = (musicChordIdx + 1) % MUSIC_CHORDS.length; const ct = ctx.currentTime; for (let i = 0; i < musicPad.length; i++) musicPad[i].frequency.setTargetAtTime(MUSIC_CHORDS[musicChordIdx][i], ct, MUSIC_GLIDE); musicSub.frequency.setTargetAtTime(MUSIC_ROOTS[musicChordIdx], ct, MUSIC_GLIDE * 1.5); } musicTimers.push(setTimeout(chordTick, MUSIC_CHORD_SEC * 1000)); }; // ST-658 (I706): skip the chord glide while the context is suspended (the playPluck guard); keep rescheduling so the bed stays on its clock
     musicTimers.push(setTimeout(chordTick, MUSIC_CHORD_SEC * 1000));
     const tick = () => { if (!musicBus) return; if (ctx.state === 'running') playPluck(); musicTimers.push(setTimeout(tick, 950 + Math.random() * 1500)); };
     musicTimers.push(setTimeout(tick, 600));
@@ -266,6 +268,16 @@ export function createAudio() {
     setTimeout(() => { for (const n of nodes) { try { n.stop && n.stop(); } catch (e) {} try { n.disconnect(); } catch (e) {} } try { if (lfo) lfo.disconnect(); } catch (e) {} try { if (lfoGain) lfoGain.disconnect(); } catch (e) {} try { if (flt) flt.disconnect(); } catch (e) {} try { bus.disconnect(); } catch (e) {} }, 1300);
   }
   function music(on) { if (on) startMusic(); else stopMusic(); }
+  function pauseMusic(on) { // ST-658 (I706): duck the bed across PAUSED (the bus stays alive; no teardown, no chord-loop restart). Safe pre-init: stores, the node is created with it. Change-guarded: main.js calls it per frame.
+    const want = on === true;
+    musicPaused = want;
+    if (!pauseGain) return;
+    if (want === pauseApplied) return;
+    pauseApplied = want;
+    const pt = ctx.currentTime;
+    pauseGain.gain.cancelScheduledValues(pt);
+    pauseGain.gain.setTargetAtTime(want ? 0.0001 : 1.0, pt, 0.25);
+  }
   function setMusic(on) { musicOn = on === true; }
   function musicIntensity(x) { // I169: ST-170 escalation seam - 0 (calm) .. 1 (escalated). Smooth retargets; call anytime.
     musicIntensityVal = Math.max(0, Math.min(1, x || 0));
@@ -339,5 +351,5 @@ export function createAudio() {
     return true;
   }
 
-  return { init, setVolume, setSfxVol, setMusicVol, sfxVol: () => sfxVol, musicVol: () => musicVol, setSfx, setMuted, state, sfx, ambience, ambOn: () => !!ambBus, music, setMusic, musicOn: () => !!musicBus, musicChord: () => ({ i: musicChordIdx, f: MUSIC_CHORDS[musicChordIdx], sub: MUSIC_ROOTS[musicChordIdx] }), musicIntensity, musicIntensityVal: () => musicIntensityVal, timeWarp, warpCents: () => musicWarpCents, ambLevel: () => (ambBus ? ambBus.gain.value : null), meter, played, lastPan: () => lastPan, weights: () => Object.fromEntries(Object.entries(CUES).map(([k, s]) => [k, s.gain])), get volume() { return volume; } }; // I172: +timeWarp/warpCents seam; ST-657 (I705): +setSfxVol/setMusicVol per-bus volumes
+  return { init, setVolume, setSfxVol, setMusicVol, sfxVol: () => sfxVol, musicVol: () => musicVol, setSfx, setMuted, state, sfx, ambience, ambOn: () => !!ambBus, music, setMusic, pauseMusic, pauseGain: () => (pauseGain ? pauseGain.gain.value : null), musicOn: () => !!musicBus, musicChord: () => ({ i: musicChordIdx, f: MUSIC_CHORDS[musicChordIdx], sub: MUSIC_ROOTS[musicChordIdx] }), musicIntensity, musicIntensityVal: () => musicIntensityVal, timeWarp, warpCents: () => musicWarpCents, ambLevel: () => (ambBus ? ambBus.gain.value : null), meter, played, lastPan: () => lastPan, weights: () => Object.fromEntries(Object.entries(CUES).map(([k, s]) => [k, s.gain])), get volume() { return volume; } }; // I172: +timeWarp/warpCents seam; ST-657 (I705): +setSfxVol/setMusicVol per-bus volumes
 }

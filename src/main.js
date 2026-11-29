@@ -1043,6 +1043,8 @@ window.__vr.musicIntensity = (x) => audio.musicIntensity(x); // I169: probe
 window.__vr.musicIntensityVal = () => audio.musicIntensityVal(); // I170: probe
 window.__vr.sfxVol = (v) => (v === undefined ? audio.sfxVol() : audio.setSfxVol(v)); // ST-657 (I705): probe + drive
 window.__vr.musicVol = (v) => (v === undefined ? audio.musicVol() : audio.setMusicVol(v)); // ST-657 (I705)
+window.__vr.pauseGain = () => audio.pauseGain(); // ST-658 (I706): probe (PAUSED duck node gain; null pre-init)
+window.__vr.meter = () => audio.meter(); // ST-658 (I706): probe (post-limiter master-chain meter {peak, rms}; null pre-init)
 window.__vr.timeWarp = (x, o) => audio.timeWarp(x, o); window.__vr.warpCents = () => audio.warpCents(); // I172: probes
 window.__vr.deathWarpT = () => _deathWarpT; // I174: probe (seconds left of the death-slow-mo window)
 window.__vr.shakeEnergy = (t) => shakeEnergy(t, CONFIG.fx.shakeTable); // ST-175: probe (table energy for an event type)
@@ -1289,10 +1291,12 @@ function syncVisuals(dt) {
   const st = world.game.state;
   let _deathClosed = false; // I174: the death-slow-mo window just ended this frame (forces one exact push)
   if (_deathWarpT > 0) { _deathWarpT = Math.max(0, _deathWarpT - dt); if (_deathWarpT === 0) _deathClosed = true; } // I174: decay the death-slow-mo window (state-agnostic so the tail settles even on the GAME_OVER frame)
+  const musicRun = st === STATE.PLAYING || st === STATE.REPLAY || st === STATE.PAUSED; // ST-658 (I706): the generative bed runs PLAYING/REPLAY and stays alive (ducked) while PAUSED (syncVisuals' inRun below is the camera binding, PLAYING|PAUSED - separate semantics)
   audio.ambience(st === STATE.PLAYING || st === STATE.REPLAY); // ST-083: ambience bed while playing; ST-190: + replay
-  audio.music((st === STATE.PLAYING || st === STATE.REPLAY) && liveSettings.music !== false); // I158: music bed (PLAYING/REPLAY + setting); idempotent start/stop
-  if (st === STATE.PLAYING || st === STATE.REPLAY) { const mx = musicIntensityX(world, CONFIG.music.intensity); if (Math.abs(mx - _musicIntensity) > 0.02) { _musicIntensity = mx; audio.musicIntensity(mx); } } else { _musicIntensity = 0; } // I170: escalate drone intensity from wave + boss (change-cached; reset off-PLAYING so a (re)start re-applies)
-  if (st === STATE.PLAYING || st === STATE.REPLAY) { const wx = Math.max(timeWarpX(world.enemyScale()), _deathWarpT > 0 ? deathWarpX(_deathWarpT, CONFIG.music.warp.death.dur, CONFIG.music.warp.death.scale) : 0); if (_deathClosed || Math.abs(wx - _timeWarp) > 0.02) { _timeWarp = wx; audio.timeWarp(wx, CONFIG.music.warp); } } else { _timeWarp = 0; } // I172: bullet-time audio from the slow-mo power-up; I174: max() with the death-slow-mo window (deeper dilation wins; change-cached; forced exact push on window close - no stale sub-hysteresis tail; reset off-PLAYING)
+  audio.music(musicRun && liveSettings.music !== false); // I158: music bed (PLAYING/REPLAY + setting); ST-658 (I706): + PAUSED (ducked, not torn down); idempotent start/stop
+  audio.pauseMusic(musicRun && st === STATE.PAUSED); // ST-658 (I706): duck the bed while paused (no teardown, no chord-loop restart)
+  if (musicRun) { const mx = musicIntensityX(world, CONFIG.music.intensity); if (Math.abs(mx - _musicIntensity) > 0.02) { _musicIntensity = mx; audio.musicIntensity(mx); } } else { _musicIntensity = 0; } // I170: escalate drone intensity from wave + boss (change-cached; PAUSED holds it - world frozen; reset off-run so a (re)start re-applies)
+  if (musicRun) { const wx = Math.max(timeWarpX(world.enemyScale()), _deathWarpT > 0 ? deathWarpX(_deathWarpT, CONFIG.music.warp.death.dur, CONFIG.music.warp.death.scale) : 0); if (_deathClosed || Math.abs(wx - _timeWarp) > 0.02) { _timeWarp = wx; audio.timeWarp(wx, CONFIG.music.warp); } } else { _timeWarp = 0; } // I172: bullet-time audio from the slow-mo power-up; I174: max() with the death-slow-mo window (deeper dilation wins; change-cached; forced exact push on window close - no stale sub-hysteresis tail; reset off-run)
   hud.setVisible(st === STATE.PLAYING || st === STATE.PAUSED || st === STATE.REPLAY);
   killFeed.setVisible(st === STATE.PLAYING || st === STATE.REPLAY); // I153: feed while playing; ST-190: + replay
   // I36: reuse opts objects instead of allocating per frame
