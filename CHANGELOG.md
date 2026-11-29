@@ -1,6 +1,7 @@
 ﻿﻿﻿﻿﻿﻿﻿# Changelog - Void Runner
 
 ## [Unreleased]
+- I698: We audited the difficulty jump right after the first boss (wave 5) with 30 fresh automated playthroughs. The wave after the boss already was the calmest of the run, and the boss announces itself before it arrives, so nothing changed: every run plays out exactly as before. Next, the game will briefly explain the first boss when it appears for the first time.
 - I696: Your ship now shows a small muzzle flash each time it fires, colored by weapon level and white-hot during Overdrive. The download grew by just 358 bytes, and all 1,289 automated tests pass.
 - I695: The four smaller enemy ships (the drone, stinger, flyer, and the armored warden) are now detailed models instead of low-poly placeholders. Each was rebuilt in a 3D tool and compressed with no visual loss; the download grew by 92,824 bytes, to 7,068,526 bytes across 209 files, and all 1,288 automated tests pass.
 - I694: The black band that sometimes sat under the menu on phones is gone. When the phone's browser bar retracted, the game could be left holding the screen size it measured while the bar was still on screen, so the page background showed through the strip below. The game now glances at the real screen size every half second and only re-seats the canvas when something has genuinely changed; on a desktop nothing changes, because the size never moves. The download grew by 395 bytes, to 6,975,702 bytes across 209 files, and all 1,288 automated tests pass.
