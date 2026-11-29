@@ -533,3 +533,8 @@ We started, died, and restarted the game ten times in a row and weighed the memo
 
 A fast computer and a phone are very different places to fly, and no lab can fly on your screen. So we wrote a short guide: open the game with one extra word in the address bar to switch on the built-in speed meter, play one focused fifteen minutes, and note down what you saw - how fast the frames are, whether the phone gets warm, whether turning the screen keeps everything in place. If the game ever feels slow on your device, you will know exactly what to check, and we will know exactly what to fix.
 
+
+## I711 - E114: The quiet audit, part two.
+
+A pass that changes how the game feels but not what it is can only be closed by checking - so this round built nothing. The ship has its volume dial per instrument, the music bed no longer stops at pause, and the sharp sounds are no longer swallowed by the storm. Then the automated pilots flew the ship again, the install checks re-inspected the hangar, and all 34 models were weighed one by one: every result matches the pre-pass record to the last byte, and the download has not grown a single byte. Next round is the first big build since the remaster: new enemies in the arena, and a new shape of boss at the end of a longer flight.
+
