@@ -40,6 +40,7 @@ import { createDebrisField } from './render/debrisField.js'; // ST-381 (I411): t
 import { createShake, createPunch, createFovKick } from './core/fx.js'; // ST-081/ST-082
 import { chaseTargets, overviewTargets, cockpitTargets, flightPathCam, cockpitThrust, cockpitAim, cockpitThrustBasis, radialDollyDir, camViewAzimuth } from './core/cameraModel.js'; // ST-572 (I606, E87): azimuthDamp -> radialDollyDir (G2 damped dolly direction; azimuthDamp stays exported, now used inside radialDollyDir) // ST-415 + ST-416 (I445/I446): pure camera targets (chase dolly + overview + cockpit) + ST-525 (I559)
 import { touchAimStep } from './core/touchAim.js'; // I685 (side patch 3): relative-drag touch aim step (pure core)
+import { pickAimSource } from './core/fireAim.js'; // I693 (side patch 5): fire-button drag aim source (pure core)
 import { pathPoint } from './core/flightPath.js'; // ST-454 (I487): race-line path point (pure core)
 import { levelStartDistance } from './core/level.js'; // ST-454 (I487): campaign cumulative path distance
 import { createFlightPathLine } from './render/flightPathLine.js'; // ST-454 (I487): visible race-line ribbon
@@ -1044,6 +1045,7 @@ window.__vr.demoReplay = () => demoReplay(CONFIG.replay.demoSeed, CONFIG.replay.
 window.__vr.replayHud = replayHud; // ST-190: probe
 window.__vr.recording = () => ({ active: !!(recorder && !recStopped), stopped: recStopped, steps: recorder ? recorder.length : 0, truncated: recorder ? recorder.truncated : false, runSeed }); // ST-191: probe
 window.__vr.toggleRecording = toggleRecording; // ST-191: probe (drives the same rules as the O key)
+window.__vr.fireBtn = fireBtn; // I693 (side patch 5): probe (coarse-only touch FIRE button + drag-aim accumulator)
 
 // Fixed-timestep simulation (60Hz) with render at display rate (ST-078: the
 // accumulator + dt clamp live in the pure core clock; huge gaps are clamped to
@@ -1054,10 +1056,12 @@ const clock = createClock({ step: STEP, maxFrameDt: 0.25, maxSubsteps: MAX_SUBST
 let prevState = null; // ST-078: detect PAUSED->PLAYING to reset the clock on resume
 
 function resolveAimPoint() {
-  if (input.rightAimDown) { // I685 (side patch 3): the right-zone finger = RELATIVE-DRAG aim (PUBG-style); the cursor lives in arena units and LOCKS on release (no reset - the documented anti-pattern)
+  const aimSrc = pickAimSource(input.rightAimDown, !!(fireBtn && fireBtn.dragDown)); // I693 (side patch 5): drag ON the FIRE button = aim; the right-zone finger wins when both are down
+  if (aimSrc) { // I685 (side patch 3) + I693: right-zone / fire-button finger = RELATIVE-DRAG aim (PUBG-style); the cursor lives in arena units and LOCKS on release (no reset - the documented anti-pattern)
     const a = heldViewAz != null ? heldViewAz : world.ship.aim; // camera view azimuth (falls back to the nose when degenerate)
     if (!touchAimPt) { touchAimPt = { x: world.ship.pos.x + Math.cos(a) * 40, y: world.ship.pos.y + Math.sin(a) * 40 }; touchDeadRemain = 6; } // seed ~40u ahead of the ship in the camera-facing direction on a fresh down
-    const d = input.takeRightDragDelta();
+    const dR = input.takeRightDragDelta(); // I693: always consume (zero when its finger is up) so no source ever accumulates stale deltas
+    const d = aimSrc === 'right' ? dR : fireBtn.takeDragDelta(); // I693 priority: right zone when both are down; the fire delta is consumed-but-discarded in that case
     const mag = Math.hypot(d.dx, d.dy);
     if (mag > 0) {
       const consumed = Math.min(touchDeadRemain, mag); // ~6px deadzone on the first movement after down
