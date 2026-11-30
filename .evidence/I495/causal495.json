@@ -99,6 +99,7 @@
     "warnings": [
      "The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127",
      "THREE.AttributeNode: Vertex attribute \"uv\" not found on geometry.",
+     "THREE.AttributeNode: Vertex attribute \"uv\" not found on geometry.",
      "THREE.AttributeNode: Vertex attribute \"uv\" not found on geometry."
     ]
    },
@@ -106,6 +107,7 @@
     "errors": [],
     "warnings": [
      "The powerPreference option is currently ignored when calling requestAdapter() on Windows. See https://crbug.com/369219127",
+     "THREE.AttributeNode: Vertex attribute \"uv\" not found on geometry.",
      "THREE.AttributeNode: Vertex attribute \"uv\" not found on geometry.",
      "THREE.AttributeNode: Vertex attribute \"uv\" not found on geometry."
     ]
