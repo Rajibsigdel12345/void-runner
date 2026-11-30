@@ -72,11 +72,13 @@ export class Weapons {
    * nearest rock within homing.range (max turn homing.turn rad/s, speed preserved). */
   step(dt, homing = false, rocks = null) {
     this.cooldown = Math.max(0, this.cooldown - dt);
-    const h = !!(homing && rocks && rocks.length);
-    const hw = h ? this.spec.homing : null;
-    const rangeSq = h ? hw.range * hw.range : 0;
+    const hasRocks = !!(rocks && rocks.length);
+    const hw = hasRocks ? this.spec.homing : null;
+    const rangeSq = hw ? hw.range * hw.range : 0;
     for (const b of this.bullets) {
       if (b.dead) continue;
+      // ST-695 (I743): missiles always seek the nearest rock; MAGNET makes every bullet seek.
+      const h = hasRocks && (homing || b.kind === 'missile');
       if (h) {
         let bx = 0, by = 0, best = null, bestD2 = rangeSq;
         for (const r of rocks) {

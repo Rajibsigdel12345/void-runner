@@ -659,3 +659,7 @@ Nothing in the game has changed - this is the plan for the next stretch, written
 ## I742 - E120: a new gun you pick
 
 The armory’s first door opens: a Railgun you can select before a run. It fires a slow, heavy bolt that punches clean through a rock and the one right behind it — fewer shots, each one worth more. If you never choose it, the Auto-Cannon in your hand is exactly as it was. All 1,444 automated checks pass, and the download grows by 4,035 bytes to 7,358,135 across 230 files.
+
+## I743 - E120: missiles that steer themselves
+
+The armory's second door: homing missiles. They fly slower and hit softer than your cannon, but they turn on their own - curving after the nearest rock, even when you fired the wrong way - and you can carry only three at a time. Pick them from the weapon row before a run; if you never do, the Auto-Cannon in your hand is exactly as it was. All 1,451 automated checks pass, and the download grows by 1,087 bytes to 7,359,222 across 230 files.

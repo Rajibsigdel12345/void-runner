@@ -43,6 +43,7 @@ export const STRINGS = {
 'menu.weapon': 'WEAPON',
 'menu.weapon.cannon': 'AUTO-CANNON',
 'menu.weapon.rail': 'RAILGUN',
+  'menu.weapon.missile': 'MISSILES',
     'menu.daily_aria': 'Start the daily seeded run',
     'menu.replays': 'REPLAYS',
     'menu.replays_aria': 'Watch a saved replay',
@@ -244,6 +245,7 @@ export const STRINGS = {
       'toast.wreck': 'STATION WRECK DRIFTING IN', // ST-689 (E119)
     'toast.weapon': 'WEAPON LEVEL {level}',
 'toast.rail_teach': 'RAILGUN · SLOW HEAVY BOLTS · PIERCES THROUGH TARGETS',
+  'toast.missile_teach': 'MISSILES · SEEK THE NEAREST ROCK · LIMITED SALVOES',
     'toast.run_saved': 'RUN SAVED TO REPLAYS',
     'toast.slowmo': 'SLOWMO \u00b7 enemies slow to 40% \u2014 you stay at full speed',
     // WebGL context-loss overlay
@@ -319,6 +321,7 @@ export const STRINGS = {
 'menu.weapon': '武器',
 'menu.weapon.cannon': '自动炮',
 'menu.weapon.rail': '轨道炮',
+  'menu.weapon.missile': '导弹',
     'menu.daily_aria': '开始今日种子挑战',
     'menu.replays': '回放',
     'menu.replays_aria': '观看保存的回放',
@@ -510,6 +513,7 @@ export const STRINGS = {
       'toast.wreck': '空间站残骸漂入', // ST-689 (E119)
     'toast.weapon': '武器等级 {level}',
 'toast.rail_teach': '轨道炮·缓慢的重弹·可穿透多个目标',
+  'toast.missile_teach': '导弹·追踪最近的敌人·齐射数量有限',
     'toast.run_saved': '本局已存入回放',
     'toast.slowmo': '慢动作 · 敌人减速至 40% — 你保持全速',
     'ctxlost.title': '渲染中断',
@@ -582,6 +586,7 @@ export const STRINGS = {
 'menu.weapon': '兵器',
 'menu.weapon.cannon': 'オートカノン',
 'menu.weapon.rail': 'レールガン',
+  'menu.weapon.missile': 'ミサイル',
     'menu.daily_aria': '今日のシードでランを開始',
     'menu.replays': 'リプレイ',
     'menu.replays_aria': '保存済みリプレイを見る',
@@ -773,6 +778,7 @@ export const STRINGS = {
       'toast.wreck': 'ステーーン残骸が漂遊', // ST-689 (E119)
     'toast.weapon': '兵器レベル {level}',
 'toast.rail_teach': 'レールガン·遅い重い弾·複数に命中',
+  'toast.missile_teach': 'ミサイル·最も近い敵を追う·発射数は制限あり',
     'toast.run_saved': 'このランをリプレイに保存',
     'toast.slowmo': 'スローモ ・ 敵が40%に減速 — あなたは全力',
     'ctxlost.title': 'レンダリング中断',

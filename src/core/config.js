@@ -182,6 +182,21 @@ export const CONFIG = {
         { minWave: 5,  rateMul: 1.0,  dmg: 4, pierce: 2 },   // L2: harder, pierces 3 total
         { minWave: 10, rateMul: 1.15, dmg: 6, pierce: 2 }    // L3: fastest heavy bolt
       ]
+    },
+    missile: {  // ST-695 (I743, E120 P2): Homing Missiles - slow seeker bolts, low per-shot dmg, limited magazine
+      kind: 'missile',
+      fireInterval: 0.45,   // per-volley cooldown (a deliberate tool, not an auto-fire)
+      bulletSpeed: 22,      // slower than the cannon's 34 (a missile, not a shell)
+      bulletLife: 3.0,      // long enough to converge from anywhere in the arena
+      bulletRadius: 0.22,
+      maxBullets: 3,        // in-flight magazine cap; render pool stays 64
+      dmg: 2,               // low per-shot (weak vs big single-HP; reliable vs evasive)
+      homing: { turn: 5, range: 14 }, // dedicated seeker: turns harder + sees farther than MAGNET (3/8)
+      levels: [
+        { minWave: 1,  count: 1, arc: 0,    rateMul: 1.0 },  // L1: single missile
+        { minWave: 5,  count: 2, arc: 0.16, rateMul: 1.0 },  // L2: twin salvo
+        { minWave: 10, count: 3, arc: 0.34, rateMul: 1.15 }  // L3: triple (fills the magazine)
+      ]
     }
   },
   asteroid: {
@@ -1338,6 +1353,7 @@ export const CONFIG = {
       power:    [0xff5ad8, 0xff8ae8, 0xffb6f2],   // magenta overdrive
       bulletLevel: [0x7fe4ff, 0x8affc0, 0xd6f6ff],   // ST-123 weapon L1/L2/L3; ST-248: L1 = cockpit-cyan accent (0x59d8ff family, brighter for the bullet read); I460/ST-429 A1: L3 amber 0xffd27a -> ice-white 0xd6f6ff (hue ~205 deg vs threat red ~9 deg = ~164 deg separation; restores the cool-vs-warm bullet contract at max weapon - E59 research finding)
       railBullet: 0xd8f6ff, // ST-694 (I742): rail bolt head+trail (ice-white-blue; distinct from the L1 cyan 0x7fe4ff bullet)
+      missileBullet: 0xffc24a, // ST-695 (I743): missile head+trail (ember amber; distinct from the rail ice 0xd8f6ff and the L1 cyan 0x7fe4ff)
       bulletLevelOverdrive: [0xd2f5ff, 0xd6ffec, 0xe8fbff], // ST-248: overdrive heat shift (white-hot, hue-preserving per level); I460/ST-429 A1: L3 0xfff1e1 -> 0xe8fbff (B-dominant, brighter than base 0xd6f6ff - ST-248 invariants hold)
       killRing: 0xffa44a,                    // ST-248: plain-kill shockwave ring (amber; was implicit palette.rock[0])
       engine:   [0xffa860, 0xffd9a0, 0x9fd8ff],  // I213 warm core -> cool tail (matches the flame)
