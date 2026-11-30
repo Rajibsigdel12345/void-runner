@@ -86,6 +86,10 @@ export function createHUD(root) {
   timer.id = 'hud-timer';
   timer.style.cssText = 'font-size:calc(16px * var(--vr-fs,1));font-weight:800;letter-spacing:2px;margin-top:4px;color:#ffd27a;text-shadow:0 1px 3px rgba(0,0,0,0.8);display:none;';
   waveBox.appendChild(timer);
+  const bossBox = document.createElement('div'); // ST-698 (I746): BOSS RUSH - bosses defeated counter
+  bossBox.id = 'hud-bosses';
+  bossBox.style.cssText = 'font-size:calc(16px * var(--vr-fs,1));font-weight:800;letter-spacing:2px;margin-top:4px;color:#b18cff;text-shadow:0 1px 3px rgba(0,0,0,0.8);display:none;';
+  waveBox.appendChild(bossBox);
   // ST-457 (E64): campaign level/zone + checkpoint indicator (top-center under the wave box; hidden in endless).
   const campBox = box('top:64px;left:50%;transform:translateX(-50%);text-align:center;display:none;');
   const campLevel = document.createElement('div');
@@ -184,6 +188,17 @@ export function createHUD(root) {
       }
       const tcol = s <= 30 ? '#ff6d8a' : '#ffd27a';
       if (cache['taCol'] !== tcol) { cache['taCol'] = tcol; timer.style.color = tcol; }
+    }
+    // ST-698 (I746): BOSS RUSH - bosses defeated counter (change-driven; hidden in every other mode).
+    const brOn = world.mode === 'bossrush';
+    if (brOn !== this._brOn) {
+      this._brOn = brOn;
+      bossBox.style.display = brOn ? 'block' : 'none';
+      cache['brN'] = null;
+    }
+    if (brOn) {
+      const bn = world.bossKills || 0;
+      if (cache['brN'] !== bn) { cache['brN'] = bn; bossBox.textContent = tr('hud.bosses', { n: bn }); }
     }
     // I123: weapon-level pips - fill by level, recolor by level; write only on change.
     const wl = (typeof world.weaponLevel === 'function') ? world.weaponLevel() : 1;

@@ -83,6 +83,7 @@ this.pulses = new PulseField(rng, cfg); // ST-667 (E115)
     this.warden = null; // ST-136
     this.bossBursts = 0; // ST-134: volley count (spiral offset)
     this.bossSpawnCount = 0; // ST-143: alternates the Monolith / Splicer variant
+    this.bossKills = 0; // ST-698 (I746): bosses defeated this run (mode-neutral stat; drives the Boss Rush HUD)
     this.wells = []; // ST-677 (E116): singularity hazard-well zones (World-owned)
     this.events = [];
     this._eventSpare = [];
@@ -161,7 +162,7 @@ this.pulses = new PulseField(rng, cfg); // ST-667 (E115)
   }
 
   /** ST-419: mode select - 'campaign' runs the linear stage system; anything else = endless. */
-  setMode(m) { this.mode = (m === 'campaign') ? 'campaign' : (m === 'timeattack') ? 'timeattack' : 'endless'; } // ST-697 (I745): + timeattack
+  setMode(m) { this.mode = (m === 'campaign') ? 'campaign' : (m === 'timeattack') ? 'timeattack' : (m === 'bossrush') ? 'bossrush' : 'endless'; } // ST-697 (I745): + timeattack
   /** ST-457 (E64): the level a fresh campaign run starts at (localStorage continue). Clamped 1..levelCount. */
   setCampaignStartLevel(n) {
     const L = levelCount(this.cfg);
@@ -170,10 +171,11 @@ this.pulses = new PulseField(rng, cfg); // ST-667 (E115)
     return this._campaignStartLevel;
   }
   /** ST-190: start watching a replay - MENU -> REPLAY (same wave start as begin()). */
-  replayBegin() {
+  replayBegin(mode) {
     if (!this.game.to(STATE.REPLAY)) return false;
     this.replayMode = true;
     this.taRemaining = 0; // ST-697 (I745): replays never count down
+    if (mode === 'bossrush') this.mode = 'bossrush'; // ST-698 (I746): boss-rush replays restore their cadence (mode-gated spawns must match); every other replay keeps its pre-set mode
     this.waves.start();
     this._initLevelRun(1); // ST-453 (E64); ST-457: replays are always endless
     return true;
@@ -296,6 +298,7 @@ this.pulses = new PulseField(rng, cfg); // ST-667 (E115)
     this.director.sample(dt, this.skill.load); // ST-304 (I329)
     this._levelStep(dt); // ST-453 (E64): forward level distance + zone/boss transitions (campaign only)
     const wv = this.waves.step(dt, this.ship.pos);
+    if (this.mode === 'bossrush' && this.waves.state === 'intermission' && this.waves.intermission > this.cfg.bossrush.intermission) this.waves.intermission = this.cfg.bossrush.intermission; // ST-698 (I746): clamp the inter-boss intermission (limited recovery)
     if (wv.startedWave) {
       this.enemyBullets.speedMul = this.waves.activeAdj ? this.waves.activeAdj.b : 1; // ST-304 (I329)
       const waveEnc = this.waves.activeEnc; // ST-686 (I734): the wave's identity (endless, wave >= 10; null on campaign/replay)
@@ -602,7 +605,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
       const points = this.scoreKeeper.kill(base, this.time);
       this.emit('kill', { pos: { x: r.pos.x, y: r.pos.y }, size: r.size, points, combo: this.scoreKeeper.combo, multiplier: this.scoreKeeper.multiplier, overdrive: this.powerups.active('overdrive'), golden: !!r.golden });
       this.skill.onEvent('kill', { combo: this.scoreKeeper.combo }); // ST-304 (I329)
-      const drop = this.powerups.maybeDrop({ x: r.pos.x, y: r.pos.y }, this.dropMul()); // ST-304 (I329)
+      const drop = (this.mode === 'bossrush' && !this.cfg.bossrush.drops) ? null : this.powerups.maybeDrop({ x: r.pos.x, y: r.pos.y }, this.dropMul()); // ST-304 (I329) + ST-698 (I746): no drops in bossrush
       if (drop) this.emit('powerupDrop', { type: drop.type, pos: { x: drop.pos.x, y: drop.pos.y } });
     }
     if (targets.length > 0) this.emit('bomb', { count: targets.length });
@@ -653,7 +656,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
     const points = this.scoreKeeper.kill(base, this.time);
     this.emit('kill', { pos: { x: rock.pos.x, y: rock.pos.y }, size: rock.size, points, combo: this.scoreKeeper.combo, multiplier: this.scoreKeeper.multiplier, overdrive: this.powerups.active('overdrive'), golden: !!rock.golden, gen: rock.gen || 0, shielded: res.shielded });
     this.skill.onEvent('kill', { combo: this.scoreKeeper.combo }); // ST-304 (I329)
-    const drop = this.powerups.maybeDrop({ x: rock.pos.x, y: rock.pos.y }, this.dropMul()); // ST-304 (I329)
+    const drop = (this.mode === 'bossrush' && !this.cfg.bossrush.drops) ? null : this.powerups.maybeDrop({ x: rock.pos.x, y: rock.pos.y }, this.dropMul()); // ST-304 (I329) + ST-698 (I746): no drops in bossrush
     if (drop) this.emit('powerupDrop', { type: drop.type, pos: { x: drop.pos.x, y: drop.pos.y } });
   }
 
@@ -908,7 +911,8 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
   spawnBossForWave(wave) {
     const b = this.cfg.boss;
     if (this.mode === 'campaign') return; // ST-453 (E64): campaign bosses come from level ends only (per-wave = endless)
-    if (wave % b.everyWave !== 0 || this.boss) return;
+    const onCadence = (this.mode === 'bossrush') ? true : (wave % b.everyWave === 0); // ST-698 (I746): bossrush = a boss every wave
+    if (!onCadence || this.boss) return; // ST-698 (I746): keep the no-stack guard
     // ST-143: alternate the variant by boss-spawn count (0 = Monolith, 1 = Splicer, ...)
     const variant = this.bossSpawnCount % 5; // ST-677 (E116): 0 Monolith / 1 Splicer / 2 Wraith / 3 Brood / 4 Singularity
     const useSplicer = variant === 1;
@@ -1016,6 +1020,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
     for (let i = 0; i < split; i++) this.field.spawn(splitSize, 1, { x: px, y: py });
     this.emit('bossDeath', { pos: { x: px, y: py }, kind: boss.kind }); // ST-143: variant tag
     this.boss = null;
+    this.bossKills++; // ST-698 (I746): count the boss defeat (drives the Boss Rush HUD)
     this.wells = []; // ST-677 (E116)
     this.bossRelease = 1; // ST-241: arm the post-death release decay
     this._campaignAfterBossDeath(boss); // ST-419: campaign stage-end hook (no-op in endless)
@@ -2532,6 +2537,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
     this.bossBurstTimer = this.cfg.boss.burst.every; // ST-134
     this.bossBursts = 0; // ST-134
     this.bossSpawnCount = 0; // ST-143
+    this.bossKills = 0; // ST-698 (I746)
     this.scoreKeeper.reset();
     this.waves.reset();
     this.skill.reset(); // ST-304 (I329)

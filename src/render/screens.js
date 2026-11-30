@@ -197,7 +197,7 @@ export function createScreens(root, settings = {}) {
   }
   const modeRow = document.createElement('div'); // ST-420 (I450) + ST-510 (I544): NEW GAME row - ENDLESS / CAMPAIGN / DAILY
   modeRow.style.cssText = 'display:flex;gap:14px;align-items:center';
-  let endlessBtn = null; let campaignBtn = null; let taBtn = null; // ST-375: locale re-emit targets (ST-697 (I745): + timeattack)
+  let endlessBtn = null; let campaignBtn = null; let taBtn = null; let bossBtn = null; // ST-375: locale re-emit targets (ST-697 (I745): + timeattack; ST-698 (I746): + bossrush)
   if (settings.actions && typeof settings.actions.startEndless === 'function') {
     const b = document.createElement('button');
     b.type = 'button';
@@ -229,6 +229,17 @@ export function createScreens(root, settings = {}) {
     b.addEventListener('click', (e) => { e.stopPropagation(); settings.actions.startTimeattack(); b.blur(); });
     modeRow.appendChild(b);
     taBtn = b; // ST-375
+  }
+  if (settings.actions && typeof settings.actions.startBossrush === 'function') {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'vr-pause-btn';
+    b.textContent = tr('menu.mode_bossrush');
+    b.style.cssText = 'letter-spacing:3px;color:#c9a0ff';
+    b.setAttribute('aria-label', tr('menu.mode_bossrush'));
+    b.addEventListener('click', (e) => { e.stopPropagation(); settings.actions.startBossrush(); b.blur(); });
+    modeRow.appendChild(b);
+    bossBtn = b; // ST-698 (I746)
   }
   }
   if (dailyBtn) modeRow.appendChild(dailyBtn); // ST-510 (I544): DAILY is a NEW GAME choice (moved from the secondary row)
@@ -353,6 +364,7 @@ export function createScreens(root, settings = {}) {
   const statsLine2 = line(gameOver, '', 'font-size:calc(15px * var(--vr-fs,1));font-weight:700;letter-spacing:2px;color:#cfe4ff;'); // ST-031
   const statsLine3 = line(gameOver, '', 'font-size:calc(15px * var(--vr-fs,1));font-weight:700;letter-spacing:2px;color:#9fd8ff;'); // I152
   const rankLine = line(gameOver, '', 'font-size:calc(14px * var(--vr-fs,1));font-weight:700;letter-spacing:2px;color:#ffe08a;opacity:0.95;'); // I69: board rank
+  const bossLine = line(gameOver, '', 'font-size:calc(15px * var(--vr-fs,1));font-weight:700;letter-spacing:2px;color:#c9a0ff;display:none;'); // ST-698 (I746): bosses-defeated line (boss-rush only)
   const dailyBadge = document.createElement('div'); // ST-141: DAILY RUN badge (only for daily runs)
   dailyBadge.style.cssText = 'display:none;font-size:calc(12px * var(--vr-fs,1));font-weight:700;letter-spacing:2px;color:#9fd8ff;border:1px solid rgba(159,216,255,0.4);border-radius:20px;padding:4px 14px;background:rgba(60,120,220,0.16);';
   gameOver.appendChild(dailyBadge);
@@ -476,6 +488,7 @@ export function createScreens(root, settings = {}) {
     if (endlessBtn) { endlessBtn.textContent = tr('menu.mode_endless'); endlessBtn.setAttribute('aria-label', tr('menu.mode_endless')); } // ST-420 (I450)
     if (campaignBtn) { campaignBtn.textContent = tr('menu.mode_campaign'); campaignBtn.setAttribute('aria-label', tr('menu.mode_campaign')); } // ST-420 (I450)
     if (taBtn) { taBtn.textContent = tr('menu.mode_timeattack'); taBtn.setAttribute('aria-label', tr('menu.mode_timeattack')); } // ST-697 (I745)
+    if (bossBtn) { bossBtn.textContent = tr('menu.mode_bossrush'); bossBtn.setAttribute('aria-label', tr('menu.mode_bossrush')); } // ST-698 (I746)
     if (continueBtn) { const mm2 = menuModel(settings.menuProgress ? settings.menuProgress() : 0); if (mm2.hasContinue) { continueBtn.textContent = mm2.primary.label; continueBtn.setAttribute('aria-label', mm2.primary.aria); } } // ST-510 (I544): D1 continue label follows the locale
     settingsBtn.textContent = tr('menu.settings'); settingsBtn.setAttribute('aria-label', tr('menu.settings_aria')); // ST-510 (I544)
     newGameHead.textContent = tr('menu.new_game'); // ST-510 (I544)
@@ -548,7 +561,7 @@ export function createScreens(root, settings = {}) {
     overlay.classList.toggle('vr-reduced', !!opts.reducedMotion); // I65: gate menu animations
     showPanel(state);
     if (state === STATE.GAME_OVER) {
-      if (_overTitleVictory !== (opts.victory ? 'v' : opts.timeup ? 't' : 'n')) { const tKey = opts.victory ? 'v' : opts.timeup ? 't' : 'n'; _overTitleVictory = tKey; set('overTitle', overTitle, tKey === 'v' ? tr('over.victory_title') : tKey === 't' ? tr('over.timeup_title') : tr('over.title')); overTitle.style.color = tKey === 'v' ? '#ffe08a' : tKey === 't' ? '#ffd27a' : '#ff6d8a'; } // ST-420 (I450) + ST-697 (I745): victory gold / timeup amber / death red
+      if (_overTitleVictory !== (opts.victory ? 'v' : opts.bossRush ? 'b' : opts.timeup ? 't' : 'n')) { const tKey = opts.victory ? 'v' : opts.bossRush ? 'b' : opts.timeup ? 't' : 'n'; _overTitleVictory = tKey; set('overTitle', overTitle, tKey === 'v' ? tr('over.victory_title') : tKey === 'b' ? tr('over.boss_title') : tKey === 't' ? tr('over.timeup_title') : tr('over.title')); overTitle.style.color = tKey === 'v' ? '#ffe08a' : tKey === 'b' ? '#b18cff' : tKey === 't' ? '#ffd27a' : '#ff6d8a'; } // ST-420 (I450) + ST-697 (I745): victory gold / timeup amber / death red
       set('finalScore', finalScore, tr('over.score',{score:world.score}));
       if (goPrompt) set('goPrompt', goPrompt, opts.replayMode ? tr('over.restart_replay') : tr('over.restart_key')); // ST-190: a finished replay quits to the menu
       if (watchRunBtn) watchRunBtn.style.display = opts.watchRun ? 'block' : 'none'; // ST-191: only for the just-saved run
@@ -561,6 +574,7 @@ export function createScreens(root, settings = {}) {
       set('stats1', statsLine1, tr('over.stats_kills',{kills:world.scoreKeeper.kills,wave:Math.max(1, world.wave)}));
       set('stats2', statsLine2, tr('over.stats_combo_time',{combo:world.scoreKeeper.maxCombo,time:mm+':'+ss}));
       const st = world.sessionStats(); set('stats3', statsLine3, tr('over.stats_accuracy',{acc:Math.round(st.accuracy * 100),hit:st.shotsHit,fired:st.shotsFired})); // I152
+      if (opts.bossRush) { set('bossLine', bossLine, tr('over.bosses', { n: opts.bossKills })); bossLine.style.display = 'block'; } else bossLine.style.display = 'none'; // ST-698 (I746)
       goShare = encodeResult({ seed: world.rng.seed, score: world.score, wave: Math.max(1, world.wave), kills: world.scoreKeeper.kills }); // ST-159
       if (opts.dailyMode) { dailyBadge.style.display = 'inline-block'; set('dailyBadge', dailyBadge, tr('over.daily_badge',{key_seg:opts.dailyKey ? '  \u00b7  ' + opts.dailyKey : '',new_seg:opts.dailyNewBest ? '   ' + tr('over.new_daily') : ''})); } // ST-141
       else dailyBadge.style.display = 'none';

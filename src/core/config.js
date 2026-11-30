@@ -582,6 +582,11 @@ export const CONFIG = {
     // runs the whole duration; at T=0 the run finalizes at the current score ('timeup' event).
     duration: 180,   // seconds (3:00)
   },
+  bossrush: {
+    // ST-698 (I746): BOSS RUSH - consecutive boss encounters. Collapses the boss cadence to one boss per wave, clamps the inter-boss intermission to a short recovery beat, and (by default) suppresses power-up drops between bosses.
+    intermission: 1.0, // s: clamped inter-boss intermission (limited recovery)
+    drops: false,      // no power-up drops between bosses
+  },
   share: {
     // ST-142: shareable result string magic prefix (namespaces the codec; versioned).
     magic: 'vr1',

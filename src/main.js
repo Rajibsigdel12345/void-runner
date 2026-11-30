@@ -711,7 +711,7 @@ function startReplayView(data) { // ST-190: watch a replay (demo pilot or saved 
   world.reseed(r.data.seed); // deterministic RNG for the watched run
   replayView = { player: createPlayer(r.data), data: r.data, speed: 1, idx: 0 };
   world.setWeapon((r.data.meta && r.data.meta.weapon) || 'cannon'); // ST-694 (I742): replay the saved loadout
-  world.replayBegin(); // MENU -> REPLAY (replayMode=true + waves.start())
+  world.replayBegin((r.data.meta && r.data.meta.mode) === 'bossrush' ? 'bossrush' : undefined); // MENU -> REPLAY (replayMode=true + waves.start()) + ST-698 (I746): boss-rush replays restore their cadence
   recorder = null; recStopped = false; watchSavedRun = false; recChip.hide(); // ST-191: a watched run never records
   newBest = false; popups.clear(); killFeed.clear(); vortexFx.hide(); riftFx.hide(); juiceTally.reset();
 }
@@ -741,6 +741,7 @@ const screens = createScreens(document.body, {
     startEndless: () => startRun('endless'), // ST-420 (I450): explicit endless entry
     startCampaign: () => startRun('campaign'), // ST-420 (I450): campaign entry (stage 1 = identity tints)
     startTimeattack: () => startRun('timeattack'), // ST-697 (I745): fixed-length run entry
+    startBossrush: () => startRun('bossrush'), // ST-698 (I746): boss-rush entry
     weaponPicker: { keys: Object.keys(CONFIG.weapons), current: () => weaponChoice, pick: (k) => pickWeapon(k) }, // ST-694 (I742): WEAPON loadout row
     resume: () => { world.resume(); },
     restart: () => { if (replayView) restartReplay(); else restartRun(); }, // ST-190: restart the watched replay
@@ -1320,6 +1321,7 @@ else if (e.type === 'droneDecay') { particles.burst(e.data.pos.x, e.data.pos.y, 
     } else if (e.type === 'timeup' || e.type === 'gameover') { // ST-697 (I745): timeup shares the gameover finalize path
       _victory = !!e.data.victory; // ST-420 (I450): campaign victory flag (payload; endless never sets it)
       _timeUp = e.type === 'timeup'; // ST-697 (I745)
+      _bossRush = (world.mode === 'bossrush'); // ST-698 (I746)
       afterburner.clear(); // ST-434 (I466) B4: ribbon clears on death
       newBest = false; // ST-190: default; a live run raises it below (a watched replay must not touch the scoreboards)
       bestScore = storage.getBest();
@@ -1337,7 +1339,7 @@ else if (e.type === 'droneDecay') { particles.burst(e.data.pos.x, e.data.pos.y, 
           _dailyDirty = true; // refresh the menu daily line when we return to the menu
         }
         if (shouldSaveOnGameOver(!!recorder, recorder ? recorder.length : 0, !!replayView)) { // ST-191: save the recorded run (a watched replay never saves)
-          const meta = { score: e.data.score, wave: Math.max(1, world.wave), kills: world.scoreKeeper.kills, time: Math.round(world.time), mode: dailyMode ? 'daily' : (world.mode === 'timeattack' ? 'timeattack' : 'normal'), dailyKey: dailyMode ? dailyKey : '', weapon: weaponChoice }; // ST-694 (I742)
+          const meta = { score: e.data.score, wave: Math.max(1, world.wave), kills: world.scoreKeeper.kills, time: Math.round(world.time), mode: dailyMode ? 'daily' : (world.mode === 'timeattack' ? 'timeattack' : (world.mode === 'bossrush' ? 'bossrush' : 'normal')), dailyKey: dailyMode ? dailyKey : '', weapon: weaponChoice }; // ST-694 (I742)
           if (storage.saveReplay(recorder.finish(meta)).saved) { watchSavedRun = true; toast(tr('toast.run_saved')); }
         }
         recorder = null; recStopped = false; recChip.hide(); // ST-191: end-of-run cleanup (no-op when never recording)
@@ -1366,6 +1368,7 @@ let _lastBossPrime = false; // ST-420 (I450): prime flag of the last spawned bos
 let _lastBossArchon = false; // ST-519 (E75): archon flag of the last spawned boss (kill payload enrichment)
 let _victory = false; // ST-420 (I450): campaign victory flag for the game-over screen
 let _timeUp = false; // ST-697 (I745): timeup flag for the game-over screen
+let _bossRush = false; // ST-698 (I746): boss-rush flag for the game-over screen
 function syncVisuals(dt) {
   const st = world.game.state;
   let _deathClosed = false; // I174: the death-slow-mo window just ended this frame (forces one exact push)
@@ -1399,6 +1402,7 @@ function syncVisuals(dt) {
   screenOpts.watchRun = watchSavedRun; // ST-191: WATCH RUN button on the just-saved run's game over
   screenOpts.victory = _victory; // ST-420 (I450): gold VICTORY title on the campaign game-over screen
 screenOpts.timeup = _timeUp; // ST-697 (I745): amber TIME UP title
+screenOpts.bossRush = _bossRush; screenOpts.bossKills = world.bossKills || 0; // ST-698 (I746): boss-rush title + defeated count
   replayHud.update({ visible: st === STATE.REPLAY, meta: replayView ? replayView.data.meta : null, idx: replayView ? replayView.idx : 0, length: replayView ? replayView.player.length : 0, speed: replayView ? replayView.speed : 1, reducedMotion: motionOff }); // ST-190
   hud.render(world, hudOpts);
   if (coarse && st === STATE.PLAYING) { if (pauseBtn.style.display !== 'flex') pauseBtn.style.display = 'flex'; fireBtn.show(true); } else { if (pauseBtn.style.display !== 'none') pauseBtn.style.display = 'none'; if (fireBtn) fireBtn.show(false); } // I71: on-screen pause button (touch, PLAYING only) + side patch: explicit FIRE button

@@ -671,3 +671,7 @@ The armory's third door: the Plasma Launcher. It lobs slow violet orbs that drif
 ## I745 - E120: three minutes on the clock
 
 This one is not a door in the armory - it is a new way to play. A TIME ATTACK button on the menu starts a run exactly like the others, except a 3:00 countdown hangs over the top of the screen, amber at first and red in the last half minute. When it hits zero the run ends right where you stand, with the score you banked; the clock only decides how the run ends - running out of lives early still ends it. All 1,466 automated checks pass, and the download grows by 2,086 bytes to 7,369,009 across 230 files.
+
+## I746 - E120: Boss Rush
+
+You get a fourth button on the menu: BOSS RUSH. Push it and the arena fills the way it does in a campaign finale, except the cadence stops caring about waves - a boss lands on the very first wave, and the moment you take it down the next one is already turning in. There is a single second of dead air between kills, and nothing falls for you to catch; the whole run is just you and one big ship after another, Monolith, then Splicer, then Wraith, then Brood, around in a cycle, until the deck finally runs out of lives. A small counter up by the clock keeps score the way this mode counts: bosses beaten, not waves survived. When it is over the death screen says BOSS RUSH and tells you how many you dropped. None of it touches a normal game - endless runs still follow the old cadence, byte for byte, and the download only grows by 2,403 bytes to 7,371,412 across 230 files.
