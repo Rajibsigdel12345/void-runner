@@ -1,4 +1,4 @@
-﻿﻿﻿﻿# Timeline - Void Runner
+﻿# Timeline - Void Runner
 
 - 2026-11-09  Stage: concept -> pre-production. Brainstorm + systems map + GDD done.
 - 2026-11-09  Epics E1-E6, stories ST-001..ST-050, sprint plan written.
@@ -566,3 +566,7 @@ The last piece of the new content milestone lands: the wave-composition system. 
 ## I718 - E115: The closing check over the whole.
 
 The big content milestone is over, so this round built nothing: the automated pilots flew the ship thirty times through the new late waves, the install checks re-inspected the hangar, and all 38 models were weighed one by one. Five of the six checks came back byte for byte as they were before the milestone, and the sixth moved exactly as the four new ships promised to move - nothing else budged, and the download held at 7,297,288 bytes across 221 files. One honest finding from the thirty flights: the deep waves the new content was meant to shape sit just beyond where most runs end - the flight funnel still thins out around wave thirteen - so the milestone is a promise for a longer run, not a change to a short one. And the budget is now nearly spent: the close floor has dropped to a mere 312 bytes, so the next round starts by slimming the four new ships back down to their essentials, one by one, before the next big build arrives - two more bosses, one that births its crew mid-fight, the other a gravity well that rearranges the safe ground.
+
+## I719 - E116: the fifth rotation
+
+The tuning program ended at E110, and E115 proved that new content can be built without touching a single frozen number. Now the roster itself gets deeper. Two bosses the arena has never seen: the Brood Carrier, a slow orbiting hive that hatches its minions under a 0.8-second warning ring and volleys heavy pods, and the Singularity, a pinned point of indigo collapse that telegraphs a hazard well long before the field blooms - fair by construction, because the property test proves the ship can always be ten units away when the warning starts and the worst-case crossing of a triggered field is under a second. Before the new models land, the four E115 enemy models come back down to their procedural forms, one rung at a time, each measured, buying 183,512 bytes of headroom for the build. The rotation deepens from three to five: the new bosses debut at waves 20 and 25, far beyond the pilot's wave-2 death, so every frozen pin stays exact to the byte.
