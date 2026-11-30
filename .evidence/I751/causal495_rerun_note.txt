@@ -1,0 +1,11 @@
+CLOSEGATE751 causal495 RERUN NOTE (I751 / ST-703 / E121 G121.0 close)
+-------------------------------------------------------------------
+First run (close751_log.txt): causal495 arm webgpu hit net::ERR_CONNECTION_REFUSED at
+http://localhost:4200/?nocache=i495rk_webgpu&fx=webgpu - the runner's per-step serve.mjs
+process died mid-harness (transient, runner-side; arms webgl + default had already
+completed cleanly). All other 5 probes in that same run: exit=0, marker FOUND.
+Isolation re-run (persistent server, server alive after the webgpu arm):
+harness exit=0, "CAUSAL495 PASS" present, output 2,673 B byte-identical to
+.evidence/I751/markers/causal495.out (MD5 288c8af420c8c7ee723aaa1d2ac067c8).
+Conclusion: no pin drift - transient server crash, documented per C1 protocol.
+causal495.out now holds the successful re-run output.

@@ -1,0 +1,9 @@
+ok   37 GLB asset names present (I740 (G119.0 close, E119) DOCUMENTED RE-PIN WITH MEASUREMENT: 36 -> 37, I737 +wreck; I726 RE-PIN: 38 -> 36, E116 cut ladder C1-C4 retired the 4 E115 GLBs [batter/aegis/pulse/wraith] procedural + I724 +brood + I725 +singularity)  [n=37]
+ok   37/37 loaded via the vendored decoder (I740 (G119.0 close, E119) DOCUMENTED RE-PIN WITH MEASUREMENT: 36 -> 37)  [ready=37]
+ok   total triangles 216,809 EXACT (I740 (G119.0 close, E119) DOCUMENTED RE-PIN WITH MEASUREMENT: G118.0 213,413 -> 216,809 = +3,396 (I737 +wreck: VR_Wreck_Hull 2,576 + VR_Wreck_Debris 516 + VR_Wreck_Core 304, per-node pins exact in tests/assetGlbs.test.js); re-verified on disk pre-run via node .evidence/I608/glbtris608.cjs = 216,809 t over 37 files; I726 lineage prose: G115.0 215,899 -> 213,413 = -9,244 + 3,410 (brood I724) + 3,348 (singularity I725))  [tris=216809]
+ok   unique-geometry meshes 78 (I740 (G119.0 close, E119) DOCUMENTED RE-PIN WITH MEASUREMENT: 75 -> 78 = +3 wreck [3 unique-geometry prims, the frozen node set]; I726 RE-PIN: 78 -> 75 = 78 - 2 batter - 2 aegis - 2 pulse - 3 wraith (C1-C4) + 3 brood (I724) + 3 singularity (I725); the harness reports the unique-geometry count)  [meshes=78]
+ok   all position floats finite  [bad=0]
+ok   0 real console errors (no 404s on dist)  [err=[]]
+ok   play segment: no NaN on ship/camera  [state=PLAYING]
+meshes=78 consoleErr=0 consoleWarn=0
+GLBSMOKE623 PASS
