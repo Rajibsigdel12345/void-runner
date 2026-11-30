@@ -574,3 +574,7 @@ The tuning program ended at E110, and E115 proved that new content can be built 
 ## I720 - E116: the first cut
 
 The slimming-down starts with the smallest rung: the pulse disruptor’s model file is retired, and its lightweight procedural renderer - the one that already stood in for it before the model loaded - becomes the permanent form. Thirty-six kilobytes of headroom come back for the two boss ships due later in this chapter, and nothing about how the game plays changes.
+
+## I721 - E116: the second cut
+
+The aegis shield escort follows the pulse disruptor back to its lightweight form - its model file is retired, and the simple renderer that already stood in for it before the model loaded becomes the permanent one. Another forty kilobytes of headroom come back for the two boss ships due later in this chapter, and nothing about how the game plays changes.
