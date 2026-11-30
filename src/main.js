@@ -285,6 +285,10 @@ const zoneTheme = createZoneTheme( // ST-455 (I488): zone palette crossfade driv
   }
 );
 const bullets = createBulletPool(scene);
+const allyBullets = createBulletPool(scene, 6); // ST-702 (I750): drone ally shots (small pool; plain cannon color)
+const allyDroneMesh = new THREE.Mesh(new THREE.OctahedronGeometry(0.32), new THREE.MeshBasicMaterial({ color: 0xfff3b0 })); // ST-702 (I750): one pooled octahedron body
+allyDroneMesh.visible = false;
+scene.add(allyDroneMesh);
 const rockRenders = createAsteroidRenderer(scene);
 const mineRenders = createMineRenderer(scene); // ST-054
 const droneRenders = createDroneRenderer(scene); // ST-117
@@ -955,7 +959,7 @@ window.__vr = { world, eventTally, juiceTally: () => juiceTally.snapshot(), inpu
   floorDisc, // ST-277 (I294)
   applySettings, liveSettings: () => liveSettings,
   locale: () => getLocale(), setLocale, // ST-375: locale probe + drive (boot applied in applySettings; live via the settings panel)
-  audio, markAudioReady, banner, popups, hint, killFeed, tutorial, tutorialActive: () => tutorialActive, dismissTutorial, bloom, reticle, bullets, powerupRenders, shieldRing, rockRenders, mineRenders, droneRenders, stingerRenders, flyerRenders, hunterRenders, gunshipRenders, sentryRenders, waspRenders, podRenders, phantomRenders, haulerRenders, bulwarkRenders, sweeperRenders, beaconRenders, batterRenders, aegisRenders, pulseRenders, bossMesh, wreckRenders, wardenMesh, bossHealth, assetLoader, enemyBulletRenders, stars, vortexFx, riftFx, skybox, arenaRing, engineTrail, fpsMeter, debugOverlay, adaptive, punch, camera, camLook, camPos, camMode: () => camMode, fovKick, cameraFeel: () => ({ menuOrbitA, bossZoomFov }), toastEl, renderer, THREE, scene, // I497: gate RT capture handles (pixel-neutral)
+  audio, markAudioReady, banner, popups, hint, killFeed, tutorial, tutorialActive: () => tutorialActive, dismissTutorial, bloom, reticle, bullets, allyBullets, allyDrone: () => world.ally, powerupRenders, shieldRing, rockRenders, mineRenders, droneRenders, stingerRenders, flyerRenders, hunterRenders, gunshipRenders, sentryRenders, waspRenders, podRenders, phantomRenders, haulerRenders, bulwarkRenders, sweeperRenders, beaconRenders, batterRenders, aegisRenders, pulseRenders, bossMesh, wreckRenders, wardenMesh, bossHealth, assetLoader, enemyBulletRenders, stars, vortexFx, riftFx, skybox, arenaRing, engineTrail, fpsMeter, debugOverlay, adaptive, punch, camera, camLook, camPos, camMode: () => camMode, fovKick, cameraFeel: () => ({ menuOrbitA, bossZoomFov }), toastEl, renderer, THREE, scene, // I497: gate RT capture handles (pixel-neutral)
   backend: rendererBackend, rendererArm, vendorLowpWarns: () => _vendorLowpWarns, render: () => renderer.render(scene, camera), theme: () => _currentTheme, applyTheme, themeDome, warp: () => world.warp, afterburner, zoneTheme, weaponChoice: () => weaponChoice, pickWeapon }; // ST-434 (I466) B4; ST-486 (I520): zone-palette probe (palette audit) // debug/test handle (expanded in I080; ST-059: vortexFx)
 
 window.addEventListener('pointerdown', markAudioReady, { once: true });
@@ -1437,6 +1441,12 @@ installPrompt.setMenuVisible(st === STATE.MENU); // ST-512 (I546, E74 D4): insta
   shipMesh.group.visible = true; // I504 (ST-470): ship visible in cockpit too (nose + canopy frame the seat, per user request); chase framing unchanged (pin EXACT)
   reticle.sync(world.ship, st === STATE.PLAYING && !(inRun && camMode === 'cockpit'), false); // I44: only while playing; I504 (ST-470): 3D fire-line hidden in cockpit (replaced by the small screen-center dot on the bearing-strip HUD)
   bullets.sync(world.weapons);
+  allyBullets.sync(world.allyWeapons); // ST-702 (I750): drone shots (hides the pool when empty)
+  { // ST-702 (I750): drone body - orbits at world.ally.pos while the 'drone' power-up is active (0 extra draw calls when off)
+    const droneOn = st === STATE.PLAYING && world.powerups.active('drone');
+    allyDroneMesh.visible = droneOn;
+    if (droneOn) allyDroneMesh.position.set(world.ally.pos.x, 1.1, world.ally.pos.y);
+  }
   bullets.setLevel(world.weaponLevel(), st === STATE.PLAYING && world.powerups.active('overdrive'), st === STATE.PLAYING && world.powerups.active('overcharge')); // ST-123, ST-248: overdrive heat shift; ST-701 (I749): overcharge hot-bullet tint
   { // I640 (ST-598): amber straggler beacons - while the wave hold runs (WaveDirector.hold) the surviving
     // normal rocks pulse amber so the clear-in-progress reads at a glance; +0 draw calls (material swap
@@ -1667,6 +1677,7 @@ function frame() {
       drawcalls: gi.calls, tris: gi.triangles,
       rocks: world.field.rocks.length, rockCap: CONFIG.asteroid.maxConcurrent,
       bullets: world.weapons.bullets.length, bulletCap: CONFIG.weapon.maxBullets,
+      allyBullets: world.allyWeapons.bullets.length, // ST-702 (I750)
       eb: world.enemyBullets.count, ebCap: CONFIG.enemyBullets.maxConcurrent,
       mines: world.mines.count, mineCap: CONFIG.mine.maxConcurrent,
       drones: world.drones.count, droneCap: CONFIG.drone.maxConcurrent,

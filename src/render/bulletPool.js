@@ -26,8 +26,7 @@ function makeTrailTexture() {
   return tex;
 }
 
-export function createBulletPool(scene) {
-  const max = CONFIG.weapon.maxBullets;
+export function createBulletPool(scene, max = CONFIG.weapon.maxBullets) { // ST-702 (I750): optional pool size (the drone ally pool is small)
   const geo = new THREE.SphereGeometry(CONFIG.weapon.bulletRadius, 8, 8);
   const mat = new THREE.MeshBasicMaterial({ color: CONFIG.fx.palette.bulletLevel[0] }); // ST-248: cockpit-cyan accent (config)
   const railMat = new THREE.MeshBasicMaterial({ color: CONFIG.fx.palette.railBullet }); // ST-694: railgun head
@@ -105,7 +104,8 @@ export function createBulletPool(scene) {
 
   function sync(weapons) {
     let idx = 0;
-    for (const b of weapons.bullets) {
+    const list = (weapons && weapons.bullets) || []; // ST-702 (I750): null-safe (hides the pool when called with null)
+    for (const b of list) {
       if (b.dead) continue;
       const m = pool[idx];
       const kind = b.kind;

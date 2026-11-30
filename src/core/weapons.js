@@ -125,9 +125,10 @@ export class Weapons {
    * otherwise it dies. A bolt therefore deals exactly pierce+1 hit-events in total. */
   markHit(id) {
     const b = this.bullets.find(x => x.id === id && !x.dead);
-    if (!b) return;
+    if (!b) return false; // ST-702 (I750): caller can tell which pool the hit landed in
     if (b.pierce > 0) b.pierce--;
     else b.dead = true;
+    return true;
   }
 
   clear() { this.bullets.length = 0; this.cooldown = 0; this.nextId = 1; } // I190: fresh ID space per run

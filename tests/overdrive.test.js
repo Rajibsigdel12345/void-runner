@@ -24,7 +24,7 @@ test('overdrive: config sanity (seed 62)', () => {
   assert.equal(t.dur, 6, 'lasts 6s');
   assert.equal(t.mult, 2, 'doubles score');
   assert.ok(POWERUP_TYPES.includes('overdrive'), 'in the drop table');
-  assert.equal(POWERUP_TYPES.length, 8, 'eight drop types (ST-115 slow-mo 7th; ST-701/I749 overcharge 8th, wave-gated - absent from the base 7-type weights table)');
+  assert.equal(POWERUP_TYPES.length, 9, 'nine drop types (ST-115 slow-mo 7th; ST-701/I749 overcharge 8th; ST-702/I750 drone 9th - both wave-gated, absent from the base 7-type weights table)');
 });
 
 test('overdrive: pickup activates, refreshes (no stack), expires (seed 63)', () => {

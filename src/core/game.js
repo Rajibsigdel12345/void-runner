@@ -2,6 +2,7 @@
 // Per-frame data flow: intent in -> step -> events out (drained by render/audio/hud).
 import { Ship } from './ship.js';
 import { Weapons, weaponSpecFor } from './weapons.js';
+import { DroneAlly } from './droneAlly.js'; // ST-702 (I750): drone companion
 import { AsteroidField } from './asteroids.js';
 import { MineField } from './mines.js';
 import { DroneField } from './drones.js'; // ST-117
@@ -53,6 +54,9 @@ export class World {
     this.ship = new Ship(0, 0, cfg);
     this.weaponKey = 'cannon'; // ST-694: current weapon loadout (default Auto-Cannon = bit-identical base)
     this.weapons = new Weapons(cfg, weaponSpecFor(cfg, this.weaponKey));
+    this.ally = new DroneAlly(cfg); // ST-702 (I750): drone companion (fires only while the 'drone' power-up is active)
+    this.allyWeapons = new Weapons(cfg, weaponSpecFor(cfg, 'cannon')); // ST-702 (I750): ally bullet pool (own pool -> player shots bit-identical)
+    this.allyWeapons.nextId = 0x10000; // ST-702 (I750): offset id namespace - resolvers dispatch hits by id across both pools
     this.field = new AsteroidField(rng, cfg);
     this.mines = new MineField(rng, cfg); // ST-054
     this.drones = new DroneField(rng, cfg); // ST-117
@@ -130,7 +134,7 @@ this.pulses = new PulseField(rng, cfg); // ST-667 (E115)
   }
 
   /** I152: player bullet connected - mark it dead and count the hit for accuracy. */
-  onPlayerBulletHit(bulletId) { this.weapons.markHit(bulletId); this.scoreKeeper.onShotHit(); }
+  onPlayerBulletHit(bulletId) { if (this.weapons.markHit(bulletId)) this.scoreKeeper.onShotHit(); else this.allyWeapons.markHit(bulletId); } // ST-702 (I750): ally shots die on hit but don't count player accuracy
   get gameOver() { return this.game.in(STATE.GAME_OVER); }
 
   /** ST-122: current weapon level (1-based) from the wave - highest level whose minWave <= wave. */
@@ -281,6 +285,10 @@ this.pulses = new PulseField(rng, cfg); // ST-667 (E115)
     this.ship.step(dt, intent.thrust, intent.aimPoint);
     if (intent.firing) this.fireWeapon();
     this.weapons.step(dt, this.powerups.active('magnet'), this.field.rocks);
+    this.allyWeapons.step(dt, this.powerups.active('magnet'), this.field.rocks); // ST-702 (I750): age ally bullets (in-flight shots outlive the power-up)
+    const droneOn = this.powerups.active('drone'); // ST-702 (I750)
+    const allyShot = this.ally.step(dt, this.ship.pos, this.field.rocks, droneOn ? this._allyTargets() : [], droneOn);
+    if (allyShot) this.allyWeapons.fire({ x: allyShot.x, y: allyShot.y }, allyShot.angle, 1, { dmg: allyShot.dmg });
     this.field.step(edt, this.waves.inwardAccel); // ST-051 inward modifier (ST-115: scaled under slow-mo)
     this.scoreKeeper.overdriveMult = this.powerups.active('overdrive') ? this.cfg.powerup.types.overdrive.mult : 1; // ST-057
     const pickups = this.powerups.step(dt, this.ship);
@@ -613,7 +621,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
   }
 
 ﻿  resolveBulletRocks() {
-    for (const b of this.weapons.bullets) {
+    for (const b of this._shots()) {
       if (b.dead) continue;
       const id = bulletHitRock(b.pos.x, b.pos.y, b.radius, this.field.rocks);
       if (id == null) continue;
@@ -625,7 +633,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
     // expiry) detonates at its death point, unless negated (the shield arc ate it)
     // or absorbed (a wreck fuel-siphoned it). Runs last: every death cause above
     // has already marked the bullet.
-    for (const b of this.weapons.bullets) {
+    for (const b of this._shots()) {
       if (b.kind !== 'plasma' || !b.dead || b.blastDone) continue;
       b.blastDone = true;
       if (!b.negated && !b.absorbed) this._plasmaBlast(b.pos.x, b.pos.y, b.blastRadius || 0, b.dmg);
@@ -874,7 +882,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
 
   /** ST-054: bullets shatter mines (1 hit). Each mine kill feeds the combo. */
   resolveBulletMines() {
-    for (const b of this.weapons.bullets) {
+    for (const b of this._shots()) {
       if (b.dead) continue;
       const hit = this.mines.mines.find(mm => !mm.dead &&
         Math.hypot(mm.pos.x - b.pos.x, mm.pos.y - b.pos.y) < mm.radius + b.radius);
@@ -978,7 +986,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
     const boss = this.boss;
     if (!boss || !boss.alive) return;
     if (boss.isCampaignBoss) { // ST-456 (E64): the weak point takes damage; the armored body clangs
-      for (const blt of this.weapons.bullets) {
+      for (const blt of this._shots()) {
         if (blt.dead) continue;
         const wp = boss.weak;
         const hitWp = wp.open && Math.hypot(wp.x - blt.pos.x, wp.y - blt.pos.y) < wp.r + blt.radius;
@@ -993,7 +1001,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
       this.weapons.compact();
       return;
     }
-    for (const blt of this.weapons.bullets) {
+    for (const blt of this._shots()) {
       if (blt.dead) continue;
       if (Math.hypot(boss.pos.x - blt.pos.x, boss.pos.y - blt.pos.y) < boss.radius + blt.radius) {
         this.onPlayerBulletHit(blt.id);
@@ -1178,6 +1186,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
     this.scoreKeeper.score = this._levelStartScore; // ST-453: back to the level-start snapshot
     this.ship = new Ship(0, 0, this.cfg);
     this.weapons.clear();
+    this.allyWeapons.clear(); this.ally.clear(); // ST-702 (I750)
     this.field.clear();
     this.mines.clear();
     this.drones.clear();
@@ -1372,7 +1381,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
   resolveBulletWarden() {
     const wd = this.warden;
     if (!wd || !wd.alive) return;
-    for (const blt of this.weapons.bullets) {
+    for (const blt of this._shots()) {
       if (blt.dead) continue;
       if (Math.hypot(wd.pos.x - blt.pos.x, wd.pos.y - blt.pos.y) < wd.radius + blt.radius) {
         this.onPlayerBulletHit(blt.id);
@@ -1463,7 +1472,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
 
   /** ST-117: bullets destroy drones (1 hit). Each drone kill feeds the combo. */
   resolveBulletDrones() {
-    for (const b of this.weapons.bullets) {
+    for (const b of this._shots()) {
       if (b.dead) continue;
       const hit = this.drones.drones.find(dm => !dm.dead &&
         Math.hypot(dm.pos.x - b.pos.x, dm.pos.y - b.pos.y) < dm.radius + b.radius);
@@ -1514,7 +1523,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
 
   /** ST-229: bullets destroy stingers (1 hit). Each kill pays +250 and feeds the combo. */
   resolveBulletStingers() {
-    for (const b of this.weapons.bullets) {
+    for (const b of this._shots()) {
       if (b.dead) continue;
       const hit = this.stingers.stingers.find(sm => !sm.dead &&
         Math.hypot(sm.pos.x - b.pos.x, sm.pos.y - b.pos.y) < sm.radius + b.radius);
@@ -1548,7 +1557,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
   /** ST-232: bullets damage flyers (2 hits). The kill pays +400 and feeds the combo.
    * Hit/exit events are drained in step() - emit kills here only. */
   resolveBulletFlyers() {
-    for (const b of this.weapons.bullets) {
+    for (const b of this._shots()) {
       if (b.dead) continue;
       const hit = this.flyers.flyers.find(fm => !fm.dead &&
         Math.hypot(fm.pos.x - b.pos.x, fm.pos.y - b.pos.y) < fm.radius + b.radius);
@@ -1602,7 +1611,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
 
   /** ST-418: bullets destroy hunters (1 hit). Each kill pays +300 and feeds the combo. */
   resolveBulletHunters() {
-    for (const b of this.weapons.bullets) {
+    for (const b of this._shots()) {
       if (b.dead) continue;
       const hit = this.hunters.hunters.find(hm => !hm.dead &&
         Math.hypot(hm.pos.x - b.pos.x, hm.pos.y - b.pos.y) < hm.radius + b.radius);
@@ -1651,7 +1660,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
 
   /** ST-418: bullets damage gunships (hp hits). The kill pays +600 and feeds the combo. */
   resolveBulletGunships() {
-    for (const b of this.weapons.bullets) {
+    for (const b of this._shots()) {
       if (b.dead) continue;
       const hit = this.gunships.gunships.find(gm => !gm.dead &&
         Math.hypot(gm.pos.x - b.pos.x, gm.pos.y - b.pos.y) < gm.radius + b.radius);
@@ -1838,6 +1847,17 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
    * guard). First-seen strict-< on the distance; no rng; returns
    * { fk, id } into the world enemy arrays (warden is EXCLUDED - it is
    * not a guard target). */
+  /** ST-702 (I750): player + ally bullets in one iteration list. Ally pool empty ->
+   * returns the player array unchanged (bit-identical, zero alloc); non-empty -> concat.
+   */
+  _shots() { return this.allyWeapons.bullets.length ? this.weapons.bullets.concat(this.allyWeapons.bullets) : this.weapons.bullets; }
+  /** ST-702 (I750): live enemy ship entries for drone targeting (the _nearestLivingEnemy fk set). */
+  _allyTargets() {
+    const out = [];
+    const fks = ["drones", "stingers", "flyers", "hunters", "gunships", "sentries", "wasps", "pods", "phantoms", "haulers", "bulwarks", "sweepers", "beacons", "batters"];
+    for (const fk of fks) for (const e of this[fk][fk]) if (!e.dead) out.push(e);
+    return out;
+  }
   _nearestLivingEnemy() {
     const fks = ["drones", "stingers", "flyers", "hunters", "gunships", "sentries", "wasps", "pods", "phantoms", "haulers", "bulwarks", "sweepers", "beacons", "batters"];
     let best = null, bd = Infinity;
@@ -1985,7 +2005,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
 
   /** ST-448: bullets damage sentries (3 hits). The kill pays +350 and feeds the combo. */
   resolveBulletSentries() {
-    for (const b of this.weapons.bullets) {
+    for (const b of this._shots()) {
       if (b.dead) continue;
       const hit = this.sentries.sentries.find(qm => !qm.dead &&
         Math.hypot(qm.pos.x - b.pos.x, qm.pos.y - b.pos.y) < qm.radius + b.radius);
@@ -2008,7 +2028,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
 
   /** ST-448: bullets destroy wasps (1 hit). Each kill pays +100 and feeds the combo. */
   resolveBulletWasps() {
-    for (const b of this.weapons.bullets) {
+    for (const b of this._shots()) {
       if (b.dead) continue;
       const hit = this.wasps.wasps.find(wm => !wm.dead &&
         Math.hypot(wm.pos.x - b.pos.x, wm.pos.y - b.pos.y) < wm.radius + b.radius);
@@ -2026,7 +2046,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
   /** ST-448: bullets damage pods (4 hits). A lethal hit splits the pod into 2 WASP
    * corkscrews - driven EXACTLY ONCE from the pod's death event - and pays +300. */
   resolveBulletPods() {
-    for (const b of this.weapons.bullets) {
+    for (const b of this._shots()) {
       if (b.dead) continue;
       const hit = this.pods.pods.find(pm => !pm.dead &&
         Math.hypot(pm.pos.x - b.pos.x, pm.pos.y - b.pos.y) < pm.radius + b.radius);
@@ -2053,7 +2073,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
    * test). A lethal hit pays +250 and feeds the combo. */
   resolveBulletPhantoms() {
     const s = this.cfg.phantom;
-    for (const b of this.weapons.bullets) {
+    for (const b of this._shots()) {
       if (b.dead) continue;
       const hit = this.phantoms.phantoms.find(pm => !pm.dead && pm.opacity > s.targetOpacity &&
         Math.hypot(pm.pos.x - b.pos.x, pm.pos.y - b.pos.y) < pm.radius + b.radius);
@@ -2078,7 +2098,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
    * and feeds the combo. */
   resolveBulletHaulers() {
     const s = this.cfg.hauler;
-    for (const b of this.weapons.bullets) {
+    for (const b of this._shots()) {
       if (b.dead) continue;
       const hit = this.haulers.haulers.find(pm => !pm.dead &&
         Math.hypot(pm.pos.x - b.pos.x, pm.pos.y - b.pos.y) < pm.radius + b.radius);
@@ -2104,7 +2124,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
    * and pushes 'negate'/'stun'). A lethal hit pays +500 and feeds the combo. */
   resolveBulletBulwarks() {
     const s = this.cfg.bulwark;
-    for (const b of this.weapons.bullets) {
+    for (const b of this._shots()) {
       if (b.dead) continue;
       const hit = this.bulwarks.bulwarks.find(pm => !pm.dead &&
         Math.hypot(pm.pos.x - b.pos.x, pm.pos.y - b.pos.y) < pm.radius + b.radius);
@@ -2131,7 +2151,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
    * feeds the combo. */
   resolveBulletSweepers() {
     const s = this.cfg.sweeper;
-    for (const b of this.weapons.bullets) {
+    for (const b of this._shots()) {
       if (b.dead) continue;
       const hit = this.sweepers.sweepers.find(pm => !pm.dead &&
         Math.hypot(pm.pos.x - b.pos.x, pm.pos.y - b.pos.y) < pm.radius + b.radius);
@@ -2156,7 +2176,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
    * feeds the combo. */
   resolveBulletBeacons() {
     const s = this.cfg.beacon;
-    for (const b of this.weapons.bullets) {
+    for (const b of this._shots()) {
       if (b.dead) continue;
       const hit = this.beacons.beacons.find(pm => !pm.dead &&
         Math.hypot(pm.pos.x - b.pos.x, pm.pos.y - b.pos.y) < pm.radius + b.radius);
@@ -2181,7 +2201,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
    * feeds the combo. */
   resolveBulletBatters() {
     const s = this.cfg.batter;
-    for (const b of this.weapons.bullets) {
+    for (const b of this._shots()) {
       if (b.dead) continue;
       const hit = this.batters.batters.find(pm => !pm.dead &&
         Math.hypot(pm.pos.x - b.pos.x, pm.pos.y - b.pos.y) < pm.radius + b.radius);
@@ -2207,7 +2227,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
    * combo. */
   resolveBulletAegis() {
     const s = this.cfg.aegis;
-    for (const b of this.weapons.bullets) {
+    for (const b of this._shots()) {
       if (b.dead) continue;
       for (const ae of this.aegises.aegises) {
         if (ae.dead || ae.stunT > 0 || ae.state !== 'orbit') continue;
@@ -2251,7 +2271,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
    * feeds the combo. */
   resolveBulletPulse() {
     const s = this.cfg.pulse;
-    for (const b of this.weapons.bullets) {
+    for (const b of this._shots()) {
       if (b.dead) continue;
       const hit = this.pulses.pulses.find(pm => !pm.dead &&
         Math.hypot(pm.pos.x - b.pos.x, pm.pos.y - b.pos.y) < pm.radius + b.radius);
@@ -2280,7 +2300,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
     const s = this.cfg.wreck;
     for (const w of this.wrecks.wrecks) {
       if (w.dead) continue;
-      for (const b of this.weapons.bullets) {
+      for (const b of this._shots()) {
         if (b.dead) continue;
         if (Math.hypot(w.pos.x - b.pos.x, w.pos.y - b.pos.y) < s.radius + b.radius) { b.dead = true; b.absorbed = true; } // absorb (ST-696: absorbed orbs do not detonate)
       }
@@ -2490,6 +2510,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
     this.levelState = { level: 1, distance: 0, zone: 1, phase: 'zone' }; this._levelStartScore = 0; this._lastZone = 0; // ST-453 (E64)
     this.ship = new Ship(0, 0, this.cfg);
     this.weapons.clear();
+    this.allyWeapons.clear(); this.ally.clear(); // ST-702 (I750)
     this.field.clear();
     this.mines.clear();
     this.drones.clear(); // ST-117
