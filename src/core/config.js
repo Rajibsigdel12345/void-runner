@@ -1050,6 +1050,22 @@ export const CONFIG = {
     minDistFromShip: 6  // telegraph keeps the disk center at least this far from the ship
   },
 
+  rift: {
+    // ST-690: gravitational rift - a repulsion zone from wave 20 (the Debris Sea
+    // band): telegraphs (the ring grows + color-shifts), then pushes rocks and
+    // ship OUTWARD from its center for a few seconds. The counter-verb to the
+    // ST-059 vortex (w8 pull IN). Pressure hazard, not a damage source.
+    firstWave: 20,      // the Debris Sea band, above the wreck debut (w16)
+    intervalMin: 14,    // seconds between rifts (seeded roll, min)
+    intervalMax: 22,    // seeded roll, max
+    telegraph: 1.2,     // warning phase (ring grows + color-shifts) before the push engages
+    duration: 6.0,      // seconds the push field stays active
+    radius: 9,          // push radius (tighter than the vortex 11 - the rift pushes OUT)
+    pushRocks: 0.8,     // u/s^2 on rocks inside (no rock damping: bounded by the 6.0s phase)
+    pushShip: 3.2,      // u/s^2 on the ship (~12% of ship.accel 26 - always counterable)
+    minDistFromShip: 5  // telegraph keeps the disk center at least this far from the ship
+  },
+
   combo: {
     window: 4.0,         // seconds to keep a chain alive
     capLow: 15,          // ST-233: W1-2 cap EXACT (onboarding band + demo-pin band; I92: 10->15)

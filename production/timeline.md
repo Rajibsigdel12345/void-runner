@@ -637,3 +637,7 @@ No new ship, no new sound - the plan for what the arena itself will do, written 
 ## I737 - E119: a broken station drifts in
 
 It has been out there for a while, and now it has come into the arena. From wave sixteen, a broken station crosses your path - dark iron, a damaged core still glowing ember - spinning slowly as it goes, then drifting out the far side. One at a time. It does not shoot, and it cannot be destroyed: your bullets are swallowed by its wrecked hull, and touching it costs a life. The first fifteen waves are exactly as they were, and the rift from wave twenty is still to come. All 1,426 automated checks pass, and the download grows by 77,026 bytes to 7,348,214 across 228 files.
+
+## I738 - E119: a rift pushes back
+
+It has no shape you can shoot. From wave twenty, in the ember debris sea, a rift telegraphs itself with a growing ring that shifts from rust to ember, and then it shoves you and the debris around it away from its center for a few seconds. It deals no damage, and it can always be dodged: you only have to not be standing there when it pushes. No new models, and no new sounds. The first nineteen waves are exactly as they were. All 1,433 automated checks pass, and the download grows by 5,309 bytes to 7,353,523 across 230 files.

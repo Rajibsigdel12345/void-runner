@@ -32,6 +32,7 @@ import { CampaignBoss } from './campaignBoss.js'; // ST-456 (E64): the campaign 
 import { Warden } from './warden.js'; // ST-136
 import { EnemyBulletField } from './enemyBullets.js';
 import { VortexField } from './vortex.js'; // ST-059
+import { RiftField } from './rift.js'; // ST-690
 import { bulletHitRock, shipHitRock } from './collision.js';
 import { CONFIG } from './config.js';
 import { v2 } from './math.js';
@@ -74,6 +75,7 @@ this.pulses = new PulseField(rng, cfg); // ST-667 (E115)
     this.bossRelease = 0; // ST-241: 1 -> 0 over music.intensity.releaseTime after a boss death
     this.enemyBullets = new EnemyBulletField(cfg); // ST-056
     this.vortex = new VortexField(rng, cfg); // ST-059
+    this.rift = new RiftField(rng, cfg); // ST-690
     this.bossFireTimer = this.cfg.boss.fireEvery; // ST-056
     this._bossPhaseEmitted = false; // ST-133: enrage event fires once per boss
     this.bossBurstTimer = this.cfg.boss.burst.every; // ST-134
@@ -243,6 +245,18 @@ this.pulses = new PulseField(rng, cfg); // ST-667 (E115)
       const vsp = Math.hypot(this.ship.vel.x, this.ship.vel.y);
       if (vsp > this.cfg.ship.maxSpeed) {
         const s = this.cfg.ship.maxSpeed / vsp;
+        this.ship.vel.x *= s;
+        this.ship.vel.y *= s;
+      }
+    }
+    const rt = this.rift.step(edt, { wave: this.waves.wave, shipPos: this.ship.pos, rocks: this.field.rocks }); // ST-690
+    for (const ev of rt.events) this.emit(ev.type, ev.data); // ST-690
+    if (rt.push) { // ST-690: rift push on the ship (clamped at maxSpeed)
+      this.ship.vel.x += rt.push.x * dt;
+      this.ship.vel.y += rt.push.y * dt;
+      const rsp = Math.hypot(this.ship.vel.x, this.ship.vel.y);
+      if (rsp > this.cfg.ship.maxSpeed) {
+        const s = this.cfg.ship.maxSpeed / rsp;
         this.ship.vel.x *= s;
         this.ship.vel.y *= s;
       }
@@ -2329,6 +2343,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
     this.warden = null; // ST-136
     this.enemyBullets.clear(); // ST-056
     this.vortex.reset(); // ST-059
+    this.rift.reset(); // ST-690
     this.bossFireTimer = this.cfg.boss.fireEvery; // ST-056
     this._bossPhaseEmitted = false; // ST-133
     this.bossBurstTimer = this.cfg.boss.burst.every; // ST-134
