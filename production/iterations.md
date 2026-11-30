@@ -8625,6 +8625,24 @@ The E115 content milestone (BATTER / AEGIS / PULSE / WRAITH + the encounter laye
 **Result.** DONE - Singularity SHIPPED; the 5-ship endless boss rotation is COMPLETE for the first time (0 Monolith / 1 Splicer / 2 Wraith / 3 Brood / 4 Singularity); CEILING STAYS 7,400,000 B [running 7,265,179 < close target 7,297,600, headroom 32,421 B]; assetPerf RE-PIN WITH MEASUREMENT [totalFilesKB 4563 -> 4629 / totalGeoKB 7594 -> 7676 / totalTris 210,065 -> 213,413 / count 35 -> 36 / withColor 34 -> 35]; 7-doc bookkeeping appended + disk-verified (6 BOM / active no BOM; zero new CRLF).
 
 **Next.** I726 = G116.0 close (E116 CLOSE): full 6/6 close-gate kit
+## I727 - ST-679 (E117 OPEN): scope check FROZEN - arena atmosphere + obstacle deepening
+
+E117 opens docs-only: scope-check-E117.md FROZEN (production/, 15,786 B, LF, no BOM - new file). No src, no rebuild, no player-facing change.
+
+**E117 = the arena-variety front slice of content plan Phase 6 (section 8, P2) + the obstacle deepening the user elevated to the front of the queue.** Late-game endless runs (wave 10+, where the funnel lives - sweep725 median death wave 10, deepest w15) are visually flat; E117 gives the endless arena two recognizable late-run identities (Nebula Drift w10-19 / Debris Sea w20+) on the EXISTING campaign zone-identity machinery (ST-455 zonePalette + zoneTheme, already wired in main.js and idle in endless) and deepens the existing obstacle class (the indestructible belt, ST-138/139) instead of inventing a new one.
+
+**FROZEN scope (all procedural, zero new GLB, zero new SFX, endless-only gates, waves 1-9 bit-identical, 10-lever FROZEN):**
+- ST-680 (I728) wave-band palettes: src/core/arenaBand.js bandThemeForWave(wave, cfg) -> null below firstWave 10 (NEUTRAL no-alloc) else the covering band's zoneThemeFor-sanitized 5-channel palette; cfg.arenaBands {firstWave 10, bands [to 19 'Nebula Drift' violet 0x8a7dff accent / to Infinity 'Debris Sea' ember 0xffb457 accent]}; main.js 'wave' hook gated world.mode === 'endless' && !world.replayMode (replay guard per the game.js L1673 encounter NEUTRAL precedent - 'wave' fires during REPLAY, verified game.js L269 + L160); NO banner sub-line / strings / SFX.
+- ST-681 (I729) belt deepening: cfg.belt.lateMax [{wave 20, max 8}, {wave 30, max 9}] + cfg.belt.cluster {firstWave 20, count 3, spacing 4.5, minShipDist 10, driftScale 0.25}; game.js spawnBeltForWave cap = beltCapFor(wave) (inline table lookup) + once-per-run wreckage cluster at w20 (anchor = 2 shared-rng draws, deterministic ship-avoid flip, even ring no draws, 1 vel draw per successful spawn; fresh run n=5 -> 8 at w20, per-wave add skips at cap); asteroidRenderer L27 pool cap 5 -> 9 belt slots.
+- ST-682 (I730) nebula dust: src/render/nebulaDust.js additive ~96-point shell r 45-95 / y -8..20 (seeded core rng, makeGlowTexture exported from starfield.js one-word change), visible = opacity > 0.001 (0 draw calls at rest / MENU / band 0), tint = mix(painted sky, accent, 0.5) via the zoneTheme painter (no new palette channel); render-only.
+- ST-683 (I731) G117.0 close: fresh kit cloned from .evidence/I726/; 6/6 gate; fleet628 EXPECTED FULLY EXACT (zero-re-pin close - no GLB touched); sweep band 73000 (30 seeds) MEASUREMENT ONLY [the post-w20 funnel shape changes - data, not a gate; tuning program ENDED E110]; CLOSE FLOOR E117 re-measure.
+
+**Byte budget:** dist 7,265,179 B / 222 (current HEAD 5a5fba3); projected E117 growth ~14.5 KB < 32,421 B headroom to close target 7,297,600 -> CEILING STAYS 7,400,000 B. PRE-REGISTERED (E115 pattern): re-pin -> 7,600,000 B only if running dist > 7,297,600 B at a landing. Cut ladder (G117.0 only, if CLOSE FLOOR < 102,400 B): C1 drop dust / C2 drop cluster keep lateMax / C3 drop band-2 keep band-1.
+
+**npm test**: 1,390/1,390 (fresh). **Dist**: 7,265,179 B / 222 EXACT byte-identical [docs-only, no rebuild].
+
+7-doc bookkeeping (AGENTS.md / CHANGELOG.md / epics / iterations / stories / active / timeline; BOM states preserved, zero CRLF, disk-verified). ONE atomic commit (8 files: 7 docs + scope-check-E117.md; .evidence/ gitignored) + push. NEXT I728/ST-680 = wave-band atmosphere palettes (src/core/arenaBand.js + cfg.arenaBands + main.js wave hook + tests/arenaBand.test.js).
+
 ## I726 - ST-678 (E116 G116.0): CLOSE - E116 CLOSED
 
 The E116 boss-variety chapter (cut ladder C1..C4 + Brood Carrier + Singularity, I719-I725) closes docs-only: no src, no rebuild, no player-facing change. Gate + fleet re-pin + measurement sweep + floor decision below.
