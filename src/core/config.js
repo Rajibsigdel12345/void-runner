@@ -164,6 +164,26 @@ export const CONFIG = {
     ]
   },
 
+
+  // ST-694 (I742, E120 P1): per-run weapon loadout registry. Each entry shallow-overrides CONFIG.weapon (cannon is an empty override = bit-identical base). fireInterval/bulletSpeed/bulletLife/bulletRadius/maxBullets/levels may be overridden per weapon; dmg/pierce are the entry (L1) damage/pierce, overridable per level row (lv.dmg ?? entry.dmg ?? 1).
+  weapons: {
+    cannon: { kind: 'cannon' }, // default Auto-Cannon = the base CONFIG.weapon (bit-identical)
+    rail: {  // Railgun: one slow heavy bolt, pierces through up to pierce+1 targets
+      kind: 'rail',
+      fireInterval: 0.5,  // ~2.7x slower than the cannon (1/5.5)
+      bulletSpeed: 52,   // faster than the cannon's 34 (a bolt, not a shell)
+      bulletLife: 1.4,
+      bulletRadius: 0.3,
+      maxBullets: 16,     // render pool stays 64 (sized from CONFIG.weapon); 16 = rail's own cap
+      dmg: 3,             // L1 (entry) damage
+      pierce: 1,          // L1 (entry) pierce -> survives 1 extra target (deals pierce+1 hit-events)
+      levels: [
+        { minWave: 1,  count: 1, arc: 0, rateMul: 1.0 },    // L1: entry dmg 3 / pierce 1
+        { minWave: 5,  rateMul: 1.0,  dmg: 4, pierce: 2 },   // L2: harder, pierces 3 total
+        { minWave: 10, rateMul: 1.15, dmg: 6, pierce: 2 }    // L3: fastest heavy bolt
+      ]
+    }
+  },
   asteroid: {
     // size key: L -> M -> S. splits = how many fragments a destroyed rock produces.
     sizes: {
@@ -1317,6 +1337,7 @@ export const CONFIG = {
       pickup: { rapid: 0xffc300, spread: 0xff9f43, shield: 0x53d8ff, bomb: 0xff5252, magnet: 0x69f0ae, overdrive: 0xff4dd8, slowmo: 0x9fe8ff }, // ST-177: per-type collect sparkle (matches powerupMesh orb colors); I308/ST-288: rapid synced 0xffe066 -> 0xffc300 to the I288/ST-272 mesh orb (collect-sparkle was flashing the pre-I288 yellow)
       power:    [0xff5ad8, 0xff8ae8, 0xffb6f2],   // magenta overdrive
       bulletLevel: [0x7fe4ff, 0x8affc0, 0xd6f6ff],   // ST-123 weapon L1/L2/L3; ST-248: L1 = cockpit-cyan accent (0x59d8ff family, brighter for the bullet read); I460/ST-429 A1: L3 amber 0xffd27a -> ice-white 0xd6f6ff (hue ~205 deg vs threat red ~9 deg = ~164 deg separation; restores the cool-vs-warm bullet contract at max weapon - E59 research finding)
+      railBullet: 0xd8f6ff, // ST-694 (I742): rail bolt head+trail (ice-white-blue; distinct from the L1 cyan 0x7fe4ff bullet)
       bulletLevelOverdrive: [0xd2f5ff, 0xd6ffec, 0xe8fbff], // ST-248: overdrive heat shift (white-hot, hue-preserving per level); I460/ST-429 A1: L3 0xfff1e1 -> 0xe8fbff (B-dominant, brighter than base 0xd6f6ff - ST-248 invariants hold)
       killRing: 0xffa44a,                    // ST-248: plain-kill shockwave ring (amber; was implicit palette.rock[0])
       engine:   [0xffa860, 0xffd9a0, 0x9fd8ff],  // I213 warm core -> cool tail (matches the flame)

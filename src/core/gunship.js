@@ -102,10 +102,10 @@ export class GunshipField {
   }
 
   /** Damage a gunship by id. Returns the gunship (dead = hp hit 0); emits 'hit' / 'death'. */
-  hit(id) {
+  hit(id, dmg = 1) {
     const g = this.gunships.find(x => x.id === id && !x.dead);
     if (!g) return null;
-    g.hp -= 1;
+    g.hp -= dmg;
     g.hitFlash = 1;
     if (g.hp <= 0) {
       g.dead = true; // lethal kill: game.js resolveBulletGunships awards score + emits gunshipDeath

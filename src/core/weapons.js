@@ -1,29 +1,42 @@
-﻿// Void Runner - weapons core (ST-007). DOM-free, three-free.
+// Void Runner - weapons core (ST-007). DOM-free, three-free.
+// ST-694 (I742): weapon loadout foundation. A weapon "spec" is the base CONFIG.weapon
+// shallow-merged with the per-weapon override from CONFIG.weapons[key] (kind, and any
+// of fireInterval/bulletSpeed/bulletLife/bulletRadius/maxBullets/homing/levels plus
+// rail-only dmg/pierce). The default cannon is an empty override -> bit-identical values.
+// Each bullet carries dmg (default 1) + pierce (default 0) + kind. markHit consumes one
+// pierce per hit-event (survives) until the budget is spent, then dies.
 import { CONFIG } from './config.js';
 import { v2 } from './math.js';
 
+/** Pure: resolve a weapon key to its full spec (base weapon + registry override). */
+export function weaponSpecFor(cfg, key) {
+  const reg = (cfg.weapons && cfg.weapons[key]) || { kind: 'cannon' };
+  return { ...cfg.weapon, ...reg };
+}
+
 export class Weapons {
-  constructor(cfg = CONFIG) {
+  constructor(cfg = CONFIG, spec = null) {
     this.cfg = cfg;
-    this.bullets = []; // { id, pos, vel, life, radius, dead }
+    this.spec = spec || weaponSpecFor(cfg, 'cannon');
+    this.bullets = []; // { id, pos, vel, life, radius, dmg, pierce, kind, dead }
     this.cooldown = 0;
     this.nextId = 1;
   }
 
   /** Single shot in a direction (rad). Returns bullet or null (on cooldown / at cap). */
-  fire(pos, angle, rateMul = 1) {
-    const w = this.cfg.weapon;
+  fire(pos, angle, rateMul = 1, extra = null) {
+    const w = this.spec;
     if (this.cooldown > 0 || this.bullets.length >= w.maxBullets) return null;
     this.cooldown = w.fireInterval / Math.max(0.0001, rateMul);
-    return this._spawn(pos, angle);
+    return this._spawn(pos, angle, extra);
   }
 
   /**
    * Multi-shot (spread power-up). `count` bullets across `arc` total radians.
    * Consumes one cooldown cycle for the whole burst.
    */
-  fireSpread(pos, angle, count = 1, arc = 0, rateMul = 1) {
-    const w = this.cfg.weapon;
+  fireSpread(pos, angle, count = 1, arc = 0, rateMul = 1, extra = null) {
+    const w = this.spec;
     if (this.cooldown > 0) return [];
     const fired = [];
     const room = w.maxBullets - this.bullets.length;
@@ -32,20 +45,23 @@ export class Weapons {
     this.cooldown = w.fireInterval / Math.max(0.0001, rateMul);
     for (let i = 0; i < n; i++) {
       const t = n === 1 ? 0 : (i / (n - 1)) * 2 - 1; // -1..1 across the arc
-      const b = this._spawn(pos, angle + t * arc);
+      const b = this._spawn(pos, angle + t * arc, extra);
       if (b) fired.push(b);
     }
     return fired;
   }
 
-  _spawn(pos, angle) {
-    const w = this.cfg.weapon;
+  _spawn(pos, angle, extra = null) {
+    const w = this.spec;
     const b = {
       id: this.nextId++,
       pos: v2(pos.x, pos.y),
       vel: v2(Math.cos(angle) * w.bulletSpeed, Math.sin(angle) * w.bulletSpeed),
       life: w.bulletLife,
       radius: w.bulletRadius,
+      dmg: extra && typeof extra.dmg === 'number' ? extra.dmg : 1,
+      pierce: extra && typeof extra.pierce === 'number' ? extra.pierce : 0,
+      kind: w.kind,
       dead: false,
     };
     this.bullets.push(b);
@@ -57,7 +73,7 @@ export class Weapons {
   step(dt, homing = false, rocks = null) {
     this.cooldown = Math.max(0, this.cooldown - dt);
     const h = !!(homing && rocks && rocks.length);
-    const hw = h ? this.cfg.weapon.homing : null;
+    const hw = h ? this.spec.homing : null;
     const rangeSq = h ? hw.range * hw.range : 0;
     for (const b of this.bullets) {
       if (b.dead) continue;
@@ -98,9 +114,13 @@ export class Weapons {
     this.bullets.length = w;
   }
 
+  /** One hit-event on bullet `id`. ST-694: a pierce>0 bullet spends one pierce (survives);
+   * otherwise it dies. A bolt therefore deals exactly pierce+1 hit-events in total. */
   markHit(id) {
     const b = this.bullets.find(x => x.id === id && !x.dead);
-    if (b) b.dead = true;
+    if (!b) return;
+    if (b.pierce > 0) b.pierce--;
+    else b.dead = true;
   }
 
   clear() { this.bullets.length = 0; this.cooldown = 0; this.nextId = 1; } // I190: fresh ID space per run

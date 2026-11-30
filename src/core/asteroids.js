@@ -122,12 +122,12 @@ export class AsteroidField {
    *  (armor -= 1) until its armor reaches 0, then it shatters (never splits). A normal
    *  rock is destroyed on the first hit exactly as the old destroy() path. Returns
    *  { destroyed, shielded, armorLeft, rock, children } or null if no live rock has the id. */
-  hit(id) {
+  hit(id, dmg = 1) {
     const rock = this.rocks.find(r => r.id === id && !r.dead);
     if (!rock) return null;
     if (rock.belt) return { destroyed: false, belt: true, rock }; // ST-138: indestructible
     if (rock.shielded) {
-      rock.armor -= 1;
+      rock.armor -= dmg;
       if (rock.armor > 0) return { destroyed: false, shielded: true, armorLeft: rock.armor, rock };
       rock.armor = 0;
     }

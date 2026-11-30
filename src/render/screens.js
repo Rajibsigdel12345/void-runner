@@ -222,6 +222,39 @@ export function createScreens(root, settings = {}) {
   }
   if (dailyBtn) modeRow.appendChild(dailyBtn); // ST-510 (I544): DAILY is a NEW GAME choice (moved from the secondary row)
   if (modeRow.children.length) newGameHead.style.display = 'block'; else newGameHead.style.display = 'none'; // ST-510 (I544)
+  // ST-694 (I742): WEAPON loadout row (cannon/rail) - data-driven off actions.weaponPicker.
+  const weaponRow = document.createElement('div');
+  weaponRow.style.cssText = 'display:flex;gap:12px;align-items:center;flex-wrap:wrap';
+  let weaponRowHead = null;
+  const weaponBtns = []; // ST-375: [{key, el}] for locale re-emit + highlight
+  function refreshWeaponRow() {
+    const wp = settings.actions && settings.actions.weaponPicker;
+    if (!wp) return;
+    const cur = (typeof wp.current === 'function') ? wp.current() : wp.current;
+    for (const w of weaponBtns) {
+      const sel = w.key === cur;
+      w.el.style.color = sel ? '#9fd8ff' : 'rgba(255,255,255,0.55)';
+      w.el.style.borderColor = sel ? '#9fd8ff' : '';
+      w.el.style.opacity = sel ? '1' : '0.7';
+    }
+  }
+  if (settings.actions && settings.actions.weaponPicker && Array.isArray(settings.actions.weaponPicker.keys)) {
+    const wp = settings.actions.weaponPicker;
+    weaponRowHead = line(weaponRow, tr('menu.weapon'), 'font-size:calc(11px * var(--vr-fs,1));font-weight:700;letter-spacing:3px;opacity:0.75;');
+    for (const key of wp.keys) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'vr-pause-btn';
+      b.dataset.weapon = key;
+      b.textContent = tr('menu.weapon.' + key);
+      b.style.cssText = 'letter-spacing:2px;min-width:calc(120px * var(--vr-fs,1));text-align:center';
+      b.setAttribute('aria-label', tr('menu.weapon.' + key));
+      b.addEventListener('click', (e) => { e.stopPropagation(); wp.pick(key); refreshWeaponRow(); b.blur(); });
+      weaponRow.appendChild(b);
+      weaponBtns.push({ key, el: b });
+    }
+    refreshWeaponRow();
+  }
   const bestRow = document.createElement('div'); // ST-279: best + daily lines share a row
   bestRow.style.cssText = 'display:flex;gap:24px;align-items:baseline';
   const menuBest = line(bestRow, '', 'font-size:calc(13px * var(--vr-fs,1));opacity:0.85;'); // best score lands in I18 (I44 contrast)
@@ -230,7 +263,10 @@ export function createScreens(root, settings = {}) {
   credit.className = 'vr-credit';
   credit.textContent = tr('menu.credit');
   bestRow.append(menuBest, menuDaily);
-  bottomWrap.append(newGameHead, modeRow, dailyRow, top5, menuStatus, bestRow, credit); // ST-510 (I544) D1: bottom-zone order (append = move, reorders in place)
+  const bottomItems = [newGameHead, modeRow]; // ST-694 (I742): insert WEAPON under NEW GAME when a picker exists
+  if (weaponRow.children.length) bottomItems.push(weaponRow);
+  bottomItems.push(dailyRow, top5, menuStatus, bestRow, credit);
+  bottomWrap.append(...bottomItems); // ST-510 (I544) D1: bottom-zone order (append = move, reorders in place)
   if (settings.menu) {
     // ST-279: demoted to the bottom-left corner (clear of the centered ship hero band).
     settings.menu.el.style.position = 'absolute';
@@ -431,6 +467,9 @@ export function createScreens(root, settings = {}) {
     if (continueBtn) { const mm2 = menuModel(settings.menuProgress ? settings.menuProgress() : 0); if (mm2.hasContinue) { continueBtn.textContent = mm2.primary.label; continueBtn.setAttribute('aria-label', mm2.primary.aria); } } // ST-510 (I544): D1 continue label follows the locale
     settingsBtn.textContent = tr('menu.settings'); settingsBtn.setAttribute('aria-label', tr('menu.settings_aria')); // ST-510 (I544)
     newGameHead.textContent = tr('menu.new_game'); // ST-510 (I544)
+    if (weaponRowHead) weaponRowHead.textContent = tr('menu.weapon'); // ST-694 (I742)
+    for (const w of weaponBtns) { w.el.textContent = tr('menu.weapon.' + w.key); w.el.setAttribute('aria-label', tr('menu.weapon.' + w.key)); } // ST-694 (I742)
+    refreshWeaponRow(); // ST-694 (I742)
     credit.textContent = tr('menu.credit');
     top5Head.textContent = tr('menu.board');
     pauseTitle.textContent = tr('pause.title');

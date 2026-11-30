@@ -1,7 +1,7 @@
 ﻿// ST-007: weapons core tests
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Weapons } from '../src/core/weapons.js';
+import { Weapons, weaponSpecFor } from '../src/core/weapons.js';
 import { CONFIG } from '../src/core/config.js';
 import { v2 } from '../src/core/math.js';
 
@@ -70,4 +70,67 @@ test('weapons: clear resets everything', () => {
   assert.equal(w.count, 0);
   assert.equal(w.cooldown, 0);
   assert.ok(w.fire(v2(0, 0), 0), 'can fire after clear');
+});
+// ST-694 (I742): weapon loadout registry + railgun spec (unit level).
+test("weaponSpecFor: cannon spec is bit-identical to CONFIG.weapon + kind", () => {
+  const spec = weaponSpecFor(CONFIG, "cannon");
+  for (const k of Object.keys(CONFIG.weapon)) assert.equal(spec[k], CONFIG.weapon[k], k + " matches base");
+  assert.equal(spec.kind, "cannon");
+  assert.ok(!CONFIG.weapon.dmg, "base weapon carries no dmg key (cannon = default 1 at spawn)");
+});
+
+test("weaponSpecFor: rail spec overrides cadence/speed/dmg/pierce", () => {
+  const spec = weaponSpecFor(CONFIG, "rail");
+  assert.equal(spec.kind, "rail");
+  assert.equal(spec.fireInterval, 0.5);
+  assert.equal(spec.bulletSpeed, 52);
+  assert.equal(spec.bulletLife, 1.4);
+  assert.equal(spec.bulletRadius, 0.3);
+  assert.equal(spec.maxBullets, 16);
+  assert.equal(spec.dmg, 3);
+  assert.equal(spec.pierce, 1);
+  assert.equal(spec.levels.length, 3);
+});
+
+test("weaponSpecFor: unknown key falls back to the cannon base", () => {
+  const spec = weaponSpecFor(CONFIG, "nonsense");
+  assert.equal(spec.kind, "cannon");
+  assert.equal(spec.fireInterval, CONFIG.weapon.fireInterval);
+  assert.equal(spec.bulletSpeed, CONFIG.weapon.bulletSpeed);
+});
+
+test("weapons: rail spec fires at 0.5 cadence with rail bolt fields", () => {
+  const w = new Weapons(CONFIG, weaponSpecFor(CONFIG, "rail"));
+  // game.js fireWeapon passes the entry dmg/pierce as extra - mirror that contract here
+  const extra = { dmg: weaponSpecFor(CONFIG, "rail").dmg, pierce: weaponSpecFor(CONFIG, "rail").pierce };
+  const b = w.fire(v2(0, 0), 0, 1, extra);
+  assert.ok(b, "rail bolt fires");
+  assert.equal(b.kind, "rail");
+  assert.equal(b.dmg, 3);
+  assert.equal(b.pierce, 1);
+  assert.equal(b.life, 1.4);
+  assert.ok(Math.abs(b.vel.x - 52) < 1e-9, "bolt speed 52");
+  assert.equal(w.fire(v2(0, 0), 0), null, "blocked by the 0.5 cooldown");
+  w.step(0.5 + 1e-6);
+  assert.ok(w.fire(v2(0, 0), 0), "fires again after 0.5");
+});
+
+test("weapons: markHit spends one pierce then kills the bolt", () => {
+  const w = new Weapons(CONFIG, weaponSpecFor(CONFIG, "rail"));
+  const extra = { dmg: weaponSpecFor(CONFIG, "rail").dmg, pierce: weaponSpecFor(CONFIG, "rail").pierce };
+  const b = w.fire(v2(0, 0), 0, 1, extra);
+  w.markHit(b.id);
+  assert.equal(w.count, 1, "pierce 1 -> survives the first hit");
+  assert.equal(w.bullets[0].pierce, 0);
+  w.markHit(b.id);
+  w.step(DT); // dead bullets compact on step
+  assert.equal(w.count, 0, "second hit kills it");
+});
+
+test("weapons: default no-spec cannon bullet is dmg 1 pierce 0 kind cannon", () => {
+  const w = new Weapons();
+  const b = w.fire(v2(0, 0), 0);
+  assert.equal(b.dmg, 1);
+  assert.equal(b.pierce, 0);
+  assert.equal(b.kind, "cannon");
 });

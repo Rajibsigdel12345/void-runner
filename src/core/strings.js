@@ -40,6 +40,9 @@ export const STRINGS = {
     'menu.settings_aria': 'Toggle the settings panel',    'menu.daily': 'DAILY RUN',
   'menu.mode_endless': 'ENDLESS',
   'menu.mode_campaign': 'CAMPAIGN',
+'menu.weapon': 'WEAPON',
+'menu.weapon.cannon': 'AUTO-CANNON',
+'menu.weapon.rail': 'RAILGUN',
     'menu.daily_aria': 'Start the daily seeded run',
     'menu.replays': 'REPLAYS',
     'menu.replays_aria': 'Watch a saved replay',
@@ -240,6 +243,7 @@ export const STRINGS = {
       'toast.pulse': 'PULSE FIELD ACTIVE',
       'toast.wreck': 'STATION WRECK DRIFTING IN', // ST-689 (E119)
     'toast.weapon': 'WEAPON LEVEL {level}',
+'toast.rail_teach': 'RAILGUN · SLOW HEAVY BOLTS · PIERCES THROUGH TARGETS',
     'toast.run_saved': 'RUN SAVED TO REPLAYS',
     'toast.slowmo': 'SLOWMO \u00b7 enemies slow to 40% \u2014 you stay at full speed',
     // WebGL context-loss overlay
@@ -312,6 +316,9 @@ export const STRINGS = {
     'menu.settings_aria': '\u6253\u5f00\u8bbe\u7f6e\u9762\u677f',    'menu.daily': '每日挑战',
   'menu.mode_endless': '无尽',
   'menu.mode_campaign': '战役',
+'menu.weapon': '武器',
+'menu.weapon.cannon': '自动炮',
+'menu.weapon.rail': '轨道炮',
     'menu.daily_aria': '开始今日种子挑战',
     'menu.replays': '回放',
     'menu.replays_aria': '观看保存的回放',
@@ -502,6 +509,7 @@ export const STRINGS = {
       'toast.pulse': '脉冲场启动',
       'toast.wreck': '空间站残骸漂入', // ST-689 (E119)
     'toast.weapon': '武器等级 {level}',
+'toast.rail_teach': '轨道炮·缓慢的重弹·可穿透多个目标',
     'toast.run_saved': '本局已存入回放',
     'toast.slowmo': '慢动作 · 敌人减速至 40% — 你保持全速',
     'ctxlost.title': '渲染中断',
@@ -571,6 +579,9 @@ export const STRINGS = {
     'menu.settings_aria': '\u8a2d\u5b9a\u30d1\u30cd\u30eb\u3092\u958b\u304f',    'menu.daily': 'デイリーラン',
   'menu.mode_endless': 'エンド㻄ス',
   'menu.mode_campaign': 'キャンペーン',
+'menu.weapon': '兵器',
+'menu.weapon.cannon': 'オートカノン',
+'menu.weapon.rail': 'レールガン',
     'menu.daily_aria': '今日のシードでランを開始',
     'menu.replays': 'リプレイ',
     'menu.replays_aria': '保存済みリプレイを見る',
@@ -761,6 +772,7 @@ export const STRINGS = {
       'toast.pulse': 'パルス場起動',
       'toast.wreck': 'ステーーン残骸が漂遊', // ST-689 (E119)
     'toast.weapon': '兵器レベル {level}',
+'toast.rail_teach': 'レールガン·遅い重い弾·複数に命中',
     'toast.run_saved': 'このランをリプレイに保存',
     'toast.slowmo': 'スローモ ・ 敵が40%に減速 — あなたは全力',
     'ctxlost.title': 'レンダリング中断',

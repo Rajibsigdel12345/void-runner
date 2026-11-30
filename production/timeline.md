@@ -655,3 +655,7 @@ The debris sea is finished. The drifting wreck, the gravitational rifts, and the
 ## I741 - E120: the armory is drawn up
 
 Nothing in the game has changed - this is the plan for the next stretch, written down and locked. Coming are new guns you choose before a run - a piercing rail that punches through, homing missiles that turn on their own, and a plasma launcher that blooms on impact - and two fresh ways to play: a timed run that ends on the clock, and a boss rush where the big ones come one after another. The daily challenge gets a closer look, too. When any of it lands, the run you already know will be exactly as it is today. All 1,433 automated checks pass, and the download holds at 7,354,100 bytes across 230 files.
+
+## I742 - E120: a new gun you pick
+
+The armory’s first door opens: a Railgun you can select before a run. It fires a slow, heavy bolt that punches clean through a rock and the one right behind it — fewer shots, each one worth more. If you never choose it, the Auto-Cannon in your hand is exactly as it was. All 1,444 automated checks pass, and the download grows by 4,035 bytes to 7,358,135 across 230 files.

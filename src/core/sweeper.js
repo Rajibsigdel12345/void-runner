@@ -147,10 +147,10 @@ export class SweeperField {
 
   /** Damage a sweeper by id. Non-lethal pushes 'hit'; LETHAL marks dead only -
    * game.js reads q.dead to award + emit. */
-  hit(id) {
+  hit(id, dmg = 1) {
     const p = this.sweepers.find(x => x.id === id && !x.dead);
     if (!p) return null;
-    p.hp -= 1;
+    p.hp -= dmg;
     p.hitFlash = 1;
     if (p.hp <= 0) {
       p.dead = true;

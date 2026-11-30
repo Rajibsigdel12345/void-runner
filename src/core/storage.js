@@ -32,6 +32,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   slowmoHint: true,     // short slow-mo power-up caption when on screen / active (I158; HUD hint)
   locale: 'en',         // UI language (ST-375; validated against strings.js LOCALES)
   touchAimSens: 0.15,   // I685 (side patch 3): touch aim sensitivity - arena units per px of right-zone drag (0.05..0.5; main.js consumes)
+  weapon: 'cannon',     // ST-694 (I742): per-run weapon loadout (validated against CONFIG.weapons)
 });
 
 export const FONT_SCALES = Object.freeze([1, 1.25, 1.5]);
@@ -158,6 +159,7 @@ this.campaignKey = keys.campaignKey || 'voidrunner.campaign'; // ST-457 (E64): c
     if (typeof d.slowmoHint === "boolean") out.slowmoHint = d.slowmoHint; // I158
     if (typeof d.locale === 'string' && LOCALES.includes(d.locale)) out.locale = d.locale; // ST-375
     if (typeof d.touchAimSens === 'number' && isFinite(d.touchAimSens) && d.touchAimSens >= 0.05 && d.touchAimSens <= 0.5) out.touchAimSens = d.touchAimSens; // I685 (side patch 3)
+    if (typeof d.weapon === 'string' && Object.prototype.hasOwnProperty.call(CONFIG.weapons, d.weapon)) out.weapon = d.weapon; // ST-694 (I742)
     return out;
   }
 
@@ -181,6 +183,7 @@ this.campaignKey = keys.campaignKey || 'voidrunner.campaign'; // ST-457 (E64): c
     if (typeof merged.slowmoHint === "boolean") clean.slowmoHint = merged.slowmoHint; // I158
     if (typeof merged.locale === 'string' && LOCALES.includes(merged.locale)) clean.locale = merged.locale; // ST-375
     if (typeof merged.touchAimSens === 'number' && isFinite(merged.touchAimSens) && merged.touchAimSens >= 0.05 && merged.touchAimSens <= 0.5) clean.touchAimSens = merged.touchAimSens; // I685 (side patch 3)
+    if (typeof merged.weapon === 'string' && Object.prototype.hasOwnProperty.call(CONFIG.weapons, merged.weapon)) clean.weapon = merged.weapon; // ST-694 (I742)
     this._write(this.settingsKey, { version: STORE_VERSION, ...clean });
     return clean;
   }

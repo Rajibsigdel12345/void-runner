@@ -483,6 +483,16 @@ let motionOff = false;
 let camMode = 'chase'; // ST-416 (I446): active camera mode ('chase'|'overview'|'cockpit'); set in applySettings, cycled by V
 let camModeBooted = false; // ST-443 (I476): the boot applySettings (persisted mode) is not a user change - never chip
 let liveSettings = storage.getSettings(); // ST-026: settings panel keeps this fresh (audio consumes in I27)
+let weaponChoice = (storage.getSettings().weapon) || 'cannon'; // ST-694 (I742): per-run weapon loadout (default Auto-Cannon)
+let _railToastShown = false; // ST-694 (I742): one-time rail teaching toast
+function pickWeapon(key) {
+  if (!CONFIG.weapons || !Object.prototype.hasOwnProperty.call(CONFIG.weapons, key)) key = 'cannon';
+  if (key === weaponChoice) return;
+  weaponChoice = key;
+  storage.setSettings({ weapon: key });
+  liveSettings = storage.getSettings();
+  if (key !== 'cannon' && !_railToastShown) { _railToastShown = true; toast(tr('toast.rail_teach')); }
+}
 // Audio (ST-027): WebAudio synth, initialized on first user gesture.
 const SFX_CUES = { fire: 'shoot', kill: 'kill', hit: 'hit', powerup: 'powerup', shieldPop: 'shieldPop', bomb: 'bomb', wave: 'wave', waveCleared: 'cleared', gameover: 'gameover', nearmiss: 'swish', mineExplode: 'mine', bossSpawn: 'bossSpawn', bossRing: 'bossRing', bossDeath: 'bossDeath', bossFire: 'bossFire', mineFire: 'mineFire', vortexTelegraph: 'vortexTelegraph', vortexStart: 'vortexStart', droneExplode: 'drone', weaponLevelUp: 'levelUp', rockShieldHit: 'shieldHit', droneDecay: 'droneDecay', wardenSpawn: 'wardenSpawn', wardenArmor: 'shieldHit', wardenDeath: 'wardenDeath', beltHit: 'shieldHit', stingerTelegraph: 'stingerTelegraph', stingerCharge: 'swish', stingerDeath: 'stingerDeath', stingerFizzle: 'droneDecay', flyerSpawn: 'flyerSpawn', flyerDeath: 'flyerDeath', flyerExit: 'droneDecay', hunterTelegraph: 'stingerTelegraph', hunterDash: 'swish', hunterDeath: 'stingerDeath', hunterFizzle: 'droneDecay', gunshipSpawn: 'bossSpawn', gunshipArm: 'vortexTelegraph', gunshipFire: 'bossFire', gunshipHit: 'shieldHit', gunshipDeath: 'wardenDeath', sentrySpawn: 'bossSpawn', sentryCharge: 'stingerTelegraph', sentryFire: 'bossFire', sentryHit: 'shieldHit', sentryDeath: 'stingerDeath', waspSpawn: 'flyerSpawn', waspDash: 'swish', waspDeath: 'drone', podSpawn: 'wardenSpawn', podHit: 'shieldHit', podDeath: 'wardenDeath', phantomSpawn: 'flyerSpawn', phantomCharge: 'stingerTelegraph', phantomStrike: 'bossFire', phantomHit: 'shieldHit', phantomDeath: 'drone', haulerSpawn: 'bossSpawn', haulerTelegraph: 'vortexTelegraph', haulerMineDrop: 'mine', haulerHit: 'shieldHit', haulerDeath: 'wardenDeath', bulwarkSpawn: 'bossSpawn', bulwarkCharge: 'stingerTelegraph', bulwarkFire: 'bossFire', bulwarkNegate: 'shieldHit', bulwarkStun: 'wardenDeath', bulwarkHit: 'shieldHit', bulwarkDeath: 'wardenDeath', sweeperSpawn: 'flyerSpawn', sweeperFire: 'bossFire', sweeperHit: 'shieldHit', sweeperDeath: 'stingerDeath', beaconSpawn: 'bossSpawn', beaconCharge: 'stingerTelegraph', beaconRelease: 'bossFire', beaconHit: 'shieldHit', beaconDeath: 'wardenDeath', batterSpawn: 'bossSpawn', batterCharge: 'stingerTelegraph', batterFire: 'bossFire', batterHit: 'shieldHit', batterDeath: 'wardenDeath', aegisSpawn: 'bossSpawn', aegisNegate: 'shieldHit', aegisStun: 'wardenDeath', aegisFire: 'bossFire', aegisHit: 'shieldHit', aegisDeath: 'wardenDeath', pulseSpawn: 'bossSpawn', pulseTelegraph: 'stingerTelegraph', pulseRing: 'bossFire', pulseSlow: 'wardenDeath', pulseHit: 'shieldHit', pulseDeath: 'wardenDeath', wraithTelegraph: 'stingerTelegraph', wraithBlink: 'swish', wraithBurst: 'bossFire', broodHatch: 'wardenSpawn', broodVolley: 'bossFire' }; // ST-668 (E115): wraith cues (no new SFX - reuse families) // ST-666 (E115): aegis cues (no new SFX - reuse families) // ST-665 (E115): battery cues (boss/spinger/warden mapping per the cue table) // ST-518 (E75): D3 cues // ST-484 (E69): cloaker / truck / enforcer cues // ST-232: flyer cues (exit reuses the seeker decay) // ST-229: charger cues (charge whoosh reuses swish; fizzle reuses the seeker decay) // ST-059/ST-117/ST-123/ST-127/ST-129/ST-137, I173: decay + warden get their own cues (warden armor keeps shieldHit)
 
@@ -678,6 +688,7 @@ function startRun(mode) {
     if (cl > 1) toast(tr('toast.continue', { level: cl }));
   }
   applyTheme(null); // ST-420: start at stage-1 identity tints (themeSwap events drive later stages)
+  world.setWeapon(weaponChoice); // ST-694 (I742): apply the selected loadout
   world.begin();
 }
 function restartRun() {
@@ -689,6 +700,7 @@ function restartRun() {
   else { runSeed = freshRunSeed(); world.reseed(runSeed); } // ST-191: fresh, reproducible layout per run
   applyTheme(null); // ST-420 (I450): restart at stage-1 identity (reset puts currentStage=1 but emits no themeSwap)
   if (wasCampaign) world.setCampaignStartLevel(storage.getCampaignProgress()); // ST-457 (E64)
+  world.setWeapon(weaponChoice); // ST-694 (I742)
   world.restart();
 }
 
@@ -698,6 +710,7 @@ function startReplayView(data) { // ST-190: watch a replay (demo pilot or saved 
   world.reset(); // -> MENU: clean systems + replayMode=false
   world.reseed(r.data.seed); // deterministic RNG for the watched run
   replayView = { player: createPlayer(r.data), data: r.data, speed: 1, idx: 0 };
+  world.setWeapon((r.data.meta && r.data.meta.weapon) || 'cannon'); // ST-694 (I742): replay the saved loadout
   world.replayBegin(); // MENU -> REPLAY (replayMode=true + waves.start())
   recorder = null; recStopped = false; watchSavedRun = false; recChip.hide(); // ST-191: a watched run never records
   newBest = false; popups.clear(); killFeed.clear(); vortexFx.hide(); riftFx.hide(); juiceTally.reset();
@@ -727,6 +740,7 @@ const screens = createScreens(document.body, {
     startDaily: () => startRun('daily'),
     startEndless: () => startRun('endless'), // ST-420 (I450): explicit endless entry
     startCampaign: () => startRun('campaign'), // ST-420 (I450): campaign entry (stage 1 = identity tints)
+    weaponPicker: { keys: Object.keys(CONFIG.weapons), current: () => weaponChoice, pick: (k) => pickWeapon(k) }, // ST-694 (I742): WEAPON loadout row
     resume: () => { world.resume(); },
     restart: () => { if (replayView) restartReplay(); else restartRun(); }, // ST-190: restart the watched replay
     quit: () => { if (replayView) exitReplayView(); else { newBest = false; popups.clear(); vortexFx.hide(); riftFx.hide(); recorder = null; recStopped = false; watchSavedRun = false; recChip.hide(); applyTheme(null); world.quitToMenu(); } }, // ST-190/ST-191; ST-420 (I450): identity tints on quit
@@ -940,7 +954,7 @@ window.__vr = { world, eventTally, juiceTally: () => juiceTally.snapshot(), inpu
   applySettings, liveSettings: () => liveSettings,
   locale: () => getLocale(), setLocale, // ST-375: locale probe + drive (boot applied in applySettings; live via the settings panel)
   audio, markAudioReady, banner, popups, hint, killFeed, tutorial, tutorialActive: () => tutorialActive, dismissTutorial, bloom, reticle, bullets, powerupRenders, shieldRing, rockRenders, mineRenders, droneRenders, stingerRenders, flyerRenders, hunterRenders, gunshipRenders, sentryRenders, waspRenders, podRenders, phantomRenders, haulerRenders, bulwarkRenders, sweeperRenders, beaconRenders, batterRenders, aegisRenders, pulseRenders, bossMesh, wreckRenders, wardenMesh, bossHealth, assetLoader, enemyBulletRenders, stars, vortexFx, riftFx, skybox, arenaRing, engineTrail, fpsMeter, debugOverlay, adaptive, punch, camera, camLook, camPos, camMode: () => camMode, fovKick, cameraFeel: () => ({ menuOrbitA, bossZoomFov }), toastEl, renderer, THREE, scene, // I497: gate RT capture handles (pixel-neutral)
-  backend: rendererBackend, rendererArm, vendorLowpWarns: () => _vendorLowpWarns, render: () => renderer.render(scene, camera), theme: () => _currentTheme, applyTheme, themeDome, warp: () => world.warp, afterburner, zoneTheme }; // ST-434 (I466) B4; ST-486 (I520): zone-palette probe (palette audit) // debug/test handle (expanded in I080; ST-059: vortexFx)
+  backend: rendererBackend, rendererArm, vendorLowpWarns: () => _vendorLowpWarns, render: () => renderer.render(scene, camera), theme: () => _currentTheme, applyTheme, themeDome, warp: () => world.warp, afterburner, zoneTheme, weaponChoice: () => weaponChoice, pickWeapon }; // ST-434 (I466) B4; ST-486 (I520): zone-palette probe (palette audit) // debug/test handle (expanded in I080; ST-059: vortexFx)
 
 window.addEventListener('pointerdown', markAudioReady, { once: true });
 window.addEventListener('keydown', markAudioReady, { once: true });
@@ -1320,7 +1334,7 @@ else if (e.type === 'droneDecay') { particles.burst(e.data.pos.x, e.data.pos.y, 
           _dailyDirty = true; // refresh the menu daily line when we return to the menu
         }
         if (shouldSaveOnGameOver(!!recorder, recorder ? recorder.length : 0, !!replayView)) { // ST-191: save the recorded run (a watched replay never saves)
-          const meta = { score: e.data.score, wave: Math.max(1, world.wave), kills: world.scoreKeeper.kills, time: Math.round(world.time), mode: dailyMode ? 'daily' : 'normal', dailyKey: dailyMode ? dailyKey : '' };
+          const meta = { score: e.data.score, wave: Math.max(1, world.wave), kills: world.scoreKeeper.kills, time: Math.round(world.time), mode: dailyMode ? 'daily' : 'normal', dailyKey: dailyMode ? dailyKey : '', weapon: weaponChoice }; // ST-694 (I742)
           if (storage.saveReplay(recorder.finish(meta)).saved) { watchSavedRun = true; toast(tr('toast.run_saved')); }
         }
         recorder = null; recStopped = false; recChip.hide(); // ST-191: end-of-run cleanup (no-op when never recording)

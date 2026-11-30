@@ -73,10 +73,10 @@ export class PodField {
 
   /** Damage a pod by id. Non-lethal emits 'hit'; LETHAL marks dead and emits
    * 'death' with split:true - game.js spawns the wasp children exactly once. */
-  hit(id) {
+  hit(id, dmg = 1) {
     const p = this.pods.find(x => x.id === id && !x.dead);
     if (!p) return null;
-    p.hp -= 1;
+    p.hp -= dmg;
     p.hitFlash = 1;
     if (p.hp <= 0) {
       p.dead = true;

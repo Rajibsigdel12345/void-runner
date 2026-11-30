@@ -118,10 +118,10 @@ export class BatterField {
 
   /** Damage a batter by id. Non-lethal pushes 'hit'; LETHAL marks dead only
    * - game.js reads q.dead to award + emit. */
-  hit(id) {
+  hit(id, dmg = 1) {
     const b = this.batters.find(x => x.id === id && !x.dead);
     if (!b) return null;
-    b.hp -= 1;
+    b.hp -= dmg;
     b.hitFlash = 1;
     if (b.hp <= 0) {
       b.dead = true;

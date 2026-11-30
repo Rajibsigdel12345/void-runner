@@ -131,10 +131,10 @@ export class HaulerField {
 
   /** Damage a hauler by id. Non-lethal pushes 'hit'; LETHAL marks dead only -
    * game.js reads q.dead to award + emit. */
-  hit(id) {
+  hit(id, dmg = 1) {
     const h = this.haulers.find(x => x.id === id && !x.dead);
     if (!h) return null;
-    h.hp -= 1;
+    h.hp -= dmg;
     h.hitFlash = 1;
     if (h.hp <= 0) {
       h.dead = true;

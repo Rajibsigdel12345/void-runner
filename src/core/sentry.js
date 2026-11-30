@@ -162,10 +162,10 @@ export class SentryField {
   }
 
   /** Damage a sentry by id. Returns the sentry (dead = hp hit 0); emits 'hit' if non-lethal. */
-  hit(id) {
+  hit(id, dmg = 1) {
     const q = this.sentries.find(x => x.id === id && !x.dead);
     if (!q) return null;
-    q.hp -= 1;
+    q.hp -= dmg;
     q.hitFlash = 1;
     if (q.hp <= 0) {
       q.dead = true; // lethal kill: game.js resolveBulletSentries awards score + emits sentryDeath

@@ -1,7 +1,7 @@
 ﻿﻿﻿// Void Runner - world orchestrator (ST-012). Pure core: no DOM, no three.
 // Per-frame data flow: intent in -> step -> events out (drained by render/audio/hud).
 import { Ship } from './ship.js';
-import { Weapons } from './weapons.js';
+import { Weapons, weaponSpecFor } from './weapons.js';
 import { AsteroidField } from './asteroids.js';
 import { MineField } from './mines.js';
 import { DroneField } from './drones.js'; // ST-117
@@ -51,7 +51,8 @@ export class World {
     this.cfg = cfg;
     this.rng = rng;
     this.ship = new Ship(0, 0, cfg);
-    this.weapons = new Weapons(cfg);
+    this.weaponKey = 'cannon'; // ST-694: current weapon loadout (default Auto-Cannon = bit-identical base)
+    this.weapons = new Weapons(cfg, weaponSpecFor(cfg, this.weaponKey));
     this.field = new AsteroidField(rng, cfg);
     this.mines = new MineField(rng, cfg); // ST-054
     this.drones = new DroneField(rng, cfg); // ST-117
@@ -132,12 +133,19 @@ this.pulses = new PulseField(rng, cfg); // ST-667 (E115)
 
   /** ST-122: current weapon level (1-based) from the wave - highest level whose minWave <= wave. */
   weaponLevel() {
-    const lv = this.cfg.weapon.levels;
+    const lv = this.weapons.spec.levels; // ST-694: levels come from the active weapon spec (cannon = base ref, bit-identical)
     let lvl = 1;
     for (let i = 0; i < lv.length; i++) if (this.waves.wave >= lv[i].minWave) lvl = i + 1;
     return lvl;
   }
-  weaponSpec() { return this.cfg.weapon.levels[this.weaponLevel() - 1]; }
+  weaponSpec() { return this.weapons.spec.levels[this.weaponLevel() - 1]; }
+  /** ST-694: switch the per-run weapon. Clamps unknown keys to 'cannon'; rebuilds the spec + clears live bullets. */
+  setWeapon(key) {
+    const reg = this.cfg.weapons;
+    this.weaponKey = reg && Object.prototype.hasOwnProperty.call(reg, key) ? key : 'cannon';
+    this.weapons.spec = weaponSpecFor(this.cfg, this.weaponKey);
+    this.weapons.clear();
+  }
 
   /** MENU -> PLAYING and start the wave director. No-op unless in MENU. */
   begin(mode) {
@@ -553,11 +561,12 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
     const spread = this.powerups.active('spread');
     const count = spread ? pt.spread.count : spec.count; // spread power-up overrides the level layout
     const arc = spread ? pt.spread.arc : spec.arc;
+    const extra = { dmg: spec.dmg ?? this.weapons.spec.dmg ?? 1, pierce: spec.pierce ?? this.weapons.spec.pierce ?? 0 }; // ST-694: level row ?? entry ?? default
     let shots;
     if (count > 1) {
-      shots = this.weapons.fireSpread(this.ship.pos, this.ship.aim, count, arc, rateMul);
+      shots = this.weapons.fireSpread(this.ship.pos, this.ship.aim, count, arc, rateMul, extra);
     } else {
-      const b = this.weapons.fire(this.ship.pos, this.ship.aim, rateMul);
+      const b = this.weapons.fire(this.ship.pos, this.ship.aim, rateMul, extra);
       shots = b ? [b] : [];
     }
     for (const b of shots) this.emit('fire', { pos: b.pos, level: this.weaponLevel() }); // ST-122: level for render
@@ -599,7 +608,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
       if (id == null) continue;
       const rock = this.field.rocks.find(r => r.id === id);
       this.onPlayerBulletHit(b.id);
-      const res = this.field.hit(id); // ST-121: armor-aware single hit (shielded rocks absorb until exhausted)
+      const res = this.field.hit(id, b.dmg); // ST-121 armor-aware single hit; ST-694: apply bullet dmg (cannon = 1, bit-identical)
       if (res && res.belt) { // ST-138: indestructible belt rock - bullet consumed, no score or split
         this.emit('beltHit', { pos: { x: rock.pos.x, y: rock.pos.y } });
         continue;
@@ -1468,7 +1477,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
         Math.hypot(gm.pos.x - b.pos.x, gm.pos.y - b.pos.y) < gm.radius + b.radius);
       if (!hit) continue;
       this.onPlayerBulletHit(b.id);
-      const g = this.gunships.hit(hit.id);
+      const g = this.gunships.hit(hit.id, b.dmg);
       for (const ge of this.gunships.drainEvents()) { // hit/kill events reach the world immediately
         const p = { x: ge.pos.x, y: ge.pos.y };
         this.emit(ge.kind === 'hit' ? 'gunshipHit' : ge.kind, { pos: p, self: ge.self });
@@ -1802,7 +1811,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
         Math.hypot(qm.pos.x - b.pos.x, qm.pos.y - b.pos.y) < qm.radius + b.radius);
       if (!hit) continue;
       this.onPlayerBulletHit(b.id);
-      const q = this.sentries.hit(hit.id);
+      const q = this.sentries.hit(hit.id, b.dmg);
       for (const ge of this.sentries.drainEvents()) { // hit events reach the world immediately
         const p = { x: ge.pos.x, y: ge.pos.y };
         this.emit('sentryHit', { pos: p });
@@ -1843,7 +1852,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
         Math.hypot(pm.pos.x - b.pos.x, pm.pos.y - b.pos.y) < pm.radius + b.radius);
       if (!hit) continue;
       this.onPlayerBulletHit(b.id);
-      const q = this.pods.hit(hit.id);
+      const q = this.pods.hit(hit.id, b.dmg);
       for (const pe of this.pods.drainEvents()) { // hit + lethal-death (split) events reach the world immediately
         const p = { x: pe.pos.x, y: pe.pos.y };
         if (pe.kind === 'hit') this.emit('podHit', { pos: p });
@@ -1870,7 +1879,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
         Math.hypot(pm.pos.x - b.pos.x, pm.pos.y - b.pos.y) < pm.radius + b.radius);
       if (!hit) continue;
       this.onPlayerBulletHit(b.id);
-      const q = this.phantoms.hit(hit.id);
+      const q = this.phantoms.hit(hit.id, b.dmg);
       for (const pe of this.phantoms.drainEvents()) {
         const p = { x: pe.pos.x, y: pe.pos.y };
         if (pe.kind === 'hit') this.emit('phantomHit', { pos: p });
@@ -1895,7 +1904,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
         Math.hypot(pm.pos.x - b.pos.x, pm.pos.y - b.pos.y) < pm.radius + b.radius);
       if (!hit) continue;
       this.onPlayerBulletHit(b.id);
-      const q = this.haulers.hit(hit.id);
+      const q = this.haulers.hit(hit.id, b.dmg);
       for (const he of this.haulers.drainEvents()) {
         const p = { x: he.pos.x, y: he.pos.y };
         if (he.kind === 'hit') this.emit('haulerHit', { pos: p });
@@ -1948,7 +1957,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
         Math.hypot(pm.pos.x - b.pos.x, pm.pos.y - b.pos.y) < pm.radius + b.radius);
       if (!hit) continue;
       this.onPlayerBulletHit(b.id);
-      const q = this.sweepers.hit(hit.id);
+      const q = this.sweepers.hit(hit.id, b.dmg);
       for (const be of this.sweepers.drainEvents()) {
         const p = { x: be.pos.x, y: be.pos.y };
         if (be.kind === 'hit') this.emit('sweeperHit', { pos: p });
@@ -1973,7 +1982,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
         Math.hypot(pm.pos.x - b.pos.x, pm.pos.y - b.pos.y) < pm.radius + b.radius);
       if (!hit) continue;
       this.onPlayerBulletHit(b.id);
-      const q = this.beacons.hit(hit.id);
+      const q = this.beacons.hit(hit.id, b.dmg);
       for (const be of this.beacons.drainEvents()) {
         const p = { x: be.pos.x, y: be.pos.y };
         if (be.kind === 'hit') this.emit('beaconHit', { pos: p });
@@ -1998,7 +2007,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
         Math.hypot(pm.pos.x - b.pos.x, pm.pos.y - b.pos.y) < pm.radius + b.radius);
       if (!hit) continue;
       this.onPlayerBulletHit(b.id);
-      const q = this.batters.hit(hit.id);
+      const q = this.batters.hit(hit.id, b.dmg);
       for (const be of this.batters.drainEvents()) {
         const p = { x: be.pos.x, y: be.pos.y };
         if (be.kind === 'hit') this.emit('batterHit', { pos: p });
@@ -2043,7 +2052,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
         Math.hypot(pm.pos.x - b.pos.x, pm.pos.y - b.pos.y) < pm.radius + b.radius);
       if (!hit) continue;
       this.onPlayerBulletHit(b.id);
-      const q = this.aegises.hit(hit.id);
+      const q = this.aegises.hit(hit.id, b.dmg);
       for (const he of this.aegises.drainEvents()) {
         const p = { x: he.pos.x, y: he.pos.y };
         if (he.kind === 'hit') this.emit('aegisHit', { pos: p });
@@ -2068,7 +2077,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
         Math.hypot(pm.pos.x - b.pos.x, pm.pos.y - b.pos.y) < pm.radius + b.radius);
       if (!hit) continue;
       this.onPlayerBulletHit(b.id);
-      const q = this.pulses.hit(hit.id);
+      const q = this.pulses.hit(hit.id, b.dmg);
       for (const he of this.pulses.drainEvents()) {
         const p = { x: he.pos.x, y: he.pos.y };
         if (he.kind === 'hit') this.emit('pulseHit', { pos: p });

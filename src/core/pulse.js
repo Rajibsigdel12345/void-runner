@@ -82,7 +82,7 @@ export class PulseField {
     this.compact();
   }
 
-  hit(id) { const b = this.pulses.find(x => x.id === id && !x.dead); if (!b) return null; b.hp -= 1; b.hitFlash = 1; if (b.hp <= 0) { b.dead = true; this.compact(); } else { this.events.push({ kind: 'hit', pos: v2(b.pos.x, b.pos.y) }); } return b; }
+  hit(id, dmg = 1) { const b = this.pulses.find(x => x.id === id && !x.dead); if (!b) return null; b.hp -= dmg; b.hitFlash = 1; if (b.hp <= 0) { b.dead = true; this.compact(); } else { this.events.push({ kind: 'hit', pos: v2(b.pos.x, b.pos.y) }); } return b; }
   destroy(id) { const b = this.pulses.find(x => x.id === id && !x.dead); if (!b) return null; b.dead = true; this.compact(); return b; }
   drainEvents() { const e = this.events; this.events = []; return e; }
   compact() { let w = 0; for (let i = 0; i < this.pulses.length; i++) { if (!this.pulses[i].dead) this.pulses[w++] = this.pulses[i]; } this.pulses.length = w; }
