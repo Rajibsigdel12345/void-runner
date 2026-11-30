@@ -570,3 +570,7 @@ The big content milestone is over, so this round built nothing: the automated pi
 ## I719 - E116: the fifth rotation
 
 The tuning program ended at E110, and E115 proved that new content can be built without touching a single frozen number. Now the roster itself gets deeper. Two bosses the arena has never seen: the Brood Carrier, a slow orbiting hive that hatches its minions under a 0.8-second warning ring and volleys heavy pods, and the Singularity, a pinned point of indigo collapse that telegraphs a hazard well long before the field blooms - fair by construction, because the property test proves the ship can always be ten units away when the warning starts and the worst-case crossing of a triggered field is under a second. Before the new models land, the four E115 enemy models come back down to their procedural forms, one rung at a time, each measured, buying 183,512 bytes of headroom for the build. The rotation deepens from three to five: the new bosses debut at waves 20 and 25, far beyond the pilot's wave-2 death, so every frozen pin stays exact to the byte.
+
+## I720 - E116: the first cut
+
+The slimming-down starts with the smallest rung: the pulse disruptor’s model file is retired, and its lightweight procedural renderer - the one that already stood in for it before the model loaded - becomes the permanent form. Thirty-six kilobytes of headroom come back for the two boss ships due later in this chapter, and nothing about how the game plays changes.
