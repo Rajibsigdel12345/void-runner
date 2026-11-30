@@ -980,6 +980,31 @@ export const CONFIG = {
     enterDur: 1.0,
     maxAge: 45,
   },
+  wreck: {  // ST-689 (E119): WRECK - drifting station wreck (wave 16+; W16 % boss.everyWave 5 = 1,
+    // a valid non-boss debut; endless-only - campaign + replay stay NEUTRAL). One at a time:
+    // enters at r 27 on a seeded angle, crosses the arena on a chord (perp offset <= 1.2 u)
+    // at 2.3-2.7 u/s, spins 0.1-0.3 rad/s, lateral wobble 1.2 u @ 0.35 rad/s (a fixed
+    // constant, NOT an rng draw). Pure path pos(t): no per-frame integration, NO RNG in
+    // step. Exits when |pos| > 30. Seeded cooldown 18-30 s between wrecks (drawn at spawn
+    // only). Bullets are absorbed silently (no SFX / no kill / no score / no killFeed);
+    // no hp - the wreck stays live (incl. through boss waves - documented).
+    firstWave: 16,
+    maxConcurrent: 1,
+    palette: { body: { color: 0x8a6a48 }, dark: 0x2a2420, accent: 0xffb457 }, // band-1 "Debris Sea" ember accent; body = dark-iron-ember placeholder (I737 luma gate confirms in-game)
+    renderLumaGain: 0.57, // I737 FROZEN WITH MEASUREMENT (luma audit .evidence/I737/luma_g3.json, 19-target fleet re-measured on the I737 tree, SwiftShader): body 0x8a6a48 (dark-iron ember) at gain 0.57 rendered sky p50 43.38 / hue 6.0 + floor p50 42.11 / hue 20.9 - E57 rule-1 AND test CLEAN vs all 18 fleet targets on BOTH axes: closest hue-locked pairs are sky gunship dluma 12.28 / dhue 21.3 (2.28 over the <= 10 threshold; precedent I715 2.01) + sky beacon dluma 11.90 / dhue 35.8 (1.90 over) + floor hauler dluma 12.65 / dhue 4.2 (2.65 over); remaining near-luma pairs are hue-protected (sky bulwark 7.16 / dhue 70.2, floor ship 0.57 / 177.3, floor beacon 2.52 / 90.2, floor bulwark 1.32 / 53.4). Placeholder 1.0 REJECTED WITH MEASUREMENT (sky gunship dluma 0.65 / dhue 26.2 + floor hauler 2.82 / 5.7 - double AND-collision); 0.75 probe rejected (gunship 7.36 / 23.8 + hauler 8.17 / 4.9 still colliding). Dark band consistent with the passed bulwark sky p50 36.22 / beacon 31.48 rungs (band-1 'Debris Sea' dark-iron identity)
+    radius: 3.2,
+    entryR: 27,
+    chordOffset: 1.2,
+    speedMin: 2.3,
+    speedMax: 2.7,
+    spinMin: 0.1,
+    spinMax: 0.3,
+    wobble: 1.2,
+    wobbleFreq: 0.35,
+    exitR: 30,
+    cooldownMin: 18,
+    cooldownMax: 30,
+  },
 
   flyer: {
     // ST-232: FLYER - evasive sine-weave crosser (wave 9+). The game one pure

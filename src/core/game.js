@@ -20,6 +20,7 @@ import { BeaconField } from './beacon.js'; // ST-518 (E75)
 import { BatterField } from './batter.js'; // ST-665 (E115)
 import { AegisField } from './aegis.js'; // ST-666 (E115)
 import { PulseField } from './pulse.js'; // ST-667 (E115)
+import { WreckField } from './wreck.js'; // ST-689 (E119)
 import { encounterForWave } from './encounter.js'; // ST-669 (E115)
 import { Monolith, bossHpForWave, bossBurstVectors } from './boss.js';
 import { Splicer, splicerHpForWave } from './splicer.js';
@@ -68,6 +69,7 @@ this.beacons = new BeaconField(rng, cfg); // ST-518 (E75)
 this.batters = new BatterField(rng, cfg); // ST-665 (E115)
 this.aegises = new AegisField(rng, cfg); // ST-666 (E115)
 this.pulses = new PulseField(rng, cfg); // ST-667 (E115)
+    this.wrecks = new WreckField(rng, cfg); // ST-689 (E119)
     this.boss = null; // ST-055
     this.bossRelease = 0; // ST-241: 1 -> 0 over music.intensity.releaseTime after a boss death
     this.enemyBullets = new EnemyBulletField(cfg); // ST-056
@@ -289,6 +291,7 @@ this.spawnBeaconForWave(wv.startedWave); // ST-518 (E75)
 this.spawnBatterForWave(wv.startedWave); // ST-665 (E115)
 this.spawnAegisForWave(wv.startedWave); // ST-666 (E115)
 this.spawnPulseForWave(wv.startedWave); // ST-667 (E115)
+    this.spawnWreckForWave(wv.startedWave); // ST-689 (E119)
 this._spawnEncounterExtras(wv.startedWave); // ST-669 (I717): encounter extras (wave-start only)
       this.scoreKeeper.setCap(capFor(wv.startedWave, this.cfg)); // ST-233: combo cap wave-scaling (W1-2 capLow / W3+ capHigh)
     }
@@ -317,6 +320,8 @@ this.beacons.step(edt, this.ship.pos); // ST-518 (E75; no RNG in step)
 this.batters.step(edt, this.ship.pos); // ST-665 (E115; no RNG in step)
 this.aegises.step(edt, (k) => this._aegisEscort(k)); // ST-666 (E115; no RNG in step)
 this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
+    this.wrecks.step(edt); // ST-689 (E119; pure path, no RNG in step)
+    if (this._wreckCd > 0) this._wreckCd -= edt; // ST-689 (E119): seeded respawn cooldown
     if (this.warden) this.warden.step(edt, this.ship.pos); // ST-136 (ST-115: scaled under slow-mo)
     for (const dc of this.drones.decayed) { // I129: seeker battery expired -> self-destruct event (render FX in main.js)
       this.emit('droneDecay', { pos: { x: dc.pos.x, y: dc.pos.y } });
@@ -500,6 +505,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
     this.resolveBulletBatters(); // ST-665 (E115)
     this.resolveBulletAegis(); // ST-666 (E115)
     this.resolveBulletPulse(); // ST-667 (E115)
+    this.resolveBulletWrecks(); // ST-689 (E119)
     this.resolveShipSentries(); // ST-448
     this.resolveShipWasps(); // ST-448
     this.resolveShipPods(); // ST-448
@@ -511,6 +517,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
     this.resolveShipBatters(); // ST-665 (E115)
     this.resolveShipAegis(); // ST-666 (E115)
     this.resolveShipPulse(); // ST-667 (E115)
+    this.resolveShipWrecks(); // ST-689 (E119)
     this.resolveShipBoss(); // ST-055
     this.resolveShipWarden(); // ST-136
     this.resolveShipEnemyBullets(); // ST-056
@@ -1686,6 +1693,24 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
     }
   }
 
+  /** ST-689 (E119): spawn the wave's drifting wreck once eligible (endless-only;
+   * wave >= 16, never boss waves; one at a time; seeded 18-30 s cooldown).
+   * First spawn of a run emits 'wreckSpawn'. */
+  spawnWreckForWave(wave) {
+    if (this.mode !== 'endless' || this.replayMode) return; // ST-689 (E119): campaign + replay stay NEUTRAL
+    const s = this.cfg.wreck;
+    if (wave < s.firstWave || wave % this.cfg.boss.everyWave === 0) return;
+    if (this.wrecks.count > 0) return; // one at a time
+    if (this._wreckCd > 0) return; // seeded respawn cooldown (decays in step)
+    const q = this.wrecks.spawn();
+    if (!q) return;
+    this._wreckCd = s.cooldownMin + this.rng.next() * (s.cooldownMax - s.cooldownMin); // drawn AFTER the spawn draws, only on a real spawn
+    if (!this._wreckToasted) {
+      this._wreckToasted = true;
+      this.emit('wreckSpawn', { pos: { x: q.pos.x, y: q.pos.y }, wave });
+    }
+  }
+
   /** ST-669 (I717): the wave's encounter (endless only; campaign + replay
    * stay NEUTRAL). Pure per (runSeed, wave): encounterForWave derives a LOCAL
    * RNG from (runSeed, wave) - never this.rng. Below wave 10 (or disabled)
@@ -2044,6 +2069,22 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
     this.weapons.compact();
   }
 
+  /** ST-689 (E119): bullets are absorbed by the wreck silently (no SFX, no kill
+   * emit, no score, no killFeed, no onPlayerBulletHit) - the wreck has no hp
+   * and stays live. */
+  resolveBulletWrecks() {
+    if (this.wrecks.count === 0) return;
+    const s = this.cfg.wreck;
+    for (const w of this.wrecks.wrecks) {
+      if (w.dead) continue;
+      for (const b of this.weapons.bullets) {
+        if (b.dead) continue;
+        if (Math.hypot(w.pos.x - b.pos.x, w.pos.y - b.pos.y) < s.radius + b.radius) b.dead = true; // absorb
+      }
+    }
+    this.weapons.compact();
+  }
+
   /** ST-448: a sentry touching the ship costs a life (NO score) and is lost. */
   resolveShipSentries() {
     if (this.ship.isInvulnerable || this.lives <= 0) return;
@@ -2226,6 +2267,21 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
     if (livesLeft <= 0) this._onLivesZero(); // ST-453 (E64)
   }
 
+  /** ST-689 (E119): the wreck touching the ship costs a life (NO score) - the
+   * existing ship-hit pipeline; the wreck STAYS live (no hp, no death emit). */
+  resolveShipWrecks() {
+    if (this.ship.isInvulnerable || this.lives <= 0) return;
+    const hit = this.wrecks.wrecks.find(wm => !wm.dead &&
+      Math.hypot(wm.pos.x - this.ship.pos.x, wm.pos.y - this.ship.pos.y) < wm.radius + this.cfg.ship.radius);
+    if (!hit) return;
+    const livesLeft = this.shipDamage();
+    this.scoreKeeper.onDamage();
+    const nx = this.ship.pos.x - hit.pos.x, ny = this.ship.pos.y - hit.pos.y, n = Math.hypot(nx, ny) || 1;
+    this.emit('hit', { pos: { x: this.ship.pos.x, y: this.ship.pos.y }, knock: { x: nx / n, y: ny / n }, lives: livesLeft, source: 'wreck' });
+    this.ship.damage(v2(nx / n, ny / n));
+    if (livesLeft <= 0) this._onLivesZero(); // ST-689 (E119)
+  }
+
   reset() {
     this.warp = null; this.victory = false; this.currentStage = 1; // ST-419: reset campaign state (mode persists via begin)
     this.levelState = { level: 1, distance: 0, zone: 1, phase: 'zone' }; this._levelStartScore = 0; this._lastZone = 0; // ST-453 (E64)
@@ -2254,6 +2310,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
     this.aegises.clear(); // ST-666 (E115)
     this.pulses.clear(); // ST-667 (E115)
     this._sentryToasted = false; // ST-448
+    this.wrecks.clear(); // ST-689 (E119)
     this._waspToasted = false; // ST-448
     this._podToasted = false; // ST-448
     this._phantomToasted = false; // ST-484 (E69)
@@ -2264,6 +2321,8 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
     this._batterToasted = false; // ST-665 (E115)
     this._aegisToasted = false; // ST-666 (E115)
     this._pulseToasted = false; // ST-667 (E115)
+    this._wreckToasted = false; // ST-689 (E119)
+    this._wreckCd = 0; // ST-689 (E119)
     this._beltClusterDone = false; // ST-681 (I729): once-per-run wreckage cluster
     this.boss = null; // ST-055
     this.bossRelease = 0; // ST-241

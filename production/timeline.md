@@ -1,4 +1,4 @@
-﻿# Timeline - Void Runner
+﻿��# Timeline - Void Runner
 
 - 2026-11-09  Stage: concept -> pre-production. Brainstorm + systems map + GDD done.
 - 2026-11-09  Epics E1-E6, stories ST-001..ST-050, sprint plan written.
@@ -633,3 +633,7 @@ No new ship, no new sound - the closing check for the waves that learned to intr
 ## I736 - E119: the arena learns to have weather
 
 No new ship, no new sound - the plan for what the arena itself will do, written down and locked. From wave sixteen, a broken station will drift across the arena for you to fly around. From wave twenty, a gravitational rift will open and shove you aside. And the ember debris sea grows its haze. The wreck is modeled, compressed, and measured before it lands, and the download grows to fit. All 1,412 automated checks pass, and the download holds at 7,271,188 bytes across 225 files.
+
+## I737 - E119: a broken station drifts in
+
+It has been out there for a while, and now it has come into the arena. From wave sixteen, a broken station crosses your path - dark iron, a damaged core still glowing ember - spinning slowly as it goes, then drifting out the far side. One at a time. It does not shoot, and it cannot be destroyed: your bullets are swallowed by its wrecked hull, and touching it costs a life. The first fifteen waves are exactly as they were, and the rift from wave twenty is still to come. All 1,426 automated checks pass, and the download grows by 77,026 bytes to 7,348,214 across 228 files.

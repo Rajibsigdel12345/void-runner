@@ -1,4 +1,4 @@
-﻿��# Iteration Log - Void Runner
+﻿����# Iteration Log - Void Runner
 
 One entry per iteration. Format:
 ## I<nn> - <title>
@@ -8790,3 +8790,27 @@ E119 opens docs-only: scope-check-E119.md FROZEN (production/, 18,169 B, LF, no 
 **npm test**: 1,412/1,412 (fresh). **Dist**: 7,271,188 B / 225 EXACT byte-identical [docs-only, no rebuild].
 
 7-doc bookkeeping (AGENTS.md / CHANGELOG.md / epics / iterations / stories / active / timeline; BOM states preserved, zero new CRLF, disk-verified). ONE atomic commit (8 files: 7 docs + scope-check-E119.md; .evidence/ gitignored) + push. NEXT I737/ST-689 = Drifting Wreck (locate blender.exe -> bmesh build from the I725 template -> 3-node GLB ~3,000-3,300 t -> I609 encode FIRST -> glbtris608 + per-asset pins WITH MEASUREMENT -> luma gate (I725 pattern) -> WreckField + render + config + game.js wiring + strings toast; CEILING re-pin 7,400,000 -> 7,600,000 B WITH MEASUREMENT fires at this landing).
+
+## I737 - ST-689 (E119): Drifting Wreck SHIPPED
+
+Goal (FROZEN scope-check-E119 ST-689): the Drifting Wreck - a broken station that crosses the arena from wave sixteen (the content plan's "Ruined Station" + "Debris Field" candidates fused into one obstacle). Endless-only, one at a time; the ship-hit pipeline is the damage source, player bullets are absorbed, rocks/enemies pass through (documented tradeoff); waves 1-15 bit-identical NEUTRAL, 10-lever FROZEN, campaign+replay NEUTRAL, no new SFX.
+
+Asset: assets/wreck.glb 71,348 B / 3,396 t (VR_Wreck_Hull 2,576 broken station ring + hub / VR_Wreck_Debris 516 scattered slabs / VR_Wreck_Core 304 damaged reactor; COLOR_0 ember [0.30,0.98] on the core) - Blender 5.2.3 headless bmesh adapted from .evidence/I725/build_singularity.py; I609 encode FIRST; 5 build deviations vs the frozen scope spec, all documented: 1. debris bevel REMOVED (sharp plates, cheaper silhouette) 2. hull ring torus nmin 8 -> 12 3. bevel_ob/bevel_pick gained a minlen floor [hull 0.22] 4. K_DEBRIS 0.55 -> 0.72 5. +12 greeble boxes on the hub. glbtris608 + per-asset pins WITH MEASUREMENT: assetPerf RE-PIN 4629 -> 4698 KB / 7676 -> 7762 KB / 213,413 -> 216,809 t / count 36 -> 37 / withColor 35 -> 36; assetGlbs new wreck.glb block (brood-block template) + FACET re-pin.
+
+Luma gate FROZEN 0.57 WITH MEASUREMENT: g3 sky p50 43.38 / hue 6.0 + floor 42.11 / hue 20.9, AND-test clean on both axes vs the 17 fleet targets; 1.0 and 0.75 REJECTED WITH MEASUREMENT (gunship/hauler luma+ hue collisions); hue-locked margins 11.90-12.65 held.
+
+Core: src/core/wreck.js WreckField (DOM-free; pure path pos(t) = wreckPosOf(w, t) recomputed every step - entry r 27 at a seeded angle, chord across the arena, perp wobble 1.2 @ 0.35 Hz, speed 2.3-2.7 u/s, spin 0.1-0.3 rad/s, exit |pos| > 30; firstWave 16, maxConcurrent 1, seeded cooldown 18-30 s drawn AFTER the spawn draws; boss-wave + no-wreck-live checks BEFORE any RNG draw; no RNG in step - same (runSeed, spawnOrder) -> same wreck).
+
+Render: src/render/wreckMesh.js (pool 2 = maxConcurrent+1, THREE.Group per slot [hull/debris/core children], single shared vertex-colored material x renderLumaGain 0.57, enter materialize 1.0 s scale 0.4 -> 1.0, Y hover 0.4; GLB via the assetLoader wreck key, procedural fallback).
+
+Wiring: game.js (WreckField ctor + spawnWreckForWave w16+ endless-only + step + resolveBulletWrecks [absorbed silently: no SFX, no hp, no killFeed] + resolveShipWrecks [existing ship-hit pipeline: 1 life + knockback 7 + invuln 1.8 s] + reset clear + toast/cd reset) + main.js (renderer + useGLB + __vr exposure + one-time teaching toast + sync) + assetLoader wreck key + strings en/zh/ja + config.wreck (firstWave 16 / maxConcurrent 1 / radius 3.2 / entryR 27 / chordOffset 1.2 / speed 2.3-2.7 / spin 0.1-0.3 / wobble 1.2 @ 0.35 / exitR 30 / cooldown 18-30 / renderLumaGain 0.57 / palette).
+
+L987 note: the campaign checkpoint path (continueAtCheckpoint in game.js) calls pulses.clear() - wrecks.clear() REJECTED there: endless-only, campaign structurally has no wrecks (no dead code in the campaign path).
+
+Ready-list stale-key finding: the I715 audit ready-list still named batter/aegis/pulse as assetLoader keys - they are NOT (C1-C4 cut them to procedural at I720-I723) - fixed to "wreck" only WITH MEASUREMENT.
+
+Verification WITH MEASUREMENT: npm test 1,412 -> 1,426/1,426 (exit 0, +14 wreck tests) + build exit 0 (vendor sha16 4/4 unchanged, decoder D428E73A000057C6 29,256 B raw) + SMOKE737 PASS 12/12 (A spawn entry |pos| 27 EXACT + frozen fields in bands [speed 2.5156 / spin 0.1435 / wobbleA 0.9314 / off 1.1716 / t 0 / dead false] / B pool[0] visible / C GLB swap proof [hull 1,382 verts vs 24 procedural box] + drifted inward 27 -> 25.21 / D exit via the t-seam [q.t = 40: 40 s x >= 2.3 u/s >= 92 u chord travel vs <= 57 u full chord -> |pos| >> exitR 30 -> dead next step; the handoff's pos-seam was WRONG - step() recomputes pos from t, pos is not state] + pool hidden / E ship finite + PLAYING + 0 console errors + 0 NaN).
+
+Dist: 7,271,188 -> 7,348,214 B / 225 -> 228 (+77,026 B / +3 files: dist assets/wreck.glb + src/core/wreck.js + src/render/wreckMesh.js). CEILING RE-PIN FIRED 7,400,000 -> 7,600,000 B WITH MEASUREMENT (pre-registered trigger 7,297,600 crossed at 7,348,214); new close target 7,497,600 -> projected close floor ~149,386 B >= 102,400 B -> clean close expected at G119.0.
+
+7-doc bookkeeping (BOM states preserved: active.md 0 / other 6 = 1; LF throughout, zero new CRLF, disk-verified). ONE atomic commit (18 files: assets/wreck.glb + src/core {wreck.js, config.js, game.js, strings.js} + src/render {wreckMesh.js, assetLoader.js} + src/main.js + tests {wreck.test.js, assetPerf.test.js, assetGlbs.test.js} + 7 docs) + push. NEXT I738/ST-690 = Gravitational Rift (pure code ~2-4 KB, no GLB, no SFX).

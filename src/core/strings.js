@@ -238,6 +238,7 @@ export const STRINGS = {
 'toast.batter': 'BATTERY INBOUND',
 'toast.aegis': 'AEGIS ESCORT LOCKED',
       'toast.pulse': 'PULSE FIELD ACTIVE',
+      'toast.wreck': 'STATION WRECK DRIFTING IN', // ST-689 (E119)
     'toast.weapon': 'WEAPON LEVEL {level}',
     'toast.run_saved': 'RUN SAVED TO REPLAYS',
     'toast.slowmo': 'SLOWMO \u00b7 enemies slow to 40% \u2014 you stay at full speed',
@@ -499,6 +500,7 @@ export const STRINGS = {
 'toast.batter': '火炮炮艇来袭',
 'toast.aegis': '盾卫锁定',
       'toast.pulse': '脉冲场启动',
+      'toast.wreck': '空间站残骸漂入', // ST-689 (E119)
     'toast.weapon': '武器等级 {level}',
     'toast.run_saved': '本局已存入回放',
     'toast.slowmo': '慢动作 · 敌人减速至 40% — 你保持全速',
@@ -757,6 +759,7 @@ export const STRINGS = {
 'toast.batter': 'バテリ接近',
 'toast.aegis': 'エイジス護衛',
       'toast.pulse': 'パルス場起動',
+      'toast.wreck': 'ステーーン残骸が漂遊', // ST-689 (E119)
     'toast.weapon': '兵器レベル {level}',
     'toast.run_saved': 'このランをリプレイに保存',
     'toast.slowmo': 'スローモ ・ 敵が40%に減速 — あなたは全力',

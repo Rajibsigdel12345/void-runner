@@ -769,6 +769,9 @@ const ENEMY451_FACET = {
   brood:   { VR_Brood_Hull: { p10: 0.4454, p50: 0.6471, p90: 0.8655 },
              VR_Brood_Pod:  { p10: 0.4745, p50: 0.6721, p90: 0.8828 },
              VR_Brood_Core: { p10: 0.4418, p50: 0.6831, p90: 0.9159 } }, // I724 (ST-676 E116) pins WITH measurement (probe724.cjs post-re-bake: COLOR_0 [0.30,1.55] -> [0.30,0.98] affine remap into the I509 domain [rebake724.cjs + encode724b.cjs]); EXACTLY 3 keys - remaster4Bake prim-count check
+  wreck:   { VR_Wreck_Hull: { p10: 0.4422, p50: 0.6694, p90: 0.8967 },
+             VR_Wreck_Debris: { p10: 0.4608, p50: 0.6332, p90: 0.7948 },
+             VR_Wreck_Core: { p10: 0.4199, p50: 0.6869, p90: 0.9419 } }, // I737 (ST-689 E119) pins WITH measurement (probe737.cjs); EXACTLY 3 keys - remaster4Bake prim-count check
 };
 
 function primExtents({ buf, json, binOff }, meshName) {
@@ -1380,4 +1383,30 @@ test('boss_brood.glb: I724 (ST-676 E116) the Brood Carrier - nodes, per-node tri
   assert.ok(Math.abs(coe.y - 1.31) / 1.31 <= 0.1, 'core Y ' + coe.y.toFixed(4) + ' ~ 1.31 (I724)');
   assert.ok(Math.abs(coe.z - 1.20) / 1.20 <= 0.1, 'core Z ' + coe.z.toFixed(4) + ' ~ 1.20 (I724)');
   assert.ok(Math.abs(he.cx) <= 0.05 && Math.abs(pe.cx) <= 0.05 && Math.abs(coe.cx) <= 0.05, 'brood centered on the X origin (I724 probe724 cx = 0)');
+});
+
+test('wreck.glb: I737 (ST-689 E119) the Drifting Wreck - nodes, per-node tris, extents, centering, all-prim COLOR_0', () => {
+  const { buf, json, binOff, fileSize } = remaster4Bake('wreck.glb', 'wreck');
+  assert.ok(fileSize <= 90000, 'wreck under 90,000 B (measured ' + (fileSize / 1024).toFixed(2) + ' KB; I737 71,348 B I609 encode)');
+  const s = meshStats({ buf, json, binOff });
+  for (const n of ['VR_Wreck_Hull', 'VR_Wreck_Debris', 'VR_Wreck_Core']) assert.ok(s.nodeNames.includes(n), n + ' node');
+  assert.equal(s.nodeNames.length, 3, 'flat node set (no root nodes)');
+  for (const mat of ['VR_Wreck_Hull', 'VR_Wreck_Debris', 'VR_Wreck_Core']) assert.ok(s.matNames.includes(mat), mat + ' material (no Mat suffix - I737 GLB contract)');
+  assert.equal(s.totalTris, 3396, 'wreck total tris == 3396 (I737 probe737.cjs WITH measurement)');
+  assert.equal(s.prims.find((p) => p.name === 'VR_Wreck_Hull').tris, 2576, 'hull 2576 tris (I737 exact)');
+  assert.equal(s.prims.find((p) => p.name === 'VR_Wreck_Debris').tris, 516, 'debris 516 tris (I737 exact)');
+  assert.equal(s.prims.find((p) => p.name === 'VR_Wreck_Core').tris, 304, 'core 304 tris (I737 exact)');
+  const he = primExtents({ buf, json, binOff }, 'VR_Wreck_Hull');
+  assert.ok(Math.abs(he.x - 6.7000) / 6.7000 <= 0.1, 'hull X ' + he.x.toFixed(4) + ' ~ 6.7000 (I737)');
+  assert.ok(Math.abs(he.y - 1.9300) / 1.9300 <= 0.1, 'hull Y ' + he.y.toFixed(4) + ' ~ 1.9300 (I737)');
+  assert.ok(Math.abs(he.z - 6.7000) / 6.7000 <= 0.1, 'hull Z ' + he.z.toFixed(4) + ' ~ 6.7000 (I737)');
+  const de = primExtents({ buf, json, binOff }, 'VR_Wreck_Debris');
+  assert.ok(Math.abs(de.x - 10.3699) / 10.3699 <= 0.1, 'debris X ' + de.x.toFixed(4) + ' ~ 10.3699 (I737)');
+  assert.ok(Math.abs(de.y - 1.6507) / 1.6507 <= 0.1, 'debris Y ' + de.y.toFixed(4) + ' ~ 1.6507 (I737)');
+  assert.ok(Math.abs(de.z - 10.1549) / 10.1549 <= 0.1, 'debris Z ' + de.z.toFixed(4) + ' ~ 10.1549 (I737)');
+  const ce = primExtents({ buf, json, binOff }, 'VR_Wreck_Core');
+  assert.ok(Math.abs(ce.x - 1.3900) / 1.3900 <= 0.1, 'core X ' + ce.x.toFixed(4) + ' ~ 1.3900 (I737)');
+  assert.ok(Math.abs(ce.y - 0.7873) / 0.7873 <= 0.1, 'core Y ' + ce.y.toFixed(4) + ' ~ 0.7873 (I737)');
+  assert.ok(Math.abs(ce.z - 1.3149) / 1.3149 <= 0.1, 'core Z ' + ce.z.toFixed(4) + ' ~ 1.3149 (I737)');
+  assert.ok(Math.abs(he.cx) <= 0.05 && Math.abs(de.cx) <= 0.05 && Math.abs(ce.cx) <= 0.05, 'wreck centered on the X origin (I737 probe737 cx = 0)');
 });
