@@ -24,9 +24,26 @@ export class StingerField {
   }
 
   /** Spawn a stinger at the arena rim, at least rimDist away from the ship. */
-  spawn(shipPos = null) {
+  spawn(shipPos = null, at = null, dir = null) { // ST-676 (E116): +Brood hatch placement (at, dir) - zero world-RNG draws
     const s = this.cfg.stinger;
     if (this.stingers.length >= s.maxConcurrent) return null;
+    if (at) { // ST-676 (E116): direct placement from the Brood hatch (deterministic; the rim path below stays bit-identical)
+      this.stingers.push({
+        id: this.nextId++,
+        pos: v2(at.x, at.y),
+        vel: v2(dir.x * s.cruiseSpeed, dir.y * s.cruiseSpeed),
+        radius: s.radius,
+        state: 'cruise',
+        t: 0,
+        cruiseDur: s.cruiseMax,
+        aim: null,
+        aimDir: null,
+        chargesUsed: 0,
+        wobblePhase: 0,
+        dead: false,
+      });
+      return this.stingers[this.stingers.length - 1];
+    }
     const r = this.cfg.arena.radius - s.radius;
     let a = this.rng.next() * Math.PI * 2;
     if (shipPos) {

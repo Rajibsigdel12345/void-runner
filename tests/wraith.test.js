@@ -70,7 +70,7 @@ test("hp curve: wraithHpForWave - base before the anchor, +8 per 5 waves, capped
   assert.equal(wraithHpForWave(CONFIG, 1000), CONFIG.wraith.hpCap);
 });
 
-test("rotation: the % 3 boss variant order - monolith, splicer, wraith, monolith", () => {
+test("rotation: the % 5 boss variant order - monolith, splicer, wraith, brood, monolith", () => {
   const w = freshWorld(201);
   w.spawnBossForWave(5);
   assert.equal(w.boss.kind, "monolith");
@@ -87,7 +87,8 @@ test("rotation: the % 3 boss variant order - monolith, splicer, wraith, monolith
   assert.equal(w.bossSpawnCount, 3);
   drainToDeath(w);
   w.spawnBossForWave(20);
-  assert.equal(w.boss.kind, "monolith", "the rotation wraps");
+  assert.equal(w.boss.kind, "brood", "the 4th boss is the Brood Carrier (variant 3)");
+  assert.equal(w.boss.maxHp, 75, "debut HP at wave 20");
   assert.equal(w.bossSpawnCount, 4);
 });
 

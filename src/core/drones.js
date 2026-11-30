@@ -15,9 +15,23 @@ export class DroneField {
   }
 
   /** Spawn a drone at the arena rim (away from the ship when a position is given). */
-  spawn(shipPos = null) {
+  spawn(shipPos = null, at = null, dir = null) { // ST-676 (E116): +Brood hatch placement (at, dir) - zero world-RNG draws
     const d = this.cfg.drone;
     if (this.drones.length >= d.maxConcurrent) return null;
+    if (at) { // ST-676 (E116): direct placement from the Brood hatch (deterministic; the rim path below stays bit-identical)
+      const pos = v2(at.x, at.y);
+      this.drones.push({
+        id: this.nextId++,
+        pos,
+        vel: v2(dir.x * d.speed, dir.y * d.speed),
+        radius: d.radius,
+        wobblePhase: 0,
+        rot: 0,
+        age: 0,
+        dead: false,
+      });
+      return this.drones[this.drones.length - 1];
+    }
     const r = this.cfg.arena.radius - d.radius;
     let a = this.rng.next() * Math.PI * 2;
     if (shipPos) {

@@ -24,6 +24,7 @@ import { encounterForWave } from './encounter.js'; // ST-669 (E115)
 import { Monolith, bossHpForWave, bossBurstVectors } from './boss.js';
 import { Splicer, splicerHpForWave } from './splicer.js';
 import { Wraith, wraithHpForWave } from './wraith.js';
+import { Brood, broodHpForWave } from './brood.js'; // ST-676 (E116)
 import { CampaignBoss } from './campaignBoss.js'; // ST-456 (E64): the campaign end-of-level boss
 import { Warden } from './warden.js'; // ST-136
 import { EnemyBulletField } from './enemyBullets.js';
@@ -435,6 +436,11 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
         if (ev.blinkStart) this.emit('wraithTelegraph', { pos: { x: this.boss.pos.x, y: this.boss.pos.y } });
         if (ev.blink) this.emit('wraithBlink', { from: ev.blink.from, to: ev.blink.to });
         if (ev.settleEnd) this.emit('wraithSettleEnd', { pos: { x: this.boss.pos.x, y: this.boss.pos.y } });
+      } else if (this.boss.kind === 'brood') { // ST-676 (E116): variant 4 - the summoner (4-arg step; the World owns minions + bolts)
+        const minionsAlive = this.drones.drones.length + this.stingers.stingers.length;
+        const ev = this.boss.step(edt, this.ship.pos, this.ship.vel, minionsAlive);
+        if (ev.hatch) this.broodHatch(ev.hatch);
+        if (ev.volley) this.broodVolley(ev.volley);
       } else {
         if (this.boss.step(edt, this.ship.pos) === 'ring') this.bossRingBurst(); // ST-115: scaled under slow-mo
         if (typeof this.boss.drainBolts === 'function') { // ST-143: Splicer spiral bolts
@@ -671,10 +677,11 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
     if (this.mode === 'campaign') return; // ST-453 (E64): campaign bosses come from level ends only (per-wave = endless)
     if (wave % b.everyWave !== 0 || this.boss) return;
     // ST-143: alternate the variant by boss-spawn count (0 = Monolith, 1 = Splicer, ...)
-    const variant = this.bossSpawnCount % 3; // ST-668 (E115): 0 Monolith / 1 Splicer / 2 Wraith
+    const variant = this.bossSpawnCount % 5; // ST-676 (E116): 0 Monolith / 1 Splicer / 2 Wraith / 3 Brood / 4 Monolith placeholder (Singularity at I725)
     const useSplicer = variant === 1;
     const useWraith = variant === 2;
-    const rad = useSplicer ? this.cfg.splicer.radius : useWraith ? this.cfg.wraith.radius : b.radius;
+    const useBrood = variant === 3;
+    const rad = useSplicer ? this.cfg.splicer.radius : useWraith ? this.cfg.wraith.radius : useBrood ? this.cfg.brood.radius : b.radius;
     const R = this.cfg.arena.radius - rad;
     let pos = null, tries = 0;
     do {
@@ -695,6 +702,9 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
     } else if (useWraith) {
       this.boss = new Wraith(this.rng, this.cfg, pos, wraithHpForWave(this.cfg, wave)); // ST-668 (E115): variant 3
       this.bossFireTimer = this.cfg.wraith.burstEvery; // ST-668: shape only; the wraith dispatch ignores the aimed cadence
+    } else if (useBrood) {
+      this.boss = new Brood(this.rng, this.cfg, pos, broodHpForWave(this.cfg, wave)); // ST-676 (E116): variant 4 - the summoner
+      this.bossFireTimer = this.cfg.brood.volleyEvery; // ST-676: shape only; the brood dispatch owns the cadence
     } else {
       this.boss = new Monolith(this.rng, this.cfg, pos, bossHpForWave(this.cfg, wave)); // ST-064: endless-arc HP
       this.bossFireTimer = b.fireEvery; // ST-056: fresh boss starts a full interval
@@ -1020,6 +1030,28 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
       if (this.enemyBullets.fire(this.boss.pos, { x: d.x, y: d.y }, w.burstSpeed, w.burstRadius)) fired++;
     }
     this.emit('wraithBurst', { pos: { x: this.boss.pos.x, y: this.boss.pos.y }, fired });
+  }
+
+  broodVolley(dirs) { // ST-676 (E116): fire the brood lead volley from the boss pos (World owns the bolts)
+    const b = this.cfg.brood;
+    let fired = 0;
+    for (const d of dirs) {
+      if (this.enemyBullets.fire(this.boss.pos, { x: d.x, y: d.y }, b.volleySpeed, b.volleyRadius)) fired++;
+    }
+    this.emit('broodVolley', { pos: { x: this.boss.pos.x, y: this.boss.pos.y }, fired });
+  }
+  broodHatch(h) { // ST-676 (E116): hatch up to 3 minions (drone/drone/stinger) radially outward from the arena center (World owns the spawns)
+    const dl = Math.hypot(h.x, h.y);
+    const bx = dl > 1e-6 ? h.x / dl : 1, by = dl > 1e-6 ? h.y / dl : 0;
+    const plan = ['drone', 'drone', 'stinger'].slice(0, h.count);
+    let placed = 0;
+    for (let i = 0; i < plan.length; i++) {
+      const a = Math.atan2(by, bx) + (i - (plan.length - 1) / 2) * 0.35; // RNG-free fan (deterministic)
+      const dir = { x: Math.cos(a), y: Math.sin(a) };
+      const one = plan[i] === 'drone' ? this.drones.spawn(null, { x: h.x, y: h.y }, dir) : this.stingers.spawn(null, { x: h.x, y: h.y }, dir);
+      if (one) placed++; // null = field at cap (the hatch is a best-effort deploy)
+    }
+    this.emit('broodHatch', { pos: { x: h.x, y: h.y }, count: placed });
   }
 
   /** ST-133/143: aimed-bolt cadence - per-variant, with the enrage multiplier. */

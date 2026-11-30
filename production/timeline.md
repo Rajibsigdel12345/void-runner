@@ -584,3 +584,6 @@ The wraith pursuer keeps flying exactly as before, but its own model file is ret
 ## I723 - E116: the fourth cut
 
 The batter artillery kiter is the last of the four to come home to its lightweight form: its model file is retired and the simple renderer that already stood in for it while the model was loading becomes the permanent one. The slimming-down is finished - every byte of headroom pre-registered for the two new boss ships is back in the build, and nothing about how the game plays has changed once again. Next, the Brood Carrier enters the arena at wave 20.
+## I724 - E116: the brood arrives
+
+The slimmed-down build had room to spare, and the first of the two new boss ships now takes it up: the Brood Carrier. From wave 20 on, the fifth rotation slot - long a placeholder - is a real ship: a huge bio-green ringed warship that orbits the arena's heart, hatches drone and stinger swarms straight out of its hull on a telegraphed lock-ring flash, and answers with five-bolt volleys from its pod. At half health it hatches faster and means it. The rotation is one ship short of full now; the last slot - the one that holds the arena down instead of filling it with bodies - comes next, and with it the E116 close.

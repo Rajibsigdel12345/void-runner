@@ -62,7 +62,7 @@ test("alternation: after a skip, the next spawn is the Splicer (variant order pr
   assert.equal(w.bossSpawnCount, 2);
 });
 
-test("alternation: a live Splicer on a 5th wave also skips, and the next spawn is the Wraith (ST-668: %3 rotation)", () => {
+test("alternation: a live Splicer on a 5th wave also skips, and the next spawn is the Wraith (ST-668: %3 rotation; ST-676: 2 % 5 = 2 holds)", () => {
   const w = freshWorld(103);
   w.bossSpawnCount = 1;
   w.spawnBossForWave(10); // Splicer (count 1 -> 2)
@@ -71,7 +71,7 @@ test("alternation: a live Splicer on a 5th wave also skips, and the next spawn i
   assert.equal(w.boss.kind, "splicer");
   assert.equal(w.bossSpawnCount, 2, "skip does not advance the count");
   killBoss(w);
-  w.spawnBossForWave(20); // count 2 -> Wraith (ST-668: %3 rotation)
+  w.spawnBossForWave(20); // count 2 -> Wraith (ST-668: %3 rotation; ST-676: 2 % 5 = 2 holds)
   assert.equal(w.boss.kind, "wraith");
   assert.equal(w.bossSpawnCount, 3);
 });

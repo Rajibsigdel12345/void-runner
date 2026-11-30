@@ -119,6 +119,7 @@ export const STRINGS = {
     'banner.boss.splicer': 'THE SPLICER',
     'banner.boss.monolith': 'THE MONOLITH',
     'banner.boss.wraith': 'THE WRAITH',
+    'banner.boss.brood': 'THE BROOD CARRIER',
     'banner.boss.archon': 'THE ARCHON', // ST-519 (E75)
   'boss.monolith_prime': 'MONOLITH PRIME',
   'banner.stage': 'STAGE {n}',
@@ -127,6 +128,7 @@ export const STRINGS = {
     'boss.splicer': 'SPLICER',
     'boss.monolith': 'MONOLITH',
     'boss.wraith': 'WRAITH',
+    'boss.brood': 'BROOD CARRIER',
     'boss.archon': 'ARCHON', // ST-519 (E75)
     // kill feed labels
     'feed.warden': 'WARDEN',
@@ -211,6 +213,7 @@ export const STRINGS = {
     'toast.cammode': 'CAMERA: {mode}',
     'toast.splicer': 'SPLICER INBOUND',
     'toast.wraith': 'WRAITH INBOUND',
+    'toast.brood': 'BROOD INBOUND',
     'toast.boss_teach': 'BOSS \u00b7 {hp} HP \u00b7 IT TELEGRAPHS BEFORE EACH RING \u00b7 KEEP MOVING',
     'toast.warden': 'WARDEN INBOUND',
     'toast.stinger': 'STINGER INBOUND',
@@ -375,6 +378,7 @@ export const STRINGS = {
     'banner.boss.splicer': 'THE SPLICER',
     'banner.boss.monolith': 'THE MONOLITH',
     'banner.boss.wraith': 'THE WRAITH',
+    'banner.boss.brood': 'THE BROOD CARRIER',
     'banner.boss.archon': '\u6267\u653f\u5b98', // ST-519 (E75)
   'boss.monolith_prime': 'THE MONOLITH PRIME',
   'banner.stage': '第 {n} 阶段',
@@ -382,6 +386,7 @@ export const STRINGS = {
     'boss.splicer': 'THE SPLICER',
     'boss.monolith': 'THE MONOLITH',
     'boss.wraith': 'THE WRAITH',
+    'boss.brood': 'THE BROOD CARRIER',
     'boss.archon': '\u6267\u653f\u5b98', // ST-519 (E75)
     'feed.warden': 'WARDEN',
     'feed.mine': '水雷',
@@ -462,6 +467,7 @@ export const STRINGS = {
     'toast.cammode': '相机：{mode}',
     'toast.splicer': 'SPLICER 来袭',
     'toast.wraith': 'WRAITH \u6765\u88ad',
+    'toast.brood': 'BROOD \u6765\u88ad',
     'toast.boss_teach': 'BOSS \u00b7 {hp} HP \u00b7 它在每次环形弹帘前会预警 \u00b7 保持移动',
     'toast.warden': 'WARDEN 来袭',
     'toast.stinger': '蜂刺来袭',
@@ -623,6 +629,7 @@ export const STRINGS = {
     'banner.boss.splicer': 'THE SPLICER',
     'banner.boss.monolith': 'THE MONOLITH',
     'banner.boss.wraith': 'THE WRAITH',
+    'banner.boss.brood': 'THE BROOD CARRIER',
     'banner.boss.archon': '\u30a2\u30fc\u30b3\u30f3', // ST-519 (E75)
   'boss.monolith_prime': 'THE MONOLITH PRIME',
     'banner.stage': '第{n}ステワジ',
@@ -630,6 +637,7 @@ export const STRINGS = {
     'boss.splicer': 'THE SPLICER',
     'boss.monolith': 'THE MONOLITH',
     'boss.wraith': 'THE WRAITH',
+    'boss.brood': 'THE BROOD CARRIER',
     'boss.archon': '\u30a2\u30fc\u30b3\u30f3', // ST-519 (E75)
     'feed.warden': 'WARDEN',
     'feed.mine': 'マイン',
@@ -710,6 +718,7 @@ export const STRINGS = {
     'toast.cammode': 'カメラ：{mode}',
     'toast.splicer': 'SPLICER 接近中',
     'toast.wraith': 'WRAITH \u63a5\u8fd1\u4e2d',
+    'toast.brood': 'BROOD \u63a5\u8fd1\u4e2d',
     'toast.boss_teach': 'BOSS \u00b7 {hp} HP \u00b7 環状弱幕の前に頼告表示 \u00b7 動き続けよう',
     'toast.warden': 'WARDEN 接近中',
     'toast.stinger': 'スティンガー接近中',

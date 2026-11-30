@@ -400,6 +400,40 @@ export const CONFIG = {
     rim: 0xd84bff,        // magenta rim (FROZEN)
     renderLumaGain: 2.0,  // I716 FROZEN WITH MEASUREMENT (ladder audit .evidence/I716/luma_g3.json, full 19-target fleet re-measured on the post-I715 tree, SwiftShader): hull 0x3a2f4a rendered sky p50 66.83 / hue 315.6 - E57 rule-1 AND test clean vs all 18 fleet targets (closest luma = monolith boss dluma 6.77 / dhue 53.9 - clean on hue; closest hue = ship dluma 52.91 / dhue 10.9 - clean on luma; gunship dluma 11.38 / dhue 26.4 - clean on luma). Gain ladder (sub-linear, ACES): 1.0->59.13 [gunship dluma 4.19 AND-COLLISION] / 1.5->63.13 [dluma 8.19 AND-COLLISION] / 2.0->66.83 CLEAN - first clean rung frozen
   },
+  brood: {  // ST-676 (E116): BROOD CARRIER - boss variant 4, the summoner (W20 debut; the % 5 rotation).
+    // A slow orbiting brood sac (0.5 rad/s around the arena center, body faces the ship).
+    // Every 3.4 s a 5-bolt lead-aimed volley at 7.0 u/s (r 0.30, even spread +/- 0.30 rad,
+    // PAUSED during the hatch telegraph). Every 4.5-6.0 s (LOCAL PRNG) a 0.8 s hatch telegraph
+    // -> hatches up to 3 minions (drone/drone/stinger) radially outward from the arena center,
+    // capped at 6 minions alive (partial hatches; 6 alive -> re-roll, no telegraph).
+    // One-way phase 2 at hpFrac <= 0.5: 6-bolt volleys, hatch timer x0.75 (applied once).
+    hpBase: 75,
+    hpStep: 9,
+    hpStepWave: 5,
+    hpAnchorWave: 20,     // I724 LOCKED erratum: W20=75 / W25=84 / W30=93 / W35=102 / W40 -> hpCap 110
+    hpCap: 110,
+    radius: 3.2,          // summoner boss body (Monolith 3.4, Splicer 2.6, Wraith 3.0)
+    score: 1200,          // kill reward (the heaviest kill in the endless rotation)
+    splitCount: 2,        // M rocks on death
+    splitSize: 'M',
+    enterTime: 1.0,       // entrance seconds - no hatches or volleys until the intro plays (the orbit is not gated)
+    orbitSpeed: 0.5,      // rad/s orbit around the arena center (the body always faces the ship)
+    hatchMin: 4.5,        // min seconds between hatch telegraphs (LOCAL PRNG; re-rolled after each hatch)
+    hatchMax: 6.0,        // max seconds between hatch telegraphs
+    hatchTelegraph: 0.8,  // hatch telegraph seconds (volleys paused; the sac stays fully targetable)
+    hatchPhase2Mult: 0.75,// phase-2 hatch timer multiplier (applied once, on the phase jump)
+    phase2HpFrac: 0.5,    // one-way phase 2 (6-bolt volleys, faster hatches)
+    minionCap: 6,         // max live hatched drones+stingers (partial hatches below it; re-roll at cap)
+    volleyEvery: 3.4,     // seconds between lead volleys (paused during the hatch telegraph)
+    volleyCount: 5,       // bolts per volley (+1 in phase 2; even spread over +/- volleySpread rad)
+    volleySpeed: 7.0,     // volley bolt u/s
+    volleyRadius: 0.30,   // volley bolt radius
+    volleySpread: 0.30,   // rad per side of the lead aim
+    body: 0x2a5438,       // bio-green hull (summoner family; I724 gate: 0x2f4a3a rejected - renders near-achromatic warm gray vs the sky, luma_g1-g4.json)
+    core: 0x59e08d,       // bio-green core
+    rim: 0x59e08d,        // bio-green rim
+    renderLumaGain: 5.0,  // I724 FROZEN WITH MEASUREMENT (tight-window audit .evidence/I724/luma_brood_g5.json [window = 1.10x hull extent, the honest hull mask], full 19-target fleet re-measured at this gain in luma_g7.json, SwiftShader): body 0x2a5438 rendered sky p50 105.57 / hue 108.9 [corridor 79-117] + floor p50 118.12 / hue 141.4 (bio-green, summoner family; in-game ei 0.18-0.36 else-branch bodyPulse, measured at constructor ei 0.25 mid-range) - E57 rule-1 AND test clean vs all 17 fleet targets (closest luma = flyer dluma 8.73 / dhue 137.4 - clean on hue; phantom dluma 21.36 / dhue 19.0 - clean on luma; splicer dluma 39.46 >= 13). METHOD EXCEPTION (brood-only, documented): the fleet 1.6xRpx window p50 pinned 82.12/24.5 -> 82.34/49.5 gain-INVARIANT across gain 2.0->7.0 (g5-g8) because the mask median sits in the bloom halo + limb - the brood hull (a 3.13u ring) projects to 0.63x its loose bounding-sphere radius [R0 = 2.47u box-diagonal sphere vs hull true extent 1.565u] (diag724f_rad.json: greenFrac 0.835 at radial band 0.3xR0, 0.000 at bands >= 0.7); the [0.7,1.02]xR0 annulus sits OUTSIDE the hull (pure background, gain-invariant 32.27 - the g9 gain-14 sky-annulus 'contradiction' was this, not a material bug). Gain ladder (wide window, rejected on method): 2.0 -> 82.12/24.5 / 3.5 -> 82.12/40.3 / 5.0 -> 82.12/47.7 / 7.0 -> 82.34/49.5
+  },
   warden: {
     // ST-136: the WARDEN - armored drone mini-boss. Spawns on 5th waves where
     // the Monolith did not spawn (a previous Monolith is still alive): that
@@ -1198,6 +1232,7 @@ export const CONFIG = {
       aegis:   [0xf0fbff, 0x9ad8e8, 0x66a8bc],   // ST-666 (E115): ice-cyan (escort family)
       pulse:   [0xf2f5d8, 0xbcc45f, 0x99a03c],   // ST-667 (E115): olive (disruptor family)
       wraith:   [0xf6e8ff, 0xd84bff, 0x8a2fbf],   // ST-668 (E115): magenta (pursuer-boss family)
+      brood:   [0xc8ffd8, 0x59e08d, 0x2a5438],   // ST-676 (E116): bio-green (summoner-boss family)
     },
     enemyBullet: { base: 0x5a1410, emissive: 0xff4a2a, emissiveIntensity: 1.2 }, // ST-248: hot red-orange threat bolt (data-driven; values unchanged)
     // I460/ST-429 A2: shared fresnel silhouette rim on enemy hulls (the I278
