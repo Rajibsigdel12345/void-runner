@@ -594,6 +594,10 @@ The slimmed-down build had room to spare, and the first of the two new boss ship
 ## I729 - E117: the long runs get heavier
 ## I730 - E117: the late arena gains depth
 ## I731 - E117: the milestone close
+## I732 - E118: the waves learn their faces
+
+No new ship, no new sound - the plan for the waves, written down and locked. The waves past ten were always just more of the same - now they will have faces: in the violet nebula band the encounters lean fast and multi-directional, and in the ember debris sea they lean heavy and targeted, and the wave banner will say which one you are in. All 1,407 automated checks pass, and the download holds at 7,269,722 bytes across 225 files.
+
 
 The milestone close: the arena's new face gets its end-to-end check. The automated pilots flew thirty more runs through the late waves and fell in the same places they always have - the funnel still ends around wave thirteen, long before the new colors, the dust, or the thicker belt ever show themselves; the install checks re-inspected the hangar; and all 36 model files were weighed one by one, exactly as the chapter left them. Five of the six checks match the pre-chapter record to the last byte, and the sixth - the experimental graphics path that only runs when asked for - logged one extra internal warning with its flight record unchanged; the note is filed for the next pass. All 1,407 automated checks pass, and the download holds at 7,269,722 bytes across 225 files. Next: the remaining phases of the content plan - weapons, environment mechanics, and the arcade modes.
 
