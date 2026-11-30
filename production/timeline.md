@@ -591,6 +591,10 @@ The slimmed-down build had room to spare, and the first of the two new boss ship
 ## I726 - E116: The closing check for the new bosses
 ## I727 - E117: the late arena gets a face
 ## I728 - E117: the late arena changes its colors
+## I730 - E117: the late arena gains depth
+
+Once the arena shifts its register past wave ten, a slow-drifting dust shell appears around it - ninety-six soft sprites on a wide ring, tinted by the band's own colors, skimming the floor and rising past the arena plane. It turns over almost imperceptibly and drifts with the camera just enough to read as depth, and when the arena is at rest the shell is entirely absent: no light, no cost. No new models, no new sounds, nothing in the simulation. The download grows by 2,058 bytes to 7,269,722 across 225 files, and all 1,407 automated checks pass. Next: the milestone close.
+
 ## I729 - E117: the long runs get heavier
 
 The belt that has been circling the arena edge since wave eight, indestructible and patient, finally thickens in the long runs. Past wave 20 it grows from five rocks to eight; past wave 30 it holds nine. And once in every deep flight, a small cluster of three rocks drops into the arena in a ring, at a safe distance from the pilot - the wreckage of something that fell out of the sky before the run began. The rock pool in the renderer grows to match, and the first nineteen waves stay exactly as they were. No new models, no new sounds. The download grows by 1,472 bytes to 7,267,664 across 224 files, and all 1,407 automated checks pass. Next: the dust of the nebula itself.

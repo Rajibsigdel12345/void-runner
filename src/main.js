@@ -54,6 +54,7 @@ import { createFireButton } from './render/fireButton.js'; // side patch (2026-1
 import { createZoneTheme } from './render/zoneTheme.js'; // ST-455 (I488): zone palette crossfade driver
 import { zoneThemeFor } from './core/zonePalette.js'; // ST-455 (I488): palette id -> sanitized theme (pure core)
 import { bandThemeForWave } from './core/arenaBand.js'; // ST-680 (E117, I728): endless wave-band palette (pure core)
+import { createNebulaDust } from './render/nebulaDust.js'; // ST-682 (E117, I730): nebula dust layer (render-only; hidden at rest)
 import { createJuiceTally } from './core/juiceTally.js'; // ST-183: per-run juice-channel tally (feel telemetry)
 import { killPunchEnergy, killPunchDir } from './core/killPunch.js'; // ST-221 (I224): class-scaled kill punch (T4)
 import { shockwaveRadius } from './core/shockwave.js'; // ST-238 (I245): class-scaled ring sizes (pure core)
@@ -259,6 +260,7 @@ let touchAimPt = null; const touchAimOut = { x: 0, y: 0 }; let touchDeadRemain =
 const SHIP_HOVER = 0.4; // ST-454 (I487): base ship hover height (matches shipMesh.js)
 const vista = createVistaRing(scene, CONFIG.vista); // ST-455 (I488): background vista silhouettes (deterministic; 1 draw call; campaign-gated)
 scene.add(vista.group);
+const dust = createNebulaDust(scene, (CONFIG.arenaBands && CONFIG.arenaBands.dustSeed) ?? 24801); // ST-682 (E117, I730): nebula dust shell (0 draw calls at rest / MENU / band 0)
 const zoneTheme = createZoneTheme( // ST-455 (I488): zone palette crossfade driver (idle = zero per-frame work)
   (s) => { // paint: write the blended painted-state to the themed materials (no per-frame alloc)
     themeDome.mesh.material.opacity = s.opacity;
@@ -269,6 +271,8 @@ const zoneTheme = createZoneTheme( // ST-455 (I488): zone palette crossfade driv
     const _ztm = arenaRing.tickMesh();
     if (_ztm) _ztm.material.color.setHex(s.accent);
     vista.setTint(s.accent, CONFIG.vista.tintMix);
+    dust.setTintFrom(s); // ST-682 (E117, I730): tint = mix(painted sky, accent, 0.5) - no new palette channel
+    dust.setOpacity(s.opacity * 0.18); // ST-682: band 0 / MENU paint opacity 0 -> hidden
   },
   CONFIG.zoneTheme.blendDur,
   { sky: 0x000000, grid: 0xffffff, floor: 0xffffff, accent: 0xdfe9ff }, // identity bases (E60: dome sky irrelevant at opacity 0)
@@ -1082,6 +1086,8 @@ window.__vr.recording = () => ({ active: !!(recorder && !recStopped), stopped: r
 window.__vr.toggleRecording = toggleRecording; // ST-191: probe (drives the same rules as the O key)
 window.__vr.fireBtn = fireBtn; // I693 (side patch 5): probe (coarse-only touch FIRE button + drag-aim accumulator)
 window.__vr.zoneThemeState = () => zoneTheme.state(); // ST-680 (E117, I728): probe (painted zone/band theme state {t, painted})
+window.__vr.dust = () => dust.state(); // ST-682 (E117, I730): probe (dust visible/opacity/count for smoke)
+window.__vr.dustToggle = (visible) => dust.toggleForProbe(visible); // ST-682: probe (draw-call delta via renderer.info)
 window.__vr.zoneThemeStep = (dt, rm) => zoneTheme.update(dt, rm); // ST-680 (E117, I728): probe (drive the real fade for deterministic smokes - rAF-throttled headless)
 
 // Fixed-timestep simulation (60Hz) with render at display rate (ST-078: the
@@ -1469,6 +1475,7 @@ pulseRenders.sync(world.pulses, simT, motionOff); // ST-667 (E115): ring expand 
   shieldRing.sync(world, dt, !motionOff); // I62: freeze under reduced motion
   flightPathLine.update(fpD, CONFIG.flightPath, onPath); // ST-454 (I487): visible race-line ribbon (campaign + motion only)
   zoneTheme.update(dt, motionOff); // ST-455 (I488): advance the zone fade (idle = zero work)
+  dust.update(dt, simT, camera, motionOff); // ST-682 (E117, I730): spin + parallax (zero work while hidden)
   vista.group.visible = world.mode === 'campaign' && (st === STATE.PLAYING || st === STATE.PAUSED); // ST-455 (I488): static silhouettes, campaign only (endless: 0 added draw calls)
   if (st === STATE.PLAYING) vortexFx.update(dt); // ST-059 (frozen while paused)
   particles.sync(dt);

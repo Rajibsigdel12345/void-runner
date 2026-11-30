@@ -1637,6 +1637,15 @@ skill: {            // ST-303 (E33): skill-model telemetry (pure core, E33 adapt
     // deliberately distinct from the campaign drift-2/3/4 accents; the band-2 name is
     // deliberately distinct from the campaign 'Debris Field' (teal) zone.
     firstWave: 10,
+    dustSeed: 24801,       // ST-682 (E117, I730): isolated RNG seed for the nebula dust shell (sim stream untouched)
+    dust: {                // ST-682 (E117, I730): nebula dust shell (render-only; hidden at band 0 / MENU / rest)
+      count: 96,           // sprite count (ONE additive THREE.Points layer)
+      rMin: 45, rMax: 95,  // shell radial band (inside the 320 u theme dome)
+      yMin: -8, yMax: 20,  // vertical band (skims the floor, rises past the arena plane)
+      spin: 0.02,          // slow shell rotation rad/s (frozen under reduced motion)
+      parallax: 0.12,      // fixed camera-follow factor (small - reads as distant dust)
+      size: 2.2,           // world-unit sprite size (sizeAttenuation)
+    },
     bands: [
       { to: 19, name: 'Nebula Drift', palette: { sky: 0x070a14, stars: 0xcfe0ff, floor: 0x2a2438, grid: 0x1a1830, accent: 0x8a7dff } }, // violet
       { to: Infinity, name: 'Debris Sea', palette: { sky: 0x0a0705, stars: 0xffd8b0, floor: 0x33241a, grid: 0x241812, accent: 0xffb457 } } // ember

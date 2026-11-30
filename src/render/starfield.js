@@ -54,7 +54,7 @@ function knotDirection(k, rng) {
 }
 
 // Soft round sprite from a tiny radial-gradient canvas (procedural, no assets).
-function makeGlowTexture() {
+export function makeGlowTexture() {
   const c = document.createElement('canvas');
   c.width = c.height = 64;
   const ctx = c.getContext('2d');
