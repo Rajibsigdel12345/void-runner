@@ -625,3 +625,7 @@ The last slot of the rotation is filled by a ship that does not chase you at all
 ## I734 - E118: the waves learn to introduce themselves
 
 No new ship, no new sound - the faces get names. When the wave banner announces one of the five temperaments, a small sub-line under the wave number now tells you which one: SWARM, SIEGE, AMBUSH, HUNTER, or ELITE, in English, Chinese, and Japanese. Mixed waves and the first nine waves show no sub-line at all, exactly as before - and the sub-line rides on the same small line the cleared bonus already used, so no new screen furniture was added. All 1,412 automated checks pass, and the download grows by 783 bytes to 7,271,188 across 225 files.
+
+## I735 - E118: the chapter closes
+
+No new ship, no new sound - the closing check for the waves that learned to introduce themselves. The automated pilots flew thirty fresh runs and fell where they always fall: most on the tenth wave, one making it to fifteen. All six checks matched the record from before the chapter to the last byte - no re-pins at all; the one that had been pre-registered never materialized, because that check only ever looks at the first few seconds of a run, and the new faces arrive at wave ten. The download holds at 7,271,188 bytes across 225 files, and the chapter of wave identities closes: five temperaments, two arena registers, and a banner that tells you which one you are in. The bigger promise is next - new weapons, deeper atmosphere, and new kinds of fun.
