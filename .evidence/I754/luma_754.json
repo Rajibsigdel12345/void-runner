@@ -1,0 +1,127 @@
+{
+ "rule": "collision iff dluma <= 10 AND dhue <= 40 (E57 rule-1)",
+ "nFleetTargets": 38,
+ "gains": {
+  "0.5": {
+   "composite": {
+    "sky": {
+     "p50": 26.62,
+     "hue": 27.6
+    },
+    "floor": {
+     "p50": 24.54,
+     "hue": 33.4
+    }
+   },
+   "windowOnly": {
+    "sky": {
+     "p50": 187.16,
+     "hue": 32.6
+    },
+    "floor": {
+     "p50": 189.23,
+     "hue": 38.9
+    }
+   },
+   "collisions": 0,
+   "detail": []
+  },
+  "0.57": {
+   "composite": {
+    "sky": {
+     "p50": 28.1,
+     "hue": 27.4
+    },
+    "floor": {
+     "p50": 25.82,
+     "hue": 33.3
+    }
+   },
+   "windowOnly": {
+    "sky": {
+     "p50": 187.16,
+     "hue": 32.5
+    },
+    "floor": {
+     "p50": 189.94,
+     "hue": 38.9
+    }
+   },
+   "collisions": 0,
+   "detail": []
+  },
+  "0.65": {
+   "composite": {
+    "sky": {
+     "p50": 29.46,
+     "hue": 27.3
+    },
+    "floor": {
+     "p50": 27.25,
+     "hue": 33.1
+    }
+   },
+   "windowOnly": {
+    "sky": {
+     "p50": 187.23,
+     "hue": 32.5
+    },
+    "floor": {
+     "p50": 190.23,
+     "hue": 38.9
+    }
+   },
+   "collisions": 0,
+   "detail": []
+  },
+  "0.75": {
+   "composite": {
+    "sky": {
+     "p50": 31.18,
+     "hue": 27.3
+    },
+    "floor": {
+     "p50": 29.18,
+     "hue": 32.9
+    }
+   },
+   "windowOnly": {
+    "sky": {
+     "p50": 188.16,
+     "hue": 32.6
+    },
+    "floor": {
+     "p50": 191.23,
+     "hue": 38.8
+    }
+   },
+   "collisions": 0,
+   "detail": []
+  },
+  "0.85": {
+   "composite": {
+    "sky": {
+     "p50": 31.84,
+     "hue": 27.2
+    },
+    "floor": {
+     "p50": 30.67,
+     "hue": 32.8
+    }
+   },
+   "windowOnly": {
+    "sky": {
+     "p50": 188.23,
+     "hue": 32.6
+    },
+    "floor": {
+     "p50": 192.02,
+     "hue": 38.9
+    }
+   },
+   "collisions": 0,
+   "detail": []
+  }
+ },
+ "frozenGain": "0.85"
+}

@@ -33,6 +33,7 @@ import { createBatterRenderer } from './render/batterMesh.js'; // ST-665 (E115)
 import { createAegisRenderer } from './render/aegisMesh.js'; // ST-666 (E115)
 import { createPulseRenderer } from './render/pulseMesh.js'; // ST-667 (E115)
 import { createWreckRenderer } from './render/wreckMesh.js'; // ST-689 (E119)
+import { createStationRenderer } from './render/stationMesh.js'; // ST-706 (E122, I754)
 import { createSingularityField } from './render/singularityField.js'; // ST-677 (E116)
 import { createBossHealth, createBossHealthVertical } from './render/bossHealth.js';
 import { createEnemyBulletRenderer } from './render/enemyBulletMesh.js';
@@ -311,6 +312,7 @@ const batterRenders = createBatterRenderer(scene); // ST-665 (E115)
 const aegisRenders = createAegisRenderer(scene); // ST-666 (E115)
 const pulseRenders = createPulseRenderer(scene); // ST-667 (E115)
 const wreckRenders = createWreckRenderer(scene); // ST-689 (E119)
+const stationRenders = createStationRenderer(scene); // ST-706 (E122, I754): band-1 ruined-station scenery
 // I104: GLB assets (Blender pass) - fire-and-forget load with procedural
 // fallback: renderers start procedural and each asset swaps in as it loads.
 const assetLoader = createAssetLoader();
@@ -350,6 +352,7 @@ else if (name === 'bossArchon') bossMesh.useArchonGLB(entry.object); // ST-519 (
 else if (name === 'brood') bossMesh.useBroodGLB(entry.object); // ST-676 (E116) brood summoner (stash; geometry applied at spawn)
 else if (name === 'singularity') bossMesh.useSingularityGLB(entry.object); // ST-677 (E116) singularity (stash; geometry applied at spawn)
 else if (name === 'wreck') wreckRenders.useGLB(entry.object); // ST-689 (E119)
+else if (name === 'station') stationRenders.useGLB(entry.object); // ST-706 (E122, I754)
    else if (name === 'debrisChunk') debris.setGeometry('chunk', entry.object); // ST-381 (I411): GLB over the procedural fallback
    else if (name === 'debrisSliver') debris.setGeometry('sliver', entry.object);
   else if (name === 'arenaRing') arenaRing.useGLB(entry.object); // I212
@@ -961,7 +964,7 @@ window.__vr = { world, eventTally, juiceTally: () => juiceTally.snapshot(), inpu
   floorDisc, // ST-277 (I294)
   applySettings, liveSettings: () => liveSettings,
   locale: () => getLocale(), setLocale, // ST-375: locale probe + drive (boot applied in applySettings; live via the settings panel)
-  audio, markAudioReady, banner, popups, hint, killFeed, tutorial, tutorialActive: () => tutorialActive, dismissTutorial, bloom, reticle, bullets, allyBullets, allyDrone: () => world.ally, powerupRenders, shieldRing, rockRenders, mineRenders, droneRenders, stingerRenders, flyerRenders, hunterRenders, gunshipRenders, sentryRenders, waspRenders, podRenders, phantomRenders, haulerRenders, bulwarkRenders, sweeperRenders, beaconRenders, batterRenders, aegisRenders, pulseRenders, bossMesh, wreckRenders, wardenMesh, bossHealth, assetLoader, enemyBulletRenders, stars, vortexFx, riftFx, stormFx, skybox, arenaRing, // ST-705 (smoke probe) engineTrail, fpsMeter, debugOverlay, adaptive, punch, camera, camLook, camPos, camMode: () => camMode, fovKick, cameraFeel: () => ({ menuOrbitA, bossZoomFov }), toastEl, renderer, THREE, scene, // I497: gate RT capture handles (pixel-neutral)
+  audio, markAudioReady, banner, popups, hint, killFeed, tutorial, tutorialActive: () => tutorialActive, dismissTutorial, bloom, reticle, bullets, allyBullets, allyDrone: () => world.ally, powerupRenders, shieldRing, rockRenders, mineRenders, droneRenders, stingerRenders, flyerRenders, hunterRenders, gunshipRenders, sentryRenders, waspRenders, podRenders, phantomRenders, haulerRenders, bulwarkRenders, sweeperRenders, beaconRenders, batterRenders, aegisRenders, pulseRenders, bossMesh, wreckRenders, stationRenders, wardenMesh, bossHealth, assetLoader, enemyBulletRenders, stars, vortexFx, riftFx, stormFx, skybox, arenaRing, engineTrail, fpsMeter, debugOverlay, adaptive, punch, camera, camLook, camPos, camMode: () => camMode, fovKick, cameraFeel: () => ({ menuOrbitA, bossZoomFov }), toastEl, renderer, THREE, scene, // I497: gate RT capture handles (pixel-neutral)
   backend: rendererBackend, rendererArm, vendorLowpWarns: () => _vendorLowpWarns, render: () => renderer.render(scene, camera), theme: () => _currentTheme, applyTheme, themeDome, warp: () => world.warp, afterburner, zoneTheme, weaponChoice: () => weaponChoice, pickWeapon }; // ST-434 (I466) B4; ST-486 (I520): zone-palette probe (palette audit) // debug/test handle (expanded in I080; ST-059: vortexFx)
 
 window.addEventListener('pointerdown', markAudioReady, { once: true });
@@ -1500,6 +1503,7 @@ batterRenders.sync(world.batters, simT, motionOff); // ST-665 (E115): barrel cha
 aegisRenders.sync(world.aegises, simT, motionOff); // ST-666 (E115): shield flash + stun telegraph (RM-safe state ramps)
 pulseRenders.sync(world.pulses, simT, motionOff); // ST-667 (E115): ring expand + core telegraph ramp (RM-safe state ramps)
   wreckRenders.sync(world.wrecks, simT, motionOff); // ST-689 (E119): drift + spin (RM-safe: no flashes)
+stationRenders.update(dt, st === STATE.PLAYING && world.mode === 'endless' && world.wave >= CONFIG.station.bandFirstWave, motionOff); // ST-706 (E122, I754): band-1 scenery gate + RM-safe spin
   bossHealth.sync(world.boss); // ST-055
   bossHealthV.sync(world.boss); // ST-456 (E64): campaign vertical bar
   enemyBulletRenders.sync(world.enemyBullets, simT); // ST-056

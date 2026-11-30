@@ -1066,6 +1066,32 @@ export const CONFIG = {
     cooldownMax: 30,
   },
 
+  station: {  // ST-706 (E122, I754): RUINED STATION - drifting/rotating band-1 SCENERY (w20+, endless-only).
+    // Pure scenery: render-only, NO collision (the wreck owns the obstacle role), no hp, no SFX,
+    // no strings. A single GLB (assets/station.glb) sits just beyond the floor-disc edge (radius
+    // 40 > arena.radius 26) in the lower hemisphere, slow-spinning around its own Y; hidden at
+    // MENU / PAUSED / campaign / replay and below bandFirstWave via the per-frame gate (main.js).
+    // No procedural fallback (scenery, not a sim pool): GLB load-fail = nothing drawn.
+    // SOURCE: "Low Poly Space Station" by vinish.dev, CC BY 4.0 -
+    //   https://vinish.dev/free-3d-models/low-poly-space (adapted to 6 flat VR_Station_* parts;
+    //   I609 EXT_meshopt_compressed). Kenney "Space Station Kit" (CC0) REJECTED WITH
+    //   MEASUREMENT (97 modular interior/exterior parts, all colormap-textured, no complete station).
+    bandFirstWave: 20,
+    radius: 40,
+    y: -8.5,
+    spin: 0.02,  // RM-frozen slow spin rad/s (reduced-motion static)
+    renderLumaGain: 0.85, // I754 FROZEN WITH MEASUREMENT (luma754 audit .evidence/I754/luma_g2.json, 38 fleet targets x sky/floor [19 ships+wreck x2]; composite + ember Window register [sky p50 188.23 hue 32.6 / floor p50 192.02 hue 38.9] E57 rule-1 AND-test 0 collisions at every sweep gain -> 0.85 = highest clean, wreck I737 precedent)
+    palette: { body: 0x8a6a48, dark: 0x2a2420, accent: 0xffb457 }, // band-1 "Debris Sea" ember accent
+    partColors: {
+      Hull: 0x8a6a48,     // rust-iron body
+      Panel: 0x6b5138,    // muted iron paneling
+      Struct: 0x2a2420,   // dark iron frame
+      Port: 0xffb457,     // ember accent (engine port)
+      Solar: 0x201a14,    // dark warm (solar wing)
+      Window: 0xffb457,   // ember glow (emissive in the renderer)
+    },
+  },
+
   flyer: {
     // ST-232: FLYER - evasive sine-weave crosser (wave 9+). The game one pure
     // lead-shot skill target: it never homes, never fires, never rams - you must
