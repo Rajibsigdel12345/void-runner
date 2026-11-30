@@ -33,11 +33,13 @@ export function createWaveBanner(root) {
   let lastBig = null; // I167: per-frame same-value text writes committed 3 DOM mutations/frame during banner holds
   let lastSub = null; // I167
   const MOD_KEYS = ['fast', 'small', 'inward', 'big']; // ST-051; I404: labels via strings.js hud.mod.*; ST-228: big
+  const ENC_KEYS = ['swarm', 'siege', 'ambush', 'hunter', 'elite']; // ST-686 (I734): identity sub-line via strings.js hud.enc.*
 
-  function startWave(n, mod, endless) {
+  function startWave(n, mod, endless, enc) { // ST-686 (I734): 4th arg = wave identity (uppercase archetype or null)
     const parts = []; // ST-058: ENDLESS tag, then the wave modifier label
     if (endless) parts.push(t('banner.endless'));
     if (mod && MOD_KEYS.includes(mod)) parts.push(t('hud.mod.' + mod));
+    if (enc) { const ek = String(enc).toLowerCase(); if (ENC_KEYS.includes(ek)) parts.push(t('hud.enc.' + ek)); } // ST-686 (I734)
     anim = { t: 0, dur: 1.8, text: t('banner.wave',{n}), subText: parts.join(' \u00b7 ') };
     el.style.fontSize = 'calc(40px * var(--vr-fs,1))'; // I161: font-scale
   }

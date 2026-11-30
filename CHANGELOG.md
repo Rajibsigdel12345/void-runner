@@ -1,5 +1,7 @@
 ﻿# Changelog - Void Runner
 
+## [Unreleased] - I734: The waves learn to introduce themselves. When a wave of ten or more plays one of the five temperaments, the wave banner now tells you which one - SWARM, SIEGE, AMBUSH, HUNTER, or ELITE - in a small sub-line under the wave number, in English, Chinese, and Japanese. Mixed waves and the first nine waves show no sub-line, exactly as before. All 1,412 automated checks pass, and the download grows by 783 bytes to 7,271,188 across 225 files.
+
 ## [Unreleased] - I733: The waves past ten finally grow faces. From wave ten onward, every wave is a deliberate composition instead of more of the same - and the two arena bands take different temperaments: the violet nebula leans fast and multi-directional, the ember debris sea leans heavy and targeted. The first nine waves are exactly as they were. All 1,412 automated checks pass, and the download grows by 683 bytes to 7,270,405 across 225 files.
 
 ## [Unreleased] - I732: No visible change - the plan for the waves, written down and locked: the encounter director that had been asleep since wave twenty now wakes at wave ten, and each arena band's waves take on a different temperament - fast and multi-directional in the violet nebula, heavy and targeted in the ember debris sea - with the wave banner saying which one you are in. All 1,407 automated checks pass, and the download holds at 7,269,722 bytes across 225 files.

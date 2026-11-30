@@ -621,3 +621,7 @@ No new ship this time - the rotation is already whole. The chapter that brought 
 
 
 The last slot of the rotation is filled by a ship that does not chase you at all. The Singularity is a collapsed star - a teal-green core ringed by a crown of debris - drifting slowly around the arena's heart. It has one trick above all: it drops hazard wells. A red ring blooms where you are about to fly, and a moment later a field opens that hurts you once if you walk into it - a mine with a warning, and it always leaves you time to walk away. Between the wells a heavy bolt collapses toward you after a short red-lean telegraph, and at half health everything comes faster. Five ships now mind the late waves - the two old watchers, the splitter, the brood-mother, and this - and the arena has never been so full of intentions. With the Singularity the chapter's work is nearly done: the closing check remains, and then new directions - new weapons, new arenas, new kinds of fun.
+
+## I734 - E118: the waves learn to introduce themselves
+
+No new ship, no new sound - the faces get names. When the wave banner announces one of the five temperaments, a small sub-line under the wave number now tells you which one: SWARM, SIEGE, AMBUSH, HUNTER, or ELITE, in English, Chinese, and Japanese. Mixed waves and the first nine waves show no sub-line at all, exactly as before - and the sub-line rides on the same small line the cleared bonus already used, so no new screen furniture was added. All 1,412 automated checks pass, and the download grows by 783 bytes to 7,271,188 across 225 files.

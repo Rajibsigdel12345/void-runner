@@ -267,7 +267,8 @@ this.pulses = new PulseField(rng, cfg); // ST-667 (E115)
     const wv = this.waves.step(dt, this.ship.pos);
     if (wv.startedWave) {
       this.enemyBullets.speedMul = this.waves.activeAdj ? this.waves.activeAdj.b : 1; // ST-304 (I329)
-      this.emit('wave', { n: wv.startedWave, mod: this.waves.activeMod, endless: wv.startedWave >= this.cfg.waveEndless.first }); // ST-051
+      const waveEnc = this.waves.activeEnc; // ST-686 (I734): the wave's identity (endless, wave >= 10; null on campaign/replay)
+      this.emit('wave', { n: wv.startedWave, mod: this.waves.activeMod, endless: wv.startedWave >= this.cfg.waveEndless.first, enc: waveEnc && waveEnc.archetype !== 'NONE' && waveEnc.archetype !== 'MIXED' && !this.waves.isBossWave(wv.startedWave) ? waveEnc.archetype : null }); // ST-051 + ST-686 (I734) identity banner sub-line
       this.spawnMinesForWave(wv.startedWave); // ST-054
       this.spawnBossForWave(wv.startedWave); // ST-055
       this.spawnWardenForWave(wv.startedWave); // ST-136 (only on 5th waves without a live Monolith)
