@@ -1,0 +1,443 @@
+{
+ "cold": {
+  "hex": "0xbfe3ff",
+  "luma": 221.37,
+  "hue": 206.25
+ },
+ "rule": "collision iff dluma <= 10 AND dhue <= 40 (E57 rule-1)",
+ "nShips": 21,
+ "nTargets": 42,
+ "nCollision": 0,
+ "worst": {
+  "ship": "drone",
+  "region": "sky",
+  "tag": "I724",
+  "p50": 195.62,
+  "hue": 190.5,
+  "dl": 25.75,
+  "dh": 15.75,
+  "collision": false
+ },
+ "rows": [
+  {
+   "ship": "drone",
+   "region": "sky",
+   "tag": "I724",
+   "p50": 195.62,
+   "hue": 190.5,
+   "dl": 25.75,
+   "dh": 15.75,
+   "collision": false
+  },
+  {
+   "ship": "drone",
+   "region": "floor",
+   "tag": "I724",
+   "p50": 190.85,
+   "hue": 189.8,
+   "dl": 30.52,
+   "dh": 16.45,
+   "collision": false
+  },
+  {
+   "ship": "stinger",
+   "region": "sky",
+   "tag": "I724",
+   "p50": 120.39,
+   "hue": 222.1,
+   "dl": 100.98,
+   "dh": 15.85,
+   "collision": false
+  },
+  {
+   "ship": "stinger",
+   "region": "floor",
+   "tag": "I724",
+   "p50": 118.47,
+   "hue": 221.1,
+   "dl": 102.9,
+   "dh": 14.85,
+   "collision": false
+  },
+  {
+   "ship": "flyer",
+   "region": "sky",
+   "tag": "I724",
+   "p50": 114.3,
+   "hue": 331.5,
+   "dl": 107.07,
+   "dh": 125.25,
+   "collision": false
+  },
+  {
+   "ship": "flyer",
+   "region": "floor",
+   "tag": "I724",
+   "p50": 95.22,
+   "hue": 338,
+   "dl": 126.15,
+   "dh": 131.75,
+   "collision": false
+  },
+  {
+   "ship": "hunter",
+   "region": "sky",
+   "tag": "I724",
+   "p50": 140.3,
+   "hue": 12.9,
+   "dl": 81.07,
+   "dh": 166.65,
+   "collision": false
+  },
+  {
+   "ship": "hunter",
+   "region": "floor",
+   "tag": "I724",
+   "p50": 140.11,
+   "hue": 16.6,
+   "dl": 81.26,
+   "dh": 170.35,
+   "collision": false
+  },
+  {
+   "ship": "warden",
+   "region": "sky",
+   "tag": "I724",
+   "p50": 137.19,
+   "hue": 171.6,
+   "dl": 84.18,
+   "dh": 34.65,
+   "collision": false
+  },
+  {
+   "ship": "warden",
+   "region": "floor",
+   "tag": "I724",
+   "p50": 139.33,
+   "hue": 177.2,
+   "dl": 82.04,
+   "dh": 29.05,
+   "collision": false
+  },
+  {
+   "ship": "sentry",
+   "region": "sky",
+   "tag": "I724",
+   "p50": 84.77,
+   "hue": 355.2,
+   "dl": 136.6,
+   "dh": 148.95,
+   "collision": false
+  },
+  {
+   "ship": "sentry",
+   "region": "floor",
+   "tag": "I724",
+   "p50": 136.24,
+   "hue": 42,
+   "dl": 85.13,
+   "dh": 164.25,
+   "collision": false
+  },
+  {
+   "ship": "wasp",
+   "region": "sky",
+   "tag": "I724",
+   "p50": 163.36,
+   "hue": 48.9,
+   "dl": 58.01,
+   "dh": 157.35,
+   "collision": false
+  },
+  {
+   "ship": "wasp",
+   "region": "floor",
+   "tag": "I724",
+   "p50": 144.57,
+   "hue": 51,
+   "dl": 76.8,
+   "dh": 155.25,
+   "collision": false
+  },
+  {
+   "ship": "phantom",
+   "region": "sky",
+   "tag": "I724",
+   "p50": 126.93,
+   "hue": 128,
+   "dl": 94.44,
+   "dh": 78.25,
+   "collision": false
+  },
+  {
+   "ship": "phantom",
+   "region": "floor",
+   "tag": "I724",
+   "p50": 112.88,
+   "hue": 127.2,
+   "dl": 108.49,
+   "dh": 79.05,
+   "collision": false
+  },
+  {
+   "ship": "hauler",
+   "region": "sky",
+   "tag": "I724",
+   "p50": 83.99,
+   "hue": 9.9,
+   "dl": 137.38,
+   "dh": 163.65,
+   "collision": false
+  },
+  {
+   "ship": "hauler",
+   "region": "floor",
+   "tag": "I724",
+   "p50": 55.33,
+   "hue": 16.7,
+   "dl": 166.04,
+   "dh": 170.45,
+   "collision": false
+  },
+  {
+   "ship": "bulwark",
+   "region": "sky",
+   "tag": "I724",
+   "p50": 36.14,
+   "hue": 294.5,
+   "dl": 185.23,
+   "dh": 88.25,
+   "collision": false
+  },
+  {
+   "ship": "bulwark",
+   "region": "floor",
+   "tag": "I724",
+   "p50": 41.22,
+   "hue": 327.5,
+   "dl": 180.15,
+   "dh": 121.25,
+   "collision": false
+  },
+  {
+   "ship": "gunship",
+   "region": "sky",
+   "tag": "I724",
+   "p50": 54.87,
+   "hue": 342.1,
+   "dl": 166.5,
+   "dh": 135.85,
+   "collision": false
+  },
+  {
+   "ship": "gunship",
+   "region": "floor",
+   "tag": "I724",
+   "p50": 73.95,
+   "hue": 187.6,
+   "dl": 147.42,
+   "dh": 18.65,
+   "collision": false
+  },
+  {
+   "ship": "boss",
+   "region": "sky",
+   "tag": "I724",
+   "p50": 73.6,
+   "hue": 261.7,
+   "dl": 147.77,
+   "dh": 55.45,
+   "collision": false
+  },
+  {
+   "ship": "boss",
+   "region": "floor",
+   "tag": "I724",
+   "p50": 72.32,
+   "hue": 262.8,
+   "dl": 149.05,
+   "dh": 56.55,
+   "collision": false
+  },
+  {
+   "ship": "ship",
+   "region": "sky",
+   "tag": "I724",
+   "p50": 119.83,
+   "hue": 304.3,
+   "dl": 101.54,
+   "dh": 98.05,
+   "collision": false
+  },
+  {
+   "ship": "ship",
+   "region": "floor",
+   "tag": "I724",
+   "p50": 41.66,
+   "hue": 198.2,
+   "dl": 179.71,
+   "dh": 8.05,
+   "collision": false
+  },
+  {
+   "ship": "sweeper",
+   "region": "sky",
+   "tag": "I724",
+   "p50": 82.59,
+   "hue": 241.5,
+   "dl": 138.78,
+   "dh": 35.25,
+   "collision": false
+  },
+  {
+   "ship": "sweeper",
+   "region": "floor",
+   "tag": "I724",
+   "p50": 68.38,
+   "hue": 240.3,
+   "dl": 152.99,
+   "dh": 34.05,
+   "collision": false
+  },
+  {
+   "ship": "beacon",
+   "region": "sky",
+   "tag": "I724",
+   "p50": 31.48,
+   "hue": 329.4,
+   "dl": 189.89,
+   "dh": 123.15,
+   "collision": false
+  },
+  {
+   "ship": "beacon",
+   "region": "floor",
+   "tag": "I724",
+   "p50": 44.63,
+   "hue": 290.7,
+   "dl": 176.74,
+   "dh": 84.45,
+   "collision": false
+  },
+  {
+   "ship": "batter",
+   "region": "sky",
+   "tag": "I716",
+   "p50": 178.25,
+   "hue": 348.8,
+   "dl": 43.12,
+   "dh": 142.55,
+   "collision": false
+  },
+  {
+   "ship": "batter",
+   "region": "floor",
+   "tag": "I716",
+   "p50": 161.44,
+   "hue": 349.8,
+   "dl": 59.93,
+   "dh": 143.55,
+   "collision": false
+  },
+  {
+   "ship": "aegis",
+   "region": "sky",
+   "tag": "I716",
+   "p50": 155.64,
+   "hue": 186.4,
+   "dl": 65.73,
+   "dh": 19.85,
+   "collision": false
+  },
+  {
+   "ship": "aegis",
+   "region": "floor",
+   "tag": "I716",
+   "p50": 137.14,
+   "hue": 183.2,
+   "dl": 84.23,
+   "dh": 23.05,
+   "collision": false
+  },
+  {
+   "ship": "pulse",
+   "region": "sky",
+   "tag": "I716",
+   "p50": 151.35,
+   "hue": 51.6,
+   "dl": 70.02,
+   "dh": 154.65,
+   "collision": false
+  },
+  {
+   "ship": "pulse",
+   "region": "floor",
+   "tag": "I716",
+   "p50": 146.56,
+   "hue": 53.3,
+   "dl": 74.81,
+   "dh": 152.95,
+   "collision": false
+  },
+  {
+   "ship": "wraith",
+   "region": "sky",
+   "tag": "I724",
+   "p50": 69.99,
+   "hue": 293.9,
+   "dl": 151.38,
+   "dh": 87.65,
+   "collision": false
+  },
+  {
+   "ship": "wraith",
+   "region": "floor",
+   "tag": "I724",
+   "p50": 76.77,
+   "hue": 282.7,
+   "dl": 144.6,
+   "dh": 76.45,
+   "collision": false
+  },
+  {
+   "ship": "splicer",
+   "region": "sky",
+   "tag": "I724",
+   "p50": 66.18,
+   "hue": 150.3,
+   "dl": 155.19,
+   "dh": 55.95,
+   "collision": false
+  },
+  {
+   "ship": "splicer",
+   "region": "floor",
+   "tag": "I724",
+   "p50": 42.39,
+   "hue": 169.6,
+   "dl": 178.98,
+   "dh": 36.65,
+   "collision": false
+  },
+  {
+   "ship": "brood",
+   "region": "sky",
+   "tag": "I724",
+   "p50": 82.34,
+   "hue": 49.5,
+   "dl": 139.03,
+   "dh": 156.75,
+   "collision": false
+  },
+  {
+   "ship": "brood",
+   "region": "floor",
+   "tag": "I724",
+   "p50": 169.64,
+   "hue": 139.3,
+   "dl": 51.73,
+   "dh": 66.95,
+   "collision": false
+  }
+ ]
+}

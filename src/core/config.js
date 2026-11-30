@@ -1126,6 +1126,22 @@ export const CONFIG = {
     minDistFromShip: 5  // telegraph keeps the disk center at least this far from the ship
   },
 
+  storm: {
+    // ST-705: energy storm - a periodic DAMAGE strike from wave 24 (deep void):
+    // telegraphs a point on the floor (cold register), then strikes a small disc
+    // there - one ship hit if you are under it. The counter-hazard to the ST-059
+    // vortex (pull IN) and ST-690 rift (push OUT): a damage source, not a force,
+    // always dodgeable (the strike center stays minDistFromShip away when it
+    // telegraphs). No rocks are moved.
+    firstWave: 24,      // deep-void band; 24 % boss.everyWave(5) = 4 -> non-boss debut
+    intervalMin: 12,    // seconds between storms (seeded roll, min)
+    intervalMax: 20,    // seeded roll, max
+    telegraph: 1.3,     // warning phase (ring grows, cold) before the strike
+    strikeDur: 0.5,     // seconds the strike is live (one hit window)
+    radius: 2.4,        // strike radius (tight, dodgeable)
+    minDistFromShip: 8  // telegraph keeps the strike center at least this far from the ship
+  },
+
   combo: {
     window: 4.0,         // seconds to keep a chain alive
     capLow: 15,          // ST-233: W1-2 cap EXACT (onboarding band + demo-pin band; I92: 10->15)

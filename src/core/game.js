@@ -34,6 +34,7 @@ import { Warden } from './warden.js'; // ST-136
 import { EnemyBulletField } from './enemyBullets.js';
 import { VortexField } from './vortex.js'; // ST-059
 import { RiftField } from './rift.js'; // ST-690
+import { StormField } from './storm.js'; // ST-705
 import { bulletHitRock, shipHitRock } from './collision.js';
 import { CONFIG } from './config.js';
 import { v2 } from './math.js';
@@ -81,6 +82,7 @@ this.pulses = new PulseField(rng, cfg); // ST-667 (E115)
     this.enemyBullets = new EnemyBulletField(cfg); // ST-056
     this.vortex = new VortexField(rng, cfg); // ST-059
     this.rift = new RiftField(rng, cfg); // ST-690
+    this.storm = new StormField(rng, cfg); // ST-705
     this.bossFireTimer = this.cfg.boss.fireEvery; // ST-056
     this._bossPhaseEmitted = false; // ST-133: enrage event fires once per boss
     this.bossBurstTimer = this.cfg.boss.burst.every; // ST-134
@@ -280,6 +282,21 @@ this.pulses = new PulseField(rng, cfg); // ST-667 (E115)
         const s = this.cfg.ship.maxSpeed / rsp;
         this.ship.vel.x *= s;
         this.ship.vel.y *= s;
+      }
+    }
+    if (this.mode === 'endless' && !this.replayMode) { // ST-705: endless-only; campaign + replay stay NEUTRAL
+      const stt = this.storm.step(edt, { wave: this.waves.wave, shipPos: this.ship.pos });
+      for (const ev of stt.events) this.emit(ev.type, ev.data);
+      if (stt.hit) {
+        if (!this.ship.isInvulnerable && this.lives > 0) {
+          const livesLeft = this.shipDamage();
+          this.scoreKeeper.onDamage();
+          const nx = (this.ship.pos.x - stt.hit.x), ny = (this.ship.pos.y - stt.hit.y);
+          const n = Math.hypot(nx, ny) || 1;
+          this.emit('hit', { pos: { x: this.ship.pos.x, y: this.ship.pos.y }, knock: { x: nx/n, y: ny/n }, lives: livesLeft, source: 'storm' });
+          this.ship.damage(v2(nx/n, ny/n));
+          if (livesLeft <= 0) this._onLivesZero();
+        }
       }
     }
     this.ship.step(dt, intent.thrust, intent.aimPoint);
@@ -2554,6 +2571,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
     this.enemyBullets.clear(); // ST-056
     this.vortex.reset(); // ST-059
     this.rift.reset(); // ST-690
+    this.storm.reset(); // ST-705
     this.bossFireTimer = this.cfg.boss.fireEvery; // ST-056
     this._bossPhaseEmitted = false; // ST-133
     this.bossBurstTimer = this.cfg.boss.burst.every; // ST-134
