@@ -62,6 +62,7 @@ export class Weapons {
       dmg: extra && typeof extra.dmg === 'number' ? extra.dmg : 1,
       pierce: extra && typeof extra.pierce === 'number' ? extra.pierce : 0,
       kind: w.kind,
+      blastRadius: extra && typeof extra.blastRadius === 'number' ? extra.blastRadius : (w.blastRadius || 0), // ST-696 (I744): plasma AoE (0 = no blast; cannon/rail/missile bit-identical)
       dead: false,
     };
     this.bullets.push(b);
@@ -111,7 +112,11 @@ export class Weapons {
   compact() {
     let w = 0;
     for (let i = 0; i < this.bullets.length; i++) {
-      if (!this.bullets[i].dead) this.bullets[w++] = this.bullets[i];
+      const b = this.bullets[i];
+      // ST-696 (I744): a dead plasma orb persists ONE tick so the end-of-tick blast
+      // pass (game.js resolveBulletRocks) can detonate it at its death point; the
+      // pass marks blastDone, so the next compact removes it. Non-plasma unchanged.
+      if (!b.dead || (b.kind === 'plasma' && !b.blastDone)) this.bullets[w++] = b;
     }
     this.bullets.length = w;
   }

@@ -197,6 +197,21 @@ export const CONFIG = {
         { minWave: 5,  count: 2, arc: 0.16, rateMul: 1.0 },  // L2: twin salvo
         { minWave: 10, count: 3, arc: 0.34, rateMul: 1.15 }  // L3: triple (fills the magazine)
       ]
+    },
+    plasma: {  // ST-696 (I744, E120 P3): Plasma Launcher - slow heavy orb, detonates on impact, radius AoE
+      kind: 'plasma',
+      fireInterval: 0.85,   // deliberate low cadence: each orb is a decision
+      bulletSpeed: 25,      // a lobbed orb, not a shell (1.5 s x 25 u/s = 37.5 u > arena 26 -> edge explode ~ life expiry)
+      bulletLife: 1.5,
+      bulletRadius: 0.34,
+      maxBullets: 4,        // in-flight cap; render pool stays 64
+      dmg: 1,               // L1 (entry) blast damage
+      blastRadius: 3.0,     // L1 (entry) blast radius (spec band 2.5-3.5)
+      levels: [
+        { minWave: 1,  count: 1, arc: 0,     rateMul: 1.0,  dmg: 1, blastRadius: 3.0 },  // L1: single orb
+        { minWave: 5,  count: 1, arc: 0,     rateMul: 1.1,  dmg: 2, blastRadius: 3.2 },  // L2: hotter blast
+        { minWave: 10, count: 2, arc: 0.24,  rateMul: 1.1,  dmg: 2, blastRadius: 3.5 }   // L3: twin lobs
+      ]
     }
   },
   asteroid: {
@@ -1157,6 +1172,7 @@ export const CONFIG = {
       bomb: 1.0,             // bomb blast
       mineExplode: 0.4,      // mine detonation
       droneExplode: 0.35,    // seeker drone explosion
+      plasmaBlast: 0.3,      // ST-696 (I744): plasma orb detonation (matches waspDeath 0.3, below droneExplode 0.35)
       stingerDeath: 0.6,     // ST-229: charger burst (0.5 wardenSpawn < 0.6 < 0.8 wardenDeath)
       flyerDeath: 0.65,     // ST-232: evasive-target kill (0.6 stingerDeath < 0.65 < 0.8 wardenDeath)
       hunterDeath: 0.55,    // ST-418: stalker kill (0.35 drone < 0.55 < 0.6 stinger)
@@ -1354,6 +1370,7 @@ export const CONFIG = {
       bulletLevel: [0x7fe4ff, 0x8affc0, 0xd6f6ff],   // ST-123 weapon L1/L2/L3; ST-248: L1 = cockpit-cyan accent (0x59d8ff family, brighter for the bullet read); I460/ST-429 A1: L3 amber 0xffd27a -> ice-white 0xd6f6ff (hue ~205 deg vs threat red ~9 deg = ~164 deg separation; restores the cool-vs-warm bullet contract at max weapon - E59 research finding)
       railBullet: 0xd8f6ff, // ST-694 (I742): rail bolt head+trail (ice-white-blue; distinct from the L1 cyan 0x7fe4ff bullet)
       missileBullet: 0xffc24a, // ST-695 (I743): missile head+trail (ember amber; distinct from the rail ice 0xd8f6ff and the L1 cyan 0x7fe4ff)
+      plasmaBullet: 0x9d7bff, // ST-696 (I744): plasma orb head+trail (violet, B-dominant; distinct from the L1 cyan 0x7fe4ff, the rail ice 0xd8f6ff and the missile amber 0xffc24a)
       bulletLevelOverdrive: [0xd2f5ff, 0xd6ffec, 0xe8fbff], // ST-248: overdrive heat shift (white-hot, hue-preserving per level); I460/ST-429 A1: L3 0xfff1e1 -> 0xe8fbff (B-dominant, brighter than base 0xd6f6ff - ST-248 invariants hold)
       killRing: 0xffa44a,                    // ST-248: plain-kill shockwave ring (amber; was implicit palette.rock[0])
       engine:   [0xffa860, 0xffd9a0, 0x9fd8ff],  // I213 warm core -> cool tail (matches the flame)

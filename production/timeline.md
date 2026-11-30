@@ -663,3 +663,7 @@ The armory’s first door opens: a Railgun you can select before a run. It fires
 ## I743 - E120: missiles that steer themselves
 
 The armory's second door: homing missiles. They fly slower and hit softer than your cannon, but they turn on their own - curving after the nearest rock, even when you fired the wrong way - and you can carry only three at a time. Pick them from the weapon row before a run; if you never do, the Auto-Cannon in your hand is exactly as it was. All 1,451 automated checks pass, and the download grows by 1,087 bytes to 7,359,222 across 230 files.
+
+## I744 - E120: the gun that blows a hole in the crowd
+
+The armory's third door: the Plasma Launcher. It lobs slow violet orbs that drift a little before they land, and each one detonates where it touches - a wide ring that clears a whole cluster of rocks at once, and the bigger the pile, the more it is worth. You can only ever have four orbs in the air at a time. Pick it from the weapon row before a run; if you leave it be, the Auto-Cannon in your hand is exactly as it was. All 1,459 automated checks pass, and the download grows by 7,701 bytes to 7,366,923 across 230 files.

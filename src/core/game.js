@@ -561,7 +561,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
     const spread = this.powerups.active('spread');
     const count = spread ? pt.spread.count : spec.count; // spread power-up overrides the level layout
     const arc = spread ? pt.spread.arc : spec.arc;
-    const extra = { dmg: spec.dmg ?? this.weapons.spec.dmg ?? 1, pierce: spec.pierce ?? this.weapons.spec.pierce ?? 0 }; // ST-694: level row ?? entry ?? default
+    const extra = { dmg: spec.dmg ?? this.weapons.spec.dmg ?? 1, pierce: spec.pierce ?? this.weapons.spec.pierce ?? 0, blastRadius: spec.blastRadius ?? this.weapons.spec.blastRadius ?? 0 }; // ST-694/ST-696: level row ?? entry ?? default
     let shots;
     if (count > 1) {
       shots = this.weapons.fireSpread(this.ship.pos, this.ship.aim, count, arc, rateMul, extra);
@@ -601,34 +601,201 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
     if (targets.length > 0) this.emit('bomb', { count: targets.length });
   }
 
-  resolveBulletRocks() {
+﻿  resolveBulletRocks() {
     for (const b of this.weapons.bullets) {
       if (b.dead) continue;
       const id = bulletHitRock(b.pos.x, b.pos.y, b.radius, this.field.rocks);
       if (id == null) continue;
-      const rock = this.field.rocks.find(r => r.id === id);
       this.onPlayerBulletHit(b.id);
-      const res = this.field.hit(id, b.dmg); // ST-121 armor-aware single hit; ST-694: apply bullet dmg (cannon = 1, bit-identical)
-      if (res && res.belt) { // ST-138: indestructible belt rock - bullet consumed, no score or split
-        this.emit('beltHit', { pos: { x: rock.pos.x, y: rock.pos.y } });
-        continue;
-      }
-      if (!res || !res.destroyed) { // ST-121: shield absorbed the shot - no score, no combo, no split
-        if (res) this.emit('rockShieldHit', { pos: { x: rock.pos.x, y: rock.pos.y }, shielded: true, armorLeft: res.armorLeft });
-        continue;
-      }
-      const gb = this.cfg.asteroid.split.genBonus;
-      const genBonus = gb[Math.min(rock.gen || 0, gb.length - 1)] || 0; // ST-120: deeper fragments are worth more (clamps beyond the table)
-      const base = res.shielded
-        ? this.cfg.asteroid.shielded.score // ST-121: shielded shatter pays a flat, higher reward
-        : this.cfg.asteroid.sizes[rock.size].score * (rock.golden ? this.cfg.asteroid.golden.scoreMult : 1) * (1 + genBonus); // ST-052/ST-120
-      const points = this.scoreKeeper.kill(base, this.time);
-      this.emit('kill', { pos: { x: rock.pos.x, y: rock.pos.y }, size: rock.size, points, combo: this.scoreKeeper.combo, multiplier: this.scoreKeeper.multiplier, overdrive: this.powerups.active('overdrive'), golden: !!rock.golden, gen: rock.gen || 0, shielded: res.shielded });
-      this.skill.onEvent('kill', { combo: this.scoreKeeper.combo }); // ST-304 (I329)
-      const drop = this.powerups.maybeDrop({ x: rock.pos.x, y: rock.pos.y }, this.dropMul()); // ST-304 (I329)
-      if (drop) this.emit('powerupDrop', { type: drop.type, pos: { x: drop.pos.x, y: drop.pos.y } });
+      this._applyRockHit(id, b.dmg);
+    }
+    // ST-696 (I744): plasma detonation pass - every plasma orb that died this tick
+    // (rock / enemy / boss / warden / mine hit, aegis negation, wreck absorb, life
+    // expiry) detonates at its death point, unless negated (the shield arc ate it)
+    // or absorbed (a wreck fuel-siphoned it). Runs last: every death cause above
+    // has already marked the bullet.
+    for (const b of this.weapons.bullets) {
+      if (b.kind !== 'plasma' || !b.dead || b.blastDone) continue;
+      b.blastDone = true;
+      if (!b.negated && !b.absorbed) this._plasmaBlast(b.pos.x, b.pos.y, b.blastRadius || 0, b.dmg);
     }
     this.weapons.compact();
+  }
+
+  /** ST-696 (I744): shared rock-hit pipeline - direct bullet path and plasma blast
+   * path (belt clink / shield absorb / shatter -> score + kill FX + drop). Guards
+   * on a live rock: the blast path may reference a rock destroyed earlier in the
+   * same blast (the direct path always passes a live id - bit-identical). */
+  _applyRockHit(rockId, dmg) {
+    const rock = this.field.rocks.find(r => r.id === rockId);
+    if (!rock || rock.dead) return;
+    const res = this.field.hit(rockId, dmg); // ST-121 armor-aware single hit; ST-694: apply bullet dmg (cannon = 1, bit-identical)
+    if (res && res.belt) { // ST-138: indestructible belt rock - bullet consumed, no score or split
+      this.emit('beltHit', { pos: { x: rock.pos.x, y: rock.pos.y } });
+      return;
+    }
+    if (!res || !res.destroyed) { // ST-121: shield absorbed the shot - no score, no combo, no split
+      if (res) this.emit('rockShieldHit', { pos: { x: rock.pos.x, y: rock.pos.y }, shielded: true, armorLeft: res.armorLeft });
+      return;
+    }
+    const gb = this.cfg.asteroid.split.genBonus;
+    const genBonus = gb[Math.min(rock.gen || 0, gb.length - 1)] || 0; // ST-120: deeper fragments are worth more (clamps beyond the table)
+    const base = res.shielded
+      ? this.cfg.asteroid.shielded.score // ST-121: shielded shatter pays a flat, higher reward
+      : this.cfg.asteroid.sizes[rock.size].score * (rock.golden ? this.cfg.asteroid.golden.scoreMult : 1) * (1 + genBonus); // ST-052/ST-120
+    const points = this.scoreKeeper.kill(base, this.time);
+    this.emit('kill', { pos: { x: rock.pos.x, y: rock.pos.y }, size: rock.size, points, combo: this.scoreKeeper.combo, multiplier: this.scoreKeeper.multiplier, overdrive: this.powerups.active('overdrive'), golden: !!rock.golden, gen: rock.gen || 0, shielded: res.shielded });
+    this.skill.onEvent('kill', { combo: this.scoreKeeper.combo }); // ST-304 (I329)
+    const drop = this.powerups.maybeDrop({ x: rock.pos.x, y: rock.pos.y }, this.dropMul()); // ST-304 (I329)
+    if (drop) this.emit('powerupDrop', { type: drop.type, pos: { x: drop.pos.x, y: drop.pos.y } });
+  }
+
+  /** ST-696 (I744): blast kill emit - score + combo + kill event, same shape as
+   * the bullet resolvers (no powerup drop on enemies, no skill event - mirrors). */
+  _blastKill(type, e) {
+    const points = this.scoreKeeper.kill(this.cfg[type].score, this.time);
+    this.emit('kill', { pos: { x: e.pos.x, y: e.pos.y }, size: type, points,
+      combo: this.scoreKeeper.combo, multiplier: this.scoreKeeper.multiplier, overdrive: this.powerups.active('overdrive'), [type]: true });
+  }
+﻿
+  /** ST-696 (I744, E120 P3): Plasma Launcher AoE - a radius-damage pass over the
+   * rock + enemy fields at the orb's death point. Deterministic: no RNG in the
+   * radius math; the pod split-wasp spawn uses the field RNG exactly like the
+   * bullet-resolver path. Scoring / death semantics mirror each field's bullet
+   * resolver (score + kill emit + death FX). Non-lethal hit queue events are
+   * drained immediately (deferring them would reach the per-tick drains, which
+   * mis-classify a stale 'hit' as a death on 8 of the 12 multi-hit fields).
+   * Excluded by design: warden (armor), bosses (own system), wrecks (no hp -
+   * absorb the orb), mines/vortex/rift (hazards), ship (no self-damage). Rocks:
+   * snapshot at blast time - fragments split BY this blast are not blast targets. */
+  _plasmaBlast(x, y, radius, dmg) {
+    this.emit('plasmaBlast', { pos: { x, y }, radius, dmg });
+    for (const r of this.field.rocks.slice()) {
+      if (r.dead) continue;
+      if (Math.hypot(r.pos.x - x, r.pos.y - y) > radius + r.radius) continue;
+      this._applyRockHit(r.id, dmg);
+    }
+    // one-hit enemies: destroy + death FX (mirrors the bullet resolvers)
+    for (const e of this.drones.drones.slice()) {
+      if (e.dead || Math.hypot(e.pos.x - x, e.pos.y - y) > radius + e.radius) continue;
+      this.drones.destroy(e.id);
+      this._blastKill('drone', e);
+      this.emit('droneExplode', { pos: { x: e.pos.x, y: e.pos.y } });
+    }
+    for (const e of this.stingers.stingers.slice()) {
+      if (e.dead || Math.hypot(e.pos.x - x, e.pos.y - y) > radius + e.radius) continue;
+      this.stingers.destroy(e.id);
+      this._blastKill('stinger', e);
+      this.emit('stingerDeath', { pos: { x: e.pos.x, y: e.pos.y }, self: false });
+    }
+    for (const e of this.hunters.hunters.slice()) {
+      if (e.dead || Math.hypot(e.pos.x - x, e.pos.y - y) > radius + e.radius) continue;
+      this.hunters.destroy(e.id);
+      this._blastKill('hunter', e);
+      this.emit('hunterDeath', { pos: { x: e.pos.x, y: e.pos.y }, self: false });
+    }
+    for (const e of this.wasps.wasps.slice()) {
+      if (e.dead || Math.hypot(e.pos.x - x, e.pos.y - y) > radius + e.radius) continue;
+      this.wasps.destroy(e.id);
+      this._blastKill('wasp', e);
+      this.emit('waspDeath', { pos: { x: e.pos.x, y: e.pos.y }, self: false });
+    }
+    // multi-hit enemies: hit(id[, dmg]) + immediate queue drain (mirrors the bullet resolvers)
+    for (const e of this.gunships.gunships.slice()) {
+      if (e.dead || Math.hypot(e.pos.x - x, e.pos.y - y) > radius + e.radius) continue;
+      const q = this.gunships.hit(e.id, dmg);
+      if (!q) continue;
+      for (const ge of this.gunships.drainEvents()) if (ge.kind === 'hit') this.emit('gunshipHit', { pos: { x: ge.pos.x, y: ge.pos.y } });
+      if (q.dead) { this._blastKill('gunship', q); this.emit('gunshipDeath', { pos: { x: q.pos.x, y: q.pos.y }, self: false }); }
+    }
+    for (const e of this.sentries.sentries.slice()) {
+      if (e.dead || Math.hypot(e.pos.x - x, e.pos.y - y) > radius + e.radius) continue;
+      const q = this.sentries.hit(e.id, dmg);
+      if (!q) continue;
+      for (const ge of this.sentries.drainEvents()) if (ge.kind === 'hit') this.emit('sentryHit', { pos: { x: ge.pos.x, y: ge.pos.y } });
+      if (q.dead) { this._blastKill('sentry', q); this.emit('sentryDeath', { pos: { x: q.pos.x, y: q.pos.y }, self: false }); }
+    }
+    for (const e of this.flyers.flyers.slice()) {
+      if (e.dead || Math.hypot(e.pos.x - x, e.pos.y - y) > radius + e.radius) continue;
+      const q = this.flyers.hit(e.id);
+      if (!q) continue;
+      for (const fe of this.flyers.drainEvents()) if (fe.kind === 'hit') this.emit('flyerHit', { pos: { x: fe.pos.x, y: fe.pos.y } });
+      if (q.dead) { this._blastKill('flyer', q); this.emit('flyerDeath', { pos: { x: q.pos.x, y: q.pos.y } }); }
+    }
+    for (const e of this.pods.pods.slice()) {
+      if (e.dead || Math.hypot(e.pos.x - x, e.pos.y - y) > radius + e.radius) continue;
+      const q = this.pods.hit(e.id, dmg);
+      if (!q) continue;
+      for (const pe of this.pods.drainEvents()) {
+        if (pe.kind === 'hit') this.emit('podHit', { pos: { x: pe.pos.x, y: pe.pos.y } });
+        else if (pe.kind === 'death') {
+          for (let i = 0; i < this.cfg.pod.splitCount; i++) this.wasps.spawnAt(e.pos, true); // split children (mirrors the resolver)
+          this._blastKill('pod', e);
+          this.emit('podDeath', { pos: { x: e.pos.x, y: e.pos.y }, self: false, split: true });
+        }
+      }
+    }
+﻿    for (const e of this.phantoms.phantoms.slice()) {
+      if (e.dead || e.opacity <= this.cfg.phantom.targetOpacity) continue; // cloak read gate (mirrors the resolver)
+      if (Math.hypot(e.pos.x - x, e.pos.y - y) > radius + e.radius) continue;
+      const q = this.phantoms.hit(e.id, dmg);
+      if (!q) continue;
+      for (const pe of this.phantoms.drainEvents()) if (pe.kind === 'hit') this.emit('phantomHit', { pos: { x: pe.pos.x, y: pe.pos.y } });
+      if (q.dead) { this._blastKill('phantom', q); this.emit('phantomDeath', { pos: { x: q.pos.x, y: q.pos.y }, self: false }); }
+    }
+    for (const e of this.haulers.haulers.slice()) {
+      if (e.dead || Math.hypot(e.pos.x - x, e.pos.y - y) > radius + e.radius) continue;
+      const q = this.haulers.hit(e.id, dmg);
+      if (!q) continue;
+      for (const he of this.haulers.drainEvents()) if (he.kind === 'hit') this.emit('haulerHit', { pos: { x: he.pos.x, y: he.pos.y } });
+      if (q.dead) { this._blastKill('hauler', q); this.emit('haulerDeath', { pos: { x: q.pos.x, y: q.pos.y }, self: false }); }
+    }
+    for (const e of this.bulwarks.bulwarks.slice()) {
+      if (e.dead || Math.hypot(e.pos.x - x, e.pos.y - y) > radius + e.radius) continue;
+      const q = this.bulwarks.hit(e.id, { x, y }); // frontal-shield arc test against the BLAST CENTER (documented)
+      if (!q) continue;
+      for (const be of this.bulwarks.drainEvents()) {
+        if (be.kind === 'negate') this.emit('bulwarkNegate', { pos: { x: be.pos.x, y: be.pos.y } });
+        else if (be.kind === 'stun') this.emit('bulwarkStun', { pos: { x: be.pos.x, y: be.pos.y } });
+        else this.emit('bulwarkHit', { pos: { x: be.pos.x, y: be.pos.y } });
+      }
+      if (q.dead) { this._blastKill('bulwark', q); this.emit('bulwarkDeath', { pos: { x: q.pos.x, y: q.pos.y }, self: false }); }
+    }
+    for (const e of this.sweepers.sweepers.slice()) {
+      if (e.dead || Math.hypot(e.pos.x - x, e.pos.y - y) > radius + e.radius) continue;
+      const q = this.sweepers.hit(e.id, dmg);
+      if (!q) continue;
+      for (const be of this.sweepers.drainEvents()) if (be.kind === 'hit') this.emit('sweeperHit', { pos: { x: be.pos.x, y: be.pos.y } });
+      if (q.dead) { this._blastKill('sweeper', q); this.emit('sweeperDeath', { pos: { x: q.pos.x, y: q.pos.y }, self: false }); }
+    }
+    for (const e of this.beacons.beacons.slice()) {
+      if (e.dead || Math.hypot(e.pos.x - x, e.pos.y - y) > radius + e.radius) continue;
+      const q = this.beacons.hit(e.id, dmg);
+      if (!q) continue;
+      for (const be of this.beacons.drainEvents()) if (be.kind === 'hit') this.emit('beaconHit', { pos: { x: be.pos.x, y: be.pos.y } });
+      if (q.dead) { this._blastKill('beacon', q); this.emit('beaconDeath', { pos: { x: q.pos.x, y: q.pos.y }, self: false }); }
+    }
+    for (const e of this.batters.batters.slice()) {
+      if (e.dead || Math.hypot(e.pos.x - x, e.pos.y - y) > radius + e.radius) continue;
+      const q = this.batters.hit(e.id, dmg);
+      if (!q) continue;
+      for (const be of this.batters.drainEvents()) if (be.kind === 'hit') this.emit('batterHit', { pos: { x: be.pos.x, y: be.pos.y } });
+      if (q.dead) { this._blastKill('batter', q); this.emit('batterDeath', { pos: { x: q.pos.x, y: q.pos.y }, self: false }); }
+    }
+    for (const e of this.aegises.aegises.slice()) {
+      if (e.dead || Math.hypot(e.pos.x - x, e.pos.y - y) > radius + e.radius) continue;
+      const q = this.aegises.hit(e.id, dmg); // body hit only - no negation arc test in the blast (documented)
+      if (!q) continue;
+      for (const he of this.aegises.drainEvents()) if (he.kind === 'hit') this.emit('aegisHit', { pos: { x: he.pos.x, y: he.pos.y } });
+      if (q.dead) { this._blastKill('aegis', q); this.emit('aegisDeath', { pos: { x: q.pos.x, y: q.pos.y }, self: false }); }
+    }
+    for (const e of this.pulses.pulses.slice()) {
+      if (e.dead || Math.hypot(e.pos.x - x, e.pos.y - y) > radius + e.radius) continue;
+      const q = this.pulses.hit(e.id, dmg);
+      if (!q) continue;
+      for (const he of this.pulses.drainEvents()) if (he.kind === 'hit') this.emit('pulseHit', { pos: { x: he.pos.x, y: he.pos.y } });
+      if (q.dead) { this._blastKill('pulse', q); this.emit('pulseDeath', { pos: { x: q.pos.x, y: q.pos.y }, self: false }); }
+    }
   }
 
   resolveShipRocks() {
@@ -2034,7 +2201,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
         const esc = this._aegisEscort(ae.escortKey);
         if (!esc) continue;
         if (this.aegises.tryNegate(b.pos.x, b.pos.y, esc) != null) {
-          b.dead = true;
+          b.dead = true; b.negated = true; // ST-696: negated orbs do not detonate
           for (const ne of this.aegises.drainEvents()) {
             const p = { x: ne.pos.x, y: ne.pos.y };
             if (ne.kind === 'negate') this.emit('aegisNegate', { pos: p });
@@ -2102,7 +2269,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
       if (w.dead) continue;
       for (const b of this.weapons.bullets) {
         if (b.dead) continue;
-        if (Math.hypot(w.pos.x - b.pos.x, w.pos.y - b.pos.y) < s.radius + b.radius) b.dead = true; // absorb
+        if (Math.hypot(w.pos.x - b.pos.x, w.pos.y - b.pos.y) < s.radius + b.radius) { b.dead = true; b.absorbed = true; } // absorb (ST-696: absorbed orbs do not detonate)
       }
     }
     this.weapons.compact();

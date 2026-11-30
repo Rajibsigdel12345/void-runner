@@ -44,6 +44,7 @@ export const STRINGS = {
 'menu.weapon.cannon': 'AUTO-CANNON',
 'menu.weapon.rail': 'RAILGUN',
   'menu.weapon.missile': 'MISSILES',
+  'menu.weapon.plasma': 'PLASMA LAUNCHER',
     'menu.daily_aria': 'Start the daily seeded run',
     'menu.replays': 'REPLAYS',
     'menu.replays_aria': 'Watch a saved replay',
@@ -245,6 +246,7 @@ export const STRINGS = {
       'toast.wreck': 'STATION WRECK DRIFTING IN', // ST-689 (E119)
     'toast.weapon': 'WEAPON LEVEL {level}',
 'toast.rail_teach': 'RAILGUN · SLOW HEAVY BOLTS · PIERCES THROUGH TARGETS',
+  'toast.plasma_teach': 'PLASMA · SLOW ORBS THAT DETONATE · BLASTS WHOLE CLUSTERS',
   'toast.missile_teach': 'MISSILES · SEEK THE NEAREST ROCK · LIMITED SALVOES',
     'toast.run_saved': 'RUN SAVED TO REPLAYS',
     'toast.slowmo': 'SLOWMO \u00b7 enemies slow to 40% \u2014 you stay at full speed',
@@ -321,6 +323,7 @@ export const STRINGS = {
 'menu.weapon': '武器',
 'menu.weapon.cannon': '自动炮',
 'menu.weapon.rail': '轨道炮',
+  'menu.weapon.plasma': '等离子炮',
   'menu.weapon.missile': '导弹',
     'menu.daily_aria': '开始今日种子挑战',
     'menu.replays': '回放',
@@ -511,6 +514,7 @@ export const STRINGS = {
 'toast.aegis': '盾卫锁定',
       'toast.pulse': '脉冲场启动',
       'toast.wreck': '空间站残骸漂入', // ST-689 (E119)
+  'toast.plasma_teach': '等离子·缓慢弹丸落地爆炸·清剿成群目标',
     'toast.weapon': '武器等级 {level}',
 'toast.rail_teach': '轨道炮·缓慢的重弹·可穿透多个目标',
   'toast.missile_teach': '导弹·追踪最近的敌人·齐射数量有限',
@@ -585,6 +589,7 @@ export const STRINGS = {
   'menu.mode_campaign': 'キャンペーン',
 'menu.weapon': '兵器',
 'menu.weapon.cannon': 'オートカノン',
+  'menu.weapon.plasma': 'プラズマ',
 'menu.weapon.rail': 'レールガン',
   'menu.weapon.missile': 'ミサイル',
     'menu.daily_aria': '今日のシードでランを開始',
@@ -774,6 +779,7 @@ export const STRINGS = {
 'toast.beacon': '增弱ビーコン配置',
 'toast.batter': 'バテリ接近',
 'toast.aegis': 'エイジス護衛',
+  'toast.plasma_teach': 'プラズマ·遅い弾丸が爆発·群れをまとめて処理',
       'toast.pulse': 'パルス場起動',
       'toast.wreck': 'ステーーン残骸が漂遊', // ST-689 (E119)
     'toast.weapon': '兵器レベル {level}',

@@ -32,6 +32,7 @@ export function createBulletPool(scene) {
   const mat = new THREE.MeshBasicMaterial({ color: CONFIG.fx.palette.bulletLevel[0] }); // ST-248: cockpit-cyan accent (config)
   const railMat = new THREE.MeshBasicMaterial({ color: CONFIG.fx.palette.railBullet }); // ST-694: railgun head
   const missileMat = new THREE.MeshBasicMaterial({ color: CONFIG.fx.palette.missileBullet }); // ST-695: missile head
+  const plasmaMat = new THREE.MeshBasicMaterial({ color: CONFIG.fx.palette.plasmaBullet }); // ST-696: plasma head
   const pool = [];
   for (let i = 0; i < max; i++) {
     const m = new THREE.Mesh(geo, mat);
@@ -66,6 +67,14 @@ export function createBulletPool(scene) {
     side: THREE.DoubleSide,
     color: CONFIG.fx.palette.missileBullet // ST-695: missile trail tint
   });
+  const plasmaTrailMat = new THREE.MeshBasicMaterial({
+    map: trailTex,
+    transparent: true,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+    color: CONFIG.fx.palette.plasmaBullet // ST-696: plasma trail tint
+  });
   const trails = [];
   for (let i = 0; i < max; i++) {
     const m = new THREE.Mesh(trailGeo, trailMat);
@@ -95,15 +104,15 @@ export function createBulletPool(scene) {
       if (b.dead) continue;
       const m = pool[idx];
       const kind = b.kind;
-      m.material = kind === 'rail' ? railMat : kind === 'missile' ? missileMat : mat; // ST-694/ST-695: per-kind head
-      m.scale.setScalar(kind === 'rail' ? 0.8 : kind === 'missile' ? 1.25 : 1);       // ST-695: missile head chunkier
+      m.material = kind === 'rail' ? railMat : kind === 'missile' ? missileMat : kind === 'plasma' ? plasmaMat : mat; // ST-694/ST-695/ST-696: per-kind head
+      m.scale.setScalar(kind === 'rail' ? 0.8 : kind === 'missile' ? 1.25 : kind === 'plasma' ? 1.9 : 1); // ST-695/ST-696: plasma orb bigger
       m.position.set(b.pos.x, 0.4, b.pos.y);
       m.visible = true;
 
       // I61: orient a flat ribbon along the bullet velocity, front end at the head.
       const t = trails[idx];
-      t.material = kind === 'rail' ? railTrailMat : kind === 'missile' ? missileTrailMat : trailMat; // ST-694/ST-695: per-kind trail
-      t.scale.set(kind === 'rail' ? 2.4 : kind === 'missile' ? 1.8 : 1, 1, 1);                            // ST-695: missile trail mid-length
+      t.material = kind === 'rail' ? railTrailMat : kind === 'missile' ? missileTrailMat : kind === 'plasma' ? plasmaTrailMat : trailMat; // ST-694/ST-695/ST-696: per-kind trail
+      t.scale.set(kind === 'rail' ? 2.4 : kind === 'missile' ? 1.8 : kind === 'plasma' ? 1.5 : 1, 1, 1);       // ST-695/ST-696: plasma trail longer
       const sp = Math.hypot(b.vel.x, b.vel.y) || 1;
       const dx = b.vel.x / sp;
       const dz = b.vel.y / sp; // three space: world y -> three z
