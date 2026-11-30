@@ -629,3 +629,7 @@ No new ship, no new sound - the faces get names. When the wave banner announces 
 ## I735 - E118: the chapter closes
 
 No new ship, no new sound - the closing check for the waves that learned to introduce themselves. The automated pilots flew thirty fresh runs and fell where they always fall: most on the tenth wave, one making it to fifteen. All six checks matched the record from before the chapter to the last byte - no re-pins at all; the one that had been pre-registered never materialized, because that check only ever looks at the first few seconds of a run, and the new faces arrive at wave ten. The download holds at 7,271,188 bytes across 225 files, and the chapter of wave identities closes: five temperaments, two arena registers, and a banner that tells you which one you are in. The bigger promise is next - new weapons, deeper atmosphere, and new kinds of fun.
+
+## I736 - E119: the arena learns to have weather
+
+No new ship, no new sound - the plan for what the arena itself will do, written down and locked. From wave sixteen, a broken station will drift across the arena for you to fly around. From wave twenty, a gravitational rift will open and shove you aside. And the ember debris sea grows its haze. The wreck is modeled, compressed, and measured before it lands, and the download grows to fit. All 1,412 automated checks pass, and the download holds at 7,271,188 bytes across 225 files.
