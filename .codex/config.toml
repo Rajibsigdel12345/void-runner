@@ -1,0 +1,9 @@
+﻿# Project-scoped MCP servers for E:\Game (merged over ~/.codex/config.toml)
+
+[mcp_servers.ssh-manager]
+command = 'C:\Users\rajib\AppData\Roaming\npm\mcp-ssh-manager.cmd'
+startup_timeout_ms = 20000
+
+[mcp_servers.ssh-manager.env]
+SSH_CONFIG_PATH = 'C:\Users\rajib\.ssh-manager\ssh-config.toml'
+

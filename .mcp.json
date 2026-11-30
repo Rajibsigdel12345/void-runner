@@ -1,0 +1,10 @@
+﻿{
+  "mcpServers": {
+    "ssh-manager": {
+      "command": "C:\\Users\\rajib\\AppData\\Roaming\\npm\\mcp-ssh-manager.cmd",
+      "env": {
+        "SSH_CONFIG_PATH": "C:\\Users\\rajib\\.ssh-manager\\ssh-config.toml"
+      }
+    }
+  }
+}
