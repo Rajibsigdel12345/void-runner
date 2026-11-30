@@ -590,6 +590,10 @@ The slimmed-down build had room to spare, and the first of the two new boss ship
 ## I725 - E116: the singularity
 ## I726 - E116: The closing check for the new bosses
 ## I727 - E117: the late arena gets a face
+## I728 - E117: the late arena changes its colors
+
+The plan keeps its first promise. Past wave ten the arena now slowly changes its colors - sky, stars, floor and grid all drift, over a couple of seconds, into a deep violet register that the old campaign code already knew how to paint and that had been sitting idle in the endless arena this whole time. If a run survives past wave nineteen, the register warms again, toward an ember-colored debris field. The first nine waves are untouched, as promised, and no new models or sounds joined the build. The download grows by 1,013 bytes across 223 files, and all 1,398 automated checks pass. Next: the indestructible rock belt thickens in the long runs, and one small wreckage cluster falls out of the sky during every deep flight.
+
 
 No new ship, no new sound - the plan, written down and locked. Past wave ten the arena drifts into a violet nebula register, and past wave twenty it warms into an ember debris field; the indestructible rock belt that has been circling since wave eight finally thickens in the long runs, dropping one small wreckage cluster during every deep flight. The download holds at 7,265,179 bytes across 222 files, and all 1,390 automated checks pass. Next: the first of the three changes actually lands - the wave-band palettes.
 

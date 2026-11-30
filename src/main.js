@@ -53,6 +53,7 @@ import { createVistaRing } from './render/vistaRing.js'; // ST-455 (I488): backg
 import { createFireButton } from './render/fireButton.js'; // side patch (2026-11-29): explicit mobile FIRE button (the right-zone finger aims only)
 import { createZoneTheme } from './render/zoneTheme.js'; // ST-455 (I488): zone palette crossfade driver
 import { zoneThemeFor } from './core/zonePalette.js'; // ST-455 (I488): palette id -> sanitized theme (pure core)
+import { bandThemeForWave } from './core/arenaBand.js'; // ST-680 (E117, I728): endless wave-band palette (pure core)
 import { createJuiceTally } from './core/juiceTally.js'; // ST-183: per-run juice-channel tally (feel telemetry)
 import { killPunchEnergy, killPunchDir } from './core/killPunch.js'; // ST-221 (I224): class-scaled kill punch (T4)
 import { shockwaveRadius } from './core/shockwave.js'; // ST-238 (I245): class-scaled ring sizes (pure core)
@@ -1080,6 +1081,8 @@ window.__vr.replayHud = replayHud; // ST-190: probe
 window.__vr.recording = () => ({ active: !!(recorder && !recStopped), stopped: recStopped, steps: recorder ? recorder.length : 0, truncated: recorder ? recorder.truncated : false, runSeed }); // ST-191: probe
 window.__vr.toggleRecording = toggleRecording; // ST-191: probe (drives the same rules as the O key)
 window.__vr.fireBtn = fireBtn; // I693 (side patch 5): probe (coarse-only touch FIRE button + drag-aim accumulator)
+window.__vr.zoneThemeState = () => zoneTheme.state(); // ST-680 (E117, I728): probe (painted zone/band theme state {t, painted})
+window.__vr.zoneThemeStep = (dt, rm) => zoneTheme.update(dt, rm); // ST-680 (E117, I728): probe (drive the real fade for deterministic smokes - rAF-throttled headless)
 
 // Fixed-timestep simulation (60Hz) with render at display rate (ST-078: the
 // accumulator + dt clamp live in the pure core clock; huge gaps are clamped to
@@ -1136,7 +1139,7 @@ function tick(dt, intent) {
     if (cue) audio.sfx(cue, e.data && e.data.pos ? e.data.pos : null);
     const haptic = e.type === 'hit' ? 'hit' : e.type === 'gameover' ? 'death' : e.type === 'bomb' ? 'bomb' : e.type === 'powerup' ? 'pickup' : null; // ST-322 (I353): touch haptics at the SFX dispatch (coarse + feature-gated inside haptics)
     if (haptic) haptics.pulse(haptic);
-    if (e.type === 'wave') banner.showWave(e.data.n, e.data.mod, e.data.endless);
+    if (e.type === 'wave') { banner.showWave(e.data.n, e.data.mod, e.data.endless); if (world.mode === 'endless' && !world.replayMode) zoneTheme.setTarget(bandThemeForWave(e.data.n, CONFIG), motionOff); } // ST-680 (E117, I728): late-run band re-tint (null below w10 = identity no-op; replay guarded - 'wave' fires in REPLAY too)
     else if (e.type === 'waveCleared') banner.showCleared(e.data.n, e.data.bonus);
     else if (e.type === 'bossSpawn') { const _prime = !!(world.boss && world.boss.prime); const _archon = !!(world.boss && world.boss.archon); const _wraith = !!(world.boss && world.boss.kind === 'wraith'); const _brood = !!(world.boss && world.boss.kind === 'brood'); const _sing = !!(world.boss && world.boss.kind === 'singularity'); _lastBossPrime = _prime; _lastBossArchon = _archon; bossMesh.setBossGeometry(_archon ? 'archon' : _wraith ? 'wraith' : _brood ? 'brood' : _sing ? 'singularity' : 'monolith'); banner.showBossWarn(); banner.showBoss(e.data.wave, e.data.hp, _archon ? tr('banner.boss.archon') : _prime ? tr('banner.boss.prime') : (e.data.kind === 'wraith' ? tr('banner.boss.wraith') : e.data.kind === 'brood' ? tr('banner.boss.brood') : e.data.kind === 'singularity' ? tr('banner.boss.singularity') : e.data.kind === 'splicer' ? tr('banner.boss.splicer') : tr('banner.boss.monolith')), _archon ? 'archon' : _prime ? 'prime' : e.data.kind); if (e.data.kind === 'splicer') toast(tr('toast.splicer')); if (e.data.kind === 'wraith') toast(tr('toast.wraith')); if (e.data.kind === 'brood') toast(tr('toast.brood')); if (e.data.kind === 'singularity') toast(tr('toast.singularity')); if (world.mode === 'endless' && !_bossTeachShown) { _bossTeachShown = true; toast(tr('toast.boss_teach', { hp: e.data.hp })); } } // I154: kind for variant glow; ST-420 (I450): Prime gold identity (flag on world.boss; payload has no prime); ST-519 (E75): archon remesh + label // I465/ST-433 B2: showBossWarn() pre-card leads the intro; ST-135/143: boss intro
     else if (e.type === 'wardenSpawn') toast(tr('toast.warden')); // ST-137: mini-boss callout

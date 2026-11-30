@@ -1611,6 +1611,20 @@ skill: {            // ST-303 (E33): skill-model telemetry (pure core, E33 adapt
     ribbon: { behind: 6, ahead: 34, width: 0.7, segments: 64, lift: 0.6, color: 0x7fd8ff, opacity: 0.5 }
   },
   zoneTheme: { blendDur: 2.5 }, // ST-455 (E64, I488): zone palette crossfade seconds (RM snaps)
+
+  arenaBands: {
+    // ST-680 (E117, I728): endless arena wave-band palettes - re-targets the zone-theme
+    // crossfade (ST-455) at each band edge so the late run visibly shifts register
+    // (endless-only via the main.js wave hook; waves below firstWave stay identity).
+    // Zone-theme shape, 5 channels - no 6th channel added to zonePalette.js. Accents
+    // deliberately distinct from the campaign drift-2/3/4 accents; the band-2 name is
+    // deliberately distinct from the campaign 'Debris Field' (teal) zone.
+    firstWave: 10,
+    bands: [
+      { to: 19, name: 'Nebula Drift', palette: { sky: 0x070a14, stars: 0xcfe0ff, floor: 0x2a2438, grid: 0x1a1830, accent: 0x8a7dff } }, // violet
+      { to: Infinity, name: 'Debris Sea', palette: { sky: 0x0a0705, stars: 0xffd8b0, floor: 0x33241a, grid: 0x241812, accent: 0xffb457 } } // ember
+    ]
+  },
   vista: { seed: 48801, rMin: 85, rMax: 150, yMin: -12, yMax: 28, count: 12, minScale: 6, maxScale: 34, tintMix: 0.35 }, // ST-455 (E64, I488): background vista ring (deterministic; 1 draw call; campaign only)
   campaignBoss: {
     // ST-456 (E64, I489): the campaign end-of-level boss (one per level). Derives from
