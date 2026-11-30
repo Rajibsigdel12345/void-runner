@@ -46,6 +46,7 @@ const ASSETS = {
   aegis: 'assets/enemy_aegis.glb', // ST-666 (E115): shield escort (procedural until the GLB lands)
   pulse: 'assets/enemy_pulse.glb', // ST-667 (E115): disruptor (procedural until the GLB lands)
   bossArchon: 'assets/boss_archon.glb', // ST-519 (E75): the Archon throne (I553: monolith fallback until the GLB loads)
+  bossWraith: 'assets/boss_wraith.glb', // ST-668 (E115): the Wraith (monolith fallback until the GLB loads)
 };
 
 // ST-327 (I358): the one PNG texture asset (Blender floor surface, 8,586 B,

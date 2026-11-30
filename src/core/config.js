@@ -350,6 +350,43 @@ export const CONFIG = {
       spin: 1.2,
     },
   },
+  wraith: {  // ST-668 (E115): WRAITH - boss variant 3, the pursuer (W15 debut; the % 3 rotation).
+    // Homes in at 4.2 u/s (turn 2.4 rad/s). Every 2.2 s a 3-bolt lead burst at 10 u/s (r 0.22).
+    // Every 3.5-4.5 s: 0.7 s phase-lock telegraph (position FROZEN, fully targetable) -> BLINK
+    // 18-24 u at 50-80 deg off the ship vector -> 0.5 s settle (NOT a valid target window).
+    // The blink uses a LOCAL PRNG (one frozen draw at construction; step() draws only blinkRng).
+    hpBase: 70,
+    hpStep: 8,
+    hpStepWave: 5,
+    hpAnchorWave: 5,
+    hpCap: 100,
+    radius: 3.0,          // pursuit boss body (Monolith 3.4, Splicer 2.6)
+    score: 1100,          // kill reward (Monolith 1000; the heaviest kill in the endless rotation)
+    splitCount: 3,        // M rocks on death
+    splitSize: 'M',
+    enterTime: 1.0,       // entrance seconds - no bursts or blinks until the intro plays (movement gated separately)
+    speed: 4.2,           // homing u/s toward the ship
+    turnRate: 2.4,        // rad/s heading steer (body faces the ship)
+    burstEvery: 2.2,      // seconds between lead bursts
+    burstCount: 3,        // bolts per burst (lead aim, spread +/- burstSpread rad)
+    burstSpeed: 10.0,     // burst bolt u/s
+    burstRadius: 0.22,    // burst bolt radius
+    burstSpread: 0.16,    // rad per side of the lead aim
+    blinkMin: 3.5,        // min seconds between blink attempts (re-rolled after each settle)
+    blinkMax: 4.5,        // max seconds between blink attempts
+    telegraphDur: 0.7,    // phase-lock telegraph seconds (position frozen, targetable, lock-on glow)
+    blinkMinDist: 18,     // blink displacement min (u)
+    blinkMaxDist: 24,     // blink displacement max (u)
+    blinkAngleMin: 50,    // deg off the ship vector (converted in wraith.js)
+    blinkAngleMax: 80,    // deg off the ship vector (converted in wraith.js)
+    minBlinkGap: 3.0,     // seconds that must have passed since the last blink
+    settleDur: 0.5,       // post-blink settle seconds (NOT a valid target window)
+    minShipDist: 10,      // a post-blink landing must be at least this far from the ship
+    body: 0x3a2f4a,       // dark purple-violet hull (pursuer family; rim 0xd84bff FROZEN)
+    core: 0xd84bff,       // magenta core (FROZEN)
+    rim: 0xd84bff,        // magenta rim (FROZEN)
+    renderLumaGain: 2.0,  // I716 FROZEN WITH MEASUREMENT (ladder audit .evidence/I716/luma_g3.json, full 19-target fleet re-measured on the post-I715 tree, SwiftShader): hull 0x3a2f4a rendered sky p50 66.83 / hue 315.6 - E57 rule-1 AND test clean vs all 18 fleet targets (closest luma = monolith boss dluma 6.77 / dhue 53.9 - clean on hue; closest hue = ship dluma 52.91 / dhue 10.9 - clean on luma; gunship dluma 11.38 / dhue 26.4 - clean on luma). Gain ladder (sub-linear, ACES): 1.0->59.13 [gunship dluma 4.19 AND-COLLISION] / 1.5->63.13 [dluma 8.19 AND-COLLISION] / 2.0->66.83 CLEAN - first clean rung frozen
+  },
   warden: {
     // ST-136: the WARDEN - armored drone mini-boss. Spawns on 5th waves where
     // the Monolith did not spawn (a previous Monolith is still alive): that
@@ -1147,6 +1184,7 @@ export const CONFIG = {
       batter:   [0xfff0f6, 0xff9ac0, 0xe280a8],   // ST-665 (E115): rose (artillery family)
       aegis:   [0xf0fbff, 0x9ad8e8, 0x66a8bc],   // ST-666 (E115): ice-cyan (escort family)
       pulse:   [0xf2f5d8, 0xbcc45f, 0x99a03c],   // ST-667 (E115): olive (disruptor family)
+      wraith:   [0xf6e8ff, 0xd84bff, 0x8a2fbf],   // ST-668 (E115): magenta (pursuer-boss family)
     },
     enemyBullet: { base: 0x5a1410, emissive: 0xff4a2a, emissiveIntensity: 1.2 }, // ST-248: hot red-orange threat bolt (data-driven; values unchanged)
     // I460/ST-429 A2: shared fresnel silhouette rim on enemy hulls (the I278

@@ -554,3 +554,7 @@ The second of the four new ships is flying. A small ice-cyan shield escort appea
 ## I715 - E115: The disruptor hums.
 
 The third of the four new ships is flying. From wave 24 on, a small olive disruptor drifts into the arena and stops, glowing with a ring that grows until it lets a wave of distortion roll outward. When that wave crosses your ship your engines run sluggish for a moment - no damage, just a bad second or two. It takes two shots to bring down, and only one of its waves can ever be in the air at a time, so there is a rhythm to it: let it hum, or put it out before it does. The pursuit boss is next.
+
+## I716 - E115: The Wraith arrives.
+
+The last of the new ships is flying, and it is a boss. The Wraith is a violet hunter: it circles the arena chasing you and lobs short volleys, and every few seconds it holds perfectly still, glowing, before it vanishes and reappears somewhere else on the arena - always a flash, never a touch, but suddenly it is somewhere you are not looking. It takes the last seat of the boss rotation, the third boss of a run from wave 20 on. The wave-composition system - the layer that gives each late wave its own flavor of pressure - is next.

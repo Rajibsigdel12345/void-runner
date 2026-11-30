@@ -22,6 +22,7 @@ import { AegisField } from './aegis.js'; // ST-666 (E115)
 import { PulseField } from './pulse.js'; // ST-667 (E115)
 import { Monolith, bossHpForWave, bossBurstVectors } from './boss.js';
 import { Splicer, splicerHpForWave } from './splicer.js';
+import { Wraith, wraithHpForWave } from './wraith.js';
 import { CampaignBoss } from './campaignBoss.js'; // ST-456 (E64): the campaign end-of-level boss
 import { Warden } from './warden.js'; // ST-136
 import { EnemyBulletField } from './enemyBullets.js';
@@ -425,6 +426,12 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
         }
         if (ev.phase) this.emit('bossPhase', { level: this.levelState.level, phaseIndex: ev.phaseIndex, pos: { x: this.boss.pos.x, y: this.boss.pos.y } });
         if (ev.spawn) this._spawnAbyssalMinion(ev.spawn); // ST-486 (E69): the abyssal boss summons reinforcements at the rim
+      } else if (this.boss.kind === 'wraith') { // ST-668 (E115): variant 3 - the pursuit boss (3-arg step; the World owns the bolts)
+        const ev = this.boss.step(edt, this.ship.pos, this.ship.vel);
+        if (ev.burst) this.bossWraithBurst(ev.burst);
+        if (ev.blinkStart) this.emit('wraithTelegraph', { pos: { x: this.boss.pos.x, y: this.boss.pos.y } });
+        if (ev.blink) this.emit('wraithBlink', { from: ev.blink.from, to: ev.blink.to });
+        if (ev.settleEnd) this.emit('wraithSettleEnd', { pos: { x: this.boss.pos.x, y: this.boss.pos.y } });
       } else {
         if (this.boss.step(edt, this.ship.pos) === 'ring') this.bossRingBurst(); // ST-115: scaled under slow-mo
         if (typeof this.boss.drainBolts === 'function') { // ST-143: Splicer spiral bolts
@@ -661,8 +668,10 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
     if (this.mode === 'campaign') return; // ST-453 (E64): campaign bosses come from level ends only (per-wave = endless)
     if (wave % b.everyWave !== 0 || this.boss) return;
     // ST-143: alternate the variant by boss-spawn count (0 = Monolith, 1 = Splicer, ...)
-    const useSplicer = this.bossSpawnCount % 2 === 1;
-    const rad = useSplicer ? this.cfg.splicer.radius : b.radius;
+    const variant = this.bossSpawnCount % 3; // ST-668 (E115): 0 Monolith / 1 Splicer / 2 Wraith
+    const useSplicer = variant === 1;
+    const useWraith = variant === 2;
+    const rad = useSplicer ? this.cfg.splicer.radius : useWraith ? this.cfg.wraith.radius : b.radius;
     const R = this.cfg.arena.radius - rad;
     let pos = null, tries = 0;
     do {
@@ -680,6 +689,9 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
     } else if (useSplicer) {
       this.boss = new Splicer(this.rng, this.cfg, pos, splicerHpForWave(this.cfg, wave)); // ST-143: variant 2
       this.bossFireTimer = this.cfg.splicer.aimEvery; // ST-143: fresh Splicer starts a full aimed interval
+    } else if (useWraith) {
+      this.boss = new Wraith(this.rng, this.cfg, pos, wraithHpForWave(this.cfg, wave)); // ST-668 (E115): variant 3
+      this.bossFireTimer = this.cfg.wraith.burstEvery; // ST-668: shape only; the wraith dispatch ignores the aimed cadence
     } else {
       this.boss = new Monolith(this.rng, this.cfg, pos, bossHpForWave(this.cfg, wave)); // ST-064: endless-arc HP
       this.bossFireTimer = b.fireEvery; // ST-056: fresh boss starts a full interval
@@ -997,6 +1009,14 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
     for (const d of bolts) {
       this.enemyBullets.fire(this.boss.pos, { x: d.x, y: d.y }, s.boltSpeed);
     }
+  }
+  bossWraithBurst(dirs) { // ST-668 (E115): fire the wraith lead burst from the boss pos (World owns the bolts)
+    const w = this.cfg.wraith;
+    let fired = 0;
+    for (const d of dirs) {
+      if (this.enemyBullets.fire(this.boss.pos, { x: d.x, y: d.y }, w.burstSpeed, w.burstRadius)) fired++;
+    }
+    this.emit('wraithBurst', { pos: { x: this.boss.pos.x, y: this.boss.pos.y }, fired });
   }
 
   /** ST-133/143: aimed-bolt cadence - per-variant, with the enrage multiplier. */

@@ -149,7 +149,7 @@ test('regressionA: 20-wave invuln soak keeps every invariant (ST-148)', () => {
   for (let i = 0; i < evs.bossSpawn.length; i++) {
     const b = evs.bossSpawn[i];
     assert.ok(b.wave % 5 === 0, 'boss spawns on a 5th wave');
-    assert.equal(b.kind, i % 2 === 0 ? 'monolith' : 'splicer', 'strict alternation');
+    assert.equal(b.kind, ['monolith', 'splicer', 'wraith'][i % 3], '%3 rotation (ST-668)');
   }
   // Heavyweight exclusivity: no 5th wave ever gets both a boss and a Warden.
   const bossWaves = new Set(evs.bossSpawn.map((b) => b.wave));
@@ -159,7 +159,7 @@ test('regressionA: 20-wave invuln soak keeps every invariant (ST-148)', () => {
   // End state is structurally healthy.
   if (w.boss) {
     assert.ok(w.boss.hp > 0 && Number.isFinite(w.boss.hp), 'boss hp');
-    assert.ok(w.boss.kind === 'monolith' || w.boss.kind === 'splicer');
+    assert.ok(w.boss.kind === 'monolith' || w.boss.kind === 'splicer' || w.boss.kind === 'wraith', 'boss kind (ST-668)');
   }
   if (w.warden) assert.ok(Number.isFinite(w.warden.hp) && Number.isFinite(w.warden.armor) && w.warden.armor >= 0);
   assertNoBadNumbers(w, 'final: ');

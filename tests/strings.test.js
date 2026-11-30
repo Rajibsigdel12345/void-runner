@@ -59,7 +59,7 @@ test('strings: dynamic key families exist (keys concatenated in the source)', ()
     'hud.mod.fast', 'hud.mod.small', 'hud.mod.inward', 'hud.mod.big',
     'settings.fx.high', 'settings.fx.low', 'settings.fx.off',
     'settings.font_scale.normal', 'settings.font_scale.large', 'settings.font_scale.xl',
-    'boss.splicer', 'boss.monolith', 'boss.archon', // ST-519 (E75)
+    'boss.splicer', 'boss.monolith', 'boss.archon', 'boss.wraith', // ST-519 (E75) + ST-668 (E115)
     'state.on', 'state.off', 'state.high', 'state.low',
   ];
   for (const k of families) assert.notEqual(STRINGS.en[k], undefined, 'missing dynamic key ' + k);
@@ -145,6 +145,8 @@ test('strings: ST-376 boss names stay English in zh + ja (plan locale rule)', ()
     assert.equal(STRINGS[l]['banner.boss.monolith'], 'THE MONOLITH');
     assert.equal(STRINGS[l]['boss.splicer'], 'THE SPLICER');
     assert.equal(STRINGS[l]['boss.monolith'], 'THE MONOLITH');
+    assert.equal(STRINGS[l]['banner.boss.wraith'], 'THE WRAITH'); // ST-668 (E115)
+    assert.equal(STRINGS[l]['boss.wraith'], 'THE WRAITH'); // ST-668 (E115)
     assert.equal(STRINGS[l]['feed.warden'], 'WARDEN');
   }
 });
