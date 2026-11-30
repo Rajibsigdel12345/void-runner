@@ -82,6 +82,10 @@ export function createHUD(root) {
   const waveMod = document.createElement('div'); // I93: active modifier shown for the whole wave (not just the start banner)
   waveMod.style.cssText = 'font-size:calc(12px * var(--vr-fs,1));font-weight:700;letter-spacing:2px;margin-top:3px;text-shadow:0 1px 3px rgba(0,0,0,0.8);display:none;';
   waveBox.appendChild(waveMod);
+  const timer = document.createElement('div'); // ST-697 (I745): TIME ATTACK countdown
+  timer.id = 'hud-timer';
+  timer.style.cssText = 'font-size:calc(16px * var(--vr-fs,1));font-weight:800;letter-spacing:2px;margin-top:4px;color:#ffd27a;text-shadow:0 1px 3px rgba(0,0,0,0.8);display:none;';
+  waveBox.appendChild(timer);
   // ST-457 (E64): campaign level/zone + checkpoint indicator (top-center under the wave box; hidden in endless).
   const campBox = box('top:64px;left:50%;transform:translateX(-50%);text-align:center;display:none;');
   const campLevel = document.createElement('div');
@@ -164,6 +168,22 @@ export function createHUD(root) {
       lastModTag = modTag;
       if (modTag !== 'none') { waveMod.textContent = tr('hud.mod.' + modTag); waveMod.style.color = MOD_TAG[modTag]; waveMod.style.display = 'block'; }
       else { waveMod.textContent = ''; waveMod.style.display = 'none'; }
+    }
+    // ST-697 (I745): TIME ATTACK countdown (change-driven; hidden in every other mode).
+    const taOn = world.mode === 'timeattack';
+    if (taOn !== this._taOn) {
+      this._taOn = taOn;
+      timer.style.display = taOn ? 'block' : 'none';
+      cache['taSec'] = null; cache['taCol'] = null;
+    }
+    if (taOn) {
+      const s = Math.ceil(Math.max(0, world.taRemaining || 0));
+      if (cache['taSec'] !== s) {
+        cache['taSec'] = s;
+        timer.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+      }
+      const tcol = s <= 30 ? '#ff6d8a' : '#ffd27a';
+      if (cache['taCol'] !== tcol) { cache['taCol'] = tcol; timer.style.color = tcol; }
     }
     // I123: weapon-level pips - fill by level, recolor by level; write only on change.
     const wl = (typeof world.weaponLevel === 'function') ? world.weaponLevel() : 1;

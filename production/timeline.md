@@ -667,3 +667,7 @@ The armory's second door: homing missiles. They fly slower and hit softer than y
 ## I744 - E120: the gun that blows a hole in the crowd
 
 The armory's third door: the Plasma Launcher. It lobs slow violet orbs that drift a little before they land, and each one detonates where it touches - a wide ring that clears a whole cluster of rocks at once, and the bigger the pile, the more it is worth. You can only ever have four orbs in the air at a time. Pick it from the weapon row before a run; if you leave it be, the Auto-Cannon in your hand is exactly as it was. All 1,459 automated checks pass, and the download grows by 7,701 bytes to 7,366,923 across 230 files.
+
+## I745 - E120: three minutes on the clock
+
+This one is not a door in the armory - it is a new way to play. A TIME ATTACK button on the menu starts a run exactly like the others, except a 3:00 countdown hangs over the top of the screen, amber at first and red in the last half minute. When it hits zero the run ends right where you stand, with the score you banked; the clock only decides how the run ends - running out of lives early still ends it. All 1,466 automated checks pass, and the download grows by 2,086 bytes to 7,369,009 across 230 files.

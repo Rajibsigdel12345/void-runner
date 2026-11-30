@@ -98,6 +98,7 @@ this.pulses = new PulseField(rng, cfg); // ST-667 (E115)
     this.time = 0;
     this.replayMode = false; // ST-190: watch a saved replay (REPLAY state)
     this.mode = 'endless'; this.currentStage = 1; this.warp = null; this.victory = false; // ST-419: mode + campaign state (endless default)
+    this.taRemaining = 0; // ST-697 (I745): TIME ATTACK countdown (seconds; 0 = off)
     this._wlevel = 1; // ST-122: current weapon level (drives weaponLevelUp events)
     this.levelState = { level: 1, distance: 0, zone: 1, phase: 'zone' }; // ST-453 (E64)
     this._campaignStartLevel = 1; // ST-457 (E64): fresh campaign runs start at the localStorage-continued level
@@ -154,12 +155,13 @@ this.pulses = new PulseField(rng, cfg); // ST-667 (E115)
     this.replayMode = false; // ST-190: begin() always starts a live run
     this.currentStage = 1; this.warp = null; this.victory = false; // ST-419: fresh run
     this.waves.start();
+    this.taRemaining = (this.mode === 'timeattack') ? this.cfg.timeattack.duration : 0; // ST-697 (I745): arm the countdown
     this._initLevelRun(this.mode === 'campaign' ? this._campaignStartLevel : 1); // ST-453 (E64) + ST-457 (E64): campaign starts at the continue level
     return true;
   }
 
   /** ST-419: mode select - 'campaign' runs the linear stage system; anything else = endless. */
-  setMode(m) { this.mode = (m === 'campaign') ? 'campaign' : 'endless'; }
+  setMode(m) { this.mode = (m === 'campaign') ? 'campaign' : (m === 'timeattack') ? 'timeattack' : 'endless'; } // ST-697 (I745): + timeattack
   /** ST-457 (E64): the level a fresh campaign run starts at (localStorage continue). Clamped 1..levelCount. */
   setCampaignStartLevel(n) {
     const L = levelCount(this.cfg);
@@ -171,6 +173,7 @@ this.pulses = new PulseField(rng, cfg); // ST-667 (E115)
   replayBegin() {
     if (!this.game.to(STATE.REPLAY)) return false;
     this.replayMode = true;
+    this.taRemaining = 0; // ST-697 (I745): replays never count down
     this.waves.start();
     this._initLevelRun(1); // ST-453 (E64); ST-457: replays are always endless
     return true;
@@ -241,6 +244,10 @@ this.pulses = new PulseField(rng, cfg); // ST-667 (E115)
       return;
     }
     this.time += dt;
+    if (this.mode === 'timeattack' && this.taRemaining > 0 && this.game.in(STATE.PLAYING)) { // ST-697 (I745): count down; finalize at T=0
+      this.taRemaining = Math.max(0, this.taRemaining - dt);
+      if (this.taRemaining === 0) { this.game.to(STATE.GAME_OVER); this.emit('timeup', { score: this.score, duration: this.cfg.timeattack.duration }); }
+    }
     // ST-115: slow-mo power-up - enemy-side systems (rocks, enemy bullets, mines, boss, vortex) run on a scaled dt; the ship (and its weapons) keep full speed.
     const es = this.enemyScale();
     const edt = dt * es;

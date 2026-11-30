@@ -197,7 +197,7 @@ export function createScreens(root, settings = {}) {
   }
   const modeRow = document.createElement('div'); // ST-420 (I450) + ST-510 (I544): NEW GAME row - ENDLESS / CAMPAIGN / DAILY
   modeRow.style.cssText = 'display:flex;gap:14px;align-items:center';
-  let endlessBtn = null; let campaignBtn = null; // ST-375: locale re-emit targets
+  let endlessBtn = null; let campaignBtn = null; let taBtn = null; // ST-375: locale re-emit targets (ST-697 (I745): + timeattack)
   if (settings.actions && typeof settings.actions.startEndless === 'function') {
     const b = document.createElement('button');
     b.type = 'button';
@@ -219,6 +219,17 @@ export function createScreens(root, settings = {}) {
     b.addEventListener('click', (e) => { e.stopPropagation(); settings.actions.startCampaign(); b.blur(); });
     modeRow.appendChild(b);
     campaignBtn = b; // ST-375
+  if (settings.actions && typeof settings.actions.startTimeattack === 'function') {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'vr-pause-btn';
+    b.textContent = tr('menu.mode_timeattack');
+    b.style.cssText = 'letter-spacing:3px;color:#ffd27a';
+    b.setAttribute('aria-label', tr('menu.mode_timeattack'));
+    b.addEventListener('click', (e) => { e.stopPropagation(); settings.actions.startTimeattack(); b.blur(); });
+    modeRow.appendChild(b);
+    taBtn = b; // ST-375
+  }
   }
   if (dailyBtn) modeRow.appendChild(dailyBtn); // ST-510 (I544): DAILY is a NEW GAME choice (moved from the secondary row)
   if (modeRow.children.length) newGameHead.style.display = 'block'; else newGameHead.style.display = 'none'; // ST-510 (I544)
@@ -464,6 +475,7 @@ export function createScreens(root, settings = {}) {
     if (replaysBtn) { replaysBtn.textContent = tr('menu.replays'); replaysBtn.setAttribute('aria-label', tr('menu.replays_aria')); }
     if (endlessBtn) { endlessBtn.textContent = tr('menu.mode_endless'); endlessBtn.setAttribute('aria-label', tr('menu.mode_endless')); } // ST-420 (I450)
     if (campaignBtn) { campaignBtn.textContent = tr('menu.mode_campaign'); campaignBtn.setAttribute('aria-label', tr('menu.mode_campaign')); } // ST-420 (I450)
+    if (taBtn) { taBtn.textContent = tr('menu.mode_timeattack'); taBtn.setAttribute('aria-label', tr('menu.mode_timeattack')); } // ST-697 (I745)
     if (continueBtn) { const mm2 = menuModel(settings.menuProgress ? settings.menuProgress() : 0); if (mm2.hasContinue) { continueBtn.textContent = mm2.primary.label; continueBtn.setAttribute('aria-label', mm2.primary.aria); } } // ST-510 (I544): D1 continue label follows the locale
     settingsBtn.textContent = tr('menu.settings'); settingsBtn.setAttribute('aria-label', tr('menu.settings_aria')); // ST-510 (I544)
     newGameHead.textContent = tr('menu.new_game'); // ST-510 (I544)
@@ -536,7 +548,7 @@ export function createScreens(root, settings = {}) {
     overlay.classList.toggle('vr-reduced', !!opts.reducedMotion); // I65: gate menu animations
     showPanel(state);
     if (state === STATE.GAME_OVER) {
-      if (_overTitleVictory !== !!opts.victory) { _overTitleVictory = !!opts.victory; set('overTitle', overTitle, _overTitleVictory ? tr('over.victory_title') : tr('over.title')); overTitle.style.color = _overTitleVictory ? '#ffe08a' : '#ff6d8a'; } // ST-420 (I450): campaign victory - gold title
+      if (_overTitleVictory !== (opts.victory ? 'v' : opts.timeup ? 't' : 'n')) { const tKey = opts.victory ? 'v' : opts.timeup ? 't' : 'n'; _overTitleVictory = tKey; set('overTitle', overTitle, tKey === 'v' ? tr('over.victory_title') : tKey === 't' ? tr('over.timeup_title') : tr('over.title')); overTitle.style.color = tKey === 'v' ? '#ffe08a' : tKey === 't' ? '#ffd27a' : '#ff6d8a'; } // ST-420 (I450) + ST-697 (I745): victory gold / timeup amber / death red
       set('finalScore', finalScore, tr('over.score',{score:world.score}));
       if (goPrompt) set('goPrompt', goPrompt, opts.replayMode ? tr('over.restart_replay') : tr('over.restart_key')); // ST-190: a finished replay quits to the menu
       if (watchRunBtn) watchRunBtn.style.display = opts.watchRun ? 'block' : 'none'; // ST-191: only for the just-saved run

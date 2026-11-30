@@ -577,6 +577,11 @@ export const CONFIG = {
     // (comparable daily leaderboard). Salt namespaces the scheme (future-proofing).
     salt: 'daily:v2',  // mixed into the FNV-1a hash before seeding the RNG (ST-228/I233: bumped from 'daily' - the 4th modifier re-mapped the wave rolls, so the canonical daily run is re-versioned per the ST-140 namespacing)
   },
+  timeattack: {
+    // ST-697 (I745): TIME ATTACK - fixed-length endless run. The endless wave director
+    // runs the whole duration; at T=0 the run finalizes at the current score ('timeup' event).
+    duration: 180,   // seconds (3:00)
+  },
   share: {
     // ST-142: shareable result string magic prefix (namespaces the codec; versioned).
     magic: 'vr1',
