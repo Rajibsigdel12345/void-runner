@@ -1,5 +1,7 @@
 ﻿# Changelog - Void Runner
 
+## [Unreleased] - I731: No visible change - the closing check for the arena's new face: the automated pilots flew thirty more runs through the late waves and fell in the same places they always have, the install checks re-inspected the hangar, and all 36 models were weighed one by one, exactly as the chapter left them. Five of the six checks match the record from before the chapter to the last byte, and the sixth, the experimental graphics path that only runs when asked for, logged one extra internal warning with an unchanged flight record. All 1,407 automated checks pass, and the download holds at 7,269,722 bytes across 225 files.
+
 ## [Unreleased] - I730: The late arena gains depth. Once the arena shifts its register past wave ten, a slow-drifting dust shell appears around it, tinted by the band's colors and entirely absent when the arena is at rest. No new models or sounds, no change to gameplay. All 1,407 automated checks pass, and the download grows by 2,058 bytes to 7,269,722 across 225 files.
 
 ## [Unreleased] - I729: The long runs get heavier. Past wave 20 the ring of indestructible rocks thickens from five to eight (nine from wave 30), and once in every deep flight a small cluster of three rocks falls into the arena at a safe distance from the ship. The first nineteen waves are untouched, and no new models or sounds were added. All 1,407 automated checks pass, and the download grows by 1,472 bytes to 7,267,664 across 224 files.

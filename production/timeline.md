@@ -591,11 +591,15 @@ The slimmed-down build had room to spare, and the first of the two new boss ship
 ## I726 - E116: The closing check for the new bosses
 ## I727 - E117: the late arena gets a face
 ## I728 - E117: the late arena changes its colors
+## I729 - E117: the long runs get heavier
 ## I730 - E117: the late arena gains depth
+## I731 - E117: the milestone close
+
+The milestone close: the arena's new face gets its end-to-end check. The automated pilots flew thirty more runs through the late waves and fell in the same places they always have - the funnel still ends around wave thirteen, long before the new colors, the dust, or the thicker belt ever show themselves; the install checks re-inspected the hangar; and all 36 model files were weighed one by one, exactly as the chapter left them. Five of the six checks match the pre-chapter record to the last byte, and the sixth - the experimental graphics path that only runs when asked for - logged one extra internal warning with its flight record unchanged; the note is filed for the next pass. All 1,407 automated checks pass, and the download holds at 7,269,722 bytes across 225 files. Next: the remaining phases of the content plan - weapons, environment mechanics, and the arcade modes.
+
 
 Once the arena shifts its register past wave ten, a slow-drifting dust shell appears around it - ninety-six soft sprites on a wide ring, tinted by the band's own colors, skimming the floor and rising past the arena plane. It turns over almost imperceptibly and drifts with the camera just enough to read as depth, and when the arena is at rest the shell is entirely absent: no light, no cost. No new models, no new sounds, nothing in the simulation. The download grows by 2,058 bytes to 7,269,722 across 225 files, and all 1,407 automated checks pass. Next: the milestone close.
 
-## I729 - E117: the long runs get heavier
 
 The belt that has been circling the arena edge since wave eight, indestructible and patient, finally thickens in the long runs. Past wave 20 it grows from five rocks to eight; past wave 30 it holds nine. And once in every deep flight, a small cluster of three rocks drops into the arena in a ring, at a safe distance from the pilot - the wreckage of something that fell out of the sky before the run began. The rock pool in the renderer grows to match, and the first nineteen waves stay exactly as they were. No new models, no new sounds. The download grows by 1,472 bytes to 7,267,664 across 224 files, and all 1,407 automated checks pass. Next: the dust of the nebula itself.
 
