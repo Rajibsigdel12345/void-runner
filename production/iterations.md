@@ -1,4 +1,4 @@
-﻿﻿��﻿﻿﻿﻿# Iteration Log - Void Runner
+﻿﻿﻿﻿��# Iteration Log - Void Runner
 
 One entry per iteration. Format:
 ## I<nn> - <title>
@@ -8514,3 +8514,23 @@ E115 phase 5 (final phase) lands the encounter layer: intentional wave compositi
 **Ceiling decision (WITH MEASUREMENT)**: pre-registered rule - running 7,297,288 < close target 7,297,600 (headroom 312 B) -> re-pin NOT triggered; CEILING STAYS 7,400,000 B (headroom 102,712 B). G115.0 CLOSE FLOOR = 7,297,600 - fresh dist = ~312 B < 102,400 B floor -> cut ladder C1..C5 MAY be invoked at close (C1 PULSE procedural / C2 AEGIS procedural / C3 Wraith -> boss.glb retint / C4 BATTER procedural / C5 encounter off MIXED-only).
 
 ONE atomic commit (12 files) + push. NEXT I718 = G115.0 close (ST-670): gate kit clone from .evidence/I711/ (expect 6/6 = 5 gameplay + pwa491 EXACT, zero re-pins) + fleet628 DOCUMENTED RE-PIN WITH MEASUREMENT (34/34 -> 38/38 GLB, 206,655 -> 215,899 t, meshes 69 -> 78, re-verified on disk first) + 30-seed sweep band 71500 (MEASUREMENT only, baseline sweep683: reach13 10/30 / SPLICER 3/30; tuning ENDED at E110, no gates) + CLOSE FLOOR E115.
+
+## I718 - ST-670 (E115 G115.0): CLOSE - E115 CLOSED
+
+The E115 content milestone (BATTER / AEGIS / PULSE / WRAITH + the encounter layer, I713-I717) closes docs-only: no src, no rebuild, no player-facing change. Gate + fleet re-pin + measurement sweep + floor decision below.
+
+**Close-gate kit (.evidence/I718/)**: cloned from .evidence/I711/ per the I703 lesson - fresh clean runner, all labels verified ON DISK after writing. markers/ copied byte-identical (causal483 368 B / causal495 2,673 B / playframe483 6,523 B / playframe491 6,442 B / pwa491 919 B / fleet628 716 B); pwa491.mjs copied; glbsmoke718.mjs 5,292 B occurrence-asserted clone (34 -> 38 GLB names / 206,655 -> 215,899 t / NEW meshes === 78 check); run_close718.cjs 4,764 B; compare718.cjs 1,605 B. Pre-run: killed stale servers (pid 25160 serve4200 @4200 / pid 15284 serve 5173) to free gate ports 4200/5173/5199.
+
+**Fleet re-pin (pre-verified on disk FIRST)**: node .evidence/I608/glbtris608.cjs = 215,899 t over 38 files (34 + 4 E115 GLBs; +9,244 t = batter 2,176 + aegis 2,046 + pulse 1,728 + wraith 3,294).
+
+**CLOSEGATE718**: 6/6 harness PASS; COMPARISON718 = 5/5 EXACT + 1 DOCUMENTED RE-PIN - causal483.out 368 B / causal495.out 2,673 B (3 arms) / playframe483.out 6,523 B (A 22/92,435) / playframe491.out 6,442 B (P 11/2,076) / pwa491.out 919 B (11/11) all byte-identical to the marker set [E115 pin safety held: waves 1-19 NEUTRAL, causal483 pilot dies W2 before any E115 content] + fleet628.out marker 716 B -> fresh 866 B (DOCUMENTED RE-PIN as pre-registered at I712: 38/38 GLB / 215,899 t / 78 meshes [69 + 2 + 2 + 2 + 3] / badFloats 0 / NaN false / state PLAYING / console 0-0; GLBSMOKE623 PASS; glbsmoke718.json on disk).
+
+**npm test**: 1,367/1,367 fresh at close (5,503 ms, 0 fail).
+
+**Dist (WITH MEASUREMENT)**: 7,297,288 B / 221 files - EXACT byte-identical to the I717 B1 [no src, no rebuild]. CEILING STAYS 7,400,000 B (running < close target; the 7,600,000 re-pin was never triggered).
+
+**Sweep718 (band 71500, 30 fresh seeds 71500+i, wall 6,001 ms; .evidence/I718/sweep718.mjs = clone of sweep697.mjs with SEEDS retag)**: MEASUREMENT ONLY - the tuning program ENDED at E110, no gates, no re-pin. Results: 30/30 died; median death wave 10; (a) B56 7/30; (b) SPLICER primary 6/30; (c) median 10; (d) reach13 3/30 [71507 w13 / 71508 w13 / 71519 w14]; MONOLITH 3/30; tally {rock_S 4, bullet_unknown 6, sentry 3, rock_L 3, MONOLITH 3, phantom 2, SPLICER 6, rock_M 2, gunship 1}; H 9/30; w10cleared 10/30; deepest run 71519 w14 220,841 pts / 630 kills; no run reached w15+ -> the encounter layer (firstWave 20) never activated in this band: the funnel ends w13-14, the same shape as the sweep683 shipped baseline (reach13 10/30 / SPLICER 3/30 / B56 8/30 / median 10).
+
+**CLOSE FLOOR E115 (WITH MEASUREMENT)**: 7,297,600 close target [7,400,000 ceiling - 102,400 B close-floor per scope-check-E115.md] - 7,297,288 fresh dist = **312 B** < 102,400 B floor -> the cut ladder (C1 PULSE procedural / C2 AEGIS procedural / C3 Wraith -> boss.glb retint [I553 pattern] / C4 BATTER procedural / C5 encounter off MIXED-only) MAY be invoked per scope-check-E115.md L308-314. **DECISION: invoked at E116 open with C1 as the first iteration** (restores ~183 KB of GLB bytes - pulse 36,324 + aegis 39,900 + wraith 65,124 + batter 42,164 -> floor back to ~190 KB - the headroom the E116 Brood Carrier + Singularity GLB bosses need; each rung = a fresh iteration with src change + assetGlbs/assetPerf re-pins + build + dist re-measure + 7-doc bookkeeping; C1 revert plan per L316-318: git restore byte-identical, house pattern). The ladder is permission, not obligation.
+
+7-doc bookkeeping (AGENTS.md / CHANGELOG.md / epics / iterations / stories / active / timeline; BOM states preserved, zero CRLF, disk-verified). ONE atomic commit (7 docs + .evidence/I718/) + push. NEXT E116 open: scope-check first, then cut ladder rungs C1..C4 as fresh iterations, then Brood Carrier + Singularity per the content plan.
