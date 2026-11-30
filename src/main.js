@@ -332,7 +332,6 @@ else if (name === 'hauler') haulerRenders.useGLB(entry.object); // ST-485 (E69):
 else if (name === 'bulwark') bulwarkRenders.useGLB(entry.object); // ST-485 (E69): Blender bulwark (I519 wiring)
 else if (name === 'sweeper') sweeperRenders.useGLB(entry.object); // ST-518 (E75): procedural until the GLB lands
 else if (name === 'beacon') beaconRenders.useGLB(entry.object); // ST-518 (E75): procedural until the GLB lands
-else if (name === 'batter') batterRenders.useGLB(entry.object); // ST-665 (E115): procedural until the GLB lands
 else if (name === 'bossArchon') bossMesh.useArchonGLB(entry.object); // ST-519 (E75): the Archon throne (stash; geometry applied at boss spawn)
    else if (name === 'debrisChunk') debris.setGeometry('chunk', entry.object); // ST-381 (I411): GLB over the procedural fallback
    else if (name === 'debrisSliver') debris.setGeometry('sliver', entry.object);

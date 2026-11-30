@@ -581,3 +581,6 @@ The aegis shield escort follows the pulse disruptor back to its lightweight form
 ## I722 - E116: the third cut
 
 The wraith pursuer keeps flying exactly as before, but its own model file is retired: it now wears the shared boss hull in its own violet-and-magenta paint - the same look it already had while its model was loading. Another sixty-five kilobytes of headroom come back for the two boss ships due later in this chapter, and nothing about how the game plays changes.
+## I723 - E116: the fourth cut
+
+The batter artillery kiter is the last of the four to come home to its lightweight form: its model file is retired and the simple renderer that already stood in for it while the model was loading becomes the permanent one. The slimming-down is finished - every byte of headroom pre-registered for the two new boss ships is back in the build, and nothing about how the game plays has changed once again. Next, the Brood Carrier enters the arena at wave 20.
