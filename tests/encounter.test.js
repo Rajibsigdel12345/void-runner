@@ -1,15 +1,20 @@
-﻿// ST-669 (I717, E115): the encounter layer - unit tests.
-// Pure-core (no three, no DOM). Eleven frozen checks over the six design
-// decisions (recorded in I717 WITH MEASUREMENT):
-//   1-2 NEUTRAL identity (below firstWave / disabled / missing cfg)
+﻿// ST-669 (I717, E115) + ST-685 (I733, E118): the encounter layer - unit tests.
+// Pure-core (no three, no DOM). Fifteen frozen checks over the design
+// decisions (I717 baseline + I733 band-weighted profiles, WITH MEASUREMENT):
+//   1-2 NEUTRAL identity (below firstWave=10 / disabled / missing cfg)
 //   3-4 determinism (identical across calls + seeds; real archetype at/above firstWave)
-//   5   pinned sequence (seed 71501, waves 20-49, WITH MEASUREMENT)
-//   6   30-seed distribution (cap <= 40% per archetype + minGap holds)
-//   7   clipping (new-type extras respect their firstWave)
-//   8   boundedness (archetype in table; rockMult + extras == table row)
+//   5a  pinned LEGACY sequence (seed 71501, waves 20-49, no-profiles cfg = I717 bit-identical)
+//   5b  pinned CONFIG sequence (seed 71501, waves 20-49, band-weighted profiles WITH MEASUREMENT)
+//   6   30-seed distribution w10-49 (cap <= 40% per archetype + minGap holds)
+//   7   clipping w10-49 (new-type extras respect their firstWave)
+//   8   boundedness w10-49 (archetype in table; rockMult + extras == table row)
 //   9   wiring (a): a NEUTRAL hook is bit-identical to no hook (waves 1-25)
 //  10   wiring (b): rockMult scales toSpawn on a non-breather, not the breather
 //  11   wiring (c): World gate (endless live = real; campaign + replay = null)
+//  12   ST-685 band 0 (w10-19) profile - AMBUSH+HUNTER dominate
+//  13   ST-685 band 1 (w20+) profile - SIEGE+ELITE dominate
+//  14   ST-685 legacy fallback - profiles without arenaBands = the I717 uniform pick
+//  15   ST-685 legacy fallback - a wave below arenaBands.firstWave stays uniform
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -22,8 +27,8 @@ import { World } from '../src/core/game.js';
 
 const DT = CONFIG.wave.intermission + 0.01;
 
-test('encounter (1): NEUTRAL identity - waves below firstWave are the shared object', () => {
-  for (let w = 1; w <= 19; w++) {
+test('encounter (1): NEUTRAL identity - waves below firstWave (10) are the shared object', () => {
+  for (let w = 1; w <= 9; w++) {
     assert.strictEqual(encounterForWave(1, w, CONFIG), NEUTRAL);
   }
 });
@@ -36,7 +41,7 @@ test('encounter (2): NEUTRAL identity - disabled + missing cfg', () => {
 
 test('encounter (3): determinism - identical across calls and seeds', () => {
   for (const s of [1, 999983, 71501]) {
-    for (let w = 20; w <= 49; w++) {
+    for (let w = 10; w <= 49; w++) {
       assert.deepEqual(encounterForWave(s, w, CONFIG), encounterForWave(s, w, CONFIG));
     }
   }
@@ -44,7 +49,7 @@ test('encounter (3): determinism - identical across calls and seeds', () => {
 
 test('encounter (4): determinism - a real (non-NEUTRAL) archetype at/above firstWave', () => {
   for (const s of [1, 999983, 71501]) {
-    for (let w = 20; w <= 49; w++) {
+    for (let w = 10; w <= 49; w++) {
       const e = encounterForWave(s, w, CONFIG);
       assert.notStrictEqual(e, NEUTRAL);
       assert.notEqual(e.archetype, 'NONE');
@@ -52,7 +57,8 @@ test('encounter (4): determinism - a real (non-NEUTRAL) archetype at/above first
   }
 });
 
-test('encounter (5): pinned sequence - seed 71501, waves 20-49 (WITH MEASUREMENT)', () => {
+test('encounter (5a): pinned LEGACY sequence - seed 71501, waves 20-49, no-profiles cfg (I717 bit-identical)', () => {
+  const legacy = { ...CONFIG, encounter: { enabled: true, firstWave: 20, minGap: 2, mixedWeight: 0.25 } };
   const PIN = {
     20: { archetype: 'ELITE', rockMult: 1.1, extras: { warden: 1, batter: 1 } },
     21: { archetype: 'HUNTER', rockMult: 0.9, extras: { hunter: 2 } },
@@ -86,7 +92,45 @@ test('encounter (5): pinned sequence - seed 71501, waves 20-49 (WITH MEASUREMENT
     49: { archetype: 'MIXED', rockMult: 1, extras: {} },
   };
   for (let w = 20; w <= 49; w++) {
-    assert.deepEqual(encounterForWave(71501, w, CONFIG), PIN[w], 'wave ' + w + ' deviates from the pinned sequence');
+    assert.deepEqual(encounterForWave(71501, w, legacy), PIN[w], 'wave ' + w + ' deviates from the pinned LEGACY sequence');
+  }
+});
+
+test('encounter (5b): pinned CONFIG sequence - seed 71501, waves 20-49, band-weighted profiles (ST-685, I733 WITH MEASUREMENT)', () => {
+  const PIN = {
+    20: { archetype: "ELITE", rockMult: 1.1, extras: { warden: 1, batter: 1 } },
+    21: { archetype: "SIEGE", rockMult: 1.25, extras: { gunship: 1, hauler: 1, batter: 1 } },
+    22: { archetype: "MIXED", rockMult: 1, extras: {} },
+    23: { archetype: "HUNTER", rockMult: 0.9, extras: { hunter: 2, aegis: 1 } },
+    24: { archetype: "ELITE", rockMult: 1.1, extras: { warden: 1, aegis: 1, batter: 1 } },
+    25: { archetype: "MIXED", rockMult: 1, extras: {} },
+    26: { archetype: "SIEGE", rockMult: 1.25, extras: { gunship: 1, hauler: 1, batter: 1 } },
+    27: { archetype: "AMBUSH", rockMult: 1, extras: { phantom: 1, stinger: 1, pulse: 1 } },
+    28: { archetype: "ELITE", rockMult: 1.1, extras: { warden: 1, aegis: 1, batter: 1 } },
+    29: { archetype: "SWARM", rockMult: 0.8, extras: { wasp: 2, drone: 1 } },
+    30: { archetype: "HUNTER", rockMult: 0.9, extras: { hunter: 2, aegis: 1 } },
+    31: { archetype: "SIEGE", rockMult: 1.25, extras: { gunship: 1, hauler: 1, batter: 1 } },
+    32: { archetype: "ELITE", rockMult: 1.1, extras: { warden: 1, aegis: 1, batter: 1 } },
+    33: { archetype: "HUNTER", rockMult: 0.9, extras: { hunter: 2, aegis: 1 } },
+    34: { archetype: "MIXED", rockMult: 1, extras: {} },
+    35: { archetype: "ELITE", rockMult: 1.1, extras: { warden: 1, aegis: 1, batter: 1 } },
+    36: { archetype: "SWARM", rockMult: 0.8, extras: { wasp: 2, drone: 1 } },
+    37: { archetype: "SIEGE", rockMult: 1.25, extras: { gunship: 1, hauler: 1, batter: 1 } },
+    38: { archetype: "ELITE", rockMult: 1.1, extras: { warden: 1, aegis: 1, batter: 1 } },
+    39: { archetype: "MIXED", rockMult: 1, extras: {} },
+    40: { archetype: "HUNTER", rockMult: 0.9, extras: { hunter: 2, aegis: 1 } },
+    41: { archetype: "AMBUSH", rockMult: 1, extras: { phantom: 1, stinger: 1, pulse: 1 } },
+    42: { archetype: "SIEGE", rockMult: 1.25, extras: { gunship: 1, hauler: 1, batter: 1 } },
+    43: { archetype: "HUNTER", rockMult: 0.9, extras: { hunter: 2, aegis: 1 } },
+    44: { archetype: "MIXED", rockMult: 1, extras: {} },
+    45: { archetype: "ELITE", rockMult: 1.1, extras: { warden: 1, aegis: 1, batter: 1 } },
+    46: { archetype: "SIEGE", rockMult: 1.25, extras: { gunship: 1, hauler: 1, batter: 1 } },
+    47: { archetype: "AMBUSH", rockMult: 1, extras: { phantom: 1, stinger: 1, pulse: 1 } },
+    48: { archetype: "SWARM", rockMult: 0.8, extras: { wasp: 2, drone: 1 } },
+    49: { archetype: "MIXED", rockMult: 1, extras: {} },
+  };
+  for (let w = 20; w <= 49; w++) {
+    assert.deepEqual(encounterForWave(71501, w, CONFIG), PIN[w], 'wave ' + w + ' deviates from the pinned CONFIG sequence');
   }
 });
 test('encounter (6): 30-seed distribution - cap <= 40% per archetype + minGap holds', () => {
@@ -94,7 +138,7 @@ test('encounter (6): 30-seed distribution - cap <= 40% per archetype + minGap ho
   let cells = 0, gapViolations = 0;
   for (let s = 1; s <= 30; s++) {
     let a0 = null, a1 = null;
-    for (let w = 20; w <= 49; w++) {
+    for (let w = 10; w <= 49; w++) {
       const e = encounterForWave(s, w, CONFIG);
       total[e.archetype] = (total[e.archetype] || 0) + 1;
       cells++;
@@ -102,7 +146,7 @@ test('encounter (6): 30-seed distribution - cap <= 40% per archetype + minGap ho
       a0 = a1; a1 = e.archetype;
     }
   }
-  assert.equal(cells, 900);
+  assert.equal(cells, 1200);
   assert.equal(gapViolations, 0, 'minGap 2 was violated (same archetype within 2 waves)');
   for (const [k, v] of Object.entries(total)) {
     assert.ok(v / cells <= 0.40, k + ' ' + v + '/' + cells + ' > 40% cap');
@@ -111,7 +155,7 @@ test('encounter (6): 30-seed distribution - cap <= 40% per archetype + minGap ho
 
 test('encounter (7): clipping - new-type extras respect their firstWave (30 seeds)', () => {
   for (let s = 1; s <= 30; s++) {
-    for (let w = 20; w <= 49; w++) {
+    for (let w = 10; w <= 49; w++) {
       const e = encounterForWave(s, w, CONFIG);
       if ('aegis' in e.extras) assert.ok(w >= CONFIG.aegis.firstWave, 'aegis at wave ' + w + ' < ' + CONFIG.aegis.firstWave);
       if ('pulse' in e.extras) assert.ok(w >= CONFIG.pulse.firstWave, 'pulse at wave ' + w + ' < ' + CONFIG.pulse.firstWave);
@@ -123,7 +167,7 @@ test('encounter (7): clipping - new-type extras respect their firstWave (30 seed
 test('encounter (8): boundedness - archetype in table; rockMult + extras == table row', () => {
   const keys = Object.keys(ARCHETYPES);
   for (let s = 1; s <= 30; s++) {
-    for (let w = 20; w <= 49; w++) {
+    for (let w = 10; w <= 49; w++) {
       const e = encounterForWave(s, w, CONFIG);
       assert.ok(keys.includes(e.archetype), 'unknown archetype ' + e.archetype);
       assert.equal(e.rockMult, ARCHETYPES[e.archetype].rockMult, 'rockMult deviates at wave ' + w);
@@ -195,4 +239,47 @@ test('encounter (11): wiring (c) - World gate (endless live = real; campaign + r
   w.mode = 'endless';
   w.replayMode = true;
   assert.equal(w._encounterForWave(25), null, 'replay must stay NEUTRAL');
+});
+
+test('encounter (12): ST-685 band 0 (w10-19) profile - AMBUSH+HUNTER dominate among non-MIXED (30 seeds)', () => {
+  const c = {};
+  for (let s = 1; s <= 30; s++) {
+    for (let w = 10; w <= 19; w++) {
+      const a = encounterForWave(s, w, CONFIG).archetype;
+      if (a !== 'MIXED') c[a] = (c[a] || 0) + 1;
+    }
+  }
+  const fast = (c.AMBUSH || 0) + (c.HUNTER || 0);
+  const rest = (c.SWARM || 0) + (c.SIEGE || 0) + (c.ELITE || 0);
+  assert.ok(fast > rest, 'band 0 profile not dominant: AMBUSH+HUNTER ' + fast + ' vs rest ' + rest);
+});
+
+test('encounter (13): ST-685 band 1 (w20+) profile - SIEGE+ELITE dominate among non-MIXED (30 seeds)', () => {
+  const c = {};
+  for (let s = 1; s <= 30; s++) {
+    for (let w = 20; w <= 49; w++) {
+      const a = encounterForWave(s, w, CONFIG).archetype;
+      if (a !== 'MIXED') c[a] = (c[a] || 0) + 1;
+    }
+  }
+  const heavy = (c.SIEGE || 0) + (c.ELITE || 0);
+  const rest = (c.SWARM || 0) + (c.AMBUSH || 0) + (c.HUNTER || 0);
+  assert.ok(heavy > rest, 'band 1 profile not dominant: SIEGE+ELITE ' + heavy + ' vs rest ' + rest);
+});
+
+test('encounter (14): ST-685 legacy fallback - profiles without arenaBands = the I717 uniform pick (seed 71501, w20-49)', () => {
+  const cfg = { ...CONFIG, arenaBands: undefined, encounter: { enabled: true, firstWave: 20, minGap: 2, mixedWeight: 0.25, profiles: CONFIG.encounter.profiles } };
+  for (let w = 20; w <= 49; w++) {
+    assert.deepEqual(encounterForWave(71501, w, cfg), encounterForWave(71501, w, { ...CONFIG, encounter: { enabled: true, firstWave: 20, minGap: 2, mixedWeight: 0.25 } }), 'wave ' + w + ' must fall back to the legacy uniform pick');
+  }
+});
+
+test('encounter (15): ST-685 legacy fallback - a wave below arenaBands.firstWave stays uniform (s1-30, w10-29)', () => {
+  const below = { ...CONFIG, arenaBands: { ...CONFIG.arenaBands, firstWave: 30 }, encounter: { ...CONFIG.encounter } };
+  const uniform = { ...CONFIG, encounter: { enabled: true, firstWave: 10, minGap: 2, mixedWeight: 0.25 } };
+  for (let s = 1; s <= 30; s++) {
+    for (let w = 10; w <= 29; w++) {
+      assert.deepEqual(encounterForWave(s, w, below), encounterForWave(s, w, uniform), 'seed ' + s + ' wave ' + w + ' must stay uniform below arenaBands.firstWave');
+    }
+  }
 });

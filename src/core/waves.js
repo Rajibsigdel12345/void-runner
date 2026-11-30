@@ -164,7 +164,7 @@ export class WaveDirector {
       if (this.intermission <= 0) {
         this.wave += 1;
         this.activeAdj = this.onDecide ? this.onDecide(this.wave) : null; // ST-304 (I329)
-        this.activeEnc = this.onEncounter ? this.onEncounter(this.wave) : null; // ST-669 (I717): encounter layer (endless, wave >= 20)
+        this.activeEnc = this.onEncounter ? this.onEncounter(this.wave) : null; // ST-669 (I717): encounter layer (endless, wave >= 10)
         const encMult = (this.activeEnc && !this.isBreatherWave(this.wave)) ? this.activeEnc.rockMult : 1; // ST-669: breather stays rock-clean (ST-092/ST-242)
         this.toSpawn = this.activeAdj ? Math.round(this.contentFor(this.wave) * this.activeAdj.d * encMult) : Math.round(this.contentFor(this.wave) * encMult); // ST-058 / ST-304 / ST-669
         this.waveElapsed = 0;
@@ -221,7 +221,7 @@ export class WaveDirector {
         // carry into the next wave (not deleted, not sped up); no intermission.
         this.wave += 1;
         this.activeAdj = this.onDecide ? this.onDecide(this.wave) : null; // ST-304 (I329)
-        this.activeEnc = this.onEncounter ? this.onEncounter(this.wave) : null; // ST-669 (I717): encounter layer (endless, wave >= 20)
+        this.activeEnc = this.onEncounter ? this.onEncounter(this.wave) : null; // ST-669 (I717): encounter layer (endless, wave >= 10)
         const encMult = (this.activeEnc && !this.isBreatherWave(this.wave)) ? this.activeEnc.rockMult : 1; // ST-669: breather stays rock-clean (ST-092/ST-242)
         this.toSpawn = this.activeAdj ? Math.round(this.contentFor(this.wave) * this.activeAdj.d * encMult) : Math.round(this.contentFor(this.wave) * encMult); // ST-058 / ST-304 / ST-669
         this.waveElapsed = 0;

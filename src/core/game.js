@@ -1687,7 +1687,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
 
   /** ST-669 (I717): the wave's encounter (endless only; campaign + replay
    * stay NEUTRAL). Pure per (runSeed, wave): encounterForWave derives a LOCAL
-   * RNG from (runSeed, wave) - never this.rng. Below wave 20 (or disabled)
+   * RNG from (runSeed, wave) - never this.rng. Below wave 10 (or disabled)
    * returns the shared NEUTRAL object (rockMult 1, no extras). */
   _encounterForWave(wave) {
     if (this.mode !== 'endless' || this.replayMode) return null; // ST-669: campaign + replay stay NEUTRAL

@@ -264,16 +264,28 @@ export const CONFIG = {
   },
 
   encounter: {
-    // ST-669 (E115): the encounter layer - intentional wave compositions from
-    // wave 20 (endless only; campaign + replay stay NEUTRAL). PURE:
-    // encounterForWave(runSeed, wave, cfg) (src/core/encounter.js) uses a LOCAL
-    // RNG derived from (runSeed, wave), never the shared run RNG. The FROZEN
-    // 6-archetype table lives in encounter.js; mixedWeight keeps the baseline
-    // (MIXED) waves in the mix; no same archetype within minGap waves.
+    // ST-669 (E115) + ST-685 (E118, I733): the encounter layer - intentional
+    // wave compositions from wave 10 (= arenaBands.firstWave; endless only,
+    // campaign + replay stay NEUTRAL). PURE: encounterForWave(runSeed, wave,
+    // cfg) (src/core/encounter.js) uses a LOCAL RNG derived from (runSeed,
+    // wave), never the shared run RNG. The FROZEN 6-archetype table lives in
+    // encounter.js; mixedWeight keeps the baseline (MIXED) waves in the mix;
+    // no same archetype within minGap waves. ST-685: profiles[] are band-
+    // weighted weight tables indexed by the arenaBands band the wave is in
+    // (band 0 w10-19 / band 1 w20+); the raw MIXED draw is unaffected, and a
+    // cfg with no profiles (or a wave below arenaBands.firstWave) falls back
+    // to the legacy uniform pick (bit-identical to I717).
     enabled: true,
-    firstWave: 20,
+    firstWave: 10,
     minGap: 2,
-    mixedWeight: 0.25
+    mixedWeight: 0.25,
+    profiles: [
+      // ST-685 (E118, I733): band-weighted profiles, index = arenaBands band
+      // (arenaBand.js: band i covers (bands[i-1].to, bands[i].to]). Raw MIXED
+      // stays at mixedWeight; weights apply to the 5 non-MIXED picks only.
+      { SWARM: 2, SIEGE: 1, AMBUSH: 3, HUNTER: 3, ELITE: 1 }, // band 0 w10-19 Nebula Drift: fast + multi-directional
+      { SWARM: 1, SIEGE: 3, AMBUSH: 1, HUNTER: 1, ELITE: 3 }  // band 1 w20+ Debris Sea: heavy + targeted
+    ]
   },
 
   boss: {

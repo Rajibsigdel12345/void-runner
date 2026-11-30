@@ -595,6 +595,9 @@ The slimmed-down build had room to spare, and the first of the two new boss ship
 ## I730 - E117: the late arena gains depth
 ## I731 - E117: the milestone close
 ## I732 - E118: the waves learn their faces
+## I733 - E118: the waves past ten grow faces
+
+No new ship, no new sound - the plan takes effect. The waves past ten were always just more of the same; now every one of them is a deliberate composition, and the two arena bands lean different temperaments: fast and multi-directional in the violet nebula, heavy and targeted in the ember debris sea. The first nine waves are exactly as they were. All 1,412 automated checks pass, and the download grows by 683 bytes to 7,270,405 across 225 files.
 
 No new ship, no new sound - the plan for the waves, written down and locked. The waves past ten were always just more of the same - now they will have faces: in the violet nebula band the encounters lean fast and multi-directional, and in the ember debris sea they lean heavy and targeted, and the wave banner will say which one you are in. All 1,407 automated checks pass, and the download holds at 7,269,722 bytes across 225 files.
 
