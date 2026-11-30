@@ -17,6 +17,8 @@ export class WaveDirector {
     this.openGate = null; // ST-242: opening-batch budget (null = normal trickle, pre-ST-242 bit-identical)
     this.onDecide = null; // ST-304 (I329): wave start decision hook; null = pre-I329 bit-identical
     this.activeAdj = null; // ST-304 (I329): the decision applied to the active wave (null or adj)
+    this.onEncounter = null; // ST-669 (I717): encounter layer hook; null = pre-I717 bit-identical
+    this.activeEnc = null; // ST-669 (I717): the encounter applied to the active wave (null or {archetype, extras, rockMult})
     this.rockAllowed = true; // ST-453 (I486): campaign zone identity - false = zone mix has no 'rock' (content consumed, no spawn)
   }
 
@@ -29,10 +31,11 @@ export class WaveDirector {
     this.activeMod = 'none';
     this.openGate = null;
     this.activeAdj = null; // ST-304 (I329)
+    this.activeEnc = null; // ST-669 (I717)
     this.rockAllowed = true; // ST-453 (I486)
   }
 
-  reset() { this.state = 'idle'; this.wave = 0; this.toSpawn = 0; this.intermission = 0; this.waveElapsed = 0; this.leftoverT = 0; this.activeMod = 'none'; this.openGate = null; this.activeAdj = null; this.rockAllowed = true; }
+  reset() { this.state = 'idle'; this.wave = 0; this.toSpawn = 0; this.intermission = 0; this.waveElapsed = 0; this.leftoverT = 0; this.activeMod = 'none'; this.openGate = null; this.activeAdj = null; this.activeEnc = null; this.rockAllowed = true; }
 
   get speedMult() {
     let m = Math.min(this.cfg.wave.speedCap, 1 + this.cfg.wave.speedPerWave * this.wave);
@@ -161,7 +164,9 @@ export class WaveDirector {
       if (this.intermission <= 0) {
         this.wave += 1;
         this.activeAdj = this.onDecide ? this.onDecide(this.wave) : null; // ST-304 (I329)
-        this.toSpawn = this.activeAdj ? Math.round(this.contentFor(this.wave) * this.activeAdj.d) : this.contentFor(this.wave); // ST-058 / ST-304
+        this.activeEnc = this.onEncounter ? this.onEncounter(this.wave) : null; // ST-669 (I717): encounter layer (endless, wave >= 20)
+        const encMult = (this.activeEnc && !this.isBreatherWave(this.wave)) ? this.activeEnc.rockMult : 1; // ST-669: breather stays rock-clean (ST-092/ST-242)
+        this.toSpawn = this.activeAdj ? Math.round(this.contentFor(this.wave) * this.activeAdj.d * encMult) : Math.round(this.contentFor(this.wave) * encMult); // ST-058 / ST-304 / ST-669
         this.waveElapsed = 0;
         this.state = 'active';
         this.activeMod = this._modFor(this.wave); // ST-051 / ST-304 (I329)
@@ -216,7 +221,9 @@ export class WaveDirector {
         // carry into the next wave (not deleted, not sped up); no intermission.
         this.wave += 1;
         this.activeAdj = this.onDecide ? this.onDecide(this.wave) : null; // ST-304 (I329)
-        this.toSpawn = this.activeAdj ? Math.round(this.contentFor(this.wave) * this.activeAdj.d) : this.contentFor(this.wave); // ST-058 / ST-304
+        this.activeEnc = this.onEncounter ? this.onEncounter(this.wave) : null; // ST-669 (I717): encounter layer (endless, wave >= 20)
+        const encMult = (this.activeEnc && !this.isBreatherWave(this.wave)) ? this.activeEnc.rockMult : 1; // ST-669: breather stays rock-clean (ST-092/ST-242)
+        this.toSpawn = this.activeAdj ? Math.round(this.contentFor(this.wave) * this.activeAdj.d * encMult) : Math.round(this.contentFor(this.wave) * encMult); // ST-058 / ST-304 / ST-669
         this.waveElapsed = 0;
         this.leftoverT = 0; // I630
         this.activeMod = this._modFor(this.wave); // ST-051 / ST-304 (I329)

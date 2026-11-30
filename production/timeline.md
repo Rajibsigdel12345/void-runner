@@ -558,3 +558,7 @@ The third of the four new ships is flying. From wave 24 on, a small olive disrup
 ## I716 - E115: The Wraith arrives.
 
 The last of the new ships is flying, and it is a boss. The Wraith is a violet hunter: it circles the arena chasing you and lobs short volleys, and every few seconds it holds perfectly still, glowing, before it vanishes and reappears somewhere else on the arena - always a flash, never a touch, but suddenly it is somewhere you are not looking. It takes the last seat of the boss rotation, the third boss of a run from wave 20 on. The wave-composition system - the layer that gives each late wave its own flavor of pressure - is next.
+
+## I717 - E115: The waves get a point of view.
+
+The last piece of the new content milestone lands: the wave-composition system. From wave 20 on, each wave has its own character now - a swarm wave thick with the fast little fighters but thin on rocks, a siege wave where the heavy ships come together, an ambush wave stacked with the tricky ones, a hunter wave, an elite wave, and the usual mixed wave in between. The rocks thin out or thicken to suit the theme, and the same kind of wave never comes two waves in a row. Everything before wave 20 plays exactly as before. With this, the content milestone is complete; the final check over the whole stands next.

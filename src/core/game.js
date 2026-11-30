@@ -20,6 +20,7 @@ import { BeaconField } from './beacon.js'; // ST-518 (E75)
 import { BatterField } from './batter.js'; // ST-665 (E115)
 import { AegisField } from './aegis.js'; // ST-666 (E115)
 import { PulseField } from './pulse.js'; // ST-667 (E115)
+import { encounterForWave } from './encounter.js'; // ST-669 (E115)
 import { Monolith, bossHpForWave, bossBurstVectors } from './boss.js';
 import { Splicer, splicerHpForWave } from './splicer.js';
 import { Wraith, wraithHpForWave } from './wraith.js';
@@ -81,6 +82,7 @@ this.pulses = new PulseField(rng, cfg); // ST-667 (E115)
     this.skill = new SkillModel(this.cfg.skill, 1 / 60); // ST-304 (I329)
     this.director = new Director(this.cfg.director); // ST-304 (I329)
     this.waves.onDecide = (wave) => this._decideForWave(wave); // ST-304 (I329) / ST-453 (E64): director decision x zone rockRate (campaign only)
+    this.waves.onEncounter = (wave) => this._encounterForWave(wave); // ST-669 (I717): encounter layer (endless only; campaign + replay NEUTRAL)
     this.powerups = new PowerUpField(rng, cfg);
     this.livesMgr = new Lives(cfg.ship.lives);
     this.game = new GameState();
@@ -282,6 +284,7 @@ this.spawnBeaconForWave(wv.startedWave); // ST-518 (E75)
 this.spawnBatterForWave(wv.startedWave); // ST-665 (E115)
 this.spawnAegisForWave(wv.startedWave); // ST-666 (E115)
 this.spawnPulseForWave(wv.startedWave); // ST-667 (E115)
+this._spawnEncounterExtras(wv.startedWave); // ST-669 (I717): encounter extras (wave-start only)
       this.scoreKeeper.setCap(capFor(wv.startedWave, this.cfg)); // ST-233: combo cap wave-scaling (W1-2 capLow / W3+ capHigh)
     }
     const wl = this.weaponLevel(); // ST-122: weapon progression by wave
@@ -1572,6 +1575,75 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
       if (q && !this._pulseToasted) {
         this._pulseToasted = true;
         this.emit('pulseSpawn', { pos: { x: q.pos.x, y: q.pos.y }, wave });
+      }
+    }
+  }
+
+  /** ST-669 (I717): the wave's encounter (endless only; campaign + replay
+   * stay NEUTRAL). Pure per (runSeed, wave): encounterForWave derives a LOCAL
+   * RNG from (runSeed, wave) - never this.rng. Below wave 20 (or disabled)
+   * returns the shared NEUTRAL object (rockMult 1, no extras). */
+  _encounterForWave(wave) {
+    if (this.mode !== 'endless' || this.replayMode) return null; // ST-669: campaign + replay stay NEUTRAL
+    return encounterForWave(this.rng.seed, wave, this.cfg); // ST-669: the stable run seed (draws never touch it)
+  }
+
+  /** ST-669 (I717): apply the wave's encounter extras (wave-start only, run
+   * AFTER the standard spawners). Each extra is one call into the type's
+   * standard single-spawn path (self-caps: spawn() returns null when full).
+   * No toasts: the wave's own spawner owns the first-seen toast. */
+  _spawnEncounterExtras(wave) {
+    const enc = this.waves.activeEnc; // ST-669: the same encounter waves.js used for the rockMult
+    if (!enc || enc.archetype === 'NONE') return; // NEUTRAL / no hook
+    const bw = this.waves.isBossWave(wave); // ST-669
+    for (const [type, n] of Object.entries(enc.extras)) { // ST-669
+      for (let i = 0; i < n; i++) this._spawnEncounterOne(type, wave, bw); // ST-669
+    }
+  }
+
+  /** ST-669 (I717): one encounter extra unit via the type's standard
+   * single-spawn mechanism, mirroring that spawner's gates (firstWave; and
+   * the boss-wave skip where the standard spawner has it: wasp/phantom/
+   * hauler/batter/aegis/pulse). 'wasp' = one V-pack of 3. Warden: non-boss
+   * waves only, and only when no boss/warden is live (the standard warden
+   * logic owns boss waves). No rng draw before an early return, except the
+   * warden placement (which IS the spawn). */
+  _spawnEncounterOne(type, wave, bw) {
+    const s = this.cfg[type];
+    if (!s) return;
+    const bossSkip = type === 'wasp' || type === 'phantom' || type === 'hauler' || type === 'batter' || type === 'aegis' || type === 'pulse';
+    if ((s.firstWave != null && wave < s.firstWave) || (bossSkip && bw)) return; // ST-669: mirror the standard spawner gates
+    if (!this._zoneAllows(type)) return; // endless: always true (parity with the standard spawners)
+    switch (type) {
+      case 'drone': this.drones.spawn(this.ship.pos); break;
+      case 'stinger': this.stingers.spawn(this.ship.pos); break;
+      case 'hunter': this.hunters.spawn(this.ship.pos); break;
+      case 'gunship': this.gunships.spawn(this.ship.pos); break;
+      case 'phantom': this.phantoms.spawn(this.ship.pos); break;
+      case 'hauler': this.haulers.spawn(this.ship.pos, this.ship.aim); break;
+      case 'wasp': this.wasps.spawn(this.ship.pos); break; // one V-pack of 3
+      case 'batter': this.batters.spawn(this.ship.pos); break;
+      case 'pulse': this.pulses.spawn(); break;
+      case 'aegis': {
+        const escort = this._nearestLivingEnemy(); // BEFORE any rng draw (ST-666 guard)
+        if (!escort) return;
+        const ep = this._aegisEscort(escort);
+        if (!ep) return;
+        this.aegises.spawn(escort, ep);
+        break;
+      }
+      case 'warden': {
+        if (bw || this.boss || this.warden) return; // the standard warden logic owns boss waves
+        const R = this.cfg.arena.radius - this.cfg.warden.radius;
+        let pos = null, tries = 0;
+        do {
+          const a = this.rng.next() * Math.PI * 2;
+          pos = v2(Math.cos(a) * R, Math.sin(a) * R);
+          tries++;
+        } while (Math.hypot(pos.x - this.ship.pos.x, pos.y - this.ship.pos.y) < 10 && tries < 8);
+        this.warden = new Warden(this.rng, this.cfg, pos);
+        this.emit('wardenSpawn', { pos: { x: pos.x, y: pos.y }, wave, hp: this.warden.maxHp });
+        break;
       }
     }
   }

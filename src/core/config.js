@@ -263,6 +263,19 @@ export const CONFIG = {
     }
   },
 
+  encounter: {
+    // ST-669 (E115): the encounter layer - intentional wave compositions from
+    // wave 20 (endless only; campaign + replay stay NEUTRAL). PURE:
+    // encounterForWave(runSeed, wave, cfg) (src/core/encounter.js) uses a LOCAL
+    // RNG derived from (runSeed, wave), never the shared run RNG. The FROZEN
+    // 6-archetype table lives in encounter.js; mixedWeight keeps the baseline
+    // (MIXED) waves in the mix; no same archetype within minGap waves.
+    enabled: true,
+    firstWave: 20,
+    minGap: 2,
+    mixedWeight: 0.25
+  },
+
   boss: {
     // ST-055: the Monolith - a large slow-homing boss that appears on every
     // multiple of everyWave. Takes 1 damage per bullet; periodically bursts a
