@@ -1437,7 +1437,7 @@ installPrompt.setMenuVisible(st === STATE.MENU); // ST-512 (I546, E74 D4): insta
   shipMesh.group.visible = true; // I504 (ST-470): ship visible in cockpit too (nose + canopy frame the seat, per user request); chase framing unchanged (pin EXACT)
   reticle.sync(world.ship, st === STATE.PLAYING && !(inRun && camMode === 'cockpit'), false); // I44: only while playing; I504 (ST-470): 3D fire-line hidden in cockpit (replaced by the small screen-center dot on the bearing-strip HUD)
   bullets.sync(world.weapons);
-  bullets.setLevel(world.weaponLevel(), st === STATE.PLAYING && world.powerups.active('overdrive')); // ST-123, ST-248: overdrive heat shift
+  bullets.setLevel(world.weaponLevel(), st === STATE.PLAYING && world.powerups.active('overdrive'), st === STATE.PLAYING && world.powerups.active('overcharge')); // ST-123, ST-248: overdrive heat shift; ST-701 (I749): overcharge hot-bullet tint
   { // I640 (ST-598): amber straggler beacons - while the wave hold runs (WaveDirector.hold) the surviving
     // normal rocks pulse amber so the clear-in-progress reads at a glance; +0 draw calls (material swap
     // on pooled meshes; priority belt > golden > straggler > normal in the renderer)

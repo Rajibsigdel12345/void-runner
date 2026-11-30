@@ -88,12 +88,17 @@ export function createBulletPool(scene) {
 
   // ST-123: recolor the shared bullet head + trail tint by weapon level (no-op on repeat).
   // ST-248: overdrive heat shift - white-hot variants while overdrive is active (config data-driven).
-  function setLevel(level, overdrive) {
-    const key = (Math.max(0, level) & 3) * 2 + (overdrive ? 1 : 0);
+  function setLevel(level, overdrive, overcharge) {
+    const key = (Math.max(0, level) & 3) * 4 + (overdrive ? 2 : 0) + (overcharge ? 1 : 0); // ST-701 (I749): 3-bit key
     if (curLevel === key) return;
     curLevel = key;
-    const arr = overdrive ? CONFIG.fx.palette.bulletLevelOverdrive : CONFIG.fx.palette.bulletLevel;
-    const c = arr[Math.max(0, Math.min(2, level - 1))] || CONFIG.fx.palette.bulletLevel[0];
+    let c;
+    if (overcharge) {
+      c = CONFIG.fx.palette.bulletOvercharge; // ST-701 (I749): overcharge hot-bullet tint
+    } else {
+      const arr = overdrive ? CONFIG.fx.palette.bulletLevelOverdrive : CONFIG.fx.palette.bulletLevel;
+      c = arr[Math.max(0, Math.min(2, level - 1))] || CONFIG.fx.palette.bulletLevel[0];
+    }
     mat.color.setHex(c);
     trailMat.color.setHex(c);
   }

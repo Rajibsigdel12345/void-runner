@@ -571,7 +571,8 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
     const spread = this.powerups.active('spread');
     const count = spread ? pt.spread.count : spec.count; // spread power-up overrides the level layout
     const arc = spread ? pt.spread.arc : spec.arc;
-    const extra = { dmg: spec.dmg ?? this.weapons.spec.dmg ?? 1, pierce: spec.pierce ?? this.weapons.spec.pierce ?? 0, blastRadius: spec.blastRadius ?? this.weapons.spec.blastRadius ?? 0 }; // ST-694/ST-696: level row ?? entry ?? default
+    const ocMult = this.powerups.active('overcharge') ? pt.overcharge.mult : 1; // ST-701 (I749): overcharge doubles weapon dmg (player shots only)
+    const extra = { dmg: (spec.dmg ?? this.weapons.spec.dmg ?? 1) * ocMult, pierce: spec.pierce ?? this.weapons.spec.pierce ?? 0, blastRadius: spec.blastRadius ?? this.weapons.spec.blastRadius ?? 0 }; // ST-694/ST-696: level row ?? entry ?? default; ST-701: overcharge dmg mult
     let shots;
     if (count > 1) {
       shots = this.weapons.fireSpread(this.ship.pos, this.ship.aim, count, arc, rateMul, extra);
@@ -605,7 +606,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
       const points = this.scoreKeeper.kill(base, this.time);
       this.emit('kill', { pos: { x: r.pos.x, y: r.pos.y }, size: r.size, points, combo: this.scoreKeeper.combo, multiplier: this.scoreKeeper.multiplier, overdrive: this.powerups.active('overdrive'), golden: !!r.golden });
       this.skill.onEvent('kill', { combo: this.scoreKeeper.combo }); // ST-304 (I329)
-      const drop = (this.mode === 'bossrush' && !this.cfg.bossrush.drops) ? null : this.powerups.maybeDrop({ x: r.pos.x, y: r.pos.y }, this.dropMul()); // ST-304 (I329) + ST-698 (I746): no drops in bossrush
+      const drop = (this.mode === 'bossrush' && !this.cfg.bossrush.drops) ? null : this.powerups.maybeDrop({ x: r.pos.x, y: r.pos.y }, this.dropMul(), this.wave); // ST-304 (I329) + ST-698 (I746): no drops in bossrush
       if (drop) this.emit('powerupDrop', { type: drop.type, pos: { x: drop.pos.x, y: drop.pos.y } });
     }
     if (targets.length > 0) this.emit('bomb', { count: targets.length });
@@ -656,7 +657,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
     const points = this.scoreKeeper.kill(base, this.time);
     this.emit('kill', { pos: { x: rock.pos.x, y: rock.pos.y }, size: rock.size, points, combo: this.scoreKeeper.combo, multiplier: this.scoreKeeper.multiplier, overdrive: this.powerups.active('overdrive'), golden: !!rock.golden, gen: rock.gen || 0, shielded: res.shielded });
     this.skill.onEvent('kill', { combo: this.scoreKeeper.combo }); // ST-304 (I329)
-    const drop = (this.mode === 'bossrush' && !this.cfg.bossrush.drops) ? null : this.powerups.maybeDrop({ x: rock.pos.x, y: rock.pos.y }, this.dropMul()); // ST-304 (I329) + ST-698 (I746): no drops in bossrush
+    const drop = (this.mode === 'bossrush' && !this.cfg.bossrush.drops) ? null : this.powerups.maybeDrop({ x: rock.pos.x, y: rock.pos.y }, this.dropMul(), this.wave); // ST-304 (I329) + ST-698 (I746): no drops in bossrush
     if (drop) this.emit('powerupDrop', { type: drop.type, pos: { x: drop.pos.x, y: drop.pos.y } });
   }
 

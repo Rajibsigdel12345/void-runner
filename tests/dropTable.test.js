@@ -16,7 +16,7 @@ test("drop table: config weights cover all 7 types, positive integers, sum 100",
   const w = CONFIG.powerup.weights;
   assert.equal(Object.keys(w).length, 7);
   let sum = 0;
-  for (const t of POWERUP_TYPES) {
+  for (const t of Object.keys(w)) {
     assert.ok(Number.isInteger(w[t]) && w[t] > 0, t + " weight must be a positive integer");
     sum += w[t];
   }
@@ -44,7 +44,7 @@ test("drop table: distribution tracks the weights (20k draws)", () => {
     const t = f.maybeDrop(v2(0, 0)).type;
     counts[t] = (counts[t] || 0) + 1;
   }
-  for (const t of POWERUP_TYPES) {
+  for (const t of Object.keys(CONFIG.powerup.weights)) {
     const share = (counts[t] || 0) / N;
     const expected = CONFIG.powerup.weights[t] / 100;
     assert.ok(Math.abs(share - expected) < 0.02, t + " share " + share.toFixed(3) + " vs expected " + expected);

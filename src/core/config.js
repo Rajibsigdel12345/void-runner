@@ -1164,8 +1164,11 @@ export const CONFIG = {
       bomb:   { dur: 0, invuln: 1.0 },  // ST-113: brief ship invulnerability on use
       magnet: { dur: 6 },
       overdrive: { dur: 6, mult: 2 }, // ST-057: 2x score for 6s
-      slowmo: { dur: 5, scale: 0.4 } // ST-115: enemy/bullet time scale while active (ship keeps full speed)
-    }
+      slowmo: { dur: 5, scale: 0.4 }, // ST-115: enemy/bullet time scale while active (ship keeps full speed)
+      overcharge: { dur: 8, mult: 2 } // ST-701 (I749): weapon dmg x2 for 8 s (fireWeapon mult; player shots only)
+    },
+    firstWave: { overcharge: 4 },    // ST-701 (I749): wave gate - below it (or no wave arg) the type's weight is 0, so pre-gate tables are bit-identical (I130 zero-weight rule)
+    waveWeights: { overcharge: 10 } // ST-701 (I749): weight active from firstWave[t]; base weights table untouched
   },
 
   // ST-073: adaptive quality - a rolling FPS monitor auto-downgrades FX high -> low
@@ -1375,13 +1378,14 @@ export const CONFIG = {
       shield:   [0x53d8ff, 0x7fe8ff, 0x33c4ff],  // cyan shield
       hit:      [0xff6b57, 0xff8f7a, 0xffb4a4],  // ship damage
       bomb:     [0xfff3b0, 0xffd27a, 0xffffff],  // bright blast
-      pickup: { rapid: 0xffc300, spread: 0xff9f43, shield: 0x53d8ff, bomb: 0xff5252, magnet: 0x69f0ae, overdrive: 0xff4dd8, slowmo: 0x9fe8ff }, // ST-177: per-type collect sparkle (matches powerupMesh orb colors); I308/ST-288: rapid synced 0xffe066 -> 0xffc300 to the I288/ST-272 mesh orb (collect-sparkle was flashing the pre-I288 yellow)
+      pickup: { rapid: 0xffc300, spread: 0xff9f43, shield: 0x53d8ff, bomb: 0xff5252, magnet: 0x69f0ae, overdrive: 0xff4dd8, slowmo: 0x9fe8ff, overcharge: 0xb06bff }, // ST-177: per-type collect sparkle (matches powerupMesh orb colors); I308/ST-288: rapid synced 0xffe066 -> 0xffc300 to the I288/ST-272 mesh orb (collect-sparkle was flashing the pre-I288 yellow)
       power:    [0xff5ad8, 0xff8ae8, 0xffb6f2],   // magenta overdrive
       bulletLevel: [0x7fe4ff, 0x8affc0, 0xd6f6ff],   // ST-123 weapon L1/L2/L3; ST-248: L1 = cockpit-cyan accent (0x59d8ff family, brighter for the bullet read); I460/ST-429 A1: L3 amber 0xffd27a -> ice-white 0xd6f6ff (hue ~205 deg vs threat red ~9 deg = ~164 deg separation; restores the cool-vs-warm bullet contract at max weapon - E59 research finding)
       railBullet: 0xd8f6ff, // ST-694 (I742): rail bolt head+trail (ice-white-blue; distinct from the L1 cyan 0x7fe4ff bullet)
       missileBullet: 0xffc24a, // ST-695 (I743): missile head+trail (ember amber; distinct from the rail ice 0xd8f6ff and the L1 cyan 0x7fe4ff)
       plasmaBullet: 0x9d7bff, // ST-696 (I744): plasma orb head+trail (violet, B-dominant; distinct from the L1 cyan 0x7fe4ff, the rail ice 0xd8f6ff and the missile amber 0xffc24a)
       bulletLevelOverdrive: [0xd2f5ff, 0xd6ffec, 0xe8fbff], // ST-248: overdrive heat shift (white-hot, hue-preserving per level); I460/ST-429 A1: L3 0xfff1e1 -> 0xe8fbff (B-dominant, brighter than base 0xd6f6ff - ST-248 invariants hold)
+      bulletOvercharge: 0xfff2c4, // ST-701 (I749): overcharge hot-bullet tint (default cannon head+trail; rail/missile/plasma keep per-kind colors)
       killRing: 0xffa44a,                    // ST-248: plain-kill shockwave ring (amber; was implicit palette.rock[0])
       engine:   [0xffa860, 0xffd9a0, 0x9fd8ff],  // I213 warm core -> cool tail (matches the flame)
       belt:     [0x9fb4d0, 0x7c93b8, 0xcfe0f5],    // ST-139 cool steel - indestructible belt clink

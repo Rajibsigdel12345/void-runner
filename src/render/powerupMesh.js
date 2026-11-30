@@ -40,9 +40,10 @@ const TYPES = {
   magnet: { color: 0x69f0ae, emissive: 0x0f5c37, make: () => new THREE.TorusGeometry(0.29, 0.13, 6, 10, Math.PI) }, // I425/ST-395: horseshoe fallback (half-torus, arch opens -Y)
   overdrive: { color: 0xff4dd8, emissive: 0x6d0f52, make: () => new THREE.CylinderGeometry(0.42, 0.42, 0.3, 6) },
   slowmo: { color: 0x9fe8ff, emissive: 0x1a5a7a, make: () => new THREE.IcosahedronGeometry(0.45) }, // ST-115: ice-blue icosahedron (safety entry; tint lands in I116)
+  overcharge: { color: 0xb06bff, emissive: 0x3a1a6d, make: () => new THREE.TetrahedronGeometry(0.55) }, // ST-701 (I749): violet tetrahedron (distinct from the overdrive magenta hex prism)
 };
 
-const LETTERS = { rapid: 'R', spread: 'S', shield: 'H', bomb: 'B', magnet: 'M', overdrive: 'O', slowmo: 'T' }; // I70 (+ST-115 slow-mo)
+const LETTERS = { rapid: 'R', spread: 'S', shield: 'H', bomb: 'B', magnet: 'M', overdrive: 'O', slowmo: 'T', overcharge: 'C' }; // I70 (+ST-115 slow-mo; +ST-701 overcharge)
 
 export function createPowerupRenderer(scene) {
   const max = 4; // pool headroom over maxActiveDrops (I078 audits pools)

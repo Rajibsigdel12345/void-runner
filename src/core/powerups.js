@@ -6,15 +6,15 @@
 import { CONFIG } from './config.js';
 import { v2, v2Len } from './math.js';
 
-export const POWERUP_TYPES = Object.freeze(['rapid', 'spread', 'shield', 'bomb', 'magnet', 'overdrive', 'slowmo']);
-const TIMED = Object.freeze(['rapid', 'spread', 'shield', 'magnet', 'overdrive', 'slowmo']);
+export const POWERUP_TYPES = Object.freeze(['rapid', 'spread', 'shield', 'bomb', 'magnet', 'overdrive', 'slowmo', 'overcharge']);
+const TIMED = Object.freeze(['rapid', 'spread', 'shield', 'magnet', 'overdrive', 'slowmo', 'overcharge']);
 
 export class PowerUpField {
   constructor(rng, cfg = CONFIG) {
     this.rng = rng;
     this.cfg = cfg;
     this.drops = [];
-    this.timeLeft = { rapid: 0, spread: 0, shield: 0, magnet: 0, overdrive: 0, slowmo: 0 };
+    this.timeLeft = { rapid: 0, spread: 0, shield: 0, magnet: 0, overdrive: 0, slowmo: 0, overcharge: 0 };
     this.shieldHits = 0; // hits absorbed while the shield timer is alive
     this.pendingInstant = null; // 'bomb' queued for World
     this.nextId = 1;
@@ -24,14 +24,20 @@ export class PowerUpField {
   active(type) { return this.timeLeft[type] > 0; }
   isShielding() { return this.shieldHits > 0; }
 
-  /** I130: weighted drop-table roll - ONE RNG draw; weights rescale over their sum; zero-weight types never roll. */
-  pickType() {
+  /** I130: weighted drop-table roll - ONE RNG draw; weights rescale over their sum; zero-weight types never roll.
+   *  ST-701 (I749): wave-gated additions - a type in cfg.powerup.waveWeights only gets weight from
+   *  wave >= cfg.powerup.firstWave[type]; below the gate (or no wave arg) it rolls at zero weight,
+   *  so pre-gate tables stay bit-identical to the base 7-type table. */
+  pickType(wave) {
     const ws = this.cfg.powerup.weights;
+    const fw = this.cfg.powerup.firstWave;
+    const ww = this.cfg.powerup.waveWeights;
+    const wof = (t) => (fw && fw[t] != null && (wave == null || wave < fw[t])) ? 0 : (ww && ww[t] != null ? ww[t] : (ws[t] || 0));
     let total = 0;
-    for (const t of POWERUP_TYPES) total += ws[t] || 0;
+    for (const t of POWERUP_TYPES) total += wof(t);
     let r = this.rng.next() * (total || POWERUP_TYPES.length);
     for (const t of POWERUP_TYPES) {
-      r -= ws[t] || 0;
+      r -= wof(t);
       if (r < 0) return t;
     }
     return POWERUP_TYPES[POWERUP_TYPES.length - 1]; // float-edge guard
@@ -45,11 +51,11 @@ export class PowerUpField {
   }
 
   /** Roll a drop at a kill position. Honors maxActiveDrops. Returns drop or null. */
-  maybeDrop(pos, dropMul = 1) { // ST-304 (I329): director drop multiplier; 1 = pre-I329 bit-identical
+  maybeDrop(pos, dropMul = 1, wave) { // ST-304 (I329): director drop multiplier; ST-701 (I749): wave gates the wave-weighted types
     const p = this.cfg.powerup;
     if (this.drops.length >= p.maxActiveDrops) return null;
     if (!this.rng.chance(Math.min(1, p.dropChance * dropMul))) return null; // ST-304: still exactly 1 RNG draw
-    const type = this.pickType(); // I130: weighted table (was uniform 1/7)
+    const type = this.pickType(wave); // I130 + ST-701: wave-gated weighted table
     const a = this.rng.next() * Math.PI * 2;
     const drop = {
       id: this.nextId++,
@@ -145,7 +151,7 @@ export class PowerUpField {
 
   clear() {
     this.drops.length = 0; this.nextId = 1; // I190: fresh ID space per run
-    this.timeLeft = { rapid: 0, spread: 0, shield: 0, magnet: 0, overdrive: 0, slowmo: 0 };
+    this.timeLeft = { rapid: 0, spread: 0, shield: 0, magnet: 0, overdrive: 0, slowmo: 0, overcharge: 0 };
     this.shieldHits = 0;
     this.pendingInstant = null;
   }
