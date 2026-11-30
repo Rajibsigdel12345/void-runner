@@ -578,3 +578,6 @@ The slimming-down starts with the smallest rung: the pulse disruptor’s model f
 ## I721 - E116: the second cut
 
 The aegis shield escort follows the pulse disruptor back to its lightweight form - its model file is retired, and the simple renderer that already stood in for it before the model loaded becomes the permanent one. Another forty kilobytes of headroom come back for the two boss ships due later in this chapter, and nothing about how the game plays changes.
+## I722 - E116: the third cut
+
+The wraith pursuer keeps flying exactly as before, but its own model file is retired: it now wears the shared boss hull in its own violet-and-magenta paint - the same look it already had while its model was loading. Another sixty-five kilobytes of headroom come back for the two boss ships due later in this chapter, and nothing about how the game plays changes.
