@@ -651,3 +651,7 @@ Nothing about the game changed underneath. No new models, no new sounds, no new 
 ## I740 - E119: the debris sea keeps its secrets
 
 The debris sea is finished. The drifting wreck, the gravitational rifts, and the ember haze that arrived in this stretch of the journey are all in place, and this pass is the closing check: six automated gatekeepers re-read the finished game, and five of them find it exactly as before, byte for byte, while the fleet census learns to count one more ship - the wreck itself, three thousand three hundred ninety-six triangles of derelict hull and debris. The download did not grow at all: 7,354,100 bytes across 230 files, exactly as before. Thirty fresh runs from wave one confirm the game plays exactly as tuned - the wave-ten wall stands where it should, and the deep waves remain a story for later. All 1,433 automated checks pass. Next up: new weapons and the arcade modes.
+
+## I741 - E120: the armory is drawn up
+
+Nothing in the game has changed - this is the plan for the next stretch, written down and locked. Coming are new guns you choose before a run - a piercing rail that punches through, homing missiles that turn on their own, and a plasma launcher that blooms on impact - and two fresh ways to play: a timed run that ends on the clock, and a boss rush where the big ones come one after another. The daily challenge gets a closer look, too. When any of it lands, the run you already know will be exactly as it is today. All 1,433 automated checks pass, and the download holds at 7,354,100 bytes across 230 files.
