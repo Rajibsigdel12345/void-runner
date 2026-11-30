@@ -591,6 +591,10 @@ The slimmed-down build had room to spare, and the first of the two new boss ship
 ## I726 - E116: The closing check for the new bosses
 ## I727 - E117: the late arena gets a face
 ## I728 - E117: the late arena changes its colors
+## I729 - E117: the long runs get heavier
+
+The belt that has been circling the arena edge since wave eight, indestructible and patient, finally thickens in the long runs. Past wave 20 it grows from five rocks to eight; past wave 30 it holds nine. And once in every deep flight, a small cluster of three rocks drops into the arena in a ring, at a safe distance from the pilot - the wreckage of something that fell out of the sky before the run began. The rock pool in the renderer grows to match, and the first nineteen waves stay exactly as they were. No new models, no new sounds. The download grows by 1,472 bytes to 7,267,664 across 224 files, and all 1,407 automated checks pass. Next: the dust of the nebula itself.
+
 
 The plan keeps its first promise. Past wave ten the arena now slowly changes its colors - sky, stars, floor and grid all drift, over a couple of seconds, into a deep violet register that the old campaign code already knew how to paint and that had been sitting idle in the endless arena this whole time. If a run survives past wave nineteen, the register warms again, toward an ember-colored debris field. The first nine waves are untouched, as promised, and no new models or sounds joined the build. The download grows by 1,013 bytes across 223 files, and all 1,398 automated checks pass. Next: the indestructible rock belt thickens in the long runs, and one small wreckage cluster falls out of the sky during every deep flight.
 

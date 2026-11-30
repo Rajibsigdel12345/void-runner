@@ -4,6 +4,7 @@ import { RNG } from '../core/rng.js';
 import { CONFIG } from '../core/config.js';
 import { standardMat, isWebGPU } from './fxArm.js'; // I497 (ST-463): node material + arm query (webgpu-only branches)
 import { applyTSLRim } from './tslMaterials.js'; // I497 (ST-463): node rim (webgpu arm only)
+import { beltPoolCap } from '../core/beltDeepen.js'; // ST-681 (I729): pool covers the lateMax belt cap
 
 function bakeVariant(seed, radius) {
   const rng = new RNG(seed);
@@ -24,7 +25,7 @@ function bakeVariant(seed, radius) {
 }
 
 export function createAsteroidRenderer(scene) {
-  const max = CONFIG.asteroid.maxConcurrent + CONFIG.belt.max; // ST-139: pool also covers persistent belt rocks
+  const max = CONFIG.asteroid.maxConcurrent + beltPoolCap(CONFIG.belt); // ST-139: pool also covers persistent belt rocks; ST-681 (I729): the lateMax cap, not just the base
   const sizes = ['L', 'M', 'S'];
   const geos = {};
   for (const s of sizes) {

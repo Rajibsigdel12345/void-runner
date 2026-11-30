@@ -491,6 +491,23 @@ export const CONFIG = {
     max: 5,            // belt rocks on screen at once
     size: 'M',         // rock size spec
     speed: [0.5, 1.1], // slow ambient drift u/s (random heading)
+    // ST-681 (I729, E117): late-run deepening - the cap rises with the wave so the
+    // late arena keeps more drifting obstacles (the belt layer only; maxConcurrent untouched).
+    lateMax: [
+      { wave: 20, max: 8 },
+      { wave: 30, max: 9 },
+    ],
+    // ST-681 (I729, E117): once-per-run wreckage cluster at the first wave at or after
+    // firstWave - count M rocks on an even ring around a shared-rng-drawn anchor (the
+    // anchor radial shortfall reflects past minShipDist of the ship), drifting at
+    // driftScale of the base belt speed. 2 anchor draws + 1 vel draw per spawned rock.
+    cluster: {
+      firstWave: 20,
+      count: 3,
+      spacing: 4.5,      // ring radius around the cluster anchor (u)
+      minShipDist: 10,   // anchor ship-avoid circle (u)
+      driftScale: 0.25,  // cluster rocks drift at a quarter of the base belt speed
+    },
   },
   daily: {
     // ST-140: the DAILY run - one canonical seeded run per calendar day. The seed is

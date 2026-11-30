@@ -26,6 +26,7 @@ import { Splicer, splicerHpForWave } from './splicer.js';
 import { Wraith, wraithHpForWave } from './wraith.js';
 import { Brood, broodHpForWave } from './brood.js'; // ST-676 (E116)
 import { Singularity, singularityHpForWave } from './singularity.js'; // ST-677 (E116)
+import { beltCapFor, beltClusterSlots } from './beltDeepen.js'; // ST-681 (I729, E117)
 import { CampaignBoss } from './campaignBoss.js'; // ST-456 (E64): the campaign end-of-level boss
 import { Warden } from './warden.js'; // ST-136
 import { EnemyBulletField } from './enemyBullets.js';
@@ -626,12 +627,31 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
     if (wave < b.fromWave) return;
     let n = 0;
     for (const r of this.field.rocks) if (r.belt) n++;
-    if (n >= b.max) return;
+    const cap = beltCapFor(wave, b); // ST-681 (I729): lateMax table (waves 1-19 = b.max, bit-identical)
+    if (n >= cap) return;
     const r = this.field.spawn(b.size, 1, null, { x: this.ship.pos.x, y: this.ship.pos.y, min: 10 }, false, null, 0, false, true);
     if (!r) return;
     const ang = this.rng.next() * Math.PI * 2;
     const sp = this.rng.range(b.speed[0], b.speed[1]);
     r.vel = v2(Math.cos(ang) * sp, Math.sin(ang) * sp);
+    // ST-681 (I729): once-per-run wreckage cluster at the first wave at/after cluster.firstWave.
+    // RNG contract: 2 shared-rng anchor draws (u, v) + 1 vel draw per successfully spawned rock.
+    const cl = b.cluster;
+    if (cl && !this._beltClusterDone && wave >= cl.firstWave) {
+      this._beltClusterDone = true;
+      const ship = this.ship.pos;
+      const slots = beltClusterSlots(ship, cl, this.rng.next(), this.rng.next(), this.cfg.arena.radius);
+      const dsp = ((b.speed[0] + b.speed[1]) / 2) * cl.driftScale; // deterministic drift speed
+      for (const s of slots) {
+        let n2 = 0;
+        for (const r2 of this.field.rocks) if (r2.belt) n2++;
+        if (n2 >= cap) break;
+        const cr = this.field.spawn(b.size, 1, { x: s.x, y: s.y }, null, false, null, 0, false, true);
+        if (!cr) break;
+        const va = this.rng.next() * Math.PI * 2; // 1 vel draw per successful spawn (deterministic speed)
+        cr.vel = v2(Math.cos(va) * dsp, Math.sin(va) * dsp);
+      }
+    }
   }
 
   /** ST-054: spawn the wave's mines once it is eligible (wave >= firstWave). */
@@ -2243,6 +2263,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
     this._batterToasted = false; // ST-665 (E115)
     this._aegisToasted = false; // ST-666 (E115)
     this._pulseToasted = false; // ST-667 (E115)
+    this._beltClusterDone = false; // ST-681 (I729): once-per-run wreckage cluster
     this.boss = null; // ST-055
     this.bossRelease = 0; // ST-241
     this.warden = null; // ST-136

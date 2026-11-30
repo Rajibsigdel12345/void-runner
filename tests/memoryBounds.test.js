@@ -6,7 +6,7 @@
 //   - mine cap hammer + pendingFires drain discipline (transient queue)
 //   - Splicer._pending per-tick bound (one spiral burst per step) + drain-to-empty
 //   - World event double buffer: both buffers empty after two drains (ST-074)
-//   - rocks+belt combined ceiling = the asteroidRenderer pool size (24 + 5)
+//   - rocks+belt combined ceiling = the asteroidRenderer pool size (24 + 9, I729 lateMax)
 //   - powerup render-pool contract (powerupMesh.js hardcodes pool = 4)
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -15,6 +15,7 @@ import { RNG } from '../src/core/rng.js';
 import { CONFIG } from '../src/core/config.js';
 import { MineField } from '../src/core/mines.js';
 import { Splicer } from '../src/core/splicer.js';
+import { beltPoolCap } from '../src/core/beltDeepen.js'; // I729 (ST-681)
 
 test('mines: spawn hammer - field never exceeds maxConcurrent, over-cap returns null', () => {
   const mf = new MineField(new RNG(3));
@@ -69,7 +70,7 @@ test('world: event double buffer - both buffers empty after two consecutive drai
   assert.equal(w._eventSpare.length, 0, 'spare buffer empty - steady state holds 2 frames of events, no more');
 });
 
-test('rocks+belt: combined count never exceeds the asteroidRenderer pool ceiling (maxConcurrent + belt.max)', () => {
+test('rocks+belt: combined count never exceeds the asteroidRenderer pool ceiling (maxConcurrent + beltPoolCap)', () => {
   const w = new World(new RNG(13), CONFIG);
   w.begin();
   w.field.clear();
@@ -77,7 +78,7 @@ test('rocks+belt: combined count never exceeds the asteroidRenderer pool ceiling
   while (w.field.count < CONFIG.asteroid.maxConcurrent) w.field.spawn('S', 1, { x: 1, y: 1 });
   assert.equal(w.field.count, CONFIG.asteroid.maxConcurrent, 'normal rocks at the cap');
   for (let wave = 8; wave <= 30; wave++) w.spawnBeltForWave(wave);
-  const ceiling = CONFIG.asteroid.maxConcurrent + CONFIG.belt.max; // pool size in render/asteroidRenderer.js
+  const ceiling = CONFIG.asteroid.maxConcurrent + beltPoolCap(CONFIG.belt); // pool size in render/asteroidRenderer.js (I729: lateMax raises the highest belt rung)
   assert.equal(w.field.count, ceiling, 'total = cap + belt max, exactly the render pool ceiling');
   assert.ok(w.field.count <= ceiling, 'render pool can hold every live rock');
 });

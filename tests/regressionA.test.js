@@ -8,6 +8,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { World } from '../src/core/game.js';
 import { RNG } from '../src/core/rng.js';
+import { CONFIG } from '../src/core/config.js'; // I729 (ST-681)
+import { beltCapFor, beltPoolCap } from '../src/core/beltDeepen.js'; // I729 (ST-681)
 
 const DT = 1 / 60;
 
@@ -105,8 +107,8 @@ function assertInvariants(w) {
   assert.equal(w.game.state, 'PLAYING', 'invuln soak ship must never die');
   assert.ok(Number.isFinite(w.score), 'score finite');
   assert.ok(w.enemyBullets.bullets.filter((b) => !b.dead).length <= 24, 'enemyBullets cap 24');
-  assert.ok(w.field.rocks.filter((r) => r.belt).length <= 5, 'belt cap 5');
-  assert.ok(w.field.rocks.length <= 29, 'rock layer cap (24 non-belt + 5 belt)');
+  assert.ok(w.field.rocks.filter((r) => r.belt).length <= beltCapFor(w.wave, CONFIG.belt), 'belt cap ' + beltCapFor(w.wave, CONFIG.belt)); // I729: wave-dependent cap
+  assert.ok(w.field.rocks.length <= CONFIG.asteroid.maxConcurrent + beltPoolCap(CONFIG.belt), 'rock layer cap (24 non-belt + belt pool cap)'); // I729
   assert.ok(w.mines.mines.filter((m) => !m.dead).length <= 10, 'mines cap 10');
   assert.ok(w.drones.drones.filter((d) => !d.dead).length <= 6, 'drones cap 6');
   assertNoBadNumbers(w, 't=' + w.time.toFixed(1) + 's: ');
@@ -154,8 +156,8 @@ test('regressionA: 20-wave invuln soak keeps every invariant (ST-148)', () => {
   // Heavyweight exclusivity: no 5th wave ever gets both a boss and a Warden.
   const bossWaves = new Set(evs.bossSpawn.map((b) => b.wave));
   for (const d of evs.wardenSpawn) assert.ok(!bossWaves.has(d.wave), 'no boss+warden on wave ' + d.wave);
-  // The belt is a persistent layer: by wave 12 it holds its cap of 5.
-  assert.equal(w.field.rocks.filter((r) => r.belt).length, 5, 'belt at cap');
+  // The belt is a persistent layer: it holds the cap for the current wave (I729: wave-dependent).
+  assert.equal(w.field.rocks.filter((r) => r.belt).length, beltCapFor(w.wave, CONFIG.belt), 'belt at cap for wave ' + w.wave);
   // End state is structurally healthy.
   if (w.boss) {
     assert.ok(w.boss.hp > 0 && Number.isFinite(w.boss.hp), 'boss hp');
