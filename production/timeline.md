@@ -641,3 +641,9 @@ It has been out there for a while, and now it has come into the arena. From wave
 ## I738 - E119: a rift pushes back
 
 It has no shape you can shoot. From wave twenty, in the ember debris sea, a rift telegraphs itself with a growing ring that shifts from rust to ember, and then it shoves you and the debris around it away from its center for a few seconds. It deals no damage, and it can always be dodged: you only have to not be standing there when it pushes. No new models, and no new sounds. The first nineteen waves are exactly as they were. All 1,433 automated checks pass, and the download grows by 5,309 bytes to 7,353,523 across 230 files.
+
+## I739 - E119: the ember sea breathes
+
+The ember sea now has a life of its own. Past wave twenty, when the arena shifts into the debris sea, a soft haze of drifting embers swells just above the play space, on top of the existing dust. It is warm and close, a slow counter-drift that makes the arena feel fuller and more alive. It never touches the ship or the fight, and it fades completely to nothing when you are at rest or in the menu.
+
+Nothing about the game changed underneath. No new models, no new sounds, no new controls - the ship, the rocks, the bosses, and every earlier wave are exactly as they were before. All 1,433 automated checks pass, and the download grows by 577 bytes to 7,354,100 across 230 files.

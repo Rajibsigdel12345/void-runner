@@ -1093,6 +1093,7 @@ window.__vr.fireBtn = fireBtn; // I693 (side patch 5): probe (coarse-only touch 
 window.__vr.zoneThemeState = () => zoneTheme.state(); // ST-680 (E117, I728): probe (painted zone/band theme state {t, painted})
 window.__vr.dust = () => dust.state(); // ST-682 (E117, I730): probe (dust visible/opacity/count for smoke)
 window.__vr.dustToggle = (visible) => dust.toggleForProbe(visible); // ST-682: probe (draw-call delta via renderer.info)
+window.__vr.dustHaze = (visible) => dust.hazeToggleForProbe(visible); // ST-691 (E119, I739): probe (haze layer on/off for the luma gate)
 window.__vr.zoneThemeStep = (dt, rm) => zoneTheme.update(dt, rm); // ST-680 (E117, I728): probe (drive the real fade for deterministic smokes - rAF-throttled headless)
 
 // Fixed-timestep simulation (60Hz) with render at display rate (ST-078: the

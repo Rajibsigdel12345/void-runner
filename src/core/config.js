@@ -1692,12 +1692,19 @@ skill: {            // ST-303 (E33): skill-model telemetry (pure core, E33 adapt
     firstWave: 10,
     dustSeed: 24801,       // ST-682 (E117, I730): isolated RNG seed for the nebula dust shell (sim stream untouched)
     dust: {                // ST-682 (E117, I730): nebula dust shell (render-only; hidden at band 0 / MENU / rest)
-      count: 96,           // sprite count (ONE additive THREE.Points layer)
+      count: 140,          // sprite count (I739: 96 -> 140, band-1 volume)
       rMin: 45, rMax: 95,  // shell radial band (inside the 320 u theme dome)
       yMin: -8, yMax: 20,  // vertical band (skims the floor, rises past the arena plane)
       spin: 0.02,          // slow shell rotation rad/s (frozen under reduced motion)
       parallax: 0.12,      // fixed camera-follow factor (small - reads as distant dust)
       size: 2.2,           // world-unit sprite size (sizeAttenuation)
+      haze: {              // ST-691 (E119, I739): inner ember haze shell (second additive Points layer, same group)
+        count: 48,          // sprite count (+1 draw call in band 1 only; luma-gated I739)
+        rMin: 14, rMax: 40, // inner radial band (near the play space - reads as drifting embers)
+        yMin: -4, yMax: 14, // tighter vertical band than the outer shell
+        spin: -0.03,        // counter-spin rad/s (layered drift; frozen under reduced motion)
+        size: 1.6,          // smaller hot embers
+      },
     },
     bands: [
       { to: 19, name: 'Nebula Drift', palette: { sky: 0x070a14, stars: 0xcfe0ff, floor: 0x2a2438, grid: 0x1a1830, accent: 0x8a7dff } }, // violet
