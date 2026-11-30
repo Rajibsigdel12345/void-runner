@@ -1,4 +1,4 @@
-﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿// ALL tunables live here (balance table). See design/gdd.md for rationale.
+﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿// ALL tunables live here (balance table). See design/gdd.md for rationale.
 export const CONFIG = {
   // ST-431 (I463, E60 B1): role-named palette - the single role-truth section for
   // every world/UI color (threejs-game-studio material kit: bodyPrimary/hazard/
@@ -433,6 +433,41 @@ export const CONFIG = {
     core: 0x59e08d,       // bio-green core
     rim: 0x59e08d,        // bio-green rim
     renderLumaGain: 5.0,  // I724 FROZEN WITH MEASUREMENT (tight-window audit .evidence/I724/luma_brood_g5.json [window = 1.10x hull extent, the honest hull mask], full 19-target fleet re-measured at this gain in luma_g7.json, SwiftShader): body 0x2a5438 rendered sky p50 105.57 / hue 108.9 [corridor 79-117] + floor p50 118.12 / hue 141.4 (bio-green, summoner family; in-game ei 0.18-0.36 else-branch bodyPulse, measured at constructor ei 0.25 mid-range) - E57 rule-1 AND test clean vs all 17 fleet targets (closest luma = flyer dluma 8.73 / dhue 137.4 - clean on hue; phantom dluma 21.36 / dhue 19.0 - clean on luma; splicer dluma 39.46 >= 13). METHOD EXCEPTION (brood-only, documented): the fleet 1.6xRpx window p50 pinned 82.12/24.5 -> 82.34/49.5 gain-INVARIANT across gain 2.0->7.0 (g5-g8) because the mask median sits in the bloom halo + limb - the brood hull (a 3.13u ring) projects to 0.63x its loose bounding-sphere radius [R0 = 2.47u box-diagonal sphere vs hull true extent 1.565u] (diag724f_rad.json: greenFrac 0.835 at radial band 0.3xR0, 0.000 at bands >= 0.7); the [0.7,1.02]xR0 annulus sits OUTSIDE the hull (pure background, gain-invariant 32.27 - the g9 gain-14 sky-annulus 'contradiction' was this, not a material bug). Gain ladder (wide window, rejected on method): 2.0 -> 82.12/24.5 / 3.5 -> 82.12/40.3 / 5.0 -> 82.12/47.7 / 7.0 -> 82.34/49.5
+  },
+  singularity: {   // ST-677 (E116): the SINGULARITY - boss variant 4, the area controller (W25 debut)
+    hpBase: 80,         // debut HP at wave 25 (spec wave-15 print = the I724 erratum)
+    hpStep: 10,         // HP added per step
+    hpStepWave: 5,      // waves per step (W25=80 / W30=90 / W35=100 / W40=110 / W45->cap 120)
+    hpAnchorWave: 25,   // debut wave
+    hpCap: 120,         // HP cap
+    radius: 3.4,        // hit radius (Monolith class)
+    score: 1300,        // headline kill score
+    splitCount: 3,      // death: M rocks
+    splitSize: 'M',
+    enterTime: 1.0,     // entrance seconds (gates wells + bolts, not movement)
+    driftSpeed: 1.0,    // u/s quasi-static drift toward the rotating anchor (NOT a chaser)
+    anchorDist: 8.0,    // anchor orbit radius from spawn (u)
+    anchorSpin: 0.15,   // rad/s anchor rotation
+    wellMin: 6.0,       // hazard-well interval min (s, LOCAL PRNG)
+    wellMax: 8.0,       // hazard-well interval max (s)
+    wellTelegraph: 1.6, // s threat-red telegraph before the field activates
+    wellActive: 3.0,    // s active field (ONE hit per ship entry; re-entry re-arms)
+    wellRadius: 5.5,    // u active field radius (fairness: >= 10 - 5.5 - 0.9 at telegraph start)
+    wellMinDist: 10.0,  // min u from the ship to the well center (lead-aimed, clamped)
+    wellMaxDist: 14.0,  // max u from the ship
+    wellCap: 2,         // max concurrent active wells (deterministic re-roll at cap)
+    wellPhase2Mult: 0.8,// phase 2: well interval x0.8
+    wellLead: 1.6,      // s lead aim (target = lead ship position, arena-clamped to <= 18.5 u)
+    boltEvery: 3.5,     // collapse-bolt interval (s)
+    boltTelegraph: 0.6, // s aim telegraph (public boltTeleT, Monolith red-lean pattern)
+    boltTelePhase2Mult: 0.8, // phase 2: in-flight bolt telegraph x0.8
+    boltSpeed: 8.0,     // u/s heavy lead-aimed bolt
+    boltRadius: 0.30,   // bolt radius
+    phase2HpFrac: 0.5,  // one-way phase 2 at hpFrac <= 0.5
+    body: 0x1c4a36,     // teal-green obsidian hull (area-controller family; I725 FROZEN WITH MEASUREMENT, see renderLumaGain)
+    core: 0xf8f9ff,     // white-hot core
+    rim: 0x59d8b0,      // teal accent rim (active well field; NO-OP render - no rim ring mesh in the singularity group, config identity only)
+    renderLumaGain: 4.0, // I725 FROZEN WITH MEASUREMENT (tight-window audit .evidence/I725/luma_sing_st4.json, window = 1.10x hull extent [hullExtent 1.565u], honest hull mask areaFrac sky 0.94; small-hull METHOD EXCEPTION, I724 brood precedent: the fleet 1.6xRpx standard window p50 is bloom-halo pinned + gain-invariant [singc1 G3 sky 78.27/274.7, singc6 G2.5 sky 77.77/23.7 - p50 77-78 across gains, hue a lottery], so the tight window is the mask; full 19-target fleet census in luma_singfinal.json standard window, SwiftShader): body 0x1c4a36 rendered sky p50 84.55 / hue 156.0 / p90 100.34 / areaFrac 0.94 + floor p50 94.25 / hue 166.5 / p90 105.87 / areaFrac 0.386 (teal-green, area-controller family; no clip, p90 < 245) - E57 rule-1 AND test ZERO collisions vs all 17 fleet targets (closest dual pair gunship floor dluma 20.30 / dhue 21.1; next splicer sky 18.44/5.5, warden floor 45.08/10.7, boss sky 10.73/105.6; precedent I724 brood froze at closest 8.73/137.4). BODY PALETTE SHIFT, not just a gain: the indigo body 0x232a4a FAILED at every gain [standard-window sky hue pinned 294-299 between boss 261.6 and wraith 293.9, floor hue 235-245 inside the sweeper/boss/wraith floor band 147.6-322.7] because the GLB purple baseColorFactors [hull 0x6b5f88, crown 0x7a6f9c, core 0x8f86b8] + multi-hue COLOR_0 greebles make the rendered hue gain-NONLINEAR (a lottery at low gain); teal-green 0x1c4a36 chosen empirically - rendered hue STABLE across adjacent gains (G3.5 157.4 -> G4 156.0) AND comfortable luma margins at p50 84-94. Gain ladder (tight window, body 0x1c4a36): G2.5 74.23/317.7 lottery / G3 78.66/hue-null achromatic [gunship floor margin 0.82 too thin] / G3.5 81.95/157.4 / G4 84.55/156.0 CHOSEN
   },
   warden: {
     // ST-136: the WARDEN - armored drone mini-boss. Spawns on 5th waves where
@@ -1233,6 +1268,7 @@ export const CONFIG = {
       pulse:   [0xf2f5d8, 0xbcc45f, 0x99a03c],   // ST-667 (E115): olive (disruptor family)
       wraith:   [0xf6e8ff, 0xd84bff, 0x8a2fbf],   // ST-668 (E115): magenta (pursuer-boss family)
       brood:   [0xc8ffd8, 0x59e08d, 0x2a5438],   // ST-676 (E116): bio-green (summoner-boss family)
+      singularity: [0xd9fff1, 0x59d8b0, 0x1c4a36], // ST-677 (E116): teal-green (area-controller boss family; I725 luma freeze)
     },
     enemyBullet: { base: 0x5a1410, emissive: 0xff4a2a, emissiveIntensity: 1.2 }, // ST-248: hot red-orange threat bolt (data-driven; values unchanged)
     // I460/ST-429 A2: shared fresnel silhouette rim on enemy hulls (the I278

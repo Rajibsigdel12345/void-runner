@@ -72,7 +72,7 @@ test("hp curve: broodHpForWave - base at the anchor, +9 per 5 waves, capped", ()
   assert.equal(broodHpForWave(CONFIG, 1000), CONFIG.brood.hpCap);
 });
 
-test("rotation: the % 5 boss variant order - monolith, splicer, wraith, brood, monolith", () => {
+test("rotation: the % 5 boss variant order - monolith, splicer, wraith, brood, singularity", () => {
   const w = freshWorld(301);
   w.spawnBossForWave(5);
   assert.equal(w.boss.kind, "monolith");
@@ -93,7 +93,8 @@ test("rotation: the % 5 boss variant order - monolith, splicer, wraith, brood, m
   assert.equal(w.bossSpawnCount, 4);
   drainToDeath(w);
   w.spawnBossForWave(25);
-  assert.equal(w.boss.kind, "monolith", "variant 4 is the monolith placeholder (Singularity at I725)");
+  assert.equal(w.boss.kind, "singularity", "variant 4 is the Singularity (ST-677)");
+  assert.equal(w.boss.maxHp, 80, "debut HP at wave 25");
   assert.equal(w.bossSpawnCount, 5);
 });
 

@@ -144,6 +144,8 @@ export function createBossMesh(scene) {
   let _wraithBodyEmissive = null; // ST-668 (E115): wraith body x renderLumaGain (HDR emissive, no per-frame alloc)
   let broodGeo = null; // ST-676 (E116): brood GLB geometry stash (VR_Brood_Hull/Pod/Core)
   let _broodBodyEmissive = null; // ST-676 (E116): brood body x renderLumaGain (HDR emissive, no per-frame alloc)
+  let singularityGeo = null; // ST-677 (E116): singularity GLB geometry stash (VR_Singularity_Hull/Crown/Core)
+  let _singularityBodyEmissive = null; // ST-677 (E116): singularity body x renderLumaGain (HDR emissive, no per-frame alloc)
 
   // ST-290 (I311): attack telegraph - anticipation reads for the boss volleys (sweep ground
   // truth: anticipation IS the player s reaction window). Two scene-level rings (shared unit
@@ -226,15 +228,16 @@ export function createBossMesh(scene) {
   /** sync(boss, t, ringT, aimT, burstT): place the obelisk, pulse the glow, show the phase-2 core state,
    * and (ST-290) the attack telegraphs. ringT/aimT/burstT are the live game-time attack timers
    * (seconds to fire) fed by main.js; -1 = no window (fx off / not this variant / entrance). */
-  function sync(boss, t, ringT = -1, aimT = -1, burstT = -1, blinkT = -1, hatchT = -1) { // ST-676 (E116): +brood hatch telegraph
+  function sync(boss, t, ringT = -1, aimT = -1, burstT = -1, blinkT = -1, hatchT = -1, boltTeleT = -1) { // ST-676 (E116): +brood hatch telegraph; ST-677 (E116): +singularity bolt telegraph
     if (!boss || !boss.alive) { group.visible = false; group.scale.setScalar(1); return; }
     const isSplicer = boss.kind === 'splicer'; // ST-143: variant 2 - teal identity
     const isWraith = boss.kind === 'wraith'; // ST-668 (E115): variant 3 - magenta pursuit
     const isBrood = boss.kind === 'brood'; // ST-676 (E116): variant 4 - bio-green summoner
+    const isSingularity = boss.kind === 'singularity'; // ST-677 (E116): variant 5 - indigo area controller
     const isPrime = boss.prime === true; // ST-420: Monolith Prime (kind stays 'monolith'; gold identity)
     const isAbyssal = boss.abyssal === true; // ST-486 (E69): Necro Reef final boss (kind stays 'monolith')
     const isArchon = boss.archon === true; // ST-519 (E75): Zenith Spire final boss (kind stays 'monolith')
-    const r = isSplicer ? CONFIG.splicer.radius : isWraith ? CONFIG.wraith.radius : isBrood ? CONFIG.brood.radius : CONFIG.boss.radius;
+    const r = isSplicer ? CONFIG.splicer.radius : isWraith ? CONFIG.wraith.radius : isBrood ? CONFIG.brood.radius : isSingularity ? CONFIG.singularity.radius : CONFIG.boss.radius;
     const sizeScale = r / CONFIG.boss.radius; // geometry is baked at the Monolith radius
     group.position.set(boss.pos.x, r * 1.3 + 0.3, boss.pos.y);
     group.rotation.y = boss.rot;
@@ -242,8 +245,8 @@ export function createBossMesh(scene) {
     const bodyPulse = isSplicer
       ? 0.30 + 0.30 * (0.5 + 0.5 * Math.sin(t * 4.2))
       : phase2 ? 0.30 + 0.20 * (0.5 + 0.5 * Math.sin(t * 5.6)) : 0.18 + 0.18 * (0.5 + 0.5 * Math.sin(t * 2.4));
-    const bodyHex = isArchon ? CONFIG.campaignBoss.archon.body : isAbyssal ? CONFIG.campaignBoss.abyssal.body : isPrime ? 0xd9a441 : isSplicer ? 0x2dd4bf : isWraith ? CONFIG.wraith.body : isBrood ? CONFIG.brood.body : phase2 ? 0xb44dff : 0x7a4dff; // ST-519 (E75): archon body; ST-486: abyssal necro-magenta; ST-420: prime gold; ST-143: teal vs Monolith purple
-    if (isBrood && _broodBodyEmissive) { hullMat.emissive.copy(_broodBodyEmissive); crownMat.emissive.copy(_broodBodyEmissive); } else if (isWraith && _wraithBodyEmissive) { hullMat.emissive.copy(_wraithBodyEmissive); crownMat.emissive.copy(_wraithBodyEmissive); } else if (isArchon && _archonBodyEmissive) { hullMat.emissive.copy(_archonBodyEmissive); crownMat.emissive.copy(_archonBodyEmissive); } else { hullMat.emissive.setHex(bodyHex); crownMat.emissive.setHex(bodyHex); } // ST-519 (E75): archon body = body x renderLumaGain (HDR emissive, no per-frame alloc)
+    const bodyHex = isArchon ? CONFIG.campaignBoss.archon.body : isAbyssal ? CONFIG.campaignBoss.abyssal.body : isPrime ? 0xd9a441 : isSplicer ? 0x2dd4bf : isWraith ? CONFIG.wraith.body : isBrood ? CONFIG.brood.body : isSingularity ? CONFIG.singularity.body : phase2 ? 0xb44dff : 0x7a4dff; // ST-519 (E75): archon body; ST-486: abyssal necro-magenta; ST-420: prime gold; ST-143: teal vs Monolith purple
+    if (isSingularity && _singularityBodyEmissive) { hullMat.emissive.copy(_singularityBodyEmissive); crownMat.emissive.copy(_singularityBodyEmissive); } else if (isBrood && _broodBodyEmissive) { hullMat.emissive.copy(_broodBodyEmissive); crownMat.emissive.copy(_broodBodyEmissive); } else if (isWraith && _wraithBodyEmissive) { hullMat.emissive.copy(_wraithBodyEmissive); crownMat.emissive.copy(_wraithBodyEmissive); } else if (isArchon && _archonBodyEmissive) { hullMat.emissive.copy(_archonBodyEmissive); crownMat.emissive.copy(_archonBodyEmissive); } else { hullMat.emissive.setHex(bodyHex); crownMat.emissive.setHex(bodyHex); } // ST-519 (E75): archon body = body x renderLumaGain (HDR emissive, no per-frame alloc)
     hullMat.emissiveIntensity = bodyPulse;
     crownMat.emissiveIntensity = bodyPulse * 0.9; // the cap carries a touch less
     const k = boss.hitFlash || 0; // ST-385/E51: white hit-flash (sim scalar; 0 at rest)
@@ -254,12 +257,12 @@ export function createBossMesh(scene) {
       crownMat.emissive.lerp(FLASH_WHITE, k);
       crownMat.emissiveIntensity += sfx * k;
     }
-    coreMat.emissive.setHex(isArchon ? CONFIG.campaignBoss.archon.core : isAbyssal ? CONFIG.campaignBoss.abyssal.core : isPrime ? (phase2 ? 0xffe9a8 : 0xffc94d) : isSplicer ? (phase2 ? 0x7dffea : 0x19e8cf) : isWraith ? CONFIG.wraith.core : isBrood ? CONFIG.brood.core : (phase2 ? 0xff4d6d : 0x9a6bff)); // ST-519 (E75): archon core; ST-486: abyssal core
+    coreMat.emissive.setHex(isArchon ? CONFIG.campaignBoss.archon.core : isAbyssal ? CONFIG.campaignBoss.abyssal.core : isPrime ? (phase2 ? 0xffe9a8 : 0xffc94d) : isSplicer ? (phase2 ? 0x7dffea : 0x19e8cf) : isWraith ? CONFIG.wraith.core : isBrood ? CONFIG.brood.core : isSingularity ? CONFIG.singularity.core : (phase2 ? 0xff4d6d : 0x9a6bff)); // ST-519 (E75): archon core; ST-486: abyssal core
     coreMat.emissiveIntensity = phase2
       ? 1.7 + 0.8 * (0.5 + 0.5 * Math.sin(t * 7.2)) // phase 2: the seam blazes (bloom-threshold cross)
       : 0.85 + 0.45 * (0.5 + 0.5 * Math.sin(t * (isSplicer ? 4.2 : 2.4)));
     // ST-252: rim follows the variant identity (Monolith purple / Splicer teal) with a phase-2 lift.
-    const rimHex = isArchon ? CONFIG.campaignBoss.archon.rim : isAbyssal ? CONFIG.campaignBoss.abyssal.rim : isPrime ? CONFIG.stages.monolithPrime.rim : isSplicer ? CONFIG.boss.rim.splicerColor : isWraith ? CONFIG.wraith.rim : isBrood ? CONFIG.brood.rim : CONFIG.boss.rim.color; // ST-519 (E75): archon rim; ST-420: prime gold rim; ST-486: abyssal rim
+    const rimHex = isArchon ? CONFIG.campaignBoss.archon.rim : isAbyssal ? CONFIG.campaignBoss.abyssal.rim : isPrime ? CONFIG.stages.monolithPrime.rim : isSplicer ? CONFIG.boss.rim.splicerColor : isWraith ? CONFIG.wraith.rim : isBrood ? CONFIG.brood.rim : isSingularity ? CONFIG.singularity.rim : CONFIG.boss.rim.color; // ST-519 (E75): archon rim; ST-420: prime gold rim; ST-486: abyssal rim
     const rimLift = phase2 ? CONFIG.boss.rim.phase2Lift : 1;
     rimHull.color.setHex(rimHex);
     rimCrown.color.setHex(rimHex);
@@ -322,6 +325,17 @@ export function createBossMesh(scene) {
       teleMat1.opacity = 0.5 * Math.min(1, broodHatchP * 3);
       coreMat.emissiveIntensity += 0.9 * broodHatchP;
     } else if (isBrood && ringFlash.on) { ringFlash.mesh.visible = false; teleMat1.opacity = 0; teleMat1.color.copy(teleBase); ringFlash.on = false; }
+    // ST-677 (E116): singularity collapse-bolt telegraph - the threat-red ring tightens over the bolt countdown
+    let singBoltP = 0;
+    if (isSingularity && boltTeleT >= 0) singBoltP = teleProgress(boltTeleT, CONFIG.singularity.boltTelegraph * (phase2 ? CONFIG.singularity.boltTelePhase2Mult : 1));
+    if (singBoltP > 0) {
+      ringFlash.mesh.visible = true; ringFlash.on = true;
+      ringFlash.mesh.position.set(boss.pos.x, teleHeight, boss.pos.y);
+      ringFlash.mesh.scale.setScalar(CONFIG.singularity.radius * 1.3);
+      teleMat1.color.copy(teleBase);
+      teleMat1.opacity = 0.5 * Math.min(1, singBoltP * 3);
+      coreMat.emissiveIntensity += 0.9 * singBoltP;
+    } else if (isSingularity && ringFlash.on) { ringFlash.mesh.visible = false; teleMat1.opacity = 0; teleMat1.color.copy(teleBase); ringFlash.on = false; }
     const sIn = Math.max(0.001, (1 - Math.pow(1 - boss.entered, 3)));
     const posture = boss.isCampaignBoss ? (boss.postureScale || 1) : 1; // ST-456: per-phase posture change
     const gs = sIn * sizeScale * posture;
@@ -395,9 +409,14 @@ export function createBossMesh(scene) {
     obj.traverse((o) => { if (o.isMesh && o.geometry && o.geometry.attributes.position) { const base = o.name.replace(/Mat$/, ''); const key = base.indexOf('Brood_Hull') !== -1 ? 'hull' : base.indexOf('Brood_Pod') !== -1 ? 'crown' : base.indexOf('Brood_Core') !== -1 ? 'core' : null; if (key) g[key] = o.geometry; } });
     broodGeo = g;
   }
+  function useSingularityGLB(obj) { // ST-677 (E116): stash the singularity GLB geometry by node name
+    const g = {};
+    obj.traverse((o) => { if (o.isMesh && o.geometry && o.geometry.attributes.position) { const key = o.name.indexOf("Singularity_Hull") !== -1 ? "hull" : o.name.indexOf("Singularity_Crown") !== -1 ? "crown" : o.name.indexOf("Singularity_Core") !== -1 ? "core" : null; if (key) g[key] = o.geometry; } });
+    singularityGeo = g;
+  }
   function setBossGeometry(variant) { // ST-519 (E75): 'archon' | 'monolith'; swaps geoms AND applies the base palette
     // (the luma audit freezes rAF so sync() never runs). Missing archon GLB keeps monolith geometry (E57 rule-10 fallback).
-    const target = (variant === 'archon') ? archonGeo : (variant === 'wraith') ? wraithGeo : (variant === 'brood') ? broodGeo : monolithGeo;
+    const target = (variant === 'archon') ? archonGeo : (variant === 'wraith') ? wraithGeo : (variant === 'brood') ? broodGeo : (variant === 'singularity') ? singularityGeo : monolithGeo;
     if (target) { for (const [m, k] of [[hull, 'hull'], [crown, 'crown'], [core, 'core']]) if (target[k]) m.geometry = target[k]; }
     if (variant === 'archon') { const ac = CONFIG.campaignBoss.archon; const gain = (ac.renderLumaGain != null) ? ac.renderLumaGain : 1;
       _archonBodyEmissive = new THREE.Color(ac.body).multiplyScalar(gain);
@@ -411,11 +430,15 @@ export function createBossMesh(scene) {
       _broodBodyEmissive = new THREE.Color(bc.body).multiplyScalar(gain);
       hullMat.emissive.copy(_broodBodyEmissive); crownMat.emissive.copy(_broodBodyEmissive);
       coreMat.emissive.setHex(bc.core); rimHull.color.setHex(bc.rim); rimCrown.color.setHex(bc.rim);
+    } else if (variant === 'singularity') { const sc = CONFIG.singularity; const gain = (sc.renderLumaGain != null) ? sc.renderLumaGain : 1; // ST-677 (E116)
+      _singularityBodyEmissive = new THREE.Color(sc.body).multiplyScalar(gain);
+      hullMat.emissive.copy(_singularityBodyEmissive); crownMat.emissive.copy(_singularityBodyEmissive);
+      coreMat.emissive.setHex(sc.core); rimHull.color.setHex(sc.rim); rimCrown.color.setHex(sc.rim);
     } else { hullMat.emissive.setHex(0x7a4dff); crownMat.emissive.setHex(0x7a4dff); coreMat.emissive.setHex(0x9a6bff);
       rimHull.color.setHex(CONFIG.boss.rim.color); rimCrown.color.setHex(CONFIG.boss.rim.color); }
   }
 
-  return { sync, mesh: group, useGLB, useArchonGLB, useWraithGLB, useBroodGLB, setBossGeometry, telestate: () => ({ // ST-290: probe (on-demand alloc, __vr precedent); ST-519 (E75): +archon remesh API
+  return { sync, mesh: group, useGLB, useArchonGLB, useWraithGLB, useBroodGLB, useSingularityGLB, setBossGeometry, telestate: () => ({ // ST-290: probe (on-demand alloc, __vr precedent); ST-519 (E75): +archon remesh API
     ringV: ringWarn.mesh.visible, ringS: ringWarn.mesh.scale.x, ringO: teleMat0.opacity, coreI: coreMat.emissiveIntensity, coreHex: coreMat.emissive.getHexString(),
     flashV: ringFlash.mesh.visible, flashS: ringFlash.mesh.scale.x, flashO: teleMat1.opacity,
   }) };

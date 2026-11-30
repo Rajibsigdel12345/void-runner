@@ -32,6 +32,7 @@ import { createBeaconRenderer } from './render/beaconMesh.js'; // ST-518 (E75)
 import { createBatterRenderer } from './render/batterMesh.js'; // ST-665 (E115)
 import { createAegisRenderer } from './render/aegisMesh.js'; // ST-666 (E115)
 import { createPulseRenderer } from './render/pulseMesh.js'; // ST-667 (E115)
+import { createSingularityField } from './render/singularityField.js'; // ST-677 (E116)
 import { createBossHealth, createBossHealthVertical } from './render/bossHealth.js';
 import { createEnemyBulletRenderer } from './render/enemyBulletMesh.js';
 import { createPowerupRenderer } from './render/powerupMesh.js';
@@ -334,6 +335,7 @@ else if (name === 'sweeper') sweeperRenders.useGLB(entry.object); // ST-518 (E75
 else if (name === 'beacon') beaconRenders.useGLB(entry.object); // ST-518 (E75): procedural until the GLB lands
 else if (name === 'bossArchon') bossMesh.useArchonGLB(entry.object); // ST-519 (E75): the Archon throne (stash; geometry applied at boss spawn)
 else if (name === 'brood') bossMesh.useBroodGLB(entry.object); // ST-676 (E116) brood summoner (stash; geometry applied at spawn)
+else if (name === 'singularity') bossMesh.useSingularityGLB(entry.object); // ST-677 (E116) singularity (stash; geometry applied at spawn)
    else if (name === 'debrisChunk') debris.setGeometry('chunk', entry.object); // ST-381 (I411): GLB over the procedural fallback
    else if (name === 'debrisSliver') debris.setGeometry('sliver', entry.object);
   else if (name === 'arenaRing') arenaRing.useGLB(entry.object); // I212
@@ -727,6 +729,7 @@ const screens = createScreens(document.body, {
 const particles = createParticles(scene, CONFIG.fx.particleSprite);
 const shockwaves = createShockwaves(scene, CONFIG.fx.shockwave); // ST-238 (I245): one shared geometry + fixed mesh pool
 const debris = createDebrisField(scene, CONFIG.debris); // ST-381 (I411): transient shatter pool (0 live at rest = +0 draw calls)
+const singField = createSingularityField(scene, CONFIG); // ST-677 (E116): hazard-well zone renderer (pooled, 0 draw calls at rest)
 // ST-381 (I411): per-class shatter dispatch - the 3D cousin of the particle burst (same class
 // tint, same death point). Tint = the existing burst palette color, no new hues. FX Low halves
 // the count (ceil); FX Off is gated by fxCount > 0 at the call site; reduced motion by !motionOff.
@@ -1135,7 +1138,7 @@ function tick(dt, intent) {
     if (haptic) haptics.pulse(haptic);
     if (e.type === 'wave') banner.showWave(e.data.n, e.data.mod, e.data.endless);
     else if (e.type === 'waveCleared') banner.showCleared(e.data.n, e.data.bonus);
-    else if (e.type === 'bossSpawn') { const _prime = !!(world.boss && world.boss.prime); const _archon = !!(world.boss && world.boss.archon); const _wraith = !!(world.boss && world.boss.kind === 'wraith'); const _brood = !!(world.boss && world.boss.kind === 'brood'); _lastBossPrime = _prime; _lastBossArchon = _archon; bossMesh.setBossGeometry(_archon ? 'archon' : _wraith ? 'wraith' : _brood ? 'brood' : 'monolith'); banner.showBossWarn(); banner.showBoss(e.data.wave, e.data.hp, _archon ? tr('banner.boss.archon') : _prime ? tr('banner.boss.prime') : (e.data.kind === 'wraith' ? tr('banner.boss.wraith') : e.data.kind === 'brood' ? tr('banner.boss.brood') : e.data.kind === 'splicer' ? tr('banner.boss.splicer') : tr('banner.boss.monolith')), _archon ? 'archon' : _prime ? 'prime' : e.data.kind); if (e.data.kind === 'splicer') toast(tr('toast.splicer')); if (e.data.kind === 'wraith') toast(tr('toast.wraith')); if (e.data.kind === 'brood') toast(tr('toast.brood')); if (world.mode === 'endless' && !_bossTeachShown) { _bossTeachShown = true; toast(tr('toast.boss_teach', { hp: e.data.hp })); } } // I154: kind for variant glow; ST-420 (I450): Prime gold identity (flag on world.boss; payload has no prime); ST-519 (E75): archon remesh + label // I465/ST-433 B2: showBossWarn() pre-card leads the intro; ST-135/143: boss intro
+    else if (e.type === 'bossSpawn') { const _prime = !!(world.boss && world.boss.prime); const _archon = !!(world.boss && world.boss.archon); const _wraith = !!(world.boss && world.boss.kind === 'wraith'); const _brood = !!(world.boss && world.boss.kind === 'brood'); const _sing = !!(world.boss && world.boss.kind === 'singularity'); _lastBossPrime = _prime; _lastBossArchon = _archon; bossMesh.setBossGeometry(_archon ? 'archon' : _wraith ? 'wraith' : _brood ? 'brood' : _sing ? 'singularity' : 'monolith'); banner.showBossWarn(); banner.showBoss(e.data.wave, e.data.hp, _archon ? tr('banner.boss.archon') : _prime ? tr('banner.boss.prime') : (e.data.kind === 'wraith' ? tr('banner.boss.wraith') : e.data.kind === 'brood' ? tr('banner.boss.brood') : e.data.kind === 'singularity' ? tr('banner.boss.singularity') : e.data.kind === 'splicer' ? tr('banner.boss.splicer') : tr('banner.boss.monolith')), _archon ? 'archon' : _prime ? 'prime' : e.data.kind); if (e.data.kind === 'splicer') toast(tr('toast.splicer')); if (e.data.kind === 'wraith') toast(tr('toast.wraith')); if (e.data.kind === 'brood') toast(tr('toast.brood')); if (e.data.kind === 'singularity') toast(tr('toast.singularity')); if (world.mode === 'endless' && !_bossTeachShown) { _bossTeachShown = true; toast(tr('toast.boss_teach', { hp: e.data.hp })); } } // I154: kind for variant glow; ST-420 (I450): Prime gold identity (flag on world.boss; payload has no prime); ST-519 (E75): archon remesh + label // I465/ST-433 B2: showBossWarn() pre-card leads the intro; ST-135/143: boss intro
     else if (e.type === 'wardenSpawn') toast(tr('toast.warden')); // ST-137: mini-boss callout
     else if (e.type === 'stingerSpawn') toast(tr('toast.stinger')); // ST-229: first spawn of the run calls out the charger
 else if (e.type === 'flyerSpawn') toast(tr('toast.flyer')); // ST-232: first spawn of the run calls out the evasive target
@@ -1212,6 +1215,9 @@ else if (e.type === 'droneDecay') { particles.burst(e.data.pos.x, e.data.pos.y, 
         else if (e.type === 'wraithBlink') { particles.burst(e.data.from.x, e.data.from.y, { count: Math.max(5, Math.ceil(fxCount * 0.5)), palette: CONFIG.fx.palette.wraith, speed: 6, life: 0.4 }); particles.burst(e.data.to.x, e.data.to.y, { count: Math.max(8, Math.ceil(fxCount * 0.8)), palette: CONFIG.fx.palette.wraith, speed: 7, life: 0.5, shape: 'radial' }); shockwaves.spawn(e.data.to.x, e.data.to.y, { radius: 3.0, color: CONFIG.fx.palette.wraith[0] }); juiceTally.record('wraithBlink', { ring: 1 }); } // ST-668 (E115): phase jump (double burst + ring, no shake)
         else if (e.type === 'broodHatch') particles.burst(e.data.pos.x, e.data.pos.y, { count: 8, palette: CONFIG.fx.palette.brood, speed: 6, life: 0.5, shape: 'radial' }); // ST-676 (E116): minion-deploy wisp
         else if (e.type === 'broodVolley') particles.burst(e.data.pos.x, e.data.pos.y, { count: 5, palette: CONFIG.fx.palette.brood, speed: 5, life: 0.25 }); // ST-676 (E116): volley muzzle
+        else if (e.type === 'singularityWell') particles.burst(e.data.pos.x, e.data.pos.y, { count: 10, palette: CONFIG.fx.palette.singularity, speed: 3, life: 0.6, shape: 'radial' }); // ST-677 (E116): well wisp
+        else if (e.type === 'singularityWellActive') particles.burst(e.data.pos.x, e.data.pos.y, { count: 14, palette: CONFIG.fx.palette.singularity, speed: 5, life: 0.7, shape: 'ring' }); // ST-677 (E116): well ignition
+        else if (e.type === 'singularityBolt') particles.burst(e.data.pos.x, e.data.pos.y, { count: 5, palette: CONFIG.fx.palette.singularity, speed: 5, life: 0.25 }); // ST-677 (E116): collapse-bolt muzzle
 
       else if (e.type === 'bossSpawn') { particles.burst(e.data.pos.x, e.data.pos.y, { count: fxCount, palette: CONFIG.fx.palette.boss, speed: 8, life: 0.7 }); shake.trigger(shakeEnergy('bossSpawn', CONFIG.fx.shakeTable)); flashA = Math.min(0.8, flashA + flashEnergy('bossSpawn', CONFIG.fx.flashTable)); juiceTally.record('bossSpawn', { shake: 1, flash: 1 }); } // ST-055/ST-175
       else if (e.type === 'bossPhase2') { hitStop = Math.max(hitStop, CONFIG.fx.hitStop.bossPhase2); juiceTally.record('bossPhase2', { hitStop: 1 }); } // ST-217: 40 ms hit-stop on enrage entry (hit-stop only - no shake/flash; phase < death in the juice hierarchy)
@@ -1398,21 +1404,23 @@ installPrompt.setMenuVisible(st === STATE.MENU); // ST-512 (I546, E74 D4): insta
   rockRenders.sync(world.field, simT); // ST-139
   mineRenders.sync(world.mines, simT); // ST-054
   droneRenders.sync(world.drones, simT); // ST-117
+  singField.sync(world.wells, simT); // ST-677 (E116)
   { // ST-290 (I311): boss attack telegraph state - render-layer only (reads the public game-time
     // timers; -1 = no window). fx off = none (R-E29-1); entered < 1 = held (the timers are held too).
     const tb = world.boss;
     const teleOn = !!(tb && tb.alive && tb.entered >= 1 && liveSettings.fx !== "off");
-    let _ringT = -1, _aimT = -1, _burstT = -1, _blinkT = -1, _hatchT = -1; // ST-668 (E115): +wraith phase-lock; ST-676 (E116): +brood hatch telegraph
+    let _ringT = -1, _aimT = -1, _burstT = -1, _blinkT = -1, _hatchT = -1, _boltTeleT = -1; // ST-668 (E115): +wraith phase-lock; ST-676 (E116): +brood hatch telegraph; ST-677 (E116): +singularity collapse-bolt telegraph
     if (tb && tb.alive && tb.isCampaignBoss && tb.entered >= 1) { // ST-456: the campaign boss feeds its OWN move-set timers
       if (liveSettings.fx !== "off") { _aimT = tb.teleAim; _ringT = tb.teleRing; } // R-E29-1: fx off = no telegraphs (the weak orb itself is identity, always visible)
     } else if (teleOn) {
       _ringT = tb.kind === "monolith" ? tb.ringTimer : -1;
-      _aimT = (tb.kind === "wraith" || tb.kind === "brood") ? -1 : world.bossFireTimer; // ST-668 (E115): wraith has no aim telegraph; ST-676 (E116): brood either
+      _aimT = (tb.kind === "wraith" || tb.kind === "brood" || tb.kind === "singularity") ? -1 : world.bossFireTimer; // ST-668 (E115): wraith has no aim telegraph; ST-676 (E116): brood either; ST-677 (E116): singularity too (the bolt ring owns anticipation)
       _burstT = tb.kind === "monolith" ? world.bossBurstTimer : -1;
       _blinkT = tb.kind === "wraith" ? tb.blinkTeleT : -1; // ST-668 (E115): phase-lock telegraph timer
       _hatchT = tb.kind === "brood" ? tb.hatchTeleT : -1; // ST-676 (E116): hatch telegraph timer
+      _boltTeleT = tb.kind === "singularity" ? tb.boltTeleT : -1; // ST-677 (E116): collapse-bolt telegraph timer
     }
-    bossMesh.sync(world.boss, simT, _ringT, _aimT, _burstT, _blinkT, _hatchT); // ST-055/290; ST-456: campaign timers; ST-668 (E115): wraith blink telegraph; ST-676 (E116): brood hatch
+    bossMesh.sync(world.boss, simT, _ringT, _aimT, _burstT, _blinkT, _hatchT, _boltTeleT); // ST-055/290; ST-456: campaign timers; ST-668 (E115): wraith blink telegraph; ST-676 (E116): brood hatch
   }
   wardenMesh.sync(world.warden, simT); // ST-137
   stingerRenders.sync(world.stingers, simT, motionOff); // ST-229: core glow FX-tier-independent; telegraph wobble motion-gated

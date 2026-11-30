@@ -25,6 +25,7 @@ import { Monolith, bossHpForWave, bossBurstVectors } from './boss.js';
 import { Splicer, splicerHpForWave } from './splicer.js';
 import { Wraith, wraithHpForWave } from './wraith.js';
 import { Brood, broodHpForWave } from './brood.js'; // ST-676 (E116)
+import { Singularity, singularityHpForWave } from './singularity.js'; // ST-677 (E116)
 import { CampaignBoss } from './campaignBoss.js'; // ST-456 (E64): the campaign end-of-level boss
 import { Warden } from './warden.js'; // ST-136
 import { EnemyBulletField } from './enemyBullets.js';
@@ -76,6 +77,7 @@ this.pulses = new PulseField(rng, cfg); // ST-667 (E115)
     this.warden = null; // ST-136
     this.bossBursts = 0; // ST-134: volley count (spiral offset)
     this.bossSpawnCount = 0; // ST-143: alternates the Monolith / Splicer variant
+    this.wells = []; // ST-677 (E116): singularity hazard-well zones (World-owned)
     this.events = [];
     this._eventSpare = [];
     this.scoreKeeper = new ScoreKeeper(cfg);
@@ -441,6 +443,11 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
         const ev = this.boss.step(edt, this.ship.pos, this.ship.vel, minionsAlive);
         if (ev.hatch) this.broodHatch(ev.hatch);
         if (ev.volley) this.broodVolley(ev.volley);
+      } else if (this.boss.kind === 'singularity') { // ST-677 (E116): variant 5 - the area controller (4-arg step; the World owns the wells + bolt)
+        const wellsAlive = this.wells.reduce((a, z) => a + (z.teleT <= 0 ? 1 : 0), 0);
+        const ev = this.boss.step(edt, this.ship.pos, this.ship.vel, wellsAlive);
+        if (ev.wellTele) this.singularityWellTelegraph(ev.wellTele);
+        if (ev.boltDir) this.singularityBolt(ev.boltDir);
       } else {
         if (this.boss.step(edt, this.ship.pos) === 'ring') this.bossRingBurst(); // ST-115: scaled under slow-mo
         if (typeof this.boss.drainBolts === 'function') { // ST-143: Splicer spiral bolts
@@ -470,6 +477,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
     this.resolveBulletBoss(); // ST-055
     this.resolveBulletWarden(); // ST-136
     this.resolveShipMines(); // ST-054
+    this.singularityWellsTick(edt); // ST-677 (E116)
     this.resolveBulletDrones(); // ST-117
     this.resolveShipDrones(); // ST-117
     this.resolveBulletStingers(); // ST-229
@@ -677,11 +685,12 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
     if (this.mode === 'campaign') return; // ST-453 (E64): campaign bosses come from level ends only (per-wave = endless)
     if (wave % b.everyWave !== 0 || this.boss) return;
     // ST-143: alternate the variant by boss-spawn count (0 = Monolith, 1 = Splicer, ...)
-    const variant = this.bossSpawnCount % 5; // ST-676 (E116): 0 Monolith / 1 Splicer / 2 Wraith / 3 Brood / 4 Monolith placeholder (Singularity at I725)
+    const variant = this.bossSpawnCount % 5; // ST-677 (E116): 0 Monolith / 1 Splicer / 2 Wraith / 3 Brood / 4 Singularity
     const useSplicer = variant === 1;
     const useWraith = variant === 2;
     const useBrood = variant === 3;
-    const rad = useSplicer ? this.cfg.splicer.radius : useWraith ? this.cfg.wraith.radius : useBrood ? this.cfg.brood.radius : b.radius;
+    const useSingularity = variant === 4;
+    const rad = useSplicer ? this.cfg.splicer.radius : useWraith ? this.cfg.wraith.radius : useBrood ? this.cfg.brood.radius : useSingularity ? this.cfg.singularity.radius : b.radius;
     const R = this.cfg.arena.radius - rad;
     let pos = null, tries = 0;
     do {
@@ -705,6 +714,9 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
     } else if (useBrood) {
       this.boss = new Brood(this.rng, this.cfg, pos, broodHpForWave(this.cfg, wave)); // ST-676 (E116): variant 4 - the summoner
       this.bossFireTimer = this.cfg.brood.volleyEvery; // ST-676: shape only; the brood dispatch owns the cadence
+    } else if (useSingularity) {
+      this.boss = new Singularity(this.rng, this.cfg, pos, singularityHpForWave(this.cfg, wave)); // ST-677 (E116): variant 5 - the area controller
+      this.bossFireTimer = this.cfg.singularity.boltEvery; // ST-677: shape only; the singularity dispatch owns the cadence
     } else {
       this.boss = new Monolith(this.rng, this.cfg, pos, bossHpForWave(this.cfg, wave)); // ST-064: endless-arc HP
       this.bossFireTimer = b.fireEvery; // ST-056: fresh boss starts a full interval
@@ -779,6 +791,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
     for (let i = 0; i < split; i++) this.field.spawn(splitSize, 1, { x: px, y: py });
     this.emit('bossDeath', { pos: { x: px, y: py }, kind: boss.kind }); // ST-143: variant tag
     this.boss = null;
+    this.wells = []; // ST-677 (E116)
     this.bossRelease = 1; // ST-241: arm the post-death release decay
     this._campaignAfterBossDeath(boss); // ST-419: campaign stage-end hook (no-op in endless)
   }
@@ -1054,6 +1067,47 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
     this.emit('broodHatch', { pos: { x: h.x, y: h.y }, count: placed });
   }
 
+  singularityWellTelegraph(t) { // ST-677 (E116): the World owns the well zones (one entry per concurrent field)
+    const sg = this.cfg.singularity;
+    this.wells.push({ pos: { x: t.x, y: t.y }, r: sg.wellRadius, teleT: sg.wellTelegraph, activeT: sg.wellActive, hitDone: false });
+    this.emit('singularityWell', { pos: { x: t.x, y: t.y }, r: sg.wellRadius });
+  }
+  singularityWellsTick(edt) { // ST-677 (E116): tick the well zones - telegraph -> active -> expire; ONE hit per ship entry
+    if (this.wells.length === 0) return;
+    const sg = this.cfg.singularity;
+    const shipOk = !this.ship.isInvulnerable && this.lives > 0;
+    for (let i = this.wells.length - 1; i >= 0; i--) {
+      const z = this.wells[i];
+      if (z.teleT > 0) {
+        z.teleT -= edt;
+        if (z.teleT <= 0) { z.teleT = 0; this.emit('singularityWellActive', { pos: { x: z.pos.x, y: z.pos.y }, r: z.r }); }
+        continue;
+      }
+      z.activeT -= edt;
+      if (z.activeT <= 0) { this.wells.splice(i, 1); continue; }
+      if (!shipOk) continue;
+      const d = Math.hypot(this.ship.pos.x - z.pos.x, this.ship.pos.y - z.pos.y);
+      if (d < z.r + this.cfg.ship.radius) {
+        if (!z.hitDone) {
+          z.hitDone = true; // one hit per entry (mine-like; re-entry re-arms)
+          const livesLeft = this.shipDamage();
+          this.scoreKeeper.onDamage();
+          const nx = this.ship.pos.x - z.pos.x, ny = this.ship.pos.y - z.pos.y;
+          const nn = Math.hypot(nx, ny) || 1;
+          this.emit('hit', { pos: { x: this.ship.pos.x, y: this.ship.pos.y }, knock: { x: nx / nn, y: ny / nn }, lives: livesLeft, source: 'singularity' });
+          this.ship.damage(v2(nx / nn, ny / nn));
+          if (livesLeft <= 0) this._onLivesZero(); // ST-453 (E64)
+        }
+      } else {
+        z.hitDone = false; // re-arm on exit
+      }
+    }
+  }
+  singularityBolt(dir) { // ST-677 (E116): the heavy collapse bolt (World owns the bullet)
+    const sg = this.cfg.singularity;
+    this.enemyBullets.fire(this.boss.pos, { x: dir.x, y: dir.y }, sg.boltSpeed, sg.boltRadius);
+    this.emit('singularityBolt', { pos: { x: this.boss.pos.x, y: this.boss.pos.y } });
+  }
   /** ST-133/143: aimed-bolt cadence - per-variant, with the enrage multiplier. */
   bossAimEvery() {
     if (this.boss.kind === 'splicer') {
