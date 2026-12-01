@@ -1,0 +1,5 @@
+
+> void-runner@0.2.0 dev
+> node scripts/serve.mjs 5173
+
+void-runner static server: http://localhost:5173 (root: E:\Game)
