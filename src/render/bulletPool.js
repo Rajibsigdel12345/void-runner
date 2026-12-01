@@ -28,6 +28,11 @@ function makeTrailTexture() {
 
 export function createBulletPool(scene, max = CONFIG.weapon.maxBullets) { // ST-702 (I750): optional pool size (the drone ally pool is small)
   const geo = new THREE.SphereGeometry(CONFIG.weapon.bulletRadius, 8, 8);
+  const rb = CONFIG.weapon.bulletRadius; // I781/ST-725 (E129): per-kind silhouettes, long axis baked to LOCAL X
+  const cannonGeo = new THREE.CylinderGeometry(rb, rb, 2.2 * rb, 8).rotateZ(Math.PI / 2); // shot, axis -> X
+  const railGeo = new THREE.BoxGeometry(4.5 * rb, 0.5 * rb, 0.5 * rb); // long thin slab, X-long
+  const missileGeo = new THREE.ConeGeometry(0.55 * rb, 2.6 * rb, 8).rotateZ(-Math.PI / 2); // apex -> +X
+  const plasmaGeo = new THREE.IcosahedronGeometry(rb * 1.1, 0); // faceted gem (rotation-invariant)
   const mat = new THREE.MeshBasicMaterial({ color: CONFIG.fx.palette.bulletLevel[0] }); // ST-248: cockpit-cyan accent (config)
   const railMat = new THREE.MeshBasicMaterial({ color: CONFIG.fx.palette.railBullet }); // ST-694: railgun head
   const missileMat = new THREE.MeshBasicMaterial({ color: CONFIG.fx.palette.missileBullet }); // ST-695: missile head
@@ -123,9 +128,9 @@ export function createBulletPool(scene, max = CONFIG.weapon.maxBullets) { // ST-
         0, 0, 0, 1
       );
       m.material = kind === 'rail' ? railMat : kind === 'missile' ? missileMat : kind === 'plasma' ? plasmaMat : mat; // ST-694/ST-695/ST-696: per-kind head
-      if (kind === 'rail') { m.quaternion.setFromRotationMatrix(_basis); m.scale.set(2.0, 0.7, 0.7); } // I771/ST-722: stretched along velocity
-      else if (kind === 'plasma') { m.quaternion.identity(); m.scale.setScalar(1.9 * (1 + 0.12 * Math.sin(performance.now() * 0.008 + idx))); } // I771/ST-722: slow wobble (render-only)
-      else { m.quaternion.identity(); m.scale.setScalar(kind === 'missile' ? 1.25 : 1); } // I771/ST-722: identity every frame - pooled meshes never leak
+      m.geometry = kind === 'rail' ? railGeo : kind === 'missile' ? missileGeo : kind === 'plasma' ? plasmaGeo : cannonGeo; // I781/ST-725 (E129): per-kind silhouette (0 new draw calls - pooled meshes)
+      if (kind === 'plasma') { m.quaternion.identity(); m.scale.setScalar(1.9 * (1 + 0.12 * Math.sin(performance.now() * 0.008 + idx))); } // I781/ST-725: slow wobble (render-only)
+      else { m.quaternion.setFromRotationMatrix(_basis); m.scale.setScalar(1); } // I781/ST-725 (E129): long axis -> velocity (cannon/rail/missile); pooled meshes never leak
       m.position.set(b.pos.x, 0.4, b.pos.y);
       m.visible = true;
 

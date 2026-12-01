@@ -146,7 +146,7 @@ this.pulses = new PulseField(rng, cfg); // ST-667 (E115)
   }
 
   /** I152: player bullet connected - mark it dead and count the hit for accuracy. */
-  onPlayerBulletHit(bulletId) { if (this.weapons.markHit(bulletId)) { this.scoreKeeper.onShotHit(); const _b = this.weapons.bullets.find(x => x.id === bulletId && !x.dead); if (_b && _b.kind === 'rail') this.emit('railPierce', { pos: _b.pos }); } else this.allyWeapons.markHit(bulletId); } // ST-702 (I750): ally shots die on hit but don't count player accuracy; I771/ST-722: rail pierce-through feedback
+  onPlayerBulletHit(bulletId) { if (this.weapons.markHit(bulletId)) { this.scoreKeeper.onShotHit(); const _hit = this.weapons.bullets.find(x => x.id === bulletId); if (_hit) this.emit('bulletImpact', { pos: _hit.pos, kind: _hit.kind }); const _b = this.weapons.bullets.find(x => x.id === bulletId && !x.dead); if (_b && _b.kind === 'rail') this.emit('railPierce', { pos: _b.pos }); } else this.allyWeapons.markHit(bulletId); } // ST-702 (I750): ally shots die on hit but don't count player accuracy; I771/ST-722: rail pierce-through feedback; I781/ST-725 (E129): per-weapon impact (player pool only)
   get gameOver() { return this.game.in(STATE.GAME_OVER); }
 
   /** ST-122: current weapon level (1-based) from the wave - highest level whose minWave <= wave. */
