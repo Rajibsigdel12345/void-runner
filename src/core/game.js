@@ -38,6 +38,7 @@ import { StormField } from './storm.js'; // ST-705
 import { GateField } from './gate.js'; // ST-711 (E123)
 import { SweepField } from './sweep.js'; // ST-716 (E124)
 import { ShockField } from './shock.js'; // ST-720 (E125)
+import { ChasmField } from './chasm.js'; // ST-724 (E128 P2)
 import { IonBankField } from './ionBank.js'; // ST-723 (E127)
 import { bulletHitRock, shipHitRock } from './collision.js';
 import { CONFIG } from './config.js';
@@ -90,6 +91,7 @@ this.pulses = new PulseField(rng, cfg); // ST-667 (E115)
     this.gates = new GateField(rng, cfg); // ST-711 (E123)
     this.sweep = new SweepField(rng, cfg); // ST-716 (E124)
     this.shock = new ShockField(rng, cfg); // ST-720 (E125)
+    this.chasm = new ChasmField(rng, cfg); // ST-724 (E128 P2)
     this.ionBank = new IonBankField(rng, cfg); // ST-723 (E127)
     this.bossFireTimer = this.cfg.boss.fireEvery; // ST-056
     this._bossPhaseEmitted = false; // ST-133: enrage event fires once per boss
@@ -347,6 +349,21 @@ this.pulses = new PulseField(rng, cfg); // ST-667 (E115)
           const nx = (this.ship.pos.x - sh.hit.x), ny = (this.ship.pos.y - sh.hit.y);
           const n = Math.hypot(nx, ny) || 1;
           this.emit('hit', { pos: { x: this.ship.pos.x, y: this.ship.pos.y }, knock: { x: nx/n, y: ny/n }, lives: livesLeft, source: 'shock' });
+          this.ship.damage(v2(nx/n, ny/n));
+          if (livesLeft <= 0) this._onLivesZero();
+        }
+      }
+    }
+    if (this.mode === 'endless' && !this.replayMode) { // ST-724 (E128 P2): endless-only; campaign + replay stay NEUTRAL
+      const ch = this.chasm.step(edt, { wave: this.waves.wave, shipPos: this.ship.pos });
+      for (const ev of ch.events) this.emit(ev.type, ev.data);
+      if (ch.hit) {
+        if (!this.ship.isInvulnerable && this.lives > 0) {
+          const livesLeft = this.shipDamage();
+          this.scoreKeeper.onDamage();
+          const nx = (this.ship.pos.x - ch.hit.x), ny = (this.ship.pos.y - ch.hit.y);
+          const n = Math.hypot(nx, ny) || 1;
+          this.emit('hit', { pos: { x: this.ship.pos.x, y: this.ship.pos.y }, knock: { x: nx/n, y: ny/n }, lives: livesLeft, source: 'chasm' });
           this.ship.damage(v2(nx/n, ny/n));
           if (livesLeft <= 0) this._onLivesZero();
         }
@@ -635,6 +652,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
     this.resolveBulletGates(); // ST-711 (E123)
     this.resolveBulletSweep(); // ST-716 (E124)
     this.resolveBulletShock(); // ST-720 (E125)
+    this.resolveBulletChasm(); // ST-724 (E128 P2)
     this.resolveBulletIonBank(); // ST-723 (E127)
     this.resolveShipSentries(); // ST-448
     this.resolveShipWasps(); // ST-448
@@ -2418,6 +2436,11 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
     for (const b of this._shots()) { if (b.dead) continue; if (this.shock.contains(b.pos.x, b.pos.y)) { b.dead = true; b.absorbed = true; } }
     this.weapons.compact();
   }
+  resolveBulletChasm() { // ST-724 (E128 P2): bullets are absorbed in the open pit (no score, wreck/gate/sweep pattern)
+    if (this.chasm.phase !== 'open') return;
+    for (const b of this._shots()) { if (b.dead) continue; if (this.chasm.contains(b.pos.x, b.pos.y)) { b.dead = true; b.absorbed = true; } }
+    this.weapons.compact();
+  }
   resolveBulletIonBank() { // ST-723 (E127): bullets die silently in the gas disc (no score, shock pattern)
     if (this.ionBank.phase !== "live") return;
     for (const b of this._shots()) { if (b.dead) continue; if (this.ionBank.contains(b.pos.x, b.pos.y)) { b.dead = true; b.absorbed = true; } }
@@ -2686,6 +2709,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
     this.gates.reset(); // ST-711 (E123)
     this.sweep.reset(); // ST-716 (E124)
     this.shock.reset(); // ST-720 (E125)
+    this.chasm.reset(); // ST-724 (E128 P2)
     this.ionBank.reset(); // ST-723 (E127)
     this.bossFireTimer = this.cfg.boss.fireEvery; // ST-056
     this._bossPhaseEmitted = false; // ST-133

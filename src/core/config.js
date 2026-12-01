@@ -1308,6 +1308,28 @@ export const CONFIG = {
     color: 0xd8ffe8,    // pale mint register (band-3 family); rendered-luma gated below
     renderLumaGain: 0.6 // I768 FROZEN WITH MEASUREMENT (luma_audit768.mjs g1: 5-gain ladder 0.3/0.45/0.6/0.8/1.0 vs the arena-floor backdrop p50 35.34 - ALL candidates clean [visible + not-blown, 0 clip at every gain]; mid-ladder g0.6 picked for additive-stacking headroom: p50 188.59 / p90 191.23 / maxChan 197 / dlumaVsBg 153.25; I764 waiver: full-fleet AND-test waived, transient hazard + pre-validated band-3 accent family)
   },
+  chasm: {
+    // ST-724 (E128 P2): CHASM - band-2 'The Hollow' pit-opening DAMAGE hazard (w31+).
+    // A seeded anchor within 20 u of center: 1.5 s warning-ring telegraph (no
+    // collision) -> the pit opens for 5 s (pit r 3.5; ONE ship hit, knock FROM
+    // the anchor THROUGH the ship, 1.8 s invuln via ship.damage) -> 0.8 s close
+    // (no collision) -> idle + seeded 18-30 s rearm. Endless-only: campaign +
+    // replay stay NEUTRAL. Rocks/enemies pass through (documented); bullets are
+    // ABSORBED with no score (wreck/gate/sweep pattern). Render: procedural dark
+    // pit disc + glowing ice edge ring (canvas radial gradient, 2 meshes, +0 at
+    // rest, +2 while live, band-2 cold ice register 0xcfd8ff family) - documented
+    // asset-store fallback (I778 recon: all Blender asset libraries OFF;
+    // I759/I764/I768/I773/I774 procedural precedent).
+    firstWave: 31,      // The Hollow band; 31 % boss.everyWave(5) = 1 -> non-boss debut (w30 is a boss wave)
+    intervalMin: 18,    // seconds between chasms (seeded roll, min)
+    intervalMax: 30,    // seeded roll, max
+    telegraph: 1.5,     // warning-ring phase (no collision)
+    openDur: 5,         // open pit lifetime (s)
+    pitRadius: 3.5,     // pit radius (u)
+    anchorRadius: 20,   // spawn anchor distance from center (u)
+    color: 0xcfd8ff,    // band-2 The Hollow cold ice register (spec pre-validated accent family)
+    renderLumaGain: 0.6 // I778 FROZEN WITH MEASUREMENT (luma_audit778.mjs g1: 5-gain ladder 0.3/0.45/0.6/0.8/1.0 on the additive ring vs the arena-floor backdrop p50 37.41 - ALL candidates clean [visible dlumaVsBg 116-180 >= 40 + not-blown p90 154-217 < 245, clipFrac 0 at every gain]; mid-ladder g0.6: p50 193.59 / p90 194.52 / maxChan 211 / dlumaVsBg 156.18 / hue 230.3; I764 waiver: full-fleet AND-test waived, transient additive hazard + pre-validated band-2 cold-ice accent family; pit disc is normal-blend + dark -> zero additive/bloom risk, so the audit isolates the ring)
+  },
   ionBank: {
     // ST-723 (E127): ION BANK - band-0 'Nebula Drift' drifting gas-disc hazard (w11+).
     // One at a time, an ionized gas bank drifts across the arena on a seeded chord:
