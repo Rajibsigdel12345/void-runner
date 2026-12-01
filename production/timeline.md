@@ -720,3 +720,7 @@ The ember sea is over past wave twenty-seven. The arena crosses into a new regis
 ## I758 - E123: a planet on the horizon
 
 Out on the horizon, far past the arena rim, a planet has arrived. From wave twenty-eight on, a ringed gas giant with banded cream, tan, orange and brown clouds, a pale three-band ring, and a small grey moon hang in the cold sky, turning slowly in place. They are scenery: they do not fight you, and you cannot hit them. As you asked, they came from a free art store first (CC BY 4.0 licence), changed only slightly - darkened to sit in The Hollow near-black sky, and one renderer bug fixed on the way, where multi-band models were losing their later paint layers. The download moves 50,776 bytes to 7,504,320 bytes across 237 files, and all 1,508 automated checks pass.
+
+## I759 - E123: the broken ring
+
+Past wave twenty-eight, a ring of cold iron pillars closes across the field with a single gap in it. It warns you for two seconds as a ghost you can walk through, then it goes solid for up to half a minute, and a touch costs you a life. One hit and it fades. As you asked, the pieces were looked for in a free art store first, but nothing fit the cold flat-shaded iron register, so the ring is built in-engine - and that choice is recorded. One renderer quirk came with it: a transparent two-sided arc was being drawn twice, and telling it to draw once brought a draw call back. The download moves 6,625 bytes to 7,510,945 bytes across 239 files, and all 1,521 automated checks pass.

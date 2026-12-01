@@ -1,0 +1,68 @@
+{
+ "pillar": {
+  "g0_6": {
+   "sky": {
+    "n": 0
+   },
+   "floor": {
+    "n": 0
+   }
+  },
+  "g0_75": {
+   "sky": {
+    "n": 0
+   },
+   "floor": {
+    "n": 0
+   }
+  },
+  "g0_9": {
+   "sky": {
+    "n": 0
+   },
+   "floor": {
+    "n": 0
+   }
+  },
+  "g1_05": {
+   "sky": {
+    "n": 0
+   },
+   "floor": {
+    "n": 0
+   }
+  },
+  "g1_2": {
+   "sky": {
+    "n": 0
+   },
+   "floor": {
+    "n": 0
+   }
+  }
+ },
+ "fleetReused": "I758/luma_g1.json",
+ "e57Verdict": {
+  "g0_6": {
+   "clean": true,
+   "details": []
+  },
+  "g0_75": {
+   "clean": true,
+   "details": []
+  },
+  "g0_9": {
+   "clean": true,
+   "details": []
+  },
+  "g1_05": {
+   "clean": true,
+   "details": []
+  },
+  "g1_2": {
+   "clean": true,
+   "details": []
+  }
+ },
+ "consoleErrs": []
+}

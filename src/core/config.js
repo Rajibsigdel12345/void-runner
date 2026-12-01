@@ -1192,6 +1192,32 @@ export const CONFIG = {
     minDistFromShip: 8  // telegraph keeps the strike center at least this far from the ship
   },
 
+  gate: {
+    // ST-711 (E123): DEBRIS GATE - the band-2 'The Hollow' static-gap DAMAGE
+    // ring (w28+): a debris ring rises at the arena center leaving ONE gap.
+    // 2.0 s ghost telegraph (no collision) -> 18-30 s solid (one ship hit per
+    // gate instance, knock FROM the hit collider center) -> 1.0 s fade (no
+    // collision) -> idle + seeded 25-40 s rearm. 26 deterministic colliders
+    // (r 1.6 on the r-14 ring, just-overlapping: 2*1.6*0.95/14 = 0.21714 rad
+    // step, n = ceil((2PI-0.8)/0.21714) = 26), gap chord 2*14*sin(0.4) = 11.0 u.
+    // Endless-only: campaign + replay stay NEUTRAL. Rocks pass through
+    // (documented); bullets are consumed silently (no score, wreck pattern).
+    // Render: procedural 8-seg torus-chunk pillars (documented asset-store
+    // fallback - no store pillar fit, I759 recon) + ghost arc + gap brackets.
+    firstWave: 28,      // The Hollow band; 28 % boss.everyWave(5) = 3 -> non-boss debut
+    intervalMin: 25,    // seconds between gates (seeded roll, min)
+    intervalMax: 40,    // seeded roll, max
+    telegraph: 2.0,     // ghost-arc warning phase (no collision)
+    lifetimeMin: 18,    // solid phase, seeded roll (min)
+    lifetimeMax: 30,    // solid phase, seeded roll (max)
+    ringRadius: 14,     // ring radius (arena center)
+    gapHalf: 0.4,       // gap half-angle (rad); full gap arc 0.8 rad, chord 11.0 u
+    colliderR: 1.6,     // solid-segment collider radius (u)
+    stepFactor: 0.95,   // collider angular step = 2*colliderR*stepFactor/ringRadius (slight overlap)
+    maxConcurrent: 1,   // one gate at a time (spec key; the field is a single instance)
+    color: 0x3a3f55,    // cold iron register (band-2); rendered-luma gated below
+    renderLumaGain: 0.3,  // I759 FROZEN WITH MEASUREMENT (luma_audit759.mjs g3: 12-gain sweep 0.3..2.5 x 19 fleet targets x sky+floor backdrops, SwiftShader, luma_g3.json): NO clean candidate at any gain - the beacon collision is unavoidable under the E57 AND rule (dluma<=10 AND dhue<=40): spec color 0x3a3f55 hue ~229deg sits within 7deg of the beacon hue (dhue 2.2-6.9 across the whole sweep - hue axis frozen by the spec color) and the pillar rendered sky p50 21.64-24.77 is pinned by scene lighting vs beacon sky p50 31.48 across the whole gain range (sky dluma stuck 6.71-9.84, never >10). MIN-SEVERITY pick g0.3: single collision beacon/sky dl 9.84 (0.16 from the 10 clean line) dh 6.9; floor CLEAN (pillar 14.43 vs beacon 44.6, dl 30.2); all 18 other fleet targets clean on both backdrops. Deviation documented WITH MEASUREMENT; spec color 0x3a3f55 untouched
+  },
   combo: {
     window: 4.0,         // seconds to keep a chain alive
     capLow: 15,          // ST-233: W1-2 cap EXACT (onboarding band + demo-pin band; I92: 10->15)

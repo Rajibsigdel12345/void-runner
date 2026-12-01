@@ -35,6 +35,7 @@ import { EnemyBulletField } from './enemyBullets.js';
 import { VortexField } from './vortex.js'; // ST-059
 import { RiftField } from './rift.js'; // ST-690
 import { StormField } from './storm.js'; // ST-705
+import { GateField } from './gate.js'; // ST-711 (E123)
 import { bulletHitRock, shipHitRock } from './collision.js';
 import { CONFIG } from './config.js';
 import { v2 } from './math.js';
@@ -83,6 +84,7 @@ this.pulses = new PulseField(rng, cfg); // ST-667 (E115)
     this.vortex = new VortexField(rng, cfg); // ST-059
     this.rift = new RiftField(rng, cfg); // ST-690
     this.storm = new StormField(rng, cfg); // ST-705
+    this.gates = new GateField(rng, cfg); // ST-711 (E123)
     this.bossFireTimer = this.cfg.boss.fireEvery; // ST-056
     this._bossPhaseEmitted = false; // ST-133: enrage event fires once per boss
     this.bossBurstTimer = this.cfg.boss.burst.every; // ST-134
@@ -294,6 +296,21 @@ this.pulses = new PulseField(rng, cfg); // ST-667 (E115)
           const nx = (this.ship.pos.x - stt.hit.x), ny = (this.ship.pos.y - stt.hit.y);
           const n = Math.hypot(nx, ny) || 1;
           this.emit('hit', { pos: { x: this.ship.pos.x, y: this.ship.pos.y }, knock: { x: nx/n, y: ny/n }, lives: livesLeft, source: 'storm' });
+          this.ship.damage(v2(nx/n, ny/n));
+          if (livesLeft <= 0) this._onLivesZero();
+        }
+      }
+    }
+    if (this.mode === 'endless' && !this.replayMode) { // ST-711 (E123): endless-only; campaign + replay stay NEUTRAL
+      const gt = this.gates.step(edt, { wave: this.waves.wave, shipPos: this.ship.pos });
+      for (const ev of gt.events) this.emit(ev.type, ev.data);
+      if (gt.hit) {
+        if (!this.ship.isInvulnerable && this.lives > 0) {
+          const livesLeft = this.shipDamage();
+          this.scoreKeeper.onDamage();
+          const nx = (this.ship.pos.x - gt.hit.x), ny = (this.ship.pos.y - gt.hit.y);
+          const n = Math.hypot(nx, ny) || 1;
+          this.emit('hit', { pos: { x: this.ship.pos.x, y: this.ship.pos.y }, knock: { x: nx/n, y: ny/n }, lives: livesLeft, source: 'gate' });
           this.ship.damage(v2(nx/n, ny/n));
           if (livesLeft <= 0) this._onLivesZero();
         }
@@ -563,6 +580,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
     this.resolveBulletAegis(); // ST-666 (E115)
     this.resolveBulletPulse(); // ST-667 (E115)
     this.resolveBulletWrecks(); // ST-689 (E119)
+    this.resolveBulletGates(); // ST-711 (E123)
     this.resolveShipSentries(); // ST-448
     this.resolveShipWasps(); // ST-448
     this.resolveShipPods(); // ST-448
@@ -2312,6 +2330,18 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
   /** ST-689 (E119): bullets are absorbed by the wreck silently (no SFX, no kill
    * emit, no score, no killFeed, no onPlayerBulletHit) - the wreck has no hp
    * and stays live. */
+  resolveBulletGates() { // ST-711 (E123): bullets die silently on the gate ring (wreck pattern, no score)
+    if (this.gates.phase !== 'solid' || this.gates.colliders.length === 0) return;
+    const s = this.cfg.gate;
+    for (const c of this.gates.colliders) {
+      for (const b of this._shots()) {
+        if (b.dead) continue;
+        if (Math.hypot(c.x - b.pos.x, c.y - b.pos.y) < s.colliderR + b.radius) { b.dead = true; b.absorbed = true; }
+      }
+    }
+    this.weapons.compact();
+  }
+
   resolveBulletWrecks() {
     if (this.wrecks.count === 0) return;
     const s = this.cfg.wreck;
@@ -2572,6 +2602,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
     this.vortex.reset(); // ST-059
     this.rift.reset(); // ST-690
     this.storm.reset(); // ST-705
+    this.gates.reset(); // ST-711 (E123)
     this.bossFireTimer = this.cfg.boss.fireEvery; // ST-056
     this._bossPhaseEmitted = false; // ST-133
     this.bossBurstTimer = this.cfg.boss.burst.every; // ST-134
