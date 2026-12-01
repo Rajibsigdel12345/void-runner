@@ -1,0 +1,7 @@
+﻿console errors: 0
+bg p50: 7.72
+g0_3 {"n":6454,"areaFrac":0.984,"p50":117.68,"p90":153.39,"rgb":{"r":103.9,"g":115.1,"b":130.9},"hue":215.1,"maxChan":178,"clipFrac":0,"dlumaVsBg":109.96} -> {"visible":true,"notBlown":true,"ok":true}
+g0_45 {"n":6465,"areaFrac":0.985,"p50":143.68,"p90":179.46,"rgb":{"r":127.8,"g":139.5,"b":155},"hue":214.3,"maxChan":201,"clipFrac":0,"dlumaVsBg":135.96} -> {"visible":true,"notBlown":true,"ok":true}
+g0_6 {"n":6470,"areaFrac":0.986,"p50":163.32,"p90":195.74,"rgb":{"r":145.5,"g":156.8,"b":171.4},"hue":213.7,"maxChan":214,"clipFrac":0,"dlumaVsBg":155.6} -> {"visible":true,"notBlown":true,"ok":true}
+g0_8 {"n":6470,"areaFrac":0.986,"p50":181.39,"p90":209.74,"rgb":{"r":162.9,"g":173.5,"b":186.8},"hue":213.2,"maxChan":224,"clipFrac":0,"dlumaVsBg":173.67} -> {"visible":true,"notBlown":true,"ok":true}
+g1 {"n":6473,"areaFrac":0.987,"p50":193.74,"p90":219.09,"rgb":{"r":175.6,"g":185.5,"b":197.4},"hue":212.9,"maxChan":231,"clipFrac":0,"dlumaVsBg":186.02} -> {"visible":true,"notBlown":true,"ok":true}

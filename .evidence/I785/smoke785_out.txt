@@ -1,0 +1,11 @@
+﻿ok   A: endless + AT REST (hidden, opacities 0)  [{"mode":"endless","visible":false,"hOp":0,"tOp":0,"fOp":0}]
+ok   B: forceComet -> fx live (headMat >= 0.85 after fade-in)  [{"phase":"live","visible":true,"hOp":0.9,"tOp":0.25}]
+ok   C: comet live = +2 draw calls  [{"live":34,"hidden":32,"delta":2}]
+ok   D: comet end -> fade-out -> hidden, exact reclaim, phase idle  [{"visible":false,"hOp":0,"tOp":0,"phase":"idle"}]
+ok   E: forceFlash -> fade-in (flashMat >= 0.4)  [{"phase":"live","visible":true,"fOp":0.41}]
+ok   F: flash live = +1 draw call  [{"live":33,"hidden":32,"delta":1}]
+ok   G: flash end -> hidden, exact reclaim, phase idle  [{"visible":false,"fOp":0,"hOp":0,"phase":"idle"}]
+ok   H: ship pos finite + PLAYING  [{"state":"PLAYING","spx":0,"spy":0}]
+ok   I: 0 real console errors  []
+ok   J: 0 NaN console mentions  []
+SMOKE785 PASS 10/10

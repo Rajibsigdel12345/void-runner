@@ -50,6 +50,7 @@ import { createSweepFx } from './render/sweepFx.js'; // ST-716 (E124)
 import { createShockFx } from './render/shockFx.js'; // ST-720 (E125)
 import { createChasmFx } from './render/chasmFx.js'; // ST-724 (E128 P2)
 import { createIonBankFx } from './render/ionBankFx.js'; // ST-723 (E127)
+import { createSkyEventsFx } from './render/skyEventsFx.js'; // ST-726 (E130)
 import { createParticles } from './render/particles.js';
 import { createShockwaves } from './render/shockwave.js'; // ST-238 (I245): pooled additive shockwave ring
 import { createDebrisField } from './render/debrisField.js'; // ST-381 (I411): transient 3D death-shatter pool
@@ -460,6 +461,7 @@ const sweepFx = createSweepFx(scene); // ST-716 (E124)
 const shockFx = createShockFx(scene); // ST-720 (E125)
 const chasmFx = createChasmFx(scene); // ST-724 (E128 P2)
 const ionBankFx = createIonBankFx(scene); // ST-723 (E127)
+const skyFx = createSkyEventsFx(scene); // ST-726 (E130)
 const banner = createWaveBanner(document.body);
 const popups = createScorePopups(document.body, camera); // ST-030
 const coarse = (window.matchMedia && window.matchMedia('(pointer:coarse)').matches) || 'ontouchstart' in window; // I71: touch detect (hint + screens)
@@ -742,10 +744,10 @@ function startReplayView(data) { // ST-190: watch a replay (demo pilot or saved 
   world.setWeapon((r.data.meta && r.data.meta.weapon) || 'cannon'); // ST-694 (I742): replay the saved loadout
   world.replayBegin((r.data.meta && r.data.meta.mode) === 'bossrush' ? 'bossrush' : undefined); // MENU -> REPLAY (replayMode=true + waves.start()) + ST-698 (I746): boss-rush replays restore their cadence
   recorder = null; recStopped = false; watchSavedRun = false; recChip.hide(); // ST-191: a watched run never records
-  newBest = false; popups.clear(); killFeed.clear(); vortexFx.hide(); riftFx.hide(); stormFx.hide(); gateFx.hide(); sweepFx.hide(); shockFx.hide(); chasmFx.hide(); ionBankFx.hide(); juiceTally.reset();
+  newBest = false; popups.clear(); killFeed.clear(); vortexFx.hide(); riftFx.hide(); stormFx.hide(); gateFx.hide(); sweepFx.hide(); shockFx.hide(); chasmFx.hide(); ionBankFx.hide(); skyFx.hide(); juiceTally.reset();
 }
 function exitReplayView() { // ST-190: leave the watched run, back to a clean menu
-  replayView = null; newBest = false; popups.clear(); killFeed.clear(); vortexFx.hide(); riftFx.hide(); stormFx.hide(); gateFx.hide(); sweepFx.hide(); shockFx.hide(); chasmFx.hide(); ionBankFx.hide(); recorder = null; recStopped = false; watchSavedRun = false; recChip.hide(); // ST-191
+  replayView = null; newBest = false; popups.clear(); killFeed.clear(); vortexFx.hide(); riftFx.hide(); stormFx.hide(); gateFx.hide(); sweepFx.hide(); shockFx.hide(); chasmFx.hide(); ionBankFx.hide(); skyFx.hide(); recorder = null; recStopped = false; watchSavedRun = false; recChip.hide(); // ST-191
   world.reset(); // -> MENU
   applyTheme(null); // ST-420 (I450): identity tints on exit to menu
 }
@@ -774,7 +776,7 @@ const screens = createScreens(document.body, {
     weaponPicker: { keys: Object.keys(CONFIG.weapons), current: () => weaponChoice, pick: (k) => pickWeapon(k) }, // ST-694 (I742): WEAPON loadout row
     resume: () => { world.resume(); },
     restart: () => { if (replayView) restartReplay(); else restartRun(); }, // ST-190: restart the watched replay
-    quit: () => { if (replayView) exitReplayView(); else { newBest = false; popups.clear(); vortexFx.hide(); riftFx.hide(); stormFx.hide(); gateFx.hide(); sweepFx.hide(); shockFx.hide(); chasmFx.hide(); ionBankFx.hide(); recorder = null; recStopped = false; watchSavedRun = false; recChip.hide(); applyTheme(null); world.quitToMenu(); } }, // ST-190/ST-191; ST-420 (I450): identity tints on quit
+    quit: () => { if (replayView) exitReplayView(); else { newBest = false; popups.clear(); vortexFx.hide(); riftFx.hide(); stormFx.hide(); gateFx.hide(); sweepFx.hide(); shockFx.hide(); chasmFx.hide(); ionBankFx.hide(); skyFx.hide(); recorder = null; recStopped = false; watchSavedRun = false; recChip.hide(); applyTheme(null); world.quitToMenu(); } }, // ST-190/ST-191; ST-420 (I450): identity tints on quit
     showReplays: () => { const saved = storage.getReplays(); const list = [{ key: 'demo', label: tr('replays.demo_pilot'), score: 0, wave: 0, kills: 0, time: 0, isDemo: true }]; saved.forEach((r2, i) => list.push({ key: i, label: tr('replays.saved_run'), score: r2.data.meta.score, wave: r2.data.meta.wave, kills: r2.data.meta.kills, time: r2.data.meta.time })); screens.openReplays(list); }, // ST-190
     startReplay: (k) => { if (k === 'demo') { startReplayView(demoReplay(CONFIG.replay.demoSeed, CONFIG.replay.demoLen)); return; } const saved = storage.getReplays(); if (saved[k]) startReplayView(saved[k].data); }, // ST-190
     closeReplays: () => screens.closeReplays(), // ST-190
@@ -901,7 +903,7 @@ window.addEventListener('keydown', (e) => {
   } else if (e.key === 'r' || e.key === 'R') { // I68: restart from pause
     if (st === STATE.PAUSED) { if (replayView) restartReplay(); else restartRun(); } // ST-190: restart the replay; ST-141: reseed when daily
   } else if (e.key === 'q' || e.key === 'Q') { // I68: quit from pause
-    if (st === STATE.PAUSED) { if (replayView) exitReplayView(); else { newBest = false; popups.clear(); vortexFx.hide(); riftFx.hide(); stormFx.hide(); gateFx.hide(); sweepFx.hide(); shockFx.hide(); chasmFx.hide(); ionBankFx.hide(); recorder = null; recStopped = false; watchSavedRun = false; recChip.hide(); applyTheme(null); world.quitToMenu(); } } else if (st === STATE.GAME_OVER && replayView) exitReplayView(); // ST-190/ST-191; ST-420 (I450): identity tints on quit
+    if (st === STATE.PAUSED) { if (replayView) exitReplayView(); else { newBest = false; popups.clear(); vortexFx.hide(); riftFx.hide(); stormFx.hide(); gateFx.hide(); sweepFx.hide(); shockFx.hide(); chasmFx.hide(); ionBankFx.hide(); skyFx.hide(); recorder = null; recStopped = false; watchSavedRun = false; recChip.hide(); applyTheme(null); world.quitToMenu(); } } else if (st === STATE.GAME_OVER && replayView) exitReplayView(); // ST-190/ST-191; ST-420 (I450): identity tints on quit
   } else if (e.key === '1' || e.key === '2' || e.key === '3') { // ST-190: replay speed x1/x2/x4
     if (replayView && st === STATE.REPLAY) replayView.speed = e.key === '1' ? 1 : e.key === '2' ? 2 : 4;
   } else if (e.key === 'o' || e.key === 'O') { toggleRecording(); // ST-191: toggle run recording
@@ -984,7 +986,7 @@ window.__vr = { world, eventTally, juiceTally: () => juiceTally.snapshot(), inpu
   floorDisc, // ST-277 (I294)
   applySettings, liveSettings: () => liveSettings,
   locale: () => getLocale(), setLocale, // ST-375: locale probe + drive (boot applied in applySettings; live via the settings panel)
-  audio, markAudioReady, banner, popups, hint, killFeed, tutorial, tutorialActive: () => tutorialActive, dismissTutorial, bloom, reticle, bullets, allyBullets, allyDrone: () => world.ally, powerupRenders, shieldRing, rockRenders, mineRenders, droneRenders, stingerRenders, flyerRenders, hunterRenders, gunshipRenders, sentryRenders, waspRenders, podRenders, phantomRenders, haulerRenders, bulwarkRenders, sweeperRenders, beaconRenders, batterRenders, aegisRenders, pulseRenders, bossMesh, wreckRenders, stationRenders, planetRenders, turbineRenders, waygateRenders, wardenMesh, bossHealth, assetLoader, enemyBulletRenders, stars, vortexFx, riftFx, stormFx, gateFx, sweepFx, shockFx, chasmFx, ionBankFx, skybox, arenaRing, engineTrail, fpsMeter, debugOverlay, adaptive, punch, camera, camLook, camPos, camMode: () => camMode, fovKick, cameraFeel: () => ({ menuOrbitA, bossZoomFov }), toastEl, renderer, THREE, scene, // I497: gate RT capture handles (pixel-neutral)
+  audio, markAudioReady, banner, popups, hint, killFeed, tutorial, tutorialActive: () => tutorialActive, dismissTutorial, bloom, reticle, bullets, allyBullets, allyDrone: () => world.ally, powerupRenders, shieldRing, rockRenders, mineRenders, droneRenders, stingerRenders, flyerRenders, hunterRenders, gunshipRenders, sentryRenders, waspRenders, podRenders, phantomRenders, haulerRenders, bulwarkRenders, sweeperRenders, beaconRenders, batterRenders, aegisRenders, pulseRenders, bossMesh, wreckRenders, stationRenders, planetRenders, turbineRenders, waygateRenders, wardenMesh, bossHealth, assetLoader, enemyBulletRenders, stars, vortexFx, riftFx, stormFx, gateFx, sweepFx, shockFx, chasmFx, ionBankFx, skyFx, skybox, arenaRing, engineTrail, fpsMeter, debugOverlay, adaptive, punch, camera, camLook, camPos, camMode: () => camMode, fovKick, cameraFeel: () => ({ menuOrbitA, bossZoomFov }), toastEl, renderer, THREE, scene, // I497: gate RT capture handles (pixel-neutral)
   backend: rendererBackend, rendererArm, vendorLowpWarns: () => _vendorLowpWarns, render: () => renderer.render(scene, camera), theme: () => _currentTheme, applyTheme, themeDome, warp: () => world.warp, afterburner, zoneTheme, weaponChoice: () => weaponChoice, pickWeapon }; // ST-434 (I466) B4; ST-486 (I520): zone-palette probe (palette audit) // debug/test handle (expanded in I080; ST-059: vortexFx)
 
 window.addEventListener('pointerdown', markAudioReady, { once: true });
@@ -1371,6 +1373,8 @@ else if (e.type === 'droneDecay') { particles.burst(e.data.pos.x, e.data.pos.y, 
     else if (e.type === 'chasmEnd') { chasmFx.onEnd(); }
     else if (e.type === 'ionBankSpawn') { ionBankFx.onSpawn(e.data); } // ST-723 (E127)
     else if (e.type === 'ionBankEnd') { ionBankFx.onEnd(); } // ST-723 (E127)
+    else if (e.type === 'skyEvent') { skyFx.onEvent(e.data); } // ST-726 (E130)
+    else if (e.type === 'skyEventEnd') { skyFx.onEnd(); } // ST-726 (E130)
     else if (e.type === 'hit') { _deathWarpT = CONFIG.music.warp.death.dur; if (motionOff) { _rmHitT = 0; _rmHitSev = e.data.lives <= 1 ? 1 : 0.6; } else { shipMesh.flash(simT); } } // I460/ST-429 A3: shader-stable ship damage flash (RM-gated: the ST-176 vignette is the reduced-motion damage read) // I174: death-slow-mo audio window (state-agnostic like the vortex chain - it is audio, not motion); ST-176: reduced-motion damage vignette arm (steady-then-fade, mirrors the I85 juice severities; the juice spike + flash stay motion-gated)
     if (e.type === 'shieldPop') {
       shieldRing.pulse();
@@ -1406,7 +1410,7 @@ else if (e.type === 'droneDecay') { particles.burst(e.data.pos.x, e.data.pos.y, 
         particles.burst(sx - 2.5, sy + 1.5, { count: Math.ceil(fxCount * 0.6), color: 0x7fd0ff, speed: 6, life: 1.0 });
         particles.burst(sx + 2.5, sy - 1.5, { count: Math.ceil(fxCount * 0.6), color: 0xd87fd8, speed: 6, life: 1.0 });
       }
-      vortexFx.hide(); riftFx.hide(); stormFx.hide(); gateFx.hide(); sweepFx.hide(); shockFx.hide(); chasmFx.hide(); ionBankFx.hide(); // ST-059
+      vortexFx.hide(); riftFx.hide(); stormFx.hide(); gateFx.hide(); sweepFx.hide(); shockFx.hide(); chasmFx.hide(); ionBankFx.hide(); skyFx.hide(); // ST-059
     }
   }
   simT += dt;
@@ -1587,6 +1591,7 @@ if (st === STATE.PLAYING) stormFx.update(dt); // ST-705 (frozen while paused)
   if (st === STATE.PLAYING) shockFx.update(dt); // ST-720 (E125, frozen while paused)
   if (st === STATE.PLAYING) chasmFx.update(dt); // ST-724 (E128 P2, frozen while paused)
   if (st === STATE.PLAYING) ionBankFx.update(dt); // ST-723 (E127, frozen while paused)
+  if (st === STATE.PLAYING) skyFx.update(dt); // ST-726 (E130, frozen while paused)
   particles.sync(dt);
   shockwaves.sync(dt); // ST-238 (I245)
   debris.update(dt); // ST-381 (I411): shatter pool (early-out at 0 live)

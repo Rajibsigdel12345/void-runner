@@ -1359,7 +1359,28 @@ export const CONFIG = {
     slowFactor: 0.6,    // ship accel scale while inside (the I715 seam)
     color: 0xa98aff,    // band-0 violet register, distinct from the waygate crystal 0x8a7dff
     renderLumaGain: 0.6 // I774 FROZEN WITH MEASUREMENT (luma_audit774.mjs g1: 5-gain ladder 0.3/0.45/0.6/0.8/1.0 vs the arena-floor backdrop p50 39.2 - ALL candidates clean [visible + not-blown, 0 clip at every gain]; mid-ladder g0.6 picked for additive-stacking headroom: p50 141.01 / p90 148.94 / maxChan 211 / dlumaVsBg 101.81; I764 waiver: full-fleet AND-test waived, transient additive hazard + band-0 violet accent family)
+  },  sky: {
+    // ST-726 (E130): SKY EVENTS - ambient sky theatre (endless-only, pure
+    // VFX, zero sim / damage / balance). A private seeded sub-RNG (SALT
+    // 0x5a5031e0, ctor 0 draws, 4 draws per spawn: type / param1 / param2 /
+    // rearm) rolls rare events above the arena: a COMET streaks a high chord
+    // (R 40, world-Y 20, a diameter through the center, dur 3.2-4.5 s ->
+    // speed 80/dur) or a FLASH blooms low on the horizon (R 36-40, world-Y
+    // 6, dur 2.5 s). First event 14-22 s in, rearm 24-44 s. No ship
+    // interaction, no bullets, no score, no SFX (CUE_NAMES stays 34);
+    // campaign + replay stay NEUTRAL (the endless gate in game.js).
+    // Render: Sprite glow head + one open-ended cylinder trail (comet, +2
+    // draw calls while live) / one Sprite (flash, +1); +0 at rest.
+    firstMin: 14,
+    firstMax: 22,
+    rearmMin: 24,
+    rearmMax: 44,
+    cometWeight: 0.5,
+    comet: { radius: 40, height: 20, durMin: 3.2, durMax: 4.5, color: 0xcfe4ff },
+    flash: { radiusMin: 36, radiusMax: 40, height: 6, dur: 2.5, color: 0xffd9b0 },
+    renderLumaGain: 0.6 // I785 FROZEN WITH MEASUREMENT (luma_audit785.mjs 5-gain ladder 0.3/0.45/0.6/0.8/1.0; g0.6: dlumaVsBg 155.6 vs bg p50 7.72, p50 163.32 / p90 195.74 / maxChan 214 / clipFrac 0; all 5 rungs clean [visible + not-blown] - 0.6 kept as the frozen mid-rung; I764 waiver: full-fleet AND-test waived, transient additive sky theatre above the arena)
   },
+
   combo: {
     window: 4.0,         // seconds to keep a chain alive
     capLow: 15,          // ST-233: W1-2 cap EXACT (onboarding band + demo-pin band; I92: 10->15)

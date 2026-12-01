@@ -40,6 +40,7 @@ import { SweepField } from './sweep.js'; // ST-716 (E124)
 import { ShockField } from './shock.js'; // ST-720 (E125)
 import { ChasmField } from './chasm.js'; // ST-724 (E128 P2)
 import { IonBankField } from './ionBank.js'; // ST-723 (E127)
+import { SkyEventsField } from './skyEvents.js'; // ST-726 (E130)
 import { bulletHitRock, shipHitRock } from './collision.js';
 import { CONFIG } from './config.js';
 import { v2 } from './math.js';
@@ -94,6 +95,7 @@ this.pulses = new PulseField(rng, cfg); // ST-667 (E115)
     this.shock = new ShockField(rng, cfg); // ST-720 (E125)
     this.chasm = new ChasmField(rng, cfg); // ST-724 (E128 P2)
     this.ionBank = new IonBankField(rng, cfg); // ST-723 (E127)
+    this.sky = new SkyEventsField(rng, cfg); // ST-726 (E130)
     this.bossFireTimer = this.cfg.boss.fireEvery; // ST-056
     this._bossPhaseEmitted = false; // ST-133: enrage event fires once per boss
     this.bossBurstTimer = this.cfg.boss.burst.every; // ST-134
@@ -385,6 +387,10 @@ this.pulses = new PulseField(rng, cfg); // ST-667 (E115)
           if (livesLeft <= 0) this._onLivesZero();
         }
       }
+    }
+    if (this.mode === 'endless' && !this.replayMode) { // ST-726 (E130): endless-only ambient sky; campaign + replay NEUTRAL
+      const sk = this.sky.step(edt, { wave: this.waves.wave, shipPos: this.ship.pos });
+      for (const ev of sk.events) this.emit(ev.type, ev.data);
     }
     this.ship.step(dt, intent.thrust, intent.aimPoint);
     if (intent.firing) this.fireWeapon();
@@ -2760,6 +2766,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
     this.shock.reset(); // ST-720 (E125)
     this.chasm.reset(); // ST-724 (E128 P2)
     this.ionBank.reset(); // ST-723 (E127)
+    this.sky.reset(); // ST-726 (E130)
     this.bossFireTimer = this.cfg.boss.fireEvery; // ST-056
     this._bossPhaseEmitted = false; // ST-133
     this.bossBurstTimer = this.cfg.boss.burst.every; // ST-134
