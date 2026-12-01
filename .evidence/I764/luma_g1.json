@@ -1,0 +1,55 @@
+{
+ "blade": {
+  "g0_5": {
+   "n": 14641,
+   "areaFrac": 1,
+   "p50": 176.4,
+   "p90": 176.4,
+   "rgb": {
+    "r": 112.4,
+    "g": 195.6,
+    "b": 165.8
+   },
+   "hue": 158.5,
+   "maxChan": 198,
+   "clipFrac": 0,
+   "dlumaVsBg": 143.06
+  },
+  "g1": {
+   "n": 14641,
+   "areaFrac": 1,
+   "p50": 211.44,
+   "p90": 211.44,
+   "rgb": {
+    "r": 167.5,
+    "g": 225,
+    "b": 204.9
+   },
+   "hue": 159,
+   "maxChan": 226,
+   "clipFrac": 0,
+   "dlumaVsBg": 178.1
+  },
+  "g1_5": {
+   "n": 14641,
+   "areaFrac": 1,
+   "p50": 250.08,
+   "p90": 250.08,
+   "rgb": {
+    "r": 243.6,
+    "g": 252,
+    "b": 249
+   },
+   "hue": 158.4,
+   "maxChan": 252,
+   "clipFrac": 0,
+   "dlumaVsBg": 216.74
+  }
+ },
+ "bg": {
+  "p50": 33.34
+ },
+ "criteria": "visible iff dlumaVsBg >= 40; not-blown iff p90 < 245 and clipFrac < 0.05",
+ "e57Note": "focused single-backdrop audit; full fleet AND-test waived (transient hazard, band-3 accent pre-validated in I762)",
+ "consoleErrs": []
+}

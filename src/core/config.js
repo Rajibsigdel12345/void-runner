@@ -1241,6 +1241,28 @@ export const CONFIG = {
     color: 0x3a3f55,    // cold iron register (band-2); rendered-luma gated below
     renderLumaGain: 0.3,  // I759 FROZEN WITH MEASUREMENT (luma_audit759.mjs g3: 12-gain sweep 0.3..2.5 x 19 fleet targets x sky+floor backdrops, SwiftShader, luma_g3.json): NO clean candidate at any gain - the beacon collision is unavoidable under the E57 AND rule (dluma<=10 AND dhue<=40): spec color 0x3a3f55 hue ~229deg sits within 7deg of the beacon hue (dhue 2.2-6.9 across the whole sweep - hue axis frozen by the spec color) and the pillar rendered sky p50 21.64-24.77 is pinned by scene lighting vs beacon sky p50 31.48 across the whole gain range (sky dluma stuck 6.71-9.84, never >10). MIN-SEVERITY pick g0.3: single collision beacon/sky dl 9.84 (0.16 from the 10 clean line) dh 6.9; floor CLEAN (pillar 14.43 vs beacon 44.6, dl 30.2); all 18 other fleet targets clean on both backdrops. Deviation documented WITH MEASUREMENT; spec color 0x3a3f55 untouched
   },
+  sweep: {
+    // ST-716 (E124): SWEEP - band-3 'The Updraft' rotating blade DAMAGE hazard (w41+).
+    // ghost telegraph (no collision) -> the blade sweeps half the arena (arc=PI) at spinRate
+    // rad/s (one ship hit if within bladeHalf rad of the blade angle while inside the radius,
+    // knock FROM the blade anchor) -> 1.0 s fade (no collision) -> idle + seeded 20-34 s
+    // rearm. Endless-only: campaign + replay stay NEUTRAL. Rocks pass through (a hazard, not
+    // a rock field); bullets are consumed silently (no score, wreck/gate pattern).
+    // Render: procedural thin sector (ONE draw call) - documented asset-store fallback (no store
+    // blade fit the angular-sector geometry; I764 recon, I759 gate precedent).
+    firstWave: 41,      // The Updraft band; 41 % boss.everyWave(5) = 1 -> non-boss debut
+    intervalMin: 20,    // seconds between sweeps (seeded roll, min)
+    intervalMax: 34,    // seeded roll, max
+    telegraph: 1.6,     // ghost-blade warning phase (no collision)
+    spinRate: 1.1,      // rad/s; the blade sweeps arc radians in arc/spinRate s (~2.86 s)
+    bladeHalf: 0.5,     // blade band half-width (rad); full band 1.0 rad (~57 deg)
+    radius: 14,         // blade reach (arena center; matches the arena ring radius)
+    arc: 3.14159,       // radians the blade sweeps per pass (half turn)
+    fade: 1.0,          // fade phase length (documented; the core uses a frozen FADE=1.0 const)
+    maxConcurrent: 1,   // one sweep at a time (spec key; the field is a single instance)
+    color: 0x5cffc8,    // band-3 The Updraft accent (the band's own pre-validated readable accent)
+    renderLumaGain: 1.0 // I764 FROZEN WITH MEASUREMENT (SMOKE764 render-luma check, see iteration note)
+  },
   combo: {
     window: 4.0,         // seconds to keep a chain alive
     capLow: 15,          // ST-233: W1-2 cap EXACT (onboarding band + demo-pin band; I92: 10->15)
