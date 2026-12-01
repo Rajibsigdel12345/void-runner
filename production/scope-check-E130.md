@@ -41,3 +41,8 @@ Kit cloned from .evidence/I783/ -> .evidence/I786/; sweep band 78600 MEASUREMENT
 ## Phases + budget
 
 I784 OPEN (docs-only, this iteration) / I785 P1 SHIP / I786 P2 CLOSE. Zero new assets, zero new SFX, zero new draw calls at rest; code + tests only.
+
+## CLOSED (I786, G130.0)
+
+- P1 (I785) SHIPPED as frozen: SkyEventsField + skyEventsFx, 12 tests 7851-7862, SMOKE785 PASS 10/10, luma_audit785 5-gain ladder -> renderLumaGain 0.6 FROZEN, dist 7,619,355 -> 7,624,169 B / 253 (+4,814 B / +2 files), npm test 1,622 -> 1,634/1,634.
+- P2 (I786) G130.0 CLOSE: CLOSEGATE786 6/6 EXACT zero re-pins (kit cloned from the I783 close kit, 6 markers verbatim); sweep786 band 78600 MEASUREMENT ONLY: 30/30 died / median w9 / B56 9/30 / SPLICER 5/30 / reach13 2/30 / H primary 10/30 (0.333) / deepest 78619 w14 236,360 pts / chasm 0/30 (no run reached w31); dist byte-identical 7,624,169 B / 253; CLOSE FLOOR E130 = 7,897,600 - 7,624,169 = 273,431 B >= 102,400 B floor, cut ladder NOT invoked; CEILING 8,000,000 HOLDS; npm test 1,634/1,634; E130 CLOSED.
