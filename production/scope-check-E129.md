@@ -42,3 +42,8 @@ Kit cloned from .evidence/I779/ -> .evidence/I783/; sweep band 78300 MEASUREMENT
 ## Phases + budget
 
 I780 OPEN (docs-only, this iteration) / I781 P1 SHIP / I782 P2 SHIP / I783 P3 CLOSE. Zero new assets, zero new SFX, zero new draw calls at rest; code + tests only.
+
+
+## CLOSED (I783, G129.0)
+
+Closed with CLOSEGATE783 6/6 EXACT zero re-pins (kit .evidence/I783/ cloned from I779, 6 markers verbatim; the playframe re-pin contingency was not needed). sweep783 band 78300 MEASUREMENT ONLY: 30/30 died / median w10 / B56 7/30 / SPLICER 1/30 / reach13 3/30 / deepest w14 (no cap survivors) / chasm 0/30 [no run reached w31 - frozen prediction met] / killing-blow mix bullet 18 / rock_S 3 / ionBank 4 / wasp 2 / warden 2 / boss_splicer 1. dist byte-identical 7,619,355 B / 251; CLOSE FLOOR E129 = 7,897,600 - 7,619,355 = 278,245 B >= 102,400 B floor, cut ladder NOT invoked; CEILING 8,000,000 HOLDS; npm test 1,622/1,622. E129 CLOSED; NEXT = E130 open [user's call; atmosphere & obstacles line continues or weapon/atmosphere polish; asset library + free stores FIRST per user directive, slight mods allowed].
