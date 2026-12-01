@@ -41,3 +41,9 @@ Base: I769 CLOSED + pushed (daf068b). dist 7,604,768 B / 247 files. npm test 1,5
 - I770 (docs-only): this file + 7-doc bookkeeping; dist byte-identical 7,604,768 B / 247.
 - I771 (ship): code + new node:test (fire emit carries kind for all 4 kinds; railPierce fires on rail pierce-through, NOT on rail kill, NEVER for cannon/missile/plasma; ally path unaffected) -> npm test green -> npm run build -> SMOKE771 (per-kind muzzle / pool / SFX wiring, 0 console errors, 0 NaN) -> dist B0 -> B1 WITH MEASUREMENT, must stay under close target 7,897,600 B.
 - I772 (G126.0 close): kit .evidence/I772/ cloned from .evidence/I769/, 6-harness re-run (expect 6/6 EXACT, zero re-pins - sim untouched, draw-call count unchanged); CLOSE FLOOR E126 = 7,897,600 - dist; CEILING 8,000,000 B HOLDS (code-only, no GLB).
+
+## POST-CLOSE (I772, 2026-12-01)
+- G126.0 CLOSED: CLOSEGATE772 6/6 EXACT zero re-pins (kit .evidence/I772/ cloned from I769; fleet628 annotations spliced to marker-verbatim for byte-exactness, values unchanged 41 GLB / 222,237 t / 98 primitives).
+- sweep772 band 77200 MEASUREMENT ONLY: 30/30 died / median w10 / B56 5/30 / SPLICER 1/30 / reach13 8/30 / H 8/30 (0.267) / deepest 77228 w14 238,710 pts / 676 kills [phantom]; E126 weapon identity render-only = no in-band trigger by design; lineage sweep760 -> sweep769 -> sweep772 stable.
+- dist byte-identical 7,606,163 B / 247 [+1,395 B code-only at I771]; CLOSE FLOOR E126 = 7,897,600 - 7,606,163 = 291,437 B >= 102,400 B, cut ladder NOT invoked; CEILING 8,000,000 HOLDS; npm test 1,564/1,564.
+- E126 CLOSED. NEXT I773/ST-723 = E127 ATMOSPHERE & OBSTACLES V (scope-check first, FROZEN).
