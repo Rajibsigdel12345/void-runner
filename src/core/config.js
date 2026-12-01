@@ -1117,6 +1117,28 @@ export const CONFIG = {
     },
   },
 
+  turbine: {  // ST-715 (E124, I763): WIND TURBINE - band-3 "The Updraft" SCENERY (w40+, endless-only).
+    // Pure scenery: render-only, NO collision, no hp, no SFX, no strings. A single GLB (assets/turbine.glb,
+    // 3 flat VR_Turbine_* parts: Base 526 / Nacelle 90 / Rotor 420 = 1036 t, root scale 0.45 baked in the GLB,
+    // Nacelle child at (0,82,0), Rotor grand-child at (0,0,4.4)) sits in the band-3 green register
+    // (radius 110, y 8); the group never rotates - only the Rotor child spins around its local Z (RM-frozen);
+    // hidden at MENU / PAUSED / campaign / replay and below bandFirstWave via the per-frame gate (main.js).
+    // No procedural fallback: GLB load-fail = nothing drawn.
+    // SOURCE: "Three Blade Wind Turbine" by vinish.dev, CC BY 4.0 -
+    //   https://vinish.dev/free-3d-models/ (solar-and-wind-power pack; adapted to 3 flat VR_Turbine_* parts:
+    //   LED_Red prim dropped, textures dropped, meshopt-simplified; I609 EXT_meshopt_compressed).
+    bandFirstWave: 40,
+    radius: 110,
+    y: 8,
+    spin: 0.05,  // Rotor local-Z spin rad/s (RM-frozen; reduced-motion static)
+    renderLumaGain: 0.6, // FROZEN WITH MEASUREMENT (luma_g2.json, E57 AND-test vs 21 targets x sky: 0.5/0.6 CLEAN; 0.7/0.8 COLLIDE hunter+pulse [dluma<=7.6 dhue<=13]+pulse; 0.9 wasp+pulse; at 0.6 nearest luma = phantom dluma 1.8 dhue 103 -> clean, all 20 others dluma > 6)
+    partColors: {
+      Base: 0xdfe3e6,    // weathered white tower
+      Nacelle: 0xccd1d6, // weathered grey nacelle
+      Rotor: 0xe8ecef,   // weathered white blades
+    },
+  },
+
   flyer: {
     // ST-232: FLYER - evasive sine-weave crosser (wave 9+). The game one pure
     // lead-shot skill target: it never homes, never fires, never rams - you must

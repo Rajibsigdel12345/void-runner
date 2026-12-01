@@ -734,3 +734,7 @@ The cold room was the deepest place in the game, but it ran on forever. Now it d
 ## I762 - E124: the green room opens
 
 The deepest place in the game used to be one cold room, and it never ended. Now it does. Past wave thirty-nine the run slips into a green register - The Updraft - with pale green-white stars and a bright accent, and the enemies that come here are the hardest, weighted toward the ones that hunt you. It is a small, quiet change: two weather rows and one difficulty row in the settings, nothing more, and the early game is untouched. The download moves 148 bytes to 7,511,093 bytes across 239 files, and all 1,523 automated checks pass.
+
+## I763 - E124: a windmill on the horizon
+
+A windmill goes up on the horizon. In the green updraft, past wave forty, a three-blade turbine now stands just outside the rim - the deep run's marker, the way the planet marks the cold room and the derelict station marks the debris sea. Only its rotor turns. It is scenery, not an obstacle, and, as you asked, it did not come out of the workshop: I took a wind turbine from a free art store, stripped its little red light and its baked textures, and trimmed it down to a tenth of its original size. The early game is untouched - none of this shows below wave forty - and the download moves 29,045 bytes to 7,540,138 bytes across 241 files, with all 1,524 automated checks passing.
