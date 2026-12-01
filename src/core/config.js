@@ -1392,6 +1392,11 @@ export const CONFIG = {
     radius: 12, coreR: 3.0, pullShip: 2.2, anchorMin: 6, anchorMax: 18, minDistFromShip: 10,
     color: 0xff7a8a, renderLumaGain: 0.6 // FROZEN WITH MEASUREMENT at I791 (luma_audit791 luma_g1: Meridian floor backdrop p50 14.22; @0.6 well disk dlumaVsBg 91.56 >= 40, p90 113.42 < 245, clipFrac 0, maxChan 200; full ladder 0.3-1.0 clean [57.52..123.34], 0 console errors)
   },
+  spires: { // ST-730 (E134): SHARD SPIRES - the deck rises (endless-only, band 0 w13-19)
+    firstWave: 13, lastWave: 19, intervalMin: 14, intervalMax: 22, telegraph: 1.2, duration: 3.5,
+    countMin: 3, countMax: 5, spreadR: 2.6, slabR: 0.9, height: 6, anchorMin: 6, anchorMax: 16, minDistFromShip: 8,
+    color: 0x2ad4c8, renderLumaGain: 0.6 // FROZEN WITH MEASUREMENT at I796 (luma_audit796 luma_g1: band-0 floor backdrop p50 76.35; @0.6 slab dlumaVsBg 67.65 >= 40, p90 160.11 < 245, clipFrac 0, maxChan 209, hue 176.5; full ladder 0.3->22.93 / 0.45->44.19 / 0.8->89.69 / 1.0->104.53 all clipFrac 0, 0 console errors)
+  },
   sky: {
     // ST-726 (E130): SKY EVENTS - ambient sky theatre (endless-only, pure
     // VFX, zero sim / damage / balance). A private seeded sub-RNG (SALT

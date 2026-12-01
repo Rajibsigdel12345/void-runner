@@ -1,0 +1,85 @@
+{
+ "spires": {
+  "g0_3": {
+   "n": 62680,
+   "areaFrac": 0.692,
+   "p50": 99.28,
+   "p90": 109.37,
+   "rgb": {
+    "r": 8.3,
+    "g": 106.3,
+    "b": 101.2
+   },
+   "hue": 176.9,
+   "maxChan": 209,
+   "clipFrac": 0,
+   "dlumaVsBg": 22.93
+  },
+  "g0_45": {
+   "n": 62680,
+   "areaFrac": 0.692,
+   "p50": 120.54,
+   "p90": 138.85,
+   "rgb": {
+    "r": 15,
+    "g": 127.3,
+    "b": 121.6
+   },
+   "hue": 176.9,
+   "maxChan": 209,
+   "clipFrac": 0,
+   "dlumaVsBg": 44.19
+  },
+  "g0_6": {
+   "n": 62680,
+   "areaFrac": 0.692,
+   "p50": 144,
+   "p90": 160.11,
+   "rgb": {
+    "r": 43.8,
+    "g": 142,
+    "b": 136.3
+   },
+   "hue": 176.5,
+   "maxChan": 209,
+   "clipFrac": 0,
+   "dlumaVsBg": 67.65
+  },
+  "g0_8": {
+   "n": 62680,
+   "areaFrac": 0.692,
+   "p50": 166.04,
+   "p90": 179.16,
+   "rgb": {
+    "r": 70.9,
+    "g": 155.6,
+    "b": 150.3
+   },
+   "hue": 176.2,
+   "maxChan": 209,
+   "clipFrac": 0,
+   "dlumaVsBg": 89.69
+  },
+  "g1": {
+   "n": 62680,
+   "areaFrac": 0.692,
+   "p50": 180.88,
+   "p90": 192.57,
+   "rgb": {
+    "r": 89.7,
+    "g": 164.8,
+    "b": 160.1
+   },
+   "hue": 176.3,
+   "maxChan": 212,
+   "clipFrac": 0,
+   "dlumaVsBg": 104.53
+  }
+ },
+ "bg": {
+  "p50": 76.35
+ },
+ "criteria": "visible iff dlumaVsBg >= 40; not-blown iff p90 < 245 and clipFrac < 0.05; ring hidden (gain-invariant rim) to isolate the gain-controlled slabs",
+ "i796Note": "focused band-0-floor-backdrop gain ladder for the rare telegraphed shard-spires slabs; full fleet AND-test waived (transient opaque hazard, band-0 teal accent family, +4 slab draws active)",
+ "consoleErrs": []
+}
