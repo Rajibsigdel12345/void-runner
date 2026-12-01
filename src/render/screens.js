@@ -268,12 +268,17 @@ export function createScreens(root, settings = {}) {
       b.type = 'button';
       b.className = 'vr-pause-btn';
       b.dataset.weapon = key;
-      b.textContent = tr('menu.weapon.' + key);
-      b.style.cssText = 'letter-spacing:2px;min-width:calc(120px * var(--vr-fs,1));text-align:center';
+      const bn = document.createElement('span'); // E133 (I793, ST-729): name + flavor tag column
+      bn.textContent = tr('menu.weapon.' + key);
+      const bt = document.createElement('span');
+      bt.textContent = tr('hud.wpnTag.' + key);
+      bt.style.cssText = 'font-size:calc(10px * var(--vr-fs,1));opacity:0.75;margin-top:2px;letter-spacing:1px;';
+      b.append(bn, bt);
+      b.style.cssText = 'letter-spacing:2px;min-width:calc(120px * var(--vr-fs,1));text-align:center;display:flex;flex-direction:column;align-items:center';
       b.setAttribute('aria-label', tr('menu.weapon.' + key));
       b.addEventListener('click', (e) => { e.stopPropagation(); wp.pick(key); refreshWeaponRow(); b.blur(); });
       weaponRow.appendChild(b);
-      weaponBtns.push({ key, el: b });
+      weaponBtns.push({ key, el: b, name: bn, tag: bt }); // E133 (I793): +span refs for locale re-emit
     }
     refreshWeaponRow();
   }
@@ -493,7 +498,7 @@ export function createScreens(root, settings = {}) {
     settingsBtn.textContent = tr('menu.settings'); settingsBtn.setAttribute('aria-label', tr('menu.settings_aria')); // ST-510 (I544)
     newGameHead.textContent = tr('menu.new_game'); // ST-510 (I544)
     if (weaponRowHead) weaponRowHead.textContent = tr('menu.weapon'); // ST-694 (I742)
-    for (const w of weaponBtns) { w.el.textContent = tr('menu.weapon.' + w.key); w.el.setAttribute('aria-label', tr('menu.weapon.' + w.key)); } // ST-694 (I742)
+    for (const w of weaponBtns) { w.name.textContent = tr('menu.weapon.' + w.key); w.tag.textContent = tr('hud.wpnTag.' + w.key); w.el.setAttribute('aria-label', tr('menu.weapon.' + w.key)); } // ST-694 (I742); E133 (I793): both spans
     refreshWeaponRow(); // ST-694 (I742)
     credit.textContent = tr('menu.credit');
     top5Head.textContent = tr('menu.board');

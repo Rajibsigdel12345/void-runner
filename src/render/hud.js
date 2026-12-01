@@ -75,7 +75,9 @@ export function createHUD(root) {
     pipRow.appendChild(p);
     pips.push(p);
   }
-  wpnBox.appendChild(pipRow);
+  wpnBox.appendChild(pipRow);  const wpnTag = document.createElement('div'); // E133 (I793, ST-729): weapon flavor tag under the pips
+  wpnTag.style.cssText = 'font-size:calc(11px * var(--vr-fs,1));opacity:0.8;margin-top:3px';
+  wpnBox.appendChild(wpnTag);
 
   const waveBox = box('top:16px;left:50%;transform:translateX(-50%);text-align:center');
   const wave = document.createElement('div');
@@ -209,6 +211,15 @@ export function createHUD(root) {
       const wcol = hexColor(CONFIG.fx.palette.bulletLevel[Math.min(2, wl - 1)]);
       for (let i = 0; i < 3; i++) pips[i].style.background = i < wl ? wcol : 'rgba(255,255,255,0.16)';
     }
+    // E133 (I793, ST-729): weapon identity chip - name + flavor tag, change-driven on the loadout kind
+    // (read-only world read; works in all modes incl. replay where the world carries the saved loadout).
+    const wk = (world.weapons && world.weapons.spec && world.weapons.spec.kind) || 'cannon';
+    if (cache['wpnK'] !== wk) {
+      cache['wpnK'] = wk;
+      wpnLabel.textContent = tr('menu.weapon.' + wk);
+      wpnLabel.style.color = hexColor(wk === 'cannon' ? CONFIG.fx.palette.bulletLevel[0] : CONFIG.fx.palette[wk + 'Bullet']);
+      wpnTag.textContent = tr('hud.wpnTag.' + wk);
+    }
     const n = world.lives;
     set('lives', lives, '♥'.repeat(n) + '♡'.repeat(Math.max(0, world.livesMgr.max - n)));
 
@@ -271,6 +282,7 @@ export function createHUD(root) {
   // ST-375: live locale switch - persistent labels only (score/wave/best/modTag re-derive every frame in render()).
   onLocale(() => {
     wpnLabel.textContent = tr('hud.wpn');
+    cache['wpnK'] = null; // E133 (I793, ST-729): weapon chip re-derives on the next render frame
     comboLabel.textContent = tr('hud.combo');
     for (const k of Object.keys(chips)) chips[k].label.data = tr('hud.pu.' + k);
   }); // ST-375

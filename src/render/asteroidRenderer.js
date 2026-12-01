@@ -85,6 +85,12 @@ export function createAsteroidRenderer(scene) {
   // onBeforeCompile rim): same program family as mat/matBelt/matGold -> +0 programs, +0 draw calls
   // (material swap on the pooled meshes). Priority belt > golden > straggler > normal (below).
   const matStraggler = new THREE.MeshStandardMaterial({ color: 0x9a7a4a, roughness: 0.9, metalness: 0.1, flatShading: true, emissive: 0xffa018, emissiveIntensity: 0.5, vertexColors: true });
+  // E133 (I793, ST-729): plasma-burn ember coat - while the I782 burn ledger ticks, burning rocks glow
+  // violet. Plain standard material: same program family as matGold/matStraggler -> +0 programs, +0
+  // draw calls (material swap on pooled meshes; priority belt > burn > golden > straggler > normal).
+  const matBurn = new THREE.MeshStandardMaterial({ color: 0x7a5a4a, roughness: 0.9, metalness: 0.1, flatShading: true, emissive: 0xb06bff, emissiveIntensity: 0.7, vertexColors: true });
+  let burnIds = null;
+  function setBurnIds(ids) { burnIds = ids; } // E133 (I793): Set<rockId> from the I782 burn ledger (change-driven, main.js)
   let stragglerBeaconOn = false;
   function setStragglerBeacon(on) { stragglerBeaconOn = on === true; } // I640 (ST-598): driven by main.js from WaveDirector.hold
   // ST-127: shielded rock - additive energy shell rendered as a CHILD of the rock mesh (hidden by
@@ -119,12 +125,13 @@ export function createAsteroidRenderer(scene) {
   function sync(field, t = 0) {
     matBelt.emissiveIntensity = 0.4 + 0.45 * (0.5 + 0.5 * Math.sin((t || 0) * 1.8)); // ST-139: slow cold hum (0.4..0.85)
     matStraggler.emissiveIntensity = 0.4 + 0.45 * (0.5 + 0.5 * Math.sin((t || 0) * 1.8)); // I640 (ST-598): same slow amber hum (0.4..0.85) as the belt
+    matBurn.emissiveIntensity = 0.7 + 0.5 * (0.5 + 0.5 * Math.sin((t || 0) * 6.0)); // E133 (I793): fast violet hum (0.7..1.2)
     let i = 0;
     for (const r of field.rocks) {
       if (r.dead || i >= max) continue;
       const m = pool[i++];
       m.geometry = (r.size === 'S' && r.variant === 2 && glbComet) ? glbComet : ((glbGeo[r.size] && glbGeo[r.size][r.variant % glbGeo[r.size].length]) || geos[r.size][r.variant]); // I104 GLB when loaded; I344 (ST-316) comet on S slot 2; I420 (ST-390 E52) per-variant A/B by r.variant%len (comet ternary first; || fallback for load-order holes)
-      m.material = r.belt ? matBelt : (r.golden ? matGold : (stragglerBeaconOn ? matStraggler : mat)); // ST-052/ST-139; I640 (ST-598): priority belt > golden > straggler > normal
+      m.material = r.belt ? matBelt : (burnIds && burnIds.has(r.id) ? matBurn : (r.golden ? matGold : (stragglerBeaconOn ? matStraggler : mat))); // E133 (I793): priority belt > burn > golden > straggler > normal
       const shell = m.children[0]; // ST-127: shield shell tracks armor (dim = 1 hit away)
       if (r.shielded) {
         shell.material = shellMats[Math.max(0, Math.min(2, r.armor - 1))]; // armor 3/2/1 -> bright/mid/faint
@@ -197,5 +204,5 @@ export function createAsteroidRenderer(scene) {
 function getRockGeo(size) { return (glbGeo[size] && glbGeo[size][0]) || geos[size][0]; } // ST-727 (E131): tide rocks reuse the arena rock geometry (GLB-first, procedural fallback)
 function getRockMat() { return mat; } // ST-727 (E131): tide rocks share the arena rock material (+0 programs)
 
-  return { sync, pool, setGLB, setCometGLB, setShieldGLB, setShapeCues, setEnvIntensity, setRim, setStragglerBeacon, getRockGeo, getRockMat }; // ST-727 (E131): +tide rock getters // I640 (ST-598): +straggler beacon
+  return { sync, pool, setGLB, setCometGLB, setShieldGLB, setShapeCues, setEnvIntensity, setRim, setStragglerBeacon, setBurnIds, getRockGeo, getRockMat }; // ST-727 (E131): +tide rock getters // I640 (ST-598): +straggler beacon // E133 (I793): +burn coat
 }

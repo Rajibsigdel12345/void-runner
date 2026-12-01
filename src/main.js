@@ -514,6 +514,7 @@ refreshScoresText();
 // motion (the settings panel lands in I26; values are read at boot).
 let fxCount = 0;
 let _exhaustAcc = 0; // I771/ST-722: missile exhaust throttle
+let _burnEmberAcc = 0; let _burnEmberIdx = 0; let _lastBurnKey = null; // E133 (I793, ST-729): plasma-burn ember throttle + change-driven coat key
 let motionOff = false;
 let camMode = 'chase'; // ST-416 (I446): active camera mode ('chase'|'overview'|'cockpit'); set in applySettings, cycled by V
 let camModeBooted = false; // ST-443 (I476): the boot applySettings (persisted mode) is not a user change - never chip
@@ -1509,6 +1510,7 @@ installPrompt.setMenuVisible(st === STATE.MENU); // ST-512 (I546, E74 D4): insta
   reticle.sync(world.ship, st === STATE.PLAYING && !(inRun && camMode === 'cockpit'), false); // I44: only while playing; I504 (ST-470): 3D fire-line hidden in cockpit (replaced by the small screen-center dot on the bearing-strip HUD)
   bullets.sync(world.weapons);
   if (fxCount > 0 && st === STATE.PLAYING) { _exhaustAcc += dt; if (_exhaustAcc >= 0.05) { _exhaustAcc = 0; for (const _b of world.weapons.bullets) if (!_b.dead && _b.kind === 'missile') particles.burst(_b.pos.x, _b.pos.y, { count: 2, color: CONFIG.fx.palette.missileBullet, speed: 1, life: 0.3 }); } } // I771/ST-722: missile exhaust puffs (throttled, pooled, 0 new draw calls)
+  if (fxCount > 0 && st === STATE.PLAYING && world.plasmaBurns && world.plasmaBurns.length > 0) { _burnEmberAcc += dt; if (_burnEmberAcc >= 0.12) { _burnEmberAcc = 0; const _pb = world.plasmaBurns; const _b0 = _pb[_burnEmberIdx % _pb.length]; _burnEmberIdx++; const _r0 = world.field.rocks.find((r) => r.id === _b0.id && !r.dead && !r.belt); if (_r0) particles.burst(_r0.pos.x, _r0.pos.y, { count: 3, color: CONFIG.fx.palette.plasmaBullet, speed: 1.2, life: 0.45 }); } } // E133 (I793, ST-729): plasma-burn embers (throttled, pooled, 0 new draw calls; round-robin across the burn ledger)
   allyBullets.sync(world.allyWeapons); // ST-702 (I750): drone shots (hides the pool when empty)
   { // ST-702 (I750): drone body - orbits at world.ally.pos while the 'drone' power-up is active (0 extra draw calls when off)
     const droneOn = st === STATE.PLAYING && world.powerups.active('drone');
@@ -1521,6 +1523,11 @@ installPrompt.setMenuVisible(st === STATE.MENU); // ST-512 (I546, E74 D4): insta
     // on pooled meshes; priority belt > golden > straggler > normal in the renderer)
     const hold = world.waves.hold;
     rockRenders.setStragglerBeacon((st === STATE.PLAYING || st === STATE.PAUSED) && !!hold && hold.remaining <= CONFIG.wave.stragglerBeacon.cap);
+  }
+  { // E133 (I793, ST-729): plasma-burn coat - change-driven on the I782 burn ledger (membership changes at
+    // ignition/extinguish, not per tick; the ledger is read-only from render, zero core change)
+    const _bk = world.plasmaBurns && world.plasmaBurns.length ? world.plasmaBurns.map((b) => b.id).sort((a, b) => a - b).join(',') : '';
+    if (_bk !== _lastBurnKey) { _lastBurnKey = _bk; rockRenders.setBurnIds(_bk ? new Set(world.plasmaBurns.map((b) => b.id)) : null); }
   }
   rockRenders.sync(world.field, simT); // ST-139
   mineRenders.sync(world.mines, simT); // ST-054

@@ -30,7 +30,7 @@ export function createBulletPool(scene, max = CONFIG.weapon.maxBullets) { // ST-
   const geo = new THREE.SphereGeometry(CONFIG.weapon.bulletRadius, 8, 8);
   const rb = CONFIG.weapon.bulletRadius; // I781/ST-725 (E129): per-kind silhouettes, long axis baked to LOCAL X
   const cannonGeo = new THREE.CylinderGeometry(rb, rb, 2.2 * rb, 8).rotateZ(Math.PI / 2); // shot, axis -> X
-  const railGeo = new THREE.BoxGeometry(4.5 * rb, 0.5 * rb, 0.5 * rb); // long thin slab, X-long
+  const railGeo = new THREE.BoxGeometry(7.0 * rb, 0.5 * rb, 0.5 * rb); // E133 (I793, ST-729): a beam (was 4.5)
   const missileGeo = new THREE.ConeGeometry(0.55 * rb, 2.6 * rb, 8).rotateZ(-Math.PI / 2); // apex -> +X
   const plasmaGeo = new THREE.IcosahedronGeometry(rb * 1.1, 0); // faceted gem (rotation-invariant)
   const mat = new THREE.MeshBasicMaterial({ color: CONFIG.fx.palette.bulletLevel[0] }); // ST-248: cockpit-cyan accent (config)
@@ -137,7 +137,7 @@ export function createBulletPool(scene, max = CONFIG.weapon.maxBullets) { // ST-
       // I61: orient a flat ribbon along the bullet velocity, front end at the head.
       const t = trails[idx];
       t.material = kind === 'rail' ? railTrailMat : kind === 'missile' ? missileTrailMat : kind === 'plasma' ? plasmaTrailMat : trailMat; // ST-694/ST-695/ST-696: per-kind trail
-      t.scale.set(kind === 'rail' ? 2.4 : kind === 'missile' ? 1.8 : kind === 'plasma' ? 1.5 : 1, 1, 1);       // ST-695/ST-696: plasma trail longer
+      t.scale.set(kind === 'rail' ? 3.4 : kind === 'missile' ? 1.8 : kind === 'plasma' ? 1.4 : 1, kind === 'missile' ? 1.5 : kind === 'plasma' ? 1.8 : 1, 1); // E133 (I793, ST-729): rail beam trail x2.4->3.4; missile fat smoke y1->1.5; plasma short fat plume x1.5->1.4 y1->1.8; CANNON BIT-IDENTICAL
       // (velocity basis above; I771/ST-722)
       t.quaternion.setFromRotationMatrix(_basis);
       t.position.set(b.pos.x - dx * (TAIL_LEN / 2), 0.4, b.pos.y - dz * (TAIL_LEN / 2));
