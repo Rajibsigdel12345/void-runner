@@ -35,9 +35,10 @@ const PREVIOUS = {
   aegisDeath: 0.72,    // ST-666 (E115): escort kill rung (0.7 bossSpawn < 0.72 < 0.75 podDeath)
   pulseDeath: 0.72,   // ST-667 (E115): disruptor kill rung (0.7 bossSpawn < 0.72 < 0.75 podDeath)
   plasmaBlast: 0.3,   // ST-696 (I744): plasma detonation rung (= 0.3 waspDeath, below 0.35 droneExplode)
+  missileSplash: 0.25, // I777/ST-724 (E128 P1): missile splash rung (below 0.3 plasmaBlast)
 };
 
-test('the table is exactly the twenty-five shaking events', () => {
+test('the table is exactly the twenty-six shaking events', () => {
   assert.deepEqual(Object.keys(T).sort(), Object.keys(PREVIOUS).sort());
 });
 

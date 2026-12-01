@@ -728,6 +728,16 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
       b.blastDone = true;
       if (!b.negated && !b.absorbed) this._plasmaBlast(b.pos.x, b.pos.y, b.blastRadius || 0, b.dmg);
     }
+    // I777/ST-724 (E128 P1): missile splash pass - mirrors the plasma pass for every missile death
+    // cause (rock / enemy / boss / warden / mine hit, aegis negation, wreck absorb, life expiry):
+    // splash at the death point with the missile's own dmg, unless negated (the shield arc ate
+    // it) or absorbed (a wreck siphoned it). Honest AoE: the radius pass hits every survivor in
+    // range, including the multi-HP target the missile just hit and did not destroy.
+    for (const b of this._shots()) {
+      if (b.kind !== 'missile' || !b.dead || b.blastDone) continue;
+      b.blastDone = true;
+      if (!b.negated && !b.absorbed) this._plasmaBlast(b.pos.x, b.pos.y, b.blastRadius || 0, b.dmg, 'missileSplash');
+    }
     this.weapons.compact();
   }
 
@@ -777,8 +787,8 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
    * Excluded by design: warden (armor), bosses (own system), wrecks (no hp -
    * absorb the orb), mines/vortex/rift (hazards), ship (no self-damage). Rocks:
    * snapshot at blast time - fragments split BY this blast are not blast targets. */
-  _plasmaBlast(x, y, radius, dmg) {
-    this.emit('plasmaBlast', { pos: { x, y }, radius, dmg });
+  _plasmaBlast(x, y, radius, dmg, eventName = 'plasmaBlast') { // I777/ST-724 (E128 P1): shared blast for plasma + missile splash
+    this.emit(eventName, { pos: { x, y }, radius, dmg }); // I777: 'plasmaBlast' (plasma, unchanged) or 'missileSplash' (missile)
     for (const r of this.field.rocks.slice()) {
       if (r.dead) continue;
       if (Math.hypot(r.pos.x - x, r.pos.y - y) > radius + r.radius) continue;

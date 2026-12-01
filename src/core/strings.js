@@ -255,7 +255,7 @@ export const STRINGS = {
     'toast.weapon': 'WEAPON LEVEL {level}',
 'toast.rail_teach': 'RAILGUN · SLOW HEAVY BOLTS · PIERCES THROUGH TARGETS',
   'toast.plasma_teach': 'PLASMA · SLOW ORBS THAT DETONATE · BLASTS WHOLE CLUSTERS',
-  'toast.missile_teach': 'MISSILES · SEEK THE NEAREST ROCK · LIMITED SALVOES',
+  'toast.missile_teach': 'MISSILES · HOMING + SPLASH ON IMPACT · LIMITED SALVOES',
     'toast.run_saved': 'RUN SAVED TO REPLAYS',
     'toast.slowmo': 'SLOWMO \u00b7 enemies slow to 40% \u2014 you stay at full speed',
     // WebGL context-loss overlay
@@ -533,7 +533,7 @@ export const STRINGS = {
   'toast.plasma_teach': '等离子·缓慢弹丸落地爆炸·清剿成群目标',
     'toast.weapon': '武器等级 {level}',
 'toast.rail_teach': '轨道炮·缓慢的重弹·可穿透多个目标',
-  'toast.missile_teach': '导弹·追踪最近的敌人·齐射数量有限',
+  'toast.missile_teach': '导弹·追踪+命中激发溅射·齐射数量有限',
     'toast.run_saved': '本局已存入回放',
     'toast.slowmo': '慢动作 · 敌人减速至 40% — 你保持全速',
     'ctxlost.title': '渲染中断',
@@ -808,7 +808,7 @@ export const STRINGS = {
       'toast.wreck': 'ステーーン残骸が漂遊', // ST-689 (E119)
     'toast.weapon': '兵器レベル {level}',
 'toast.rail_teach': 'レールガン·遅い重い弾·複数に命中',
-  'toast.missile_teach': 'ミサイル·最も近い敵を追う·発射数は制限あり',
+  'toast.missile_teach': 'ミサイル·追尾+着弹で爆発·発射数は制限あり',
     'toast.run_saved': 'このランをリプレイに保存',
     'toast.slowmo': 'スローモ ・ 敵が40%に減速 — あなたは全力',
     'ctxlost.title': 'レンダリング中断',

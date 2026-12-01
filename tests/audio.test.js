@@ -29,6 +29,7 @@ const CUE_NAMES = [
   'wardenDeath', 'stingerTelegraph', 'stingerDeath', 'flyerSpawn', 'flyerDeath', 'bossFire', 'mineFire', 'overdrive', 'vortexTelegraph', 'vortexStart',
   'bomb', 'wave', 'cleared', 'gameover', 'levelUp',
   'railShot', 'plasmaShot', // I771/ST-722: weapon identity cues
+  'plasmaDetonate', 'missileBoom', // I777/ST-724 (E128 P1): weapon detonation cues
 ];
 
 test('state() reports uninitialized before init', (t) => {

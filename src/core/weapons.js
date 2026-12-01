@@ -116,7 +116,9 @@ export class Weapons {
       // ST-696 (I744): a dead plasma orb persists ONE tick so the end-of-tick blast
       // pass (game.js resolveBulletRocks) can detonate it at its death point; the
       // pass marks blastDone, so the next compact removes it. Non-plasma unchanged.
-      if (!b.dead || (b.kind === 'plasma' && !b.blastDone)) this.bullets[w++] = b;
+      // I777/ST-724 (E128 P1): dead missiles get the same one-tick linger for the
+      // splash pass (life-expiry otherwise compacted them before resolveBulletRocks).
+      if (!b.dead || ((b.kind === 'plasma' || b.kind === 'missile') && !b.blastDone)) this.bullets[w++] = b;
     }
     this.bullets.length = w;
   }

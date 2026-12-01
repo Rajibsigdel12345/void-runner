@@ -191,11 +191,12 @@ export const CONFIG = {
       bulletRadius: 0.22,
       maxBullets: 3,        // in-flight magazine cap; render pool stays 64
       dmg: 2,               // low per-shot (weak vs big single-HP; reliable vs evasive)
+      blastRadius: 1.6,   // I777/ST-724 (E128 P1): L1 (entry) splash radius - splash dmg on impact, radius damage pass
       homing: { turn: 5, range: 14 }, // dedicated seeker: turns harder + sees farther than MAGNET (3/8)
       levels: [
-        { minWave: 1,  count: 1, arc: 0,    rateMul: 1.0 },  // L1: single missile
-        { minWave: 5,  count: 2, arc: 0.16, rateMul: 1.0 },  // L2: twin salvo
-        { minWave: 10, count: 3, arc: 0.34, rateMul: 1.15 }  // L3: triple (fills the magazine)
+        { minWave: 1,  count: 1, arc: 0,    rateMul: 1.0,  blastRadius: 1.6 },  // L1: single missile
+        { minWave: 5,  count: 2, arc: 0.16, rateMul: 1.0,  blastRadius: 1.8 },  // L2: twin salvo
+        { minWave: 10, count: 3, arc: 0.34, rateMul: 1.15,  blastRadius: 2.0 }  // L3: triple (fills the magazine)
       ]
     },
     plasma: {  // ST-696 (I744, E120 P3): Plasma Launcher - slow heavy orb, detonates on impact, radius AoE
@@ -1393,6 +1394,7 @@ export const CONFIG = {
       mineExplode: 0.4,      // mine detonation
       droneExplode: 0.35,    // seeker drone explosion
       plasmaBlast: 0.3,      // ST-696 (I744): plasma orb detonation (matches waspDeath 0.3, below droneExplode 0.35)
+      missileSplash: 0.25, // I777/ST-724 (E128 P1): missile splash (below plasmaBlast 0.3)
       stingerDeath: 0.6,     // ST-229: charger burst (0.5 wardenSpawn < 0.6 < 0.8 wardenDeath)
       flyerDeath: 0.65,     // ST-232: evasive-target kill (0.6 stingerDeath < 0.65 < 0.8 wardenDeath)
       hunterDeath: 0.55,    // ST-418: stalker kill (0.35 drone < 0.55 < 0.6 stinger)
