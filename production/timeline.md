@@ -716,3 +716,7 @@ The ember sea has run on forever, and now, past wave twenty-eight, it turns cold
 ## I757 - E123: past wave twenty-seven, the sea turns cold
 
 The ember sea is over past wave twenty-seven. The arena crosses into a new register called The Hollow - a near-black sky, pure-white stars, and a pale cold light - and the ships that come out of it lean on hunters. The planet on the horizon and the broken ring are still to come. The download moves 149 bytes to 7,453,544 bytes across 235 files, and all 1,507 automated checks pass.
+
+## I758 - E123: a planet on the horizon
+
+Out on the horizon, far past the arena rim, a planet has arrived. From wave twenty-eight on, a ringed gas giant with banded cream, tan, orange and brown clouds, a pale three-band ring, and a small grey moon hang in the cold sky, turning slowly in place. They are scenery: they do not fight you, and you cannot hit them. As you asked, they came from a free art store first (CC BY 4.0 licence), changed only slightly - darkened to sit in The Hollow near-black sky, and one renderer bug fixed on the way, where multi-band models were losing their later paint layers. The download moves 50,776 bytes to 7,504,320 bytes across 237 files, and all 1,508 automated checks pass.

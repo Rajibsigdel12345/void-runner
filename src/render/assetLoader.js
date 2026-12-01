@@ -47,6 +47,7 @@ const ASSETS = {
   singularity: 'assets/boss_singularity.glb', // ST-677 (E116): indigo area controller (monolith fallback until the GLB loads)
   wreck: 'assets/wreck.glb', // ST-689 (E119): drifting station wreck (procedural fallback until the GLB loads)
   station: 'assets/station.glb', // ST-706 (E122, I754): band-1 ruined-station scenery (render-only, no collision)
+  planet: 'assets/planet.glb', // ST-710 (E123, I758): band-2 distant-planet scenery (render-only, no collision)
 };
 
 // ST-327 (I358): the one PNG texture asset (Blender floor surface, 8,586 B,

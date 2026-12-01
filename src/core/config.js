@@ -1093,6 +1093,29 @@ export const CONFIG = {
     },
   },
 
+  planet: {  // ST-710 (E123, I758): DISTANT PLANET - band-2 "The Hollow" SCENERY (w28+, endless-only).
+    // Pure scenery: render-only, NO collision, no hp, no SFX, no strings. A single GLB (assets/planet.glb,
+    // 3 flat VR_Planet_* parts: Body 320 / Ring 672 / Moon 80 = 1072 t) sits high in the band-2 cold
+    // register (radius 120, y 2), very slow-spinning around its own Y; hidden at MENU / PAUSED / campaign
+    // / replay and below bandFirstWave via the per-frame gate (main.js). No procedural fallback:
+    // GLB load-fail = nothing drawn.
+    // SOURCE: "Low Poly Ringed Planet" by vinish.dev, CC BY 4.0 -
+    //   https://vinish.dev/free-3d-models/low-poly-space (adapted to 3 flat VR_Planet_* parts;
+    //   I609 EXT_meshopt_compressed). vinish.dev "Planets and Moons" pack REJECTED WITH MEASUREMENT
+    //   (36,480-148,480 t / 0.8-3.4 MB each, 1024x512 texture-mapped, over caps + off-style).
+    bandFirstWave: 28,
+    radius: 120,
+    y: 2,
+    spin: 0.008,  // RM-frozen very slow spin rad/s (reduced-motion static)
+    renderLumaGain: 0.6, // I758 FROZEN WITH MEASUREMENT (luma_g3.json: 0.6 = only clean gain of 0.5-0.9; worst approach composite/sky/beacon dluma 10.84 > 10 / dhue 12.3; moon register hue-separated [stinger dh 18.4-18.9 at dluma 80+]; body/ring darkened 0x2c3244/0x3a4052 -> 0x1f2430/0x2a2f3c for E57 beacon/bulwark luma separation; g0.7+ FAIL dluma 8.77-9.84 vs beacon)
+    palette: { body: 0x1f2430, dark: 0x141821, accent: 0xcfd8ff }, // band-2 "The Hollow" cold accent
+    partColors: {
+      Body: 0x1f2430,   // dark cold-slate gas giant (E57: keep dluma > 10 off beacon/bulwark)
+      Ring: 0x2a2f3c,   // faint cold ring (E57: keep dluma > 10 off beacon/bulwark)
+      Moon: 0x4a5060,   // faint grey moon
+    },
+  },
+
   flyer: {
     // ST-232: FLYER - evasive sine-weave crosser (wave 9+). The game one pure
     // lead-shot skill target: it never homes, never fires, never rams - you must
