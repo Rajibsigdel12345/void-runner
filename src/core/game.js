@@ -461,6 +461,7 @@ this.pulses = new PulseField(rng, cfg); // ST-667 (E115)
     this.scoreKeeper.overdriveMult = this.powerups.active('overdrive') ? this.cfg.powerup.types.overdrive.mult : 1; // ST-057
     const pickups = this.powerups.step(dt, this.ship);
     for (const pk of pickups) this.emit('powerup', { type: pk.type, pos: pk.pos });
+    this.ship.phase = this.powerups.active('phase'); // I803/ST-733 (E136 P2): refresh the intangibility flag each frame (clears itself on expiry)
     const inst = this.powerups.takeInstant();
     if (inst) {
       if (inst === 'bomb') this.bombBlast();

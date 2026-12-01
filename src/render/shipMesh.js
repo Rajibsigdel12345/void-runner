@@ -260,5 +260,14 @@ shipBody.add(mouth);
   }
   }
 
-  return { group, sync, flash, flame: flameMid, flameCore, flameGlow: glowSprite, useGLB, gun };
+  let phaseOn = null; // I803/ST-733 (E136 P2): phase-shift ghost state (null = not yet decided)
+  function setPhase(on, t) {
+    if (on !== phaseOn) { // transition: flip transparency once per direction (one standard-variant recompile, +0 new programs)
+      phaseOn = on;
+      for (const m of [bodyMat, wingMat, cockpitMat]) { m.transparent = !!on; m.needsUpdate = true; }
+    }
+    for (const m of [bodyMat, wingMat, cockpitMat]) m.opacity = on ? 0.45 + 0.1 * Math.sin(6 * t) : 1; // ghost shimmer
+  }
+
+  return { group, sync, flash, flame: flameMid, flameCore, flameGlow: glowSprite, useGLB, gun, setPhase };
 }

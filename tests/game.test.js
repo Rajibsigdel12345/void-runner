@@ -519,3 +519,33 @@ test('nova: blast is deterministic (same seed -> identical score/count/rock tall
   };
   assert.equal(run(325), run(325), 'same seed -> same blast');
 });
+// --- ST-733 (I803): PHASE SHIFT - 5 s intangibility via the isInvulnerable OR-gate ---
+test('world: phase shift makes the ship intangible for 5 s (no damage, no shield spend)', () => {
+  const w = novaWorld(331);
+  w.powerups.apply('phase');
+  const r1 = w.field.spawn('S', 1, { x: 1.5, y: 0 }); r1.vel = v2(0, 0);
+  w.step(DT, NOINTENT);
+  assert.ok(w.ship.phase === true, 'phase flag set by the step (powerups.active)');
+  assert.ok(w.ship.isInvulnerable, 'intangible while phase is active');
+  assert.equal(w.lives, CONFIG.ship.lives, 'no life lost while intangible');
+  assert.equal(w.powerups.shieldHits, 0, 'no shield spend while intangible');
+});
+
+test('world: phase shift expires and the ship is vulnerable again', () => {
+  const w = novaWorld(332);
+  w.powerups.apply('phase');
+  w.step(DT, NOINTENT);
+  assert.ok(w.ship.phase, 'active after the first step');
+  for (let i = 0; i < Math.ceil(5.2 / DT); i++) w.step(DT, NOINTENT);
+  assert.equal(w.ship.phase, false, 'phase expired (5 s)');
+  assert.ok(!w.ship.isInvulnerable, 'vulnerable again (no residual invuln)');
+});
+
+test('world: phase refresh does not stack through the live world', () => {
+  const w = novaWorld(333);
+  w.powerups.apply('phase');
+  for (let i = 0; i < Math.ceil(3 / DT); i++) w.step(DT, NOINTENT);
+  w.powerups.apply('phase');
+  assert.equal(w.powerups.timeLeft.phase, 5, 'refresh to 5, not 5 + 2');
+});
+

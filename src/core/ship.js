@@ -9,6 +9,7 @@ export class Ship {
     this.vel = v2(0, 0);
     this.aim = -Math.PI / 2; // default nose-up
     this.invuln = 0;
+    this.phase = false; // I803/ST-733 (E136 P2): phase shift active (game refreshes it each frame; bit-identical when inactive)
     this.slowFactor = 1; this.slowUntil = 0; // ST-667 (E115): PULSE slow (1 = unslowed; bit-identical when inactive)
   }
 
@@ -61,7 +62,7 @@ export class Ship {
   }
 
   get speed() { return v2Len(this.vel); }
-  get isInvulnerable() { return this.invuln > 0; }
+  get isInvulnerable() { return this.invuln > 0 || this.phase; } // I803/ST-733 (E136 P2): phase = intangible (every collision branch already gates on this)
 
   /** Apply knockback impulse away from hit and grant invulnerability. Returns knock angle for fx. */
   damage(knockDir) {

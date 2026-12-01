@@ -103,7 +103,7 @@ test("drop cap: a full pool returns null without perturbing the RNG", () => {
 
 
 // ST-732 (I802): NOVA BURST - the 10th drop type: instant (like bomb), wave-gated w12.
-test("nova: config pin (instant, wave-gated w12, LAST in the type order)", () => {
+test("nova: config pin (instant, wave-gated w12, second-to-last in the type order)", () => {
   const t = CONFIG.powerup.types.nova;
   assert.equal(t.dur, 0, "nova is instant (no active timer, like bomb)");
   assert.equal(t.radius, 6.5);
@@ -112,7 +112,7 @@ test("nova: config pin (instant, wave-gated w12, LAST in the type order)", () =>
   assert.equal(CONFIG.powerup.waveWeights.nova, 6);
   assert.equal(CONFIG.powerup.weights.nova, undefined, "base weights table untouched (7 types)");
   assert.ok(POWERUP_TYPES.includes("nova"));
-  assert.equal(POWERUP_TYPES[POWERUP_TYPES.length - 1], "nova", "nova is LAST in the type order (pin)");
+  assert.equal(POWERUP_TYPES[POWERUP_TYPES.length - 2], "nova", "nova is second-to-last in the type order (pin; I803/ST-733 appended phase LAST)");
   assert.equal(CONFIG.fx.shakeTable.nova, 0.82, "shake rung (0.8 bulwarkDeath < 0.82 < 0.85 gunshipDeath)");
   assert.equal(CONFIG.fx.flashTable.nova, 0.3, "flash rung (below the bomb 0.35)");
   assert.equal(CONFIG.fx.palette.pickup.nova, 0x7d9dff, "pickup color");
@@ -143,12 +143,12 @@ test("nova: pre-gate waves never roll nova and the base table still rolls", () =
   assert.ok(seen.rapid > 0 && seen.spread > 0 && seen.bomb > 0, "base types still roll pre-gate: " + JSON.stringify(seen));
 });
 
-test("nova: post-gate weight 6/124 share over 20k draws (seed 12)", () => {
+test("nova: post-gate weight 6/130 share over 20k draws (seed 12)", () => {
   const f = new PowerUpField(new RNG(12), CONFIG);
   let nova = 0;
   for (let i = 0; i < 20000; i++) if (f.pickType(12) === "nova") nova++;
   const p = nova / 20000;
-  assert.ok(Math.abs(p - 6 / 124) < 0.01, "nova share " + p + " ~ 0.0484");
+  assert.ok(Math.abs(p - 6 / 130) < 0.01, "nova share " + p + " ~ 0.0462 (I803/ST-733: phase fw10 also active at w12, +6 to the denominator)");
 });
 
 test("nova: pickType determinism (same seed equal, diff seed unequal at w15)", () => {
@@ -159,3 +159,48 @@ test("nova: pickType determinism (same seed equal, diff seed unequal at w15)", (
   assert.deepEqual(seq(a), seq(b), "same seed -> same sequence");
   assert.notDeepEqual(seq(c), seq(a), "different seed -> different sequence");
 });
+// ST-733 (I803): PHASE SHIFT - the 11th drop type: 5 s intangibility, wave-gated w10.
+test("phase: config pin (5 s, wave-gated w10, LAST in the type order)", () => {
+  const t = CONFIG.powerup.types.phase;
+  assert.equal(t.dur, 5, "phase lasts 5 s");
+  assert.equal(CONFIG.powerup.firstWave.phase, 10);
+  assert.equal(CONFIG.powerup.waveWeights.phase, 6);
+  assert.equal(CONFIG.powerup.weights.phase, undefined, "base weights table untouched (7 types)");
+  assert.ok(POWERUP_TYPES.includes("phase"));
+  assert.equal(POWERUP_TYPES[POWERUP_TYPES.length - 1], "phase", "phase is LAST in the type order (pin)");
+  assert.equal(CONFIG.fx.palette.pickup.phase, 0xd0ffd8, "pickup color (luma 242.2 < 250, distinct from magnet 0x69f0ae)");
+});
+
+test("phase: pre-gate waves never roll phase and the base table still rolls", () => {
+  const f = new PowerUpField(new RNG(71), CONFIG);
+  const seen = {};
+  for (const wave of [0, 3, 5, 8, 9]) {
+    for (let i = 0; i < 3000; i++) {
+      const t = f.pickType(wave);
+      assert.notEqual(t, "phase", "phase rolled pre-gate at wave " + wave);
+      seen[t] = (seen[t] || 0) + 1;
+    }
+  }
+  assert.ok(seen.rapid > 0 && seen.spread > 0 && seen.bomb > 0, "base types still roll pre-gate: " + JSON.stringify(seen));
+});
+
+test("phase: post-gate weight 6/124 share over 20k draws at w10 (seed 72)", () => {
+  const f = new PowerUpField(new RNG(72), CONFIG);
+  let n = 0;
+  for (let i = 0; i < 20000; i++) if (f.pickType(10) === "phase") n++;
+  const p = n / 20000;
+  assert.ok(Math.abs(p - 6 / 124) < 0.01, "phase share " + p + " ~ 0.0484 (at w10: base 100 + overcharge 10 + drone 8 + phase 6; nova fw12 not yet)");
+});
+
+test("phase: is a timed effect with refresh-no-stack", () => {
+  const f = new PowerUpField(new RNG(73), CONFIG);
+  f.apply("phase");
+  assert.equal(f.timeLeft.phase, 5, "timed: own property 5");
+  assert.ok(f.active("phase"));
+  assert.equal(f.takeInstant(), null, "not an instant");
+  f.step(3, null);
+  assert.equal(f.timeLeft.phase, 2);
+  f.apply("phase");
+  assert.equal(f.timeLeft.phase, 5, "refresh, never stack (not 8)");
+});
+
