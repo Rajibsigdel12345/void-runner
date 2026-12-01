@@ -113,3 +113,9 @@ Close kit cloned from .evidence/I765/ (run_close765.cjs, line-50 fix in place). 
 ## Next owner
 
 I767/ST-719 (Crystal Waygate band-0 horizon anchor, asset-store-first, recon on disk) first. ONE atomic commit + push per story. Then I768, I769 (G125.0 CLOSE, kit from .evidence/I765/, sweep769 band 76900 30 seeds MEASUREMENT ONLY, CLOSEGATE769 6/6 [fleet628 documented re-pin, other 5 EXACT]).
+
+## Post-landing status (I767, WITH MEASUREMENT)
+
+- CEILING RE-PIN FIRED at I767 per the pre-registration: B1 7,599,257 B / 245 > 7,595,200 B threshold -> ceiling 7,800,000 -> 8,000,000, new close target 7,897,600 (close floor headroom 298,343 B at I767, cut ladder NOT invoked).
+- ST-719 (I767) DONE: waygate.glb 51,564 B / 1,936 t [Frame 1,344 + Crystal 432 + Beam 160] I609 encode; luma gain 0.5 FROZEN (luma_g1: AND-test [dluma<=10 AND dhue<=40] clean vs 21 fleet targets; 0.6+ collides boss/sweeper); SMOKE767 PASS 10/10; 5 test re-pins WITH MEASUREMENT [40 -> 41 GLB / 220,301 -> 222,237 t / totalFilesKB 4893 / totalGeoKB 7991 + node-contract]; fleet628 on-disk pre-measure 222,237 t / 41 files / 98 primitives; npm test 1,539/1,539.
+- NEXT: ST-720 (I768) SHOCK w42+ expanding-ring DAMAGE per section above.

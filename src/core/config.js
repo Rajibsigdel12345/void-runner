@@ -1139,6 +1139,29 @@ export const CONFIG = {
     },
   },
 
+  waygate: {  // ST-719 (E125, I767): CRYSTAL WAYGATE - band-0 "Nebula Drift" SCENERY (w10-19, endless-only).
+    // Pure scenery: render-only, NO collision, no hp, no SFX, no strings. A single GLB (assets/waygate.glb,
+    // 3 flat VR_Waygate_* parts: Frame 1,344 / Crystal 432 / Beam 160 = 1,936 t, root scale [3,3,3] baked in
+    // the GLB: Frame root carries the ring, Crystal + Beam are children) sits in the band-0 violet register
+    // (radius 100, y 6); the group never rotates - only the Frame child spins around its local Y (RM-frozen);
+    // hidden at MENU / PAUSED / campaign / replay and outside w10-19 via the TWO-sided per-frame gate (main.js).
+    // No procedural fallback: GLB load-fail = nothing drawn.
+    // SOURCE: "Crystal Waygate" by vinish.dev, CC BY 4.0 -
+    //   https://vinish.dev/free-3d-models/ (adapted to 3 flat VR_Waygate_* parts: Glow_Green prim dropped,
+    //   textures dropped, Stone + Stone_Dark merged; I609 EXT_meshopt_compressed).
+    bandFirstWave: 10,
+    bandLastWave: 19,
+    radius: 100,
+    y: 6,
+    spin: 0.03,  // Frame local-Y spin rad/s (RM-frozen; reduced-motion static)
+    renderLumaGain: 0.5,  // I767 FROZEN WITH MEASUREMENT (luma_g1.json: sky p50 57.51 / hue 276.6, floor p50 52.08 / hue 267.1; AND-test [dluma<=10 AND dhue<=40] clean vs all 21 fleet targets - 0.6+ collides boss (sky 6.58/15.2) and sweeper (floor 9.44/26.4))
+    partColors: {
+      Frame: 0x3a3450,    // dark violet-slate stone ring
+      Crystal: 0x8a7dff,  // band-0 accent crystal
+      Beam: 0xc9c2ff,     // pale lavender beam
+    },
+  },
+
   flyer: {
     // ST-232: FLYER - evasive sine-weave crosser (wave 9+). The game one pure
     // lead-shot skill target: it never homes, never fires, never rams - you must

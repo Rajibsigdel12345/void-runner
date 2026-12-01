@@ -49,6 +49,7 @@ const ASSETS = {
   station: 'assets/station.glb', // ST-706 (E122, I754): band-1 ruined-station scenery (render-only, no collision)
   planet: 'assets/planet.glb', // ST-710 (E123, I758): band-2 distant-planet scenery (render-only, no collision)
   turbine: 'assets/turbine.glb', // ST-715 (E124, I763): band-3 wind-turbine scenery (render-only, no collision)
+  waygate: 'assets/waygate.glb', // ST-719 (E125, I767): band-0 crystal-waygate scenery (render-only, no collision)
 };
 
 // ST-327 (I358): the one PNG texture asset (Blender floor surface, 8,586 B,
