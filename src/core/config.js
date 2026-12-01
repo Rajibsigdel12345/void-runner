@@ -212,7 +212,12 @@ export const CONFIG = {
         { minWave: 1,  count: 1, arc: 0,     rateMul: 1.0,  dmg: 1, blastRadius: 3.0 },  // L1: single orb
         { minWave: 5,  count: 1, arc: 0,     rateMul: 1.1,  dmg: 2, blastRadius: 3.2 },  // L2: hotter blast
         { minWave: 10, count: 2, arc: 0.24,  rateMul: 1.1,  dmg: 2, blastRadius: 3.5 }   // L3: twin lobs
-      ]
+      ],
+      burn: {        // I782/ST-725 (E129 P2): plasma BURN - rocks-only DoT on blast survivors (a true plasmaBlast ignites; missileSplash never does)
+        dur: 1.2,    // seconds the rock smolders
+        dps: 1.5,    // damage/s: 1.5 x 1.2 = 1.8 -> exactly ONE 1-damage tick within dur (lands at t = 1/dps ~ 0.67 s)
+        max: 24      // concurrent burn cap (belt pressure)
+      }
     }
   },
   asteroid: {

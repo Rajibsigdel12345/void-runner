@@ -64,6 +64,7 @@ export class World {
     this.allyWeapons = new Weapons(cfg, weaponSpecFor(cfg, 'cannon')); // ST-702 (I750): ally bullet pool (own pool -> player shots bit-identical)
     this.allyWeapons.nextId = 0x10000; // ST-702 (I750): offset id namespace - resolvers dispatch hits by id across both pools
     this.field = new AsteroidField(rng, cfg);
+    this.plasmaBurns = []; // I782/ST-725 (E129 P2): plasma BURN rocks-only DoT ledger [{id, t, acc}] - no RNG, insertion order = tick order
     this.mines = new MineField(rng, cfg); // ST-054
     this.drones = new DroneField(rng, cfg); // ST-117
     this.stingers = new StingerField(rng, cfg); // ST-229
@@ -393,6 +394,7 @@ this.pulses = new PulseField(rng, cfg); // ST-667 (E115)
     const allyShot = this.ally.step(dt, this.ship.pos, this.field.rocks, droneOn ? this._allyTargets() : [], droneOn);
     if (allyShot) this.allyWeapons.fire({ x: allyShot.x, y: allyShot.y }, allyShot.angle, 1, { dmg: allyShot.dmg });
     this.field.step(edt, this.waves.inwardAccel); // ST-051 inward modifier (ST-115: scaled under slow-mo)
+    this._tickPlasmaBurns(edt); // I782/ST-725 (E129 P2): plasma BURN DoT tick (EDT-scaled like the field step)
     this.scoreKeeper.overdriveMult = this.powerups.active('overdrive') ? this.cfg.powerup.types.overdrive.mult : 1; // ST-057
     const pickups = this.powerups.step(dt, this.ship);
     for (const pk of pickups) this.emit('powerup', { type: pk.type, pos: pk.pos });
@@ -812,6 +814,17 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
       if (Math.hypot(r.pos.x - x, r.pos.y - y) > radius + r.radius) continue;
       this._applyRockHit(r.id, dmg);
     }
+    // I782/ST-725 (E129 P2): plasma BURN ignition - a TRUE plasma blast (never a missile
+    // splash) ignites every rock that SURVIVED the pass above: a shielded survivor smolders
+    // and loses a tick of armor while it cools. Belt rocks are excluded (indestructible - a
+    // burn on them would be pure theater) and the blast-killed are already gone.
+    if (eventName === 'plasmaBlast') {
+      for (const r of this.field.rocks) {
+        if (r.dead || r.belt) continue;
+        if (Math.hypot(r.pos.x - x, r.pos.y - y) > radius + r.radius) continue;
+        this._ignitePlasmaBurn(r.id);
+      }
+    }
     // one-hit enemies: destroy + death FX (mirrors the bullet resolvers)
     for (const e of this.drones.drones.slice()) {
       if (e.dead || Math.hypot(e.pos.x - x, e.pos.y - y) > radius + e.radius) continue;
@@ -933,6 +946,42 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
       for (const he of this.pulses.drainEvents()) if (he.kind === 'hit') this.emit('pulseHit', { pos: { x: he.pos.x, y: he.pos.y } });
       if (q.dead) { this._blastKill('pulse', q); this.emit('pulseDeath', { pos: { x: q.pos.x, y: q.pos.y }, self: false }); }
     }
+  }
+
+  /** I782/ST-725 (E129 P2): ignite (or refresh) a plasma BURN on a live rock. Re-ignition
+   * resets the smolder timer and keeps the damage ledger (no stacking). Cap-aware: at
+   * cfg.weapons.plasma.burn.max concurrent burns, new ignitions are dropped. */
+  _ignitePlasmaBurn(rockId) {
+    const spec = this.cfg.weapons.plasma.burn;
+    const existing = this.plasmaBurns.find(b => b.id === rockId);
+    if (existing) { existing.t = 0; return; }
+    if (this.plasmaBurns.length >= spec.max) return; // belt pressure wins
+    this.plasmaBurns.push({ id: rockId, t: 0, acc: 0 });
+    const rock = this.field.rocks.find(r => r.id === rockId);
+    if (rock) this.emit('plasmaBurn', { pos: { x: rock.pos.x, y: rock.pos.y } });
+  }
+
+  /** I782/ST-725 (E129 P2): advance every plasma BURN by edt seconds. Deterministic -
+   * no RNG: acc += dps*edt, and each time the ledger crosses 1 the rock takes exactly
+   * 1 damage through the shared _applyRockHit pipeline (belt clink / shield absorb /
+   * shatter -> score + kill FX + drop). 1.5 dps over 1.2 s = 1.8 -> exactly ONE tick
+   * per burn. Dead or gone rocks reclaim their burn silently (same tick the kill lands). */
+  _tickPlasmaBurns(edt) {
+    if (this.plasmaBurns.length === 0) return;
+    const spec = this.cfg.weapons.plasma.burn;
+    const alive = [];
+    for (const b of this.plasmaBurns) {
+      const rock = this.field.rocks.find(r => r.id === b.id);
+      if (!rock || rock.dead || rock.belt) continue; // reclaim
+      b.t += edt;
+      b.acc += spec.dps * edt;
+      if (b.acc >= 1) { b.acc -= 1; this._applyRockHit(b.id, 1); }
+      const still = this.field.rocks.find(r => r.id === b.id);
+      if (!still || still.dead) continue; // the tick (or something else) just killed it
+      if (b.t >= spec.dur) continue; // expired: the smolder cools out
+      alive.push(b);
+    }
+    this.plasmaBurns = alive;
   }
 
   resolveShipRocks() {
