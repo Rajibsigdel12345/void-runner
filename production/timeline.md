@@ -712,3 +712,7 @@ The storm and the station were the last two rooms in the plan, and now the forem
 ## I756 - E123: the deep run gets its own dark
 
 The ember sea has run on forever, and now, past wave twenty-eight, it turns cold: a new register with white stars and pale light. Out on the horizon a planet is coming, far beyond the rim. And once in a while a broken ring will close across the field with a single gap in it - go through, go around, or wait for it to go. As you asked, the new pieces come from a free art store first. No visible change yet - this is the planning chapter; the download is unchanged at 7,453,395 bytes across 235 files, and 1,505 automated checks pass.
+
+## I757 - E123: past wave twenty-seven, the sea turns cold
+
+The ember sea is over past wave twenty-seven. The arena crosses into a new register called The Hollow - a near-black sky, pure-white stars, and a pale cold light - and the ships that come out of it lean on hunters. The planet on the horizon and the broken ring are still to come. The download moves 149 bytes to 7,453,544 bytes across 235 files, and all 1,507 automated checks pass.

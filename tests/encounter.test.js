@@ -4,7 +4,8 @@
 //   1-2 NEUTRAL identity (below firstWave=10 / disabled / missing cfg)
 //   3-4 determinism (identical across calls + seeds; real archetype at/above firstWave)
 //   5a  pinned LEGACY sequence (seed 71501, waves 20-49, no-profiles cfg = I717 bit-identical)
-//   5b  pinned CONFIG sequence (seed 71501, waves 20-49, band-weighted profiles WITH MEASUREMENT)
+//   5b  pinned CONFIG sequence (seed 71501, waves 20-49, band-weighted profiles WITH MEASUREMENT;
+//        ST-709 re-pin: w28-49 on the band-2 HUNTER/ELITE row - 8 waves changed, w20-27 untouched)
 //   6   30-seed distribution w10-49 (cap <= 40% per archetype + minGap holds)
 //   7   clipping w10-49 (new-type extras respect their firstWave)
 //   8   boundedness w10-49 (archetype in table; rockMult + extras == table row)
@@ -12,7 +13,8 @@
 //  10   wiring (b): rockMult scales toSpawn on a non-breather, not the breather
 //  11   wiring (c): World gate (endless live = real; campaign + replay = null)
 //  12   ST-685 band 0 (w10-19) profile - AMBUSH+HUNTER dominate
-//  13   ST-685 band 1 (w20+) profile - SIEGE+ELITE dominate
+//  13   ST-685 band 1 (w20-27) profile - SIEGE+ELITE dominate (ST-709 re-pin: band 1 caps at w27)
+//  13b  ST-709 band 2 (w28-49) profile - HUNTER most-frequent non-MIXED (30 seeds)
 //  14   ST-685 legacy fallback - profiles without arenaBands = the I717 uniform pick
 //  15   ST-685 legacy fallback - a wave below arenaBands.firstWave stays uniform
 
@@ -106,26 +108,26 @@ test('encounter (5b): pinned CONFIG sequence - seed 71501, waves 20-49, band-wei
     25: { archetype: "MIXED", rockMult: 1, extras: {} },
     26: { archetype: "SIEGE", rockMult: 1.25, extras: { gunship: 1, hauler: 1, batter: 1 } },
     27: { archetype: "AMBUSH", rockMult: 1, extras: { phantom: 1, stinger: 1, pulse: 1 } },
-    28: { archetype: "ELITE", rockMult: 1.1, extras: { warden: 1, aegis: 1, batter: 1 } },
-    29: { archetype: "SWARM", rockMult: 0.8, extras: { wasp: 2, drone: 1 } },
-    30: { archetype: "HUNTER", rockMult: 0.9, extras: { hunter: 2, aegis: 1 } },
+    28: { archetype: "HUNTER", rockMult: 0.9, extras: { hunter: 2, aegis: 1 } },
+    29: { archetype: "ELITE", rockMult: 1.1, extras: { warden: 1, aegis: 1, batter: 1 } },
+    30: { archetype: "AMBUSH", rockMult: 1, extras: { phantom: 1, stinger: 1, pulse: 1 } },
     31: { archetype: "SIEGE", rockMult: 1.25, extras: { gunship: 1, hauler: 1, batter: 1 } },
     32: { archetype: "ELITE", rockMult: 1.1, extras: { warden: 1, aegis: 1, batter: 1 } },
-    33: { archetype: "HUNTER", rockMult: 0.9, extras: { hunter: 2, aegis: 1 } },
+    33: { archetype: "AMBUSH", rockMult: 1, extras: { phantom: 1, stinger: 1, pulse: 1 } },
     34: { archetype: "MIXED", rockMult: 1, extras: {} },
     35: { archetype: "ELITE", rockMult: 1.1, extras: { warden: 1, aegis: 1, batter: 1 } },
     36: { archetype: "SWARM", rockMult: 0.8, extras: { wasp: 2, drone: 1 } },
-    37: { archetype: "SIEGE", rockMult: 1.25, extras: { gunship: 1, hauler: 1, batter: 1 } },
+    37: { archetype: "HUNTER", rockMult: 0.9, extras: { hunter: 2, aegis: 1 } },
     38: { archetype: "ELITE", rockMult: 1.1, extras: { warden: 1, aegis: 1, batter: 1 } },
     39: { archetype: "MIXED", rockMult: 1, extras: {} },
     40: { archetype: "HUNTER", rockMult: 0.9, extras: { hunter: 2, aegis: 1 } },
     41: { archetype: "AMBUSH", rockMult: 1, extras: { phantom: 1, stinger: 1, pulse: 1 } },
-    42: { archetype: "SIEGE", rockMult: 1.25, extras: { gunship: 1, hauler: 1, batter: 1 } },
+    42: { archetype: "SWARM", rockMult: 0.8, extras: { wasp: 2, drone: 1 } },
     43: { archetype: "HUNTER", rockMult: 0.9, extras: { hunter: 2, aegis: 1 } },
     44: { archetype: "MIXED", rockMult: 1, extras: {} },
     45: { archetype: "ELITE", rockMult: 1.1, extras: { warden: 1, aegis: 1, batter: 1 } },
-    46: { archetype: "SIEGE", rockMult: 1.25, extras: { gunship: 1, hauler: 1, batter: 1 } },
-    47: { archetype: "AMBUSH", rockMult: 1, extras: { phantom: 1, stinger: 1, pulse: 1 } },
+    46: { archetype: "AMBUSH", rockMult: 1, extras: { phantom: 1, stinger: 1, pulse: 1 } },
+    47: { archetype: "HUNTER", rockMult: 0.9, extras: { hunter: 2, aegis: 1 } },
     48: { archetype: "SWARM", rockMult: 0.8, extras: { wasp: 2, drone: 1 } },
     49: { archetype: "MIXED", rockMult: 1, extras: {} },
   };
@@ -254,10 +256,10 @@ test('encounter (12): ST-685 band 0 (w10-19) profile - AMBUSH+HUNTER dominate am
   assert.ok(fast > rest, 'band 0 profile not dominant: AMBUSH+HUNTER ' + fast + ' vs rest ' + rest);
 });
 
-test('encounter (13): ST-685 band 1 (w20+) profile - SIEGE+ELITE dominate among non-MIXED (30 seeds)', () => {
+test('encounter (13): ST-685 band 1 (w20-27) profile - SIEGE+ELITE dominate among non-MIXED (30 seeds)', () => {
   const c = {};
   for (let s = 1; s <= 30; s++) {
-    for (let w = 20; w <= 49; w++) {
+    for (let w = 20; w <= 27; w++) {
       const a = encounterForWave(s, w, CONFIG).archetype;
       if (a !== 'MIXED') c[a] = (c[a] || 0) + 1;
     }
@@ -265,6 +267,19 @@ test('encounter (13): ST-685 band 1 (w20+) profile - SIEGE+ELITE dominate among 
   const heavy = (c.SIEGE || 0) + (c.ELITE || 0);
   const rest = (c.SWARM || 0) + (c.AMBUSH || 0) + (c.HUNTER || 0);
   assert.ok(heavy > rest, 'band 1 profile not dominant: SIEGE+ELITE ' + heavy + ' vs rest ' + rest);
+});
+
+test('encounter (13b): ST-709 band 2 (w28-49) profile - HUNTER most-frequent non-MIXED archetype (30 seeds)', () => {
+  const c = {};
+  for (let s = 1; s <= 30; s++) {
+    for (let w = 28; w <= 49; w++) {
+      const a = encounterForWave(s, w, CONFIG).archetype;
+      if (a !== 'MIXED') c[a] = (c[a] || 0) + 1;
+    }
+  }
+  for (const k of ['SWARM', 'SIEGE', 'AMBUSH', 'ELITE']) {
+    assert.ok((c.HUNTER || 0) > (c[k] || 0), 'band 2 profile not HUNTER-led: HUNTER ' + (c.HUNTER || 0) + ' vs ' + k + ' ' + (c[k] || 0));
+  }
 });
 
 test('encounter (14): ST-685 legacy fallback - profiles without arenaBands = the I717 uniform pick (seed 71501, w20-49)', () => {

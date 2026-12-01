@@ -334,7 +334,8 @@ export const CONFIG = {
       // (arenaBand.js: band i covers (bands[i-1].to, bands[i].to]). Raw MIXED
       // stays at mixedWeight; weights apply to the 5 non-MIXED picks only.
       { SWARM: 2, SIEGE: 1, AMBUSH: 3, HUNTER: 3, ELITE: 1 }, // band 0 w10-19 Nebula Drift: fast + multi-directional
-      { SWARM: 1, SIEGE: 3, AMBUSH: 1, HUNTER: 1, ELITE: 3 }  // band 1 w20+ Debris Sea: heavy + targeted
+      { SWARM: 1, SIEGE: 3, AMBUSH: 1, HUNTER: 1, ELITE: 3 }, // band 1 w20-27 Debris Sea: heavy + targeted
+      { SWARM: 2, SIEGE: 2, AMBUSH: 2, HUNTER: 4, ELITE: 2 }  // ST-709 (E123, I757): band 2 w28+ The Hollow: HUNTER/ELITE-heavy deep run
     ]
   },
 
@@ -1819,7 +1820,11 @@ skill: {            // ST-303 (E33): skill-model telemetry (pure core, E33 adapt
     },
     bands: [
       { to: 19, name: 'Nebula Drift', palette: { sky: 0x070a14, stars: 0xcfe0ff, floor: 0x2a2438, grid: 0x1a1830, accent: 0x8a7dff } }, // violet
-      { to: Infinity, name: 'Debris Sea', palette: { sky: 0x0a0705, stars: 0xffd8b0, floor: 0x33241a, grid: 0x241812, accent: 0xffb457 } } // ember
+      { to: 27, name: 'Debris Sea', palette: { sky: 0x0a0705, stars: 0xffd8b0, floor: 0x33241a, grid: 0x241812, accent: 0xffb457 } }, // ember (ST-709: w20-27)
+      // ST-709 (E123, I757): band 2 'The Hollow' w28+ - the deep run gets its own identity:
+      // cold near-black sky / pure-white stars / pale cold white-blue accent (high luma -> trivially
+      // clears the E57 rule-1 AND-test; name distinct from the campaign 'Debris Field' teal zone).
+      { to: Infinity, name: 'The Hollow', palette: { sky: 0x0a0a0e, stars: 0xffffff, floor: 0x1e1e26, grid: 0x14141a, accent: 0xcfd8ff } } // cold
     ]
   },
   vista: { seed: 48801, rMin: 85, rMax: 150, yMin: -12, yMax: 28, count: 12, minScale: 6, maxScale: 34, tintMix: 0.35 }, // ST-455 (E64, I488): background vista ring (deterministic; 1 draw call; campaign only)
