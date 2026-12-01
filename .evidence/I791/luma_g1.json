@@ -1,0 +1,85 @@
+{
+ "well": {
+  "g0_3": {
+   "n": 6561,
+   "areaFrac": 1,
+   "p50": 71.74,
+   "p90": 77.45,
+   "rgb": {
+    "r": 129.4,
+    "g": 57.2,
+    "b": 67.6
+   },
+   "hue": 351.3,
+   "maxChan": 164,
+   "clipFrac": 0,
+   "dlumaVsBg": 57.52
+  },
+  "g0_45": {
+   "n": 6561,
+   "areaFrac": 1,
+   "p50": 90.01,
+   "p90": 97.07,
+   "rgb": {
+    "r": 157.7,
+    "g": 72.2,
+    "b": 84.4
+   },
+   "hue": 351.5,
+   "maxChan": 185,
+   "clipFrac": 0,
+   "dlumaVsBg": 75.79
+  },
+  "g0_6": {
+   "n": 6561,
+   "areaFrac": 1,
+   "p50": 105.78,
+   "p90": 113.42,
+   "rgb": {
+    "r": 178.2,
+    "g": 85.9,
+    "b": 98.7
+   },
+   "hue": 351.7,
+   "maxChan": 200,
+   "clipFrac": 0,
+   "dlumaVsBg": 91.56
+  },
+  "g0_8": {
+   "n": 6561,
+   "areaFrac": 1,
+   "p50": 123.35,
+   "p90": 131.56,
+   "rgb": {
+    "r": 197.8,
+    "g": 102.1,
+    "b": 114.9
+   },
+   "hue": 352,
+   "maxChan": 215,
+   "clipFrac": 0,
+   "dlumaVsBg": 109.13
+  },
+  "g1": {
+   "n": 6561,
+   "areaFrac": 1,
+   "p50": 137.56,
+   "p90": 146.06,
+   "rgb": {
+    "r": 211.6,
+    "g": 116.2,
+    "b": 128.6
+   },
+   "hue": 352.2,
+   "maxChan": 225,
+   "clipFrac": 0,
+   "dlumaVsBg": 123.34
+  }
+ },
+ "bg": {
+  "p50": 14.22
+ },
+ "criteria": "visible iff dlumaVsBg >= 40; not-blown iff p90 < 245 and clipFrac < 0.05; ring hidden (gain-invariant rim) to isolate the gain-controlled disk",
+ "i791Note": "focused Meridian-floor-backdrop gain ladder for the rare telegraphed gravity-well disk; full fleet AND-test waived (transient additive hazard, band-4 crimson-coral accent family)",
+ "consoleErrs": []
+}

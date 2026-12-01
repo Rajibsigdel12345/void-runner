@@ -17,6 +17,7 @@
 //  12   ST-685 band 0 (w10-19) profile - AMBUSH+HUNTER dominate
 //  13   ST-685 band 1 (w20-27) profile - SIEGE+ELITE dominate (ST-709 re-pin: band 1 caps at w27)
 //  13b  ST-709 band 2 (w28-49) profile - HUNTER most-frequent non-MIXED (30 seeds)
+//  13d  ST-728 band 4 (w50-59) profile - HUNTER most-frequent non-MIXED (100 seeds: HUNTER 254 vs ELITE 236 WITH MEASUREMENT)
 //  14   ST-685 legacy fallback - profiles without arenaBands = the I717 uniform pick
 //  15   ST-685 legacy fallback - a wave below arenaBands.firstWave stays uniform
 
@@ -295,6 +296,12 @@ test('encounter (13c): ST-714 band 3 (w40-49) profile - HUNTER most-frequent non
   for (const k of ['SWARM', 'SIEGE', 'AMBUSH', 'ELITE']) {
     assert.ok((c.HUNTER || 0) > (c[k] || 0), 'band 3 profile not HUNTER-led: HUNTER ' + (c.HUNTER || 0) + ' vs ' + k + ' ' + (c[k] || 0));
   }
+});
+
+test('encounter (13d): ST-728 band 4 (w50-59) profile - HUNTER most-frequent non-MIXED archetype (100 seeds: weights {1,1,1,5,4}; HUNTER 254 vs ELITE 236 WITH MEASUREMENT)', () => {
+  const c = {};
+  for (let s = 1; s <= 100; s++) { for (let w = 50; w <= 59; w++) { const a = encounterForWave(s, w, CONFIG).archetype; if (a !== 'MIXED') c[a] = (c[a] || 0) + 1; } }
+  for (const k of ['SWARM', 'SIEGE', 'AMBUSH', 'ELITE']) { assert.ok((c.HUNTER || 0) > (c[k] || 0), 'band 4 profile not HUNTER-led: HUNTER ' + (c.HUNTER || 0) + ' vs ' + k + ' ' + (c[k] || 0)); }
 });
 
 test('encounter (14): ST-685 legacy fallback - profiles without arenaBands = the I717 uniform pick (seed 71501, w20-49)', () => {

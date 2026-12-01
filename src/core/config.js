@@ -342,7 +342,8 @@ export const CONFIG = {
       { SWARM: 2, SIEGE: 1, AMBUSH: 3, HUNTER: 3, ELITE: 1 }, // band 0 w10-19 Nebula Drift: fast + multi-directional
       { SWARM: 1, SIEGE: 3, AMBUSH: 1, HUNTER: 1, ELITE: 3 }, // band 1 w20-27 Debris Sea: heavy + targeted
       { SWARM: 2, SIEGE: 2, AMBUSH: 2, HUNTER: 4, ELITE: 2 }, // ST-709 (E123, I757): band 2 w28-39 The Hollow: HUNTER/ELITE-heavy deep run (ST-714: caps at w39)
-      { SWARM: 1, SIEGE: 3, AMBUSH: 2, HUNTER: 4, ELITE: 3 }  // ST-714 (E124, I762): band 3 w40+ The Updraft: the deepest run, HUNTER/ELITE heaviest
+      { SWARM: 1, SIEGE: 3, AMBUSH: 2, HUNTER: 4, ELITE: 3 }, // ST-714 (E124, I762): band 3 w40+ The Updraft: the deepest run, HUNTER/ELITE heaviest (ST-728: caps at w39->w49)
+      { SWARM: 1, SIEGE: 1, AMBUSH: 1, HUNTER: 5, ELITE: 4 }  // ST-728 (E132, I791): band 4 w50+ The Meridian: HUNTER-led (100 seeds w50-59: HUNTER 254 / ELITE 236 WITH MEASUREMENT)
     ]
   },
 
@@ -1386,6 +1387,11 @@ export const CONFIG = {
     color: 0xd8a878,  // band-1 Debris Sea warm register
     renderLumaGain: 0.6 // FROZEN WITH MEASUREMENT at I788 (luma_audit788 luma_g1: floor backdrop p50 39.2; @0.6 band dlumaVsBg 71.16 >= 40, p90 121.28 < 245, clipFrac 0, maxChan 155; full ladder 0.3-1.0 clean [42.32..99.29], 0 console errors)
   },
+  gravWell: { // ST-728 (E132): GRAVITY WELL - the well tugs (endless-only, band 4 w50+)
+    firstWave: 50, intervalMin: 18, intervalMax: 28, telegraph: 1.2, duration: 4.0,
+    radius: 12, coreR: 3.0, pullShip: 2.2, anchorMin: 6, anchorMax: 18, minDistFromShip: 10,
+    color: 0xff7a8a, renderLumaGain: 0.6 // FROZEN WITH MEASUREMENT at I791 (luma_audit791 luma_g1: Meridian floor backdrop p50 14.22; @0.6 well disk dlumaVsBg 91.56 >= 40, p90 113.42 < 245, clipFrac 0, maxChan 200; full ladder 0.3-1.0 clean [57.52..123.34], 0 console errors)
+  },
   sky: {
     // ST-726 (E130): SKY EVENTS - ambient sky theatre (endless-only, pure
     // VFX, zero sim / damage / balance). A private seeded sub-RNG (SALT
@@ -2074,7 +2080,8 @@ skill: {            // ST-303 (E33): skill-model telemetry (pure core, E33 adapt
       // ST-714 (E124, I762): band 3 'The Updraft' w40+ - the deepest run's own weather:
       // near-black green-cast sky / pale green-white stars / bright green-cyan accent
       // (~165 deg hue, high luma -> clears the E57 rule-1 AND-test trivially).
-      { to: Infinity, name: 'The Updraft', palette: { sky: 0x060a0a, stars: 0xd0ffe0, floor: 0x141e1c, grid: 0x0e1614, accent: 0x5cffc8 } } // green
+      { to: 49, name: 'The Updraft', palette: { sky: 0x060a0a, stars: 0xd0ffe0, floor: 0x141e1c, grid: 0x0e1614, accent: 0x5cffc8 } }, // green (ST-728: band 3 caps at w49)
+      { to: Infinity, name: 'The Meridian', palette: { sky: 0x0a0608, stars: 0xffd8dc, floor: 0x2a181c, grid: 0x1c1014, accent: 0xff7a8a } } // crimson-coral (ST-728: w50+)
     ]
   },
   vista: { seed: 48801, rMin: 85, rMax: 150, yMin: -12, yMax: 28, count: 12, minScale: 6, maxScale: 34, tintMix: 0.35 }, // ST-455 (E64, I488): background vista ring (deterministic; 1 draw call; campaign only)

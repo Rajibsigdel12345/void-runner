@@ -42,6 +42,7 @@ import { ChasmField } from './chasm.js'; // ST-724 (E128 P2)
 import { IonBankField } from './ionBank.js'; // ST-723 (E127)
 import { SkyEventsField } from './skyEvents.js'; // ST-726 (E130)
 import { TideField } from './debrisTide.js'; // ST-727 (E131)
+import { GravWellField } from './gravWell.js'; // ST-728 (E132)
 import { bulletHitRock, shipHitRock } from './collision.js';
 import { CONFIG } from './config.js';
 import { v2 } from './math.js';
@@ -98,6 +99,7 @@ this.pulses = new PulseField(rng, cfg); // ST-667 (E115)
     this.ionBank = new IonBankField(rng, cfg); // ST-723 (E127)
     this.sky = new SkyEventsField(rng, cfg); // ST-726 (E130)
     this.tide = new TideField(rng, cfg); // ST-727 (E131)
+    this.gravWell = new GravWellField(rng, cfg); // ST-728 (E132)
     this.bossFireTimer = this.cfg.boss.fireEvery; // ST-056
     this._bossPhaseEmitted = false; // ST-133: enrage event fires once per boss
     this.bossBurstTimer = this.cfg.boss.burst.every; // ST-134
@@ -400,6 +402,27 @@ this.pulses = new PulseField(rng, cfg); // ST-667 (E115)
           const nx = (this.ship.pos.x - td.hit.x), ny = (this.ship.pos.y - td.hit.y);
           const n = Math.hypot(nx, ny) || 1;
           this.emit('hit', { pos: { x: this.ship.pos.x, y: this.ship.pos.y }, knock: { x: nx/n, y: ny/n }, lives: livesLeft, source: 'tide' });
+          this.ship.damage(v2(nx/n, ny/n));
+          if (livesLeft <= 0) this._onLivesZero();
+        }
+      }
+    }
+    if (this.mode === 'endless' && !this.replayMode) { // ST-728 (E132): endless-only gravity well; campaign + replay NEUTRAL
+      const gw = this.gravWell.step(edt, { wave: this.waves.wave, shipPos: this.ship.pos, shipR: this.cfg.ship.radius });
+      for (const ev of gw.events) this.emit(ev.type, ev.data);
+      if (gw.pull) { // the well tugs (clamped at maxSpeed, vortex precedent)
+        this.ship.vel.x += gw.pull.x * dt;
+        this.ship.vel.y += gw.pull.y * dt;
+        const vsp = Math.hypot(this.ship.vel.x, this.ship.vel.y);
+        if (vsp > this.cfg.ship.maxSpeed) { const s = this.cfg.ship.maxSpeed / vsp; this.ship.vel.x *= s; this.ship.vel.y *= s; }
+      }
+      if (gw.hit) {
+        if (!this.ship.isInvulnerable && this.lives > 0) {
+          const livesLeft = this.shipDamage();
+          this.scoreKeeper.onDamage();
+          const nx = (this.ship.pos.x - gw.hit.x), ny = (this.ship.pos.y - gw.hit.y);
+          const n = Math.hypot(nx, ny) || 1;
+          this.emit('hit', { pos: { x: this.ship.pos.x, y: this.ship.pos.y }, knock: { x: nx/n, y: ny/n }, lives: livesLeft, source: 'gravWell' });
           this.ship.damage(v2(nx/n, ny/n));
           if (livesLeft <= 0) this._onLivesZero();
         }
@@ -2793,6 +2816,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
     this.chasm.reset(); // ST-724 (E128 P2)
     this.ionBank.reset(); // ST-723 (E127)
     this.tide.reset(); // ST-727 (E131)
+    this.gravWell.reset(); // ST-728 (E132)
     this.sky.reset(); // ST-726 (E130)
     this.bossFireTimer = this.cfg.boss.fireEvery; // ST-056
     this._bossPhaseEmitted = false; // ST-133
