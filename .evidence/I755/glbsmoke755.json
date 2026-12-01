@@ -1,0 +1,11 @@
+{
+ "glbCount": 38,
+ "readyN": 38,
+ "totalTris": 218193,
+ "meshes": 84,
+ "badFloats": 0,
+ "nanPlay": false,
+ "state": "PLAYING",
+ "consoleErrN": 0,
+ "consoleWarnN": 0
+}

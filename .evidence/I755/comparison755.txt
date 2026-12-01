@@ -1,0 +1,8 @@
+COMPARISON755 (G122.0 close, E122 CLOSED): fresh .evidence/I755/*.out vs markers/ (cloned verbatim from the I751 close run outputs)
+causal483:    EXACT  368 B   md5 9ea44c5d74a84f402850e3453b7cf4a8
+causal495:    EXACT  2,673 B md5 288c8af420c8c7ee723aaa1d2ac067c8
+playframe483: EXACT  6,523 B md5 c059747d1840336c45640e76b2f9843a
+playframe491: EXACT  6,442 B md5 ea7ce82831f7dcd5381d34d352c0c999
+pwa491:       EXACT  919 B   md5 51552da3021e1cd0a295f01a89245e2a
+fleet628:     DOCUMENTED RE-PIN WITH MEASUREMENT (pre-registered ST-706): fresh 1,289 B md5 124e2e7353cba9dad90431c191d9edc0 = 38/38 GLB / 218,193 t / 84 unique-geometry meshes (was 37/37 / 216,809 t / 78 meshes); delta +1 GLB (station) / +1,384 t / +6 meshes [6 flat VR_Station_* prims; pre-registered 79 assumed a single-prim GLB - the +5 delta documented per the I754 pre-registration]
+TOTAL: 5/6 EXACT + 1 documented re-pin = 6/6 accounted. fleet628_nextclose.out = the fresh .out, the fleet628 marker value for the NEXT close.
