@@ -1,0 +1,77 @@
+I792 (G132.0 close, E132 CLOSED) (30 seeds 79200+i, full director, kiter, cap 36000 ticks) - CLOSE-E132 SHIPPED-tree MEASUREMENT ONLY (no gates - the tuning program ENDED at E110; 10-lever set FROZEN; reference sweep786 band 78600: see .evidence/I786/results786.txt; CLOSE-E132 tree: wreck w16+ [I737] / rift w20+ [I738] / band-1 haze w20+ render-only [I739] / station w20+ render-only zero-sim [I754] / storm w24+ DAMAGE [I753] / band-2 The Hollow w28+ [I757] / planet w28+ render-only [I758] / gate w28+ DAMAGE [I759] / band-3 The Updraft w40+ [I762] / turbine w40+ render-only [I763] / sweep w41+ DAMAGE [I764] / waygate w10-19 render-only 1 new GLB [I767] / shock w42+ code-only DAMAGE [I768] / weapon identity code-only render-only FX [I771: per-kind muzzle particles + bullet head identity + 2 new SFX cues + railPierce sparks - zero sim, zero GLB] / ion bank w11+ endless-only procedural hazard [I774: seeded drifting gas disc, ONE ship hit + 0.6x slow, zero GLB] / missile splash damage type w2+ code-only [I777: blastRadius 1.6/1.8/2.0 AoE, zero sim change to cannon/rail/plasma] / chasm w31+ endless-only procedural pit hazard [I778: seeded anchor, telegraph, OPEN 5 s pit r 3.5, ONE ship hit, bullets absorbed, zero GLB] / E129 weapon identity code-only [I781: 4 per-kind bullet silhouettes + bulletImpact per-weapon sparks, zero sim, zero GLB] / plasma BURN rocks-only DoT [I782: dur 1.2 / dps 1.5 / max 24, code-only, zero GLB] / sky events endless-only ambient VFX [I785: comet + horizon flash, zero sim, zero GLB] / debris tide w20-27 endless-only procedural hazard [I788: telegraphed line of 5 shatterable rock_M, one hit per surge, zero GLB] / gravity well w50+ endless-only procedural hazard [I791: telegraphed disk + ring, 4.0 s constant tug 2.2 u/s within r 12, coreR 3.0 one hit per well, zero GLB]; the E128 chasm debuts at w31: most seeds die ~w10 so expect 0/30 chasm appearances (MEASUREMENT ONLY, no gate); the E103 (a)-(e) line is FROZEN-metric comparability ONLY, not an acceptance.
+rules: .evidence/I687/rules687.md (unchanged lineage base)   generated 2026-12-01T20:59:47.023Z   wall ms 9523
+
+PER-RUN:
+seed 79200: died tick 14753 (wave 12) source=bullet clsPrimary=gunship hits=3 score=184123 kills=520
+seed 79201: died tick 16096 (wave 13) source=bullet clsPrimary=phantom hits=3 score=191910 kills=551
+seed 79202: died tick 12386 (wave 10) source=bullet clsPrimary=SPLICER hits=3 score=135049 kills=409
+seed 79203: died tick 13046 (wave 10) source=bullet clsPrimary=SPLICER hits=3 score=147032 kills=428
+seed 79204: died tick 12914 (wave 10) source=bullet clsPrimary=SPLICER hits=3 score=136888 kills=405
+seed 79205: died tick 11263 (wave 11) source=bullet clsPrimary=gunship hits=3 score=151089 kills=404
+seed 79206: died tick 12765 (wave 10) source=bullet clsPrimary=bullet_unknown hits=3 score=148785 kills=443
+seed 79207: died tick 11162 (wave 9) source=rock_S clsPrimary=rock_S hits=3 score=102292 kills=338
+seed 79208: died tick 9212 (wave 8) source=rock_S clsPrimary=rock_S hits=3 score=94227 kills=306
+seed 79209: died tick 13133 (wave 10) source=bullet clsPrimary=SPLICER hits=3 score=125745 kills=384
+seed 79210: died tick 8930 (wave 8) source=bullet clsPrimary=gunship hits=3 score=94302 kills=294
+seed 79211: died tick 12210 (wave 11) source=rock_M clsPrimary=rock_M hits=3 score=162524 kills=422
+seed 79212: died tick 11954 (wave 9) source=rock_S clsPrimary=rock_S hits=3 score=101011 kills=330
+seed 79213: died tick 8676 (wave 7) source=rock_S clsPrimary=rock_S hits=3 score=68431 kills=228
+seed 79214: died tick 6175 (wave 5) source=bullet clsPrimary=bullet_unknown hits=3 score=36777 kills=148
+seed 79215: died tick 12360 (wave 10) source=bullet clsPrimary=SPLICER hits=3 score=120265 kills=383
+seed 79216: died tick 18045 (wave 15) source=bullet clsPrimary=bullet_unknown hits=3 score=276773 kills=754
+seed 79217: died tick 7115 (wave 5) source=bullet clsPrimary=bullet_unknown hits=3 score=60898 kills=211
+seed 79218: died tick 9092 (wave 8) source=rock_S clsPrimary=rock_S hits=3 score=94083 kills=306
+seed 79219: died tick 15015 (wave 12) source=bullet clsPrimary=mine hits=3 score=172083 kills=508
+seed 79220: died tick 14539 (wave 13) source=bullet clsPrimary=sentry hits=3 score=179810 kills=508
+seed 79221: died tick 11634 (wave 10) source=bullet clsPrimary=SPLICER hits=3 score=110255 kills=324
+seed 79222: died tick 12333 (wave 10) source=bullet clsPrimary=SPLICER hits=3 score=149441 kills=474
+seed 79223: died tick 14342 (wave 12) source=rock_M clsPrimary=rock_M hits=3 score=182265 kills=488
+seed 79224: died tick 13497 (wave 12) source=rock_M clsPrimary=rock_M hits=3 score=152669 kills=442
+seed 79225: died tick 10462 (wave 9) source=bullet clsPrimary=gunship hits=3 score=102638 kills=314
+seed 79226: died tick 11498 (wave 11) source=rock_S clsPrimary=rock_S hits=3 score=135677 kills=362
+seed 79227: died tick 16305 (wave 13) source=bullet clsPrimary=phantom hits=3 score=219393 kills=626
+seed 79228: died tick 19116 (wave 15) source=bullet clsPrimary=bullet_unknown hits=3 score=258738 kills=715
+seed 79229: died tick 14364 (wave 10) source=bullet clsPrimary=gunship hits=3 score=142299 kills=452
+
+KILLING-BLOW TALLY (primary, incl. monolithProbable rocks): {"gunship":5,"phantom":2,"SPLICER":7,"bullet_unknown":5,"rock_S":6,"rock_M":3,"mine":1,"sentry":1}
+KILLING-BLOW TALLY (strict, probable rocks excluded):        {"gunship":5,"phantom":2,"SPLICER":7,"bullet_unknown":5,"rock_S":6,"rock_M":3,"mine":1,"sentry":1}
+H primary: 7/30   H strict: 7/30  
+died runs: 30/30   median death wave: 10
+
+FRACTION H primary: 0.233 (7/30)   ACCEPTANCE (a)-(e): (a) B56 (wave 5-6 band, any attribution) <= 7/30: PASS [2/30; sweep651 (P2+P3+Q1) 8/30; sweep659 (+R1) 8/30] | (b) SPLICER primary kills <= 7/30: PASS [7/30; sweep651 7/30; sweep659 7/30] | (c) median death wave >= 10: PASS [measured 10; sweep651 10; sweep659 10] | (d) >= 3/30 reach wave >= 13: PASS [measured 5/30; sweep651 2/30; sweep659 5/30] | (e) 6-harness gate EXACT (causal483 re-pin contingency pre-registered): EXTERNAL (run_gate687.cjs)
+ADJUDICATION INPUTS: (a) ADJUDICATED ON B56 2/30 (wave 5-6 band, any attribution) | M56 0/30 (band AND clsPrimary MONOLITH; E81 def - R-6 comparability only) | M56' 2/30 (band AND [MONOLITH primary OR bullet_unknown + monolithDeath within 180 ticks BEFORE death]; FROZEN E82 def - comparability only) | w10cleared 8/30 (wave-10 cleared; E99 reported only)
+
+PER-WAVE 1-24 (median across runs; plannedContent per wave from first run):
+wave 1: startedRuns=30 clearedRuns=23 medianClearSecs=20.45 plannedContent(run0)=5
+wave 2: startedRuns=30 clearedRuns=26 medianClearSecs=23.383333333333333 plannedContent(run0)=6
+wave 3: startedRuns=30 clearedRuns=21 medianClearSecs=17.883333333333333 plannedContent(run0)=6
+wave 4: startedRuns=30 clearedRuns=20 medianClearSecs=20.65 plannedContent(run0)=8
+wave 5: startedRuns=30 clearedRuns=28 medianClearSecs=24.125 plannedContent(run0)=7
+wave 6: startedRuns=28 clearedRuns=28 medianClearSecs=9.55 plannedContent(run0)=6
+wave 7: startedRuns=28 clearedRuns=27 medianClearSecs=12.083333333333334 plannedContent(run0)=8
+wave 8: startedRuns=27 clearedRuns=19 medianClearSecs=18.583333333333332 plannedContent(run0)=10
+wave 9: startedRuns=24 clearedRuns=13 medianClearSecs=21.233333333333334 plannedContent(run0)=12
+wave 10: startedRuns=21 clearedRuns=8 medianClearSecs=13.791666666666668 plannedContent(run0)=10
+wave 11: startedRuns=12 clearedRuns=10 medianClearSecs=15.283333333333333 plannedContent(run0)=17
+wave 12: startedRuns=9 clearedRuns=2 medianClearSecs=21.441666666666666 plannedContent(run0)=19
+wave 13: startedRuns=5 clearedRuns=2 medianClearSecs=20.55 plannedContent(run0)=16
+wave 14: startedRuns=2 clearedRuns=1 medianClearSecs=13.549999999999999 plannedContent(run0)=11
+wave 15: startedRuns=2 clearedRuns=0 medianClearSecs=null plannedContent(run0)=10
+wave 16: startedRuns=0 clearedRuns=0 medianClearSecs=null plannedContent(run0)=null
+wave 17: startedRuns=0 clearedRuns=0 medianClearSecs=null plannedContent(run0)=null
+wave 18: startedRuns=0 clearedRuns=0 medianClearSecs=null plannedContent(run0)=null
+wave 19: startedRuns=0 clearedRuns=0 medianClearSecs=null plannedContent(run0)=null
+wave 20: startedRuns=0 clearedRuns=0 medianClearSecs=null plannedContent(run0)=null
+wave 21: startedRuns=0 clearedRuns=0 medianClearSecs=null plannedContent(run0)=null
+wave 22: startedRuns=0 clearedRuns=0 medianClearSecs=null plannedContent(run0)=null
+wave 23: startedRuns=0 clearedRuns=0 medianClearSecs=null plannedContent(run0)=null
+wave 24: startedRuns=0 clearedRuns=0 medianClearSecs=null plannedContent(run0)=null
+
+E112 PHASE 1 TRANSITION DIAGNOSTICS (G2 wave 5 -> 6) - REPORTED ONLY, no adjudication. E110 accepted floors: B56 8/30 (band 67000) / SPLICER 3/30 / median 10 / reach13 5/30.
+boss-5 fight secs (spawn->death): [[79200,22.82,64],[79201,10.45,64],[79202,13.5,64],[79203,15.83,64],[79204,8.73,64],[79205,9.58,64],[79206,19.97,64],[79207,12.32,64],[79208,20.63,64],[79209,11.17,64],[79210,15.07,64],[79211,15.62,64],[79212,7.3,64],[79213,16.92,64],[79214,9.9,64],[79215,9.4,64],[79216,11.6,64],[79217,21.83,64],[79218,20.52,64],[79219,20.38,64],[79220,14.42,64],[79221,6.35,64],[79222,18.85,64],[79223,10.28,64],[79224,16.53,64],[79225,13.95,64],[79226,8.62,64],[79227,21.18,64],[79228,8.12,64],[79229,15.42,64]]
+wave5 clearSecs: [[79200,33.28],[79201,20.07],[79202,20.38],[79203,25.5],[79204,24.32],[79205,17.75],[79206,26.75],[79207,26.63],[79208,28.77],[79209,20.65],[79210,28.28],[79211,23.93],[79212,22.33],[79213,24.73],[79215,18.78],[79216,18.93],[79218,27.28],[79219,28.82],[79220,22.58],[79221,21.78],[79222,22.08],[79223,19.4],[79224,24.97],[79225,26.85],[79226,18.1],[79227,28.57],[79228,20.37],[79229,26.15]] median 24.125
+wave5 hits taken: [[79200,2],[79201,1],[79202,1],[79203,1],[79204,1],[79205,1],[79206,2],[79207,1],[79208,2],[79209,1],[79210,2],[79211,1],[79212,2],[79213,2],[79214,2],[79215,2],[79216,0],[79217,2],[79218,2],[79219,2],[79220,1],[79221,2],[79222,1],[79223,2],[79224,1],[79225,1],[79226,1],[79227,1],[79228,1],[79229,2]]
+wave6 clearSecs: [[79200,5.9],[79201,8.77],[79202,5.75],[79203,15.02],[79204,10.43],[79205,9.17],[79206,12.17],[79207,8.05],[79208,6.87],[79209,8.8],[79210,8.67],[79211,9.47],[79212,14.5],[79213,9.55],[79215,12.05],[79216,14.07],[79218,9.55],[79219,9.97],[79220,8.87],[79221,11.7],[79222,9.8],[79223,12.57],[79224,13.02],[79225,6.85],[79226,7.37],[79227,7.88],[79228,11.23],[79229,11.65]] median 9.55
+wave6 hits taken: [[79200,0],[79201,0],[79202,0],[79203,0],[79204,0],[79205,0],[79206,0],[79207,0],[79208,0],[79209,0],[79210,0],[79211,0],[79212,0],[79213,0],[79215,0],[79216,0],[79218,0],[79219,0],[79220,0],[79221,0],[79222,0],[79223,0],[79224,0],[79225,0],[79226,0],[79227,0],[79228,0],[79229,0]]
+gap wave5-clear -> wave6-start secs: [2.22,2.22,2.22,2.22,2.22,2.22,2.22,2.22,2.22,2.22,2.22,2.22,2.22,2.22,2.22,2.22,2.22,2.22,2.22,2.22,2.22,2.22,2.22,2.22,2.22,2.22,2.22,2.22]
+killed-in-5-6 runs: [79214,79217]

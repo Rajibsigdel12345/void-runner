@@ -1,0 +1,9 @@
+ok   41 GLB asset names present (I769 (G125.0 close, E125 CLOSED) DOCUMENTED RE-PIN WITH MEASUREMENT: 40 -> 41, I767 +waygate [vinish.dev CC BY 4.0, 3 flat prims Frame/Crystal/Beam]; prior re-pin I765: 39 -> 40 +turbine [I763])  [n=41]
+ok   41/41 loaded via the vendored decoder (I769 (G125.0 close, E125 CLOSED) DOCUMENTED RE-PIN WITH MEASUREMENT: 40 -> 41)  [ready=41]
+ok   total triangles 222,237 EXACT (I769 (G125.0 close, E125 CLOSED) DOCUMENTED RE-PIN WITH MEASUREMENT: I765 220,301 -> 222,237 = +1,936 (I767 +waygate: Frame 1,344 + Crystal 432 + Beam 160, per-node pins exact in tests/assetGlbs.test.js); re-verified on disk pre-run via node .evidence/I608/glbtris608.cjs = 222,237 t over 41 files)  [tris=222237]
+ok   unique-geometry meshes 98 (I769 (G125.0 close, E125 CLOSED) DOCUMENTED RE-PIN WITH MEASUREMENT: I765 95 -> 98 = +3 waygate [3 flat prims, one unique geometry each]; measured on disk via .evidence/I769/fleet769.cjs = 98 prims over 41 files; the harness reports the unique-geometry count)  [meshes=98]
+ok   all position floats finite  [bad=0]
+ok   0 real console errors (no 404s on dist)  [err=[]]
+ok   play segment: no NaN on ship/camera  [state=PLAYING]
+meshes=98 consoleErr=0 consoleWarn=0
+GLBSMOKE623 PASS

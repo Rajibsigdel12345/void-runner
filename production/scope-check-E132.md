@@ -38,3 +38,13 @@ Kit cloned from .evidence/I789/ -> .evidence/I792/ (6 markers verbatim: causal48
 - renderLumaGain FROZEN WITH MEASUREMENT at I791 (5-gain ladder; subject = the active well disk on the Meridian floor bg).
 - SMOKE791 headless SwiftShader ?fx=webgl: at-rest +0 / telegraph +N / active +N (deltas MEASURED, two-pass erratum expected) / reclaim 0 draw calls, console 0-0, no NaN.
 - dist WITH MEASUREMENT at each ship; budget ~+4-7 KB / +2-3 files (gravWell.js + gravWellFx.js + test); CEILING 8,000,000 HOLDS, re-pin higher only if running dist > close target 7,897,600 B.
+## SHIPPED (I791, P1)
+
+- P1 SHIPPED as frozen: gravity well 'the well tugs' - src/core/gravWell.js GravWellField (3 draws/cycle, lazy arm, endless-only w50+, idle 18-28 s, telegraph 1.2 s, active 4.0 s constant tug 2.2 u/s within r 12, coreR 3.0 one hit per well, anchor d 6-18 minDistFromShip 10) + src/render/gravWellFx.js (white/alpha radial disk + ring 0xff7a8a, ctor group.visible=false, exact reclaim on onEnd) + config.gravWell + game.js [endless-only gate, vortex pull pattern clamped at maxSpeed, one-hit knock FROM the well source 'gravWell'] + main.js [SFX cue reuse vortexTelegraph/vortexStart, CUE_NAMES stays 34, 5 hide chains, 3 event branches, telegraph wisp] + 13 tests seeds 7901-7913 (npm test 1,647 -> 1,662/1,662) + SMOKE791 PASS 9/9, 0 console errors.
+- luma_audit791 5-gain ladder -> renderLumaGain 0.6 FROZEN WITH MEASUREMENT (Meridian floor backdrop p50 14.22; @0.6 dlumaVsBg 91.56 >= 40, p90 113.42 < 245, clipFrac 0, maxChan 200; full ladder 0.3-1.0 clean, 0 console errors).
+- Draw calls MEASURED: telegraph +4 / active +4 (r187 two-pass transparent DoubleSide), at-rest +0, reclaim 0.
+- NO new GLB / SFX / strings; dist 7,631,019 -> 7,637,007 B / 255 -> 257 (+5,988 B / +2 files: dist/src/core/gravWell.js + dist/src/render/gravWellFx.js); CEILING 8,000,000 HOLDS (close target 7,897,600 B, headroom 260,593 B).
+
+## CLOSED (I792, G132.0)
+
+- P2 (I792) G132.0 CLOSE: CLOSEGATE792 6/6 EXACT zero re-pins (kit cloned from the I789 close kit, 6 markers verbatim, all .out MD5-identical - the well is endless-gated w50+ and lazy-arm, no pinned path can arm it); sweep792 band 79200 MEASUREMENT ONLY: 30/30 died / median w10 / B56 2/30 / SPLICER 7/30 / reach13 5/30 / H primary 7/30 (0.233) / deepest 79216 w15 276,773 pts 754 kills / well 0/30 (no run reached w20 - the w50+ hazard never armed, as predicted); dist byte-identical 7,637,007 B / 257; CLOSE FLOOR E132 = 7,897,600 - 7,637,007 = 260,593 B >= 102,400 B floor, cut ladder NOT invoked; CEILING 8,000,000 HOLDS; npm test 1,662/1,662; E132 CLOSED.
