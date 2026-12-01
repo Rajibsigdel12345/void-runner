@@ -45,3 +45,7 @@ Kit .evidence/I779/ cloned from .evidence/I775/; 6-harness re-run, expect 6/6 EX
 ## Phases + budget
 - I776 OPEN (docs-only, dist byte-identical) -> I777 P1 SHIP -> I778 P2 SHIP -> I779 G128.0 CLOSE.
 - dist budget: B0 7,611,258 / 249. P1 ~ +15-25 KB code-only (+1 dist file: dist/src/render/detonationFx.js; 0 asset bytes). P2 ~ +20-30 KB / +2 files (dist/src/core/chasm.js + dist/src/render/chasmFx.js). Expected final < 7,670,000 << close target 7,897,600. CEILING 8,000,000 HOLDS; no re-pin pre-registered (no GLB lands).
+
+## CLOSED (I779, G128.0)
+
+Closed with CLOSEGATE779 6/6 EXACT zero re-pins (kit .evidence/I779/ cloned from I775, 6 markers verbatim). sweep779 band 77900 MEASUREMENT ONLY: 30/30 died / median w10 / B56 6/30 / SPLICER 5/30 / reach13 3/30 / H primary 10/30 (0.333) / deepest 77924 w14 / chasm 0/30 [no run reached w31 - frozen prediction met]. dist byte-identical 7,617,612 B / 251; CLOSE FLOOR E128 = 7,897,600 - 7,617,612 = 279,988 B >= 102,400 B floor, cut ladder NOT invoked; CEILING 8,000,000 HOLDS; npm test 1,600/1,600. E128 CLOSED; NEXT = E129 WEAPON DIFFERENTIATION open [user ask: distinct projectile shapes + TRUE per-weapon damage types (rail pierce, plasma burn/DoT) + stronger per-weapon impact VFX; Blender MCP asset lib + free stores FIRST].
