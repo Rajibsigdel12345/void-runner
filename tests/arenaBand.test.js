@@ -29,10 +29,17 @@ test("bandThemeForWave: band-1 at w20, w25 (ST-709 re-pin: band 1 now caps at w2
   }
 });
 
-test("bandThemeForWave: band-2 The Hollow at w28, w100 (ST-709, beyond last to)", () => {
+test("bandThemeForWave: band-2 The Hollow at w28, w39 (ST-714 re-pin: band 2 now caps at w39)", () => {
   const p2 = CONFIG.arenaBands.bands[2].palette;
-  for (const w of [28, 100]) {
+  for (const w of [28, 39]) {
     assert.deepEqual(bandThemeForWave(w, CONFIG), p2);
+  }
+});
+
+test("bandThemeForWave: band-3 The Updraft at w40, w100 (ST-714, beyond last to)", () => {
+  const p3 = CONFIG.arenaBands.bands[3].palette;
+  for (const w of [40, 100]) {
+    assert.deepEqual(bandThemeForWave(w, CONFIG), p3);
   }
 });
 

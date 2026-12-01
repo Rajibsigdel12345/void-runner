@@ -5,7 +5,9 @@
 //   3-4 determinism (identical across calls + seeds; real archetype at/above firstWave)
 //   5a  pinned LEGACY sequence (seed 71501, waves 20-49, no-profiles cfg = I717 bit-identical)
 //   5b  pinned CONFIG sequence (seed 71501, waves 20-49, band-weighted profiles WITH MEASUREMENT;
-//        ST-709 re-pin: w28-49 on the band-2 HUNTER/ELITE row - 8 waves changed, w20-27 untouched)
+//        ST-709 re-pin: w28-39 on the band-2 HUNTER/ELITE row; ST-714 re-pin: w40-49 on the
+//        band-3 The Updraft row - 1 wave changed (w42 SWARM->SIEGE), w20-39 byte-identical to the
+//        pre-I762 pin (proves the band split at w39/w40 is clean))
 //   6   30-seed distribution w10-49 (cap <= 40% per archetype + minGap holds)
 //   7   clipping w10-49 (new-type extras respect their firstWave)
 //   8   boundedness w10-49 (archetype in table; rockMult + extras == table row)
@@ -122,7 +124,7 @@ test('encounter (5b): pinned CONFIG sequence - seed 71501, waves 20-49, band-wei
     39: { archetype: "MIXED", rockMult: 1, extras: {} },
     40: { archetype: "HUNTER", rockMult: 0.9, extras: { hunter: 2, aegis: 1 } },
     41: { archetype: "AMBUSH", rockMult: 1, extras: { phantom: 1, stinger: 1, pulse: 1 } },
-    42: { archetype: "SWARM", rockMult: 0.8, extras: { wasp: 2, drone: 1 } },
+    42: { archetype: "SIEGE", rockMult: 1.25, extras: { gunship: 1, hauler: 1, batter: 1 } },
     43: { archetype: "HUNTER", rockMult: 0.9, extras: { hunter: 2, aegis: 1 } },
     44: { archetype: "MIXED", rockMult: 1, extras: {} },
     45: { archetype: "ELITE", rockMult: 1.1, extras: { warden: 1, aegis: 1, batter: 1 } },
@@ -269,16 +271,29 @@ test('encounter (13): ST-685 band 1 (w20-27) profile - SIEGE+ELITE dominate amon
   assert.ok(heavy > rest, 'band 1 profile not dominant: SIEGE+ELITE ' + heavy + ' vs rest ' + rest);
 });
 
-test('encounter (13b): ST-709 band 2 (w28-49) profile - HUNTER most-frequent non-MIXED archetype (30 seeds)', () => {
+test('encounter (13b): ST-709 band 2 (w28-39) profile - HUNTER most-frequent non-MIXED archetype (ST-714: band 2 caps at w39, 30 seeds)', () => {
   const c = {};
   for (let s = 1; s <= 30; s++) {
-    for (let w = 28; w <= 49; w++) {
+    for (let w = 28; w <= 39; w++) {
       const a = encounterForWave(s, w, CONFIG).archetype;
       if (a !== 'MIXED') c[a] = (c[a] || 0) + 1;
     }
   }
   for (const k of ['SWARM', 'SIEGE', 'AMBUSH', 'ELITE']) {
     assert.ok((c.HUNTER || 0) > (c[k] || 0), 'band 2 profile not HUNTER-led: HUNTER ' + (c.HUNTER || 0) + ' vs ' + k + ' ' + (c[k] || 0));
+  }
+});
+
+test('encounter (13c): ST-714 band 3 (w40-49) profile - HUNTER most-frequent non-MIXED archetype (100 seeds: band 3 is a tighter HUNTER/ELITE/SIEGE race, weights 4/3/3, than band 2, so a larger sample resolves the single-archetype lead: HUNTER 204 vs ELITE 194 WITH MEASUREMENT)', () => {
+  const c = {};
+  for (let s = 1; s <= 100; s++) {
+    for (let w = 40; w <= 49; w++) {
+      const a = encounterForWave(s, w, CONFIG).archetype;
+      if (a !== 'MIXED') c[a] = (c[a] || 0) + 1;
+    }
+  }
+  for (const k of ['SWARM', 'SIEGE', 'AMBUSH', 'ELITE']) {
+    assert.ok((c.HUNTER || 0) > (c[k] || 0), 'band 3 profile not HUNTER-led: HUNTER ' + (c.HUNTER || 0) + ' vs ' + k + ' ' + (c[k] || 0));
   }
 });
 
