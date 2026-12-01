@@ -42,9 +42,10 @@ const TYPES = {
   slowmo: { color: 0x9fe8ff, emissive: 0x1a5a7a, make: () => new THREE.IcosahedronGeometry(0.45) }, // ST-115: ice-blue icosahedron (safety entry; tint lands in I116)
   overcharge: { color: 0xb06bff, emissive: 0x3a1a6d, make: () => new THREE.TetrahedronGeometry(0.55) }, // ST-701 (I749): violet tetrahedron (distinct from the overdrive magenta hex prism)
   drone: { color: 0xffe08a, emissive: 0x6d5a1a, make: () => new THREE.TorusGeometry(0.42, 0.10, 6, 14) }, // ST-702 (I750): amber full torus ring (distinct from the shield 3-seg cyan ring)
+  nova: { color: 0x7d9dff, emissive: 0x1a2a6d, make: () => { const sh = new THREE.Shape(); for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2; const rad = (i % 2 === 0) ? 0.5 : 0.22; const x = Math.cos(a) * rad, y = Math.sin(a) * rad; if (i === 0) sh.moveTo(x, y); else sh.lineTo(x, y); } sh.closePath(); const g = new THREE.ExtrudeGeometry(sh, { depth: 0.12, bevelEnabled: false }); g.center(); return g; } }, // I802/ST-732 (E136 P1): procedural 8-point nova star (indigo, luma 157.3)
 };
 
-const LETTERS = { rapid: 'R', spread: 'S', shield: 'H', bomb: 'B', magnet: 'M', overdrive: 'O', slowmo: 'T', overcharge: 'C', drone: 'D' }; // I70 (+ST-115 slow-mo; +ST-701 overcharge)
+const LETTERS = { rapid: 'R', spread: 'S', shield: 'H', bomb: 'B', magnet: 'M', overdrive: 'O', slowmo: 'T', overcharge: 'C', drone: 'D', nova: 'N' }; // I70 (+ST-115 slow-mo; +ST-701 overcharge)
 
 export function createPowerupRenderer(scene) {
   const max = 4; // pool headroom over maxActiveDrops (I078 audits pools)

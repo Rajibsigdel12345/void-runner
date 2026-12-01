@@ -442,3 +442,80 @@ test('world: combo cap is capLow before wave 3 and capHigh from wave 3 (ST-233)'
   assert.equal(w.wave, 3);
   assert.equal(w.scoreKeeper.cap, CONFIG.combo.capHigh, 'wave 3 opens the mastery band');
 });
+
+
+// ST-732 (I802): NOVA BURST - instant radial blast: rocks in radius shatter with bomb-parity
+// scoring, enemy bolts in radius are field-cleared (no score), 0.6 s grace, 'nova' FX event.
+function novaWorld(seed) {
+  const w = new World(new RNG(seed));
+  w.begin();
+  w.ship.pos.x = 0; w.ship.pos.y = 0; // blast centers on the ship; park it at the arena center
+  w.waves.state = 'intermission';
+  w.waves.intermission = 100; // parked: no wave spawning while we probe the blast
+  return w;
+}
+
+test('nova: radius gate - rocks in radius shatter with bomb-parity score, outside survive', () => {
+  const w = novaWorld(321);
+  const inRock = w.field.spawn('L', 1, { x: 3, y: 0 }); inRock.vel = v2(0, 0);
+  const outRock = w.field.spawn('M', 1, { x: 10, y: 0 }); outRock.vel = v2(0, 0);
+  w.novaBlast();
+  assert.equal(w.field.count, 1, 'only the outer M survives (6.5 + L r2.2 = 8.7 > 3, 6.5 + M r1.3 = 7.8 < 10)');
+  assert.equal(w.field.rocks[0].id, outRock.id, 'the survivor is the outer rock');
+  assert.equal(w.score, CONFIG.asteroid.sizes.L.score, 'L scores exactly like the bomb (gen-1 base)');
+  const events = w.drainEvents();
+  const ev = events.find(e => e.type === 'nova');
+  assert.ok(ev, 'nova event emitted');
+  assert.equal(ev.data.rocks, 1);
+  assert.equal(ev.data.bolts, 0);
+  assert.equal(events.filter(e => e.type === 'kill').length, 1, 'one kill event (feeds the combo chain)');
+});
+
+test('nova: enemy bolts in radius are field-cleared (dead, no score), outside survive', () => {
+  const w = novaWorld(322);
+  const inner = { pos: v2(2, 0), vel: v2(1, 0), dead: false, radius: 0.2 };
+  const outer = { pos: v2(10, 0), vel: v2(1, 0), dead: false, radius: 0.2 };
+  w.enemyBullets.bullets.push(inner, outer);
+  w.novaBlast();
+  assert.equal(inner.dead, true, 'inner bolt cleared (2 < 6.5)');
+  assert.equal(outer.dead, false, 'outer bolt survives (10 > 6.5)');
+  assert.equal(w.score, 0, 'field-clear gives no score');
+  const ev = w.drainEvents().find(e => e.type === 'nova');
+  assert.ok(ev, 'nova event emitted');
+  assert.equal(ev.data.bolts, 1);
+  assert.equal(ev.data.rocks, 0);
+});
+
+test('nova: grants the 0.6 s grace (max, not overwrite, like the bomb)', () => {
+  const w = novaWorld(323);
+  w.novaBlast();
+  assert.ok(w.ship.isInvulnerable, 'invulnerable right after the blast');
+  assert.ok(w.ship.invuln <= CONFIG.powerup.types.nova.invuln + 1e-9, 'invuln capped at the nova grant');
+  w.ship.invuln = 1.8;
+  w.novaBlast();
+  assert.ok(w.ship.invuln >= 1.8 - 1e-9, 'existing longer invuln preserved (max, not overwrite)');
+});
+
+test('nova: pickup resolves once through the step instant path (no re-fire)', () => {
+  const w = novaWorld(324);
+  w.powerups.apply('nova');
+  w.step(DT, NOINTENT);
+  const events = w.drainEvents();
+  assert.ok(events.some(e => e.type === 'instant' && e.data.type === 'nova'), 'instant nova emitted');
+  assert.ok(events.some(e => e.type === 'nova'), 'nova blast event emitted');
+  assert.equal(w.powerups.takeInstant(), null, 'one-shot: no second pending instant');
+  w.step(DT, NOINTENT);
+  assert.ok(!w.drainEvents().some(e => e.type === 'nova'), 'second step: no nova');
+});
+
+test('nova: blast is deterministic (same seed -> identical score/count/rock tally)', () => {
+  const run = (seed) => {
+    const w = novaWorld(seed);
+    const r1 = w.field.spawn('M', 1, { x: 2, y: 1 }); r1.vel = v2(0, 0); // dist 2.24 < 7.8 in
+    const r2 = w.field.spawn('M', 1, { x: 8, y: -3 }); r2.vel = v2(0, 0); // dist 8.54 > 7.8 out
+    w.novaBlast();
+    const ev = w.drainEvents().find(e => e.type === 'nova');
+    return w.score + '|' + w.field.count + '|' + ev.data.rocks;
+  };
+  assert.equal(run(325), run(325), 'same seed -> same blast');
+});

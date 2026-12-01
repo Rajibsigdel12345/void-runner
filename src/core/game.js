@@ -464,6 +464,7 @@ this.pulses = new PulseField(rng, cfg); // ST-667 (E115)
     const inst = this.powerups.takeInstant();
     if (inst) {
       if (inst === 'bomb') this.bombBlast();
+      else if (inst === 'nova') this.novaBlast(); // I802/ST-732 (E136 P1): instant radial blast
       this.emit('instant', { type: inst });
     }
     this.scoreKeeper.tick(this.time);
@@ -781,17 +782,51 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
     if (inv > 0) this.ship.invuln = Math.max(this.ship.invuln, inv);
     const targets = this.field.rocks.slice();
     for (const r of targets) {
-      if (!this.field.shatter(r.id)) continue;
-      const gbf = this.cfg.asteroid.split.genBonus; // ST-124: bomb honors the split per-gen fragment bonus (parity with the bullet path)
-      const gbMul = 1 + (gbf[Math.min(r.gen || 0, gbf.length - 1)] || 0);
-      const base = r.shielded ? this.cfg.asteroid.shielded.score : this.cfg.asteroid.sizes[r.size].score * (r.golden ? this.cfg.asteroid.golden.scoreMult : 1) * gbMul; // ST-052/ST-121/ST-124
-      const points = this.scoreKeeper.kill(base, this.time);
-      this.emit('kill', { pos: { x: r.pos.x, y: r.pos.y }, size: r.size, points, combo: this.scoreKeeper.combo, multiplier: this.scoreKeeper.multiplier, overdrive: this.powerups.active('overdrive'), golden: !!r.golden });
-      this.skill.onEvent('kill', { combo: this.scoreKeeper.combo }); // ST-304 (I329)
-      const drop = (this.mode === 'bossrush' && !this.cfg.bossrush.drops) ? null : this.powerups.maybeDrop({ x: r.pos.x, y: r.pos.y }, this.dropMul(), this.wave); // ST-304 (I329) + ST-698 (I746): no drops in bossrush
-      if (drop) this.emit('powerupDrop', { type: drop.type, pos: { x: drop.pos.x, y: drop.pos.y } });
+      if (this.field.shatter(r.id)) this._shatterRockWithScore(r);
     }
     if (targets.length > 0) this.emit('bomb', { count: targets.length });
+  }
+
+  // I802/ST-732 (E136 P1): the per-rock shatter+score+kill+drop sequence, extracted verbatim from
+  // bombBlast() so novaBlast() scores exactly like the bomb (same gbf/gbMul/golden/shielded base,
+  // same scoreKeeper.kill, same 'kill' emit + skill event + maybeDrop).
+  _shatterRockWithScore(r) {
+    const gbf = this.cfg.asteroid.split.genBonus; // ST-124: bomb honors the split per-gen fragment bonus (parity with the bullet path)
+    const gbMul = 1 + (gbf[Math.min(r.gen || 0, gbf.length - 1)] || 0);
+    const base = r.shielded ? this.cfg.asteroid.shielded.score : this.cfg.asteroid.sizes[r.size].score * (r.golden ? this.cfg.asteroid.golden.scoreMult : 1) * gbMul; // ST-052/ST-121/ST-124
+    const points = this.scoreKeeper.kill(base, this.time);
+    this.emit('kill', { pos: { x: r.pos.x, y: r.pos.y }, size: r.size, points, combo: this.scoreKeeper.combo, multiplier: this.scoreKeeper.multiplier, overdrive: this.powerups.active('overdrive'), golden: !!r.golden });
+    this.skill.onEvent('kill', { combo: this.scoreKeeper.combo }); // ST-304 (I329)
+    const drop = (this.mode === 'bossrush' && !this.cfg.bossrush.drops) ? null : this.powerups.maybeDrop({ x: r.pos.x, y: r.pos.y }, this.dropMul(), this.wave); // ST-304 (I329) + ST-698 (I746): no drops in bossrush
+    if (drop) this.emit('powerupDrop', { type: drop.type, pos: { x: drop.pos.x, y: drop.pos.y } });
+  }
+
+  // I802/ST-732 (E136 P1): NOVA BURST - the instant radial blast. Shatters rocks in radius (full
+  // bomb parity scoring), clears the enemy bolts in radius (field-clear, NO score), grants the
+  // 0.6 s grace, emits 'nova' for the FX layer. No RNG in the blast itself (scoring/drops reuse the
+  // bomb's exact sequence, so the pre-nova-gate rolls stay bit-identical).
+  novaBlast() {
+    const np = this.cfg.powerup.types.nova || {};
+    const rad = np.radius || 0, inv = np.invuln || 0;
+    if (inv > 0) this.ship.invuln = Math.max(this.ship.invuln, inv);
+    const px = this.ship.pos.x, py = this.ship.pos.y;
+    let rocks = 0, bolts = 0;
+    const targets = this.field.rocks.slice();
+    for (const r of targets) {
+      const dx = r.pos.x - px, dy = r.pos.y - py;
+      const rr = rad + (r.radius || 0);
+      if (dx * dx + dy * dy > rr * rr) continue;
+      if (!this.field.shatter(r.id)) continue;
+      this._shatterRockWithScore(r);
+      rocks++;
+    }
+    const eb = this.enemyBullets && this.enemyBullets.bullets;
+    if (eb) for (const b of eb) {
+      if (b.dead) continue;
+      const dx = b.pos.x - px, dy = b.pos.y - py;
+      if (dx * dx + dy * dy <= rad * rad) { b.dead = true; bolts++; } // field-clear: no score, no kill
+    }
+    this.emit('nova', { pos: { x: px, y: py }, rocks, bolts });
   }
 
 ﻿  resolveBulletRocks() {

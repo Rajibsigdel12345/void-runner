@@ -61,6 +61,7 @@ const CUES = {
   vortexTelegraph: { type: 'sine', f0: 220, f1: 90, dur: 0.9, gain: 0.16, min: 0.6 },
   vortexStart: { type: 'sawtooth', f0: 70, f1: 38, dur: 1.4, gain: 0.28, min: 1.0, noise: 0.18 },
   bomb:      { type: 'sine',     f0: 90,  f1: 40,  dur: 0.5,  gain: 0.55, min: 0.1,  noise: 0.4 },  // ST-087 impact tier: trimmed 0.7->0.55 for limiter headroom
+  novaBurst: { type: 'sine', f0: 180, f1: 55, dur: 0.35, gain: 0.40, min: 0.10, noise: 0.35 }, // I802/ST-732 (E136 P1): nova radial blast (under bomb 0.55)
   wave:      { type: 'sine',     f0: 523, f1: 659, dur: 0.25, gain: 0.16, min: 0.1 },
   // ST-029 stingers: rising arpeggio on wave clear, falling motif on game over
   cleared:   { type: 'sine',     gain: 0.2,  min: 0.2, notes: [[523, 523, 0.12, 0, 0.2], [659, 659, 0.12, 0.09, 0.2], [784, 784, 0.12, 0.18, 0.2], [1046, 1046, 0.3, 0.27, 0.24]] }, // ST-083: 4-note rising jingle (C5-E5-G5-C6)

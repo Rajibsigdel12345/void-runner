@@ -100,3 +100,62 @@ test("drop cap: a full pool returns null without perturbing the RNG", () => {
   assert.equal(f.rng._s, s1, "no RNG draws at the cap");
   assert.equal(f.count, 1);
 });
+
+
+// ST-732 (I802): NOVA BURST - the 10th drop type: instant (like bomb), wave-gated w12.
+test("nova: config pin (instant, wave-gated w12, LAST in the type order)", () => {
+  const t = CONFIG.powerup.types.nova;
+  assert.equal(t.dur, 0, "nova is instant (no active timer, like bomb)");
+  assert.equal(t.radius, 6.5);
+  assert.equal(t.invuln, 0.6);
+  assert.equal(CONFIG.powerup.firstWave.nova, 12);
+  assert.equal(CONFIG.powerup.waveWeights.nova, 6);
+  assert.equal(CONFIG.powerup.weights.nova, undefined, "base weights table untouched (7 types)");
+  assert.ok(POWERUP_TYPES.includes("nova"));
+  assert.equal(POWERUP_TYPES[POWERUP_TYPES.length - 1], "nova", "nova is LAST in the type order (pin)");
+  assert.equal(CONFIG.fx.shakeTable.nova, 0.82, "shake rung (0.8 bulwarkDeath < 0.82 < 0.85 gunshipDeath)");
+  assert.equal(CONFIG.fx.flashTable.nova, 0.3, "flash rung (below the bomb 0.35)");
+  assert.equal(CONFIG.fx.palette.pickup.nova, 0x7d9dff, "pickup color");
+});
+
+test("nova: apply queues an instant, not a timed effect (no timeLeft key)", () => {
+  const f = new PowerUpField(new RNG(5), CONFIG);
+  f.apply("nova");
+  assert.equal(f.active("nova"), false, "no active nova timer");
+  assert.ok(!Object.prototype.hasOwnProperty.call(f.timeLeft, "nova"), "no timeLeft.nova property (not in TIMED)");
+  assert.equal(f.takeInstant(), "nova", "queued instant resolves");
+  assert.equal(f.takeInstant(), null, "one-shot");
+  f.apply("bomb");
+  f.apply("nova");
+  assert.equal(f.takeInstant(), "nova", "last instant wins (single slot)");
+});
+
+test("nova: pre-gate waves never roll nova and the base table still rolls", () => {
+  const f = new PowerUpField(new RNG(11), CONFIG);
+  const seen = {};
+  for (const wave of [0, 3, 5, 8, 11]) {
+    for (let i = 0; i < 3000; i++) {
+      const t = f.pickType(wave);
+      assert.notEqual(t, "nova", "nova rolled pre-gate at wave " + wave);
+      seen[t] = (seen[t] || 0) + 1;
+    }
+  }
+  assert.ok(seen.rapid > 0 && seen.spread > 0 && seen.bomb > 0, "base types still roll pre-gate: " + JSON.stringify(seen));
+});
+
+test("nova: post-gate weight 6/124 share over 20k draws (seed 12)", () => {
+  const f = new PowerUpField(new RNG(12), CONFIG);
+  let nova = 0;
+  for (let i = 0; i < 20000; i++) if (f.pickType(12) === "nova") nova++;
+  const p = nova / 20000;
+  assert.ok(Math.abs(p - 6 / 124) < 0.01, "nova share " + p + " ~ 0.0484");
+});
+
+test("nova: pickType determinism (same seed equal, diff seed unequal at w15)", () => {
+  const a = new PowerUpField(new RNG(777), CONFIG);
+  const b = new PowerUpField(new RNG(777), CONFIG);
+  const c = new PowerUpField(new RNG(778), CONFIG);
+  const seq = (f) => { const out = []; for (let i = 0; i < 50; i++) out.push(f.pickType(15)); return out; };
+  assert.deepEqual(seq(a), seq(b), "same seed -> same sequence");
+  assert.notDeepEqual(seq(c), seq(a), "different seed -> different sequence");
+});

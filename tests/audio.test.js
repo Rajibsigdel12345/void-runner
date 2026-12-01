@@ -31,6 +31,7 @@ const CUE_NAMES = [
   'railShot', 'plasmaShot', // I771/ST-722: weapon identity cues
   'plasmaDetonate', 'missileBoom', // I777/ST-724 (E128 P1): weapon detonation cues
   'missileLaunch', 'railPierce', // I799/ST-731 (E135 P1): weapon identity cues
+  'novaBurst', // I802/ST-732 (E136 P1): nova radial blast
 ];
 
 test('state() reports uninitialized before init', (t) => {

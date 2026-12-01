@@ -23,9 +23,10 @@ const PREVIOUS = {
   batterDeath: 0.4, // ST-665 (E115): artillery kill flash (0.4 shared rung)
   aegisDeath: 0.4, // ST-666 (E115): escort kill flash (0.4 shared rung)
   pulseDeath: 0.4, // ST-667 (E115): disruptor kill flash (0.4 shared rung)
+  nova: 0.3, // ST-732 (I802): nova burst flash (below the bomb 0.35 rung)
 };
 
-test('the table is exactly the fifteen flashing events', () => {
+test('the table is exactly the sixteen flashing events', () => {
   assert.deepEqual(Object.keys(T).sort(), Object.keys(PREVIOUS).sort());
 });
 
