@@ -1,0 +1,26 @@
+
+import { chromium } from "playwright-core";
+const CHROME = "C:/Users/rajib/AppData/Local/Google/Chrome/Application/chrome.exe";
+const browser = await chromium.launch({ executablePath: CHROME, headless: true, args: ["--no-sandbox", "--enable-unsafe-swiftshader", "--force-color-profile=srgb"] });
+const cctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+const E = [];
+const p = await cctx.newPage();
+p.on("console", (m) => { if (m.type() === "error") E.push(m.text()); });
+p.on("pageerror", (e) => E.push("pageerror: " + e.message));
+const readyFn = () => { const vr = window.__vr; if (!vr || !vr.assetLoader) return false; const al = vr.assetLoader; return al.names.filter((n) => n !== "floorSurface").every((n) => { const e = al.get(n); return e && e.ready; }); };
+await p.goto("http://localhost:5173/?fx=webgl&nocache=dbg774" + Date.now() % 100000, { waitUntil: "load" });
+await p.waitForFunction(readyFn, undefined, { timeout: 90000 });
+await p.evaluate(() => window.__vr.storage.setTutorialSeen());
+await p.keyboard.press("Enter");
+await p.waitForFunction(() => window.__vr.world.game.state === "PLAYING", undefined, { timeout: 10000 });
+const ev = (fn) => p.evaluate(fn);
+const b = await ev(() => { const vr = window.__vr; const w = vr.world; const f = w.ionBank; f.forceBank(0, 0, 2.4, 7); f.entry = { x: w.ship.pos.x - 10, y: w.ship.pos.y }; f.pos = { x: f.entry.x, y: f.entry.y }; f.age = 0; f.crossAge = 10 / 2.4; return { lives: w.lives, shipX: +w.ship.pos.x.toFixed(2) }; });
+await p.waitForTimeout(5000);
+const mid = await ev(() => { const w = window.__vr.world; const sh = w.ship; return { state: w.game.state, lives: w.lives, pos: sh.pos && { x: +sh.pos.x.toFixed(2), y: +sh.pos.y.toFixed(2) }, posType: typeof sh.pos, dist: sh.pos ? +Math.hypot(sh.pos.x, sh.pos.y).toFixed(2) : null, invuln: +sh.invuln.toFixed(2), vel: sh.vel && { x: +sh.vel.x.toFixed(2), y: +sh.vel.y.toFixed(2) }, bankPhase: w.ionBank.phase, bankX: +w.ionBank.pos.x.toFixed(2) }; });
+console.log("MID:", JSON.stringify(mid));
+await ev(() => { const f = window.__vr.world.ionBank; if (f.phase === "live") f.speed = 80; });
+await p.waitForTimeout(2000);
+const end = await ev(() => { const w = window.__vr.world; const sh = w.ship; return { state: w.game.state, lives: w.lives, pos: sh.pos && { x: +sh.pos.x.toFixed(2), y: +sh.pos.y.toFixed(2) }, posType: typeof sh.pos, dist: sh.pos ? +Math.hypot(sh.pos.x, sh.pos.y).toFixed(2) : null, bankPhase: w.ionBank.phase, banks: w.ionBank.banks, fxVisible: window.__vr.ionBankFx.group.visible, oOp: +window.__vr.ionBankFx.outer.mat.opacity.toFixed(2) }; });
+console.log("END:", JSON.stringify(end));
+console.log("ERR:", E.length ? E.slice(0, 5).join(" | ") : "0");
+await p.close(); await browser.close();

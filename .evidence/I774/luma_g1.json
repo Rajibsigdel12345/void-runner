@@ -1,0 +1,85 @@
+{
+ "disc": {
+  "g0_3": {
+   "n": 6561,
+   "areaFrac": 1,
+   "p50": 104.94,
+   "p90": 111.02,
+   "rgb": {
+    "r": 115.7,
+    "g": 93.7,
+    "b": 159
+   },
+   "hue": 260.2,
+   "maxChan": 176,
+   "clipFrac": 0,
+   "dlumaVsBg": 65.74
+  },
+  "g0_45": {
+   "n": 6561,
+   "areaFrac": 1,
+   "p50": 124.66,
+   "p90": 132.8,
+   "rgb": {
+    "r": 137,
+    "g": 112.1,
+    "b": 183.3
+   },
+   "hue": 261,
+   "maxChan": 198,
+   "clipFrac": 0,
+   "dlumaVsBg": 85.46
+  },
+  "g0_6": {
+   "n": 6561,
+   "areaFrac": 1,
+   "p50": 141.01,
+   "p90": 148.94,
+   "rgb": {
+    "r": 153.8,
+    "g": 127.3,
+    "b": 198.9
+   },
+   "hue": 262.2,
+   "maxChan": 211,
+   "clipFrac": 0,
+   "dlumaVsBg": 101.81
+  },
+  "g0_8": {
+   "n": 6561,
+   "areaFrac": 1,
+   "p50": 157.93,
+   "p90": 166.43,
+   "rgb": {
+    "r": 171,
+    "g": 143.9,
+    "b": 212.3
+   },
+   "hue": 263.7,
+   "maxChan": 222,
+   "clipFrac": 0,
+   "dlumaVsBg": 118.73
+  },
+  "g1": {
+   "n": 6561,
+   "areaFrac": 1,
+   "p50": 171.29,
+   "p90": 178.86,
+   "rgb": {
+    "r": 183.8,
+    "g": 157.2,
+    "b": 221.1
+   },
+   "hue": 265,
+   "maxChan": 229,
+   "clipFrac": 0,
+   "dlumaVsBg": 132.09
+  }
+ },
+ "bg": {
+  "p50": 39.2
+ },
+ "criteria": "visible iff dlumaVsBg >= 40; not-blown iff p90 < 245 and clipFrac < 0.05",
+ "i764Note": "focused single-backdrop gain ladder; full fleet AND-test waived (transient additive hazard, band-0 violet accent family)",
+ "consoleErrs": []
+}

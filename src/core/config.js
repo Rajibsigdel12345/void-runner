@@ -1307,6 +1307,31 @@ export const CONFIG = {
     color: 0xd8ffe8,    // pale mint register (band-3 family); rendered-luma gated below
     renderLumaGain: 0.6 // I768 FROZEN WITH MEASUREMENT (luma_audit768.mjs g1: 5-gain ladder 0.3/0.45/0.6/0.8/1.0 vs the arena-floor backdrop p50 35.34 - ALL candidates clean [visible + not-blown, 0 clip at every gain]; mid-ladder g0.6 picked for additive-stacking headroom: p50 188.59 / p90 191.23 / maxChan 197 / dlumaVsBg 153.25; I764 waiver: full-fleet AND-test waived, transient hazard + pre-validated band-3 accent family)
   },
+  ionBank: {
+    // ST-723 (E127): ION BANK - band-0 'Nebula Drift' drifting gas-disc hazard (w11+).
+    // One at a time, an ionized gas bank drifts across the arena on a seeded chord:
+    // entry at r 30 (outside the 26 rim - the bank is its own telegraph, a visible
+    // ~1.7-2.2 s approach to rim contact at 1.8-2.4 u/s), disc r 6-9 u, lateral
+    // offset <= 3 u. The ship inside is SLOWED (0.6x, the I715 slowFactor/slowUntil
+    // seam, refreshed every frame while inside); the FIRST entry into a bank costs
+    // ONE ship hit, knock AWAY from the bank center. Endless-only: campaign +
+    // replay stay NEUTRAL. Bullets are consumed silently (no score,
+    // wreck/gate/sweep/shock pattern); rocks and enemies pass through (documented).
+    // Render: procedural soft additive disc (canvas radial gradient, 2 meshes,
+    // +2 draw calls while live, 0 at rest) - documented asset-store fallback
+    // (no store nebula VFX fit the in-arena additive-disc pipeline; I773 recon).
+    firstWave: 11,      // 11 % boss.everyWave(5) = 1 -> non-boss debut (band 0, after the w10 boss + waygate)
+    cooldownMin: 20,    // seconds between banks (seeded roll, min)
+    cooldownMax: 34,    // seeded roll, max
+    speedMin: 1.8,      // chord drift speed (u/s)
+    speedMax: 2.4,
+    rMin: 6,            // disc radius (u)
+    rMax: 9,
+    offsetMax: 3,       // max chord lateral offset from center (u, signed)
+    slowFactor: 0.6,    // ship accel scale while inside (the I715 seam)
+    color: 0xa98aff,    // band-0 violet register, distinct from the waygate crystal 0x8a7dff
+    renderLumaGain: 0.6 // I774 FROZEN WITH MEASUREMENT (luma_audit774.mjs g1: 5-gain ladder 0.3/0.45/0.6/0.8/1.0 vs the arena-floor backdrop p50 39.2 - ALL candidates clean [visible + not-blown, 0 clip at every gain]; mid-ladder g0.6 picked for additive-stacking headroom: p50 141.01 / p90 148.94 / maxChan 211 / dlumaVsBg 101.81; I764 waiver: full-fleet AND-test waived, transient additive hazard + band-0 violet accent family)
+  },
   combo: {
     window: 4.0,         // seconds to keep a chain alive
     capLow: 15,          // ST-233: W1-2 cap EXACT (onboarding band + demo-pin band; I92: 10->15)
