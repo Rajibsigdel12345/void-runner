@@ -30,6 +30,7 @@ const CUE_NAMES = [
   'bomb', 'wave', 'cleared', 'gameover', 'levelUp',
   'railShot', 'plasmaShot', // I771/ST-722: weapon identity cues
   'plasmaDetonate', 'missileBoom', // I777/ST-724 (E128 P1): weapon detonation cues
+  'missileLaunch', 'railPierce', // I799/ST-731 (E135 P1): weapon identity cues
 ];
 
 test('state() reports uninitialized before init', (t) => {
@@ -68,6 +69,8 @@ test('weights() maps every cue to a finite positive gain', (t) => {
   assert.equal(w.bomb, 0.55);
   assert.equal(w.hit, 0.45);
   assert.equal(w.shieldHit, 0.16);
+  assert.equal(w.missileLaunch, 0.10); // I799/ST-731 (E135 P1)
+  assert.equal(w.railPierce, 0.14);
   assert.equal(w.shoot, 0.12);
 });
 

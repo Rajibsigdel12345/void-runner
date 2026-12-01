@@ -17,6 +17,9 @@ const CUES = {
   // I777/ST-724 (E128 P1): weapon detonation cues - plasma deep boom + missile splash boom (event tier, trimmed under bomb)
   plasmaDetonate: { type: 'sine', f0: 120, f1: 40, dur: 0.30, gain: 0.42, min: 0.12, noise: 0.30 },
   missileBoom: { type: 'sine', f0: 80, f1: 30, dur: 0.25, gain: 0.40, min: 0.12, noise: 0.25 },
+  // I799/ST-731 (E135 P1): weapon identity cues - missile launch whine (distinct from the generic swish) + rail pierce metallic tick
+  missileLaunch: { type: 'sawtooth', f0: 180, f1: 520, dur: 0.14, gain: 0.10, min: 0.10, noise: 0.18 },
+  railPierce: { type: 'triangle', f0: 1800, f1: 900, dur: 0.08, gain: 0.14, min: 0.05 },
   kill:      { type: 'triangle', f0: 320, f1: 120, dur: 0.12, gain: 0.30, min: 0.05, noise: 0.08 },
   hit:       { type: 'sawtooth', f0: 110, f1: 55,  dur: 0.25, gain: 0.45, min: 0.05, noise: 0.2 },
   powerup:   { type: 'sine',     f0: 660, f1: 990, dur: 0.18, gain: 0.25, min: 0.05 },

@@ -109,6 +109,7 @@ export const STRINGS = {
     'hud.wpnTag.rail': 'PIERCES THROUGH',
     'hud.wpnTag.missile': 'HOMING + SPLASH',
     'hud.wpnTag.plasma': 'AoE BLAST + BURN',
+    'hud.tell.thru': 'THRU', 'hud.tell.splash': 'SPLASH', 'hud.tell.boom': 'BOOM', // I799/ST-731 (E135): damage-type tells
     'hud.camp.level': 'LEVEL {level}',
     'hud.camp.cp': 'CHECKPOINT \u00b7 Z{zone}',
     'hud.pu.rapid': 'RAPID',
@@ -396,6 +397,7 @@ export const STRINGS = {
     'hud.wpnTag.rail': '贯穿',
     'hud.wpnTag.missile': '追踪 + 范围爆破',
     'hud.wpnTag.plasma': '范围爆破 + 烧烧',
+    'hud.tell.thru': '贯穿', 'hud.tell.splash': '溅射', 'hud.tell.boom': '爆破', // I799/ST-731 (E135)
     'hud.camp.level': '第 {level} 关',
     'hud.camp.cp': '检查点 \u00b7 Z{zone}',
     'hud.pu.rapid': '急速',
@@ -674,6 +676,7 @@ export const STRINGS = {
     'hud.wpnTag.rail': '累通',
     'hud.wpnTag.missile': '追尾 + 範围爆発',
     'hud.wpnTag.plasma': '範围爆発 + 烧熱',
+    'hud.tell.thru': '貫通', 'hud.tell.splash': '範囲', 'hud.tell.boom': '爆発', // I799/ST-731 (E135)
     'hud.camp.level': 'LEVEL {level}',
     'hud.camp.cp': 'チェックポイント \u00b7 Z{zone}',
     'hud.pu.rapid': '連射',

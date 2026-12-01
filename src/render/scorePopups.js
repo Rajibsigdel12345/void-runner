@@ -21,7 +21,7 @@ export function createScorePopups(root, camera) {
     ].join(';');
     root.appendChild(el);
     els.push(el);
-    items.push({ t: 0, x: 0, y: 0, active: false, big: false, gold: false, od: false });
+    items.push({ t: 0, x: 0, y: 0, active: false, big: false, gold: false, od: false, color: null, small: false }); // I799/ST-731: damage-type tells
   }
 
   // add(x, y, text, {big}): world coords, y is the arena z axis.
@@ -32,11 +32,11 @@ export function createScorePopups(root, camera) {
       it = items[0];
       for (const o of items) if (o.t > it.t) it = o;
     }
-    it.x = x; it.y = y; it.t = 0; it.active = true; it.big = !!(opts && opts.big); it.gold = !!(opts && opts.gold); it.od = !!(opts && opts.od); // ST-057
+    it.x = x; it.y = y; it.t = 0; it.active = true; it.big = !!(opts && opts.big); it.gold = !!(opts && opts.gold); it.od = !!(opts && opts.od); it.color = (opts && opts.color) || null; it.small = !!(opts && opts.small); // ST-057 + I799/ST-731 (E135 P1): tell color/size
     const el = els[items.indexOf(it)];
     el.textContent = text;
-    el.style.fontSize = it.big ? 'calc(22px * var(--vr-fs,1))' : 'calc(15px * var(--vr-fs,1))'; // I161: font-scale
-    el.style.color = it.gold ? '#ffe27a' : it.od ? '#ff7ae8' : it.big ? '#ffd27a' : '#cfe4ff';
+    el.style.fontSize = it.small ? 'calc(12px * var(--vr-fs,1))' : it.big ? 'calc(22px * var(--vr-fs,1))' : 'calc(15px * var(--vr-fs,1))'; // I161: font-scale + I799: small tells
+    el.style.color = it.color || (it.gold ? '#ffe27a' : it.od ? '#ff7ae8' : it.big ? '#ffd27a' : '#cfe4ff'); // I799/ST-731: tell color wins
   }
 
   function clear() {
