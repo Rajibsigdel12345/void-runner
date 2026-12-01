@@ -1,0 +1,9 @@
+ok   38 GLB asset names present (I755 (G122.0 close, E122 CLOSED) DOCUMENTED RE-PIN WITH MEASUREMENT: 37 -> 38, I754 +station [vinish.dev CC BY 4.0, 6 flat VR_Station_* prims]; prior re-pin I740: 36 -> 37 +wreck [I737])  [n=38]
+ok   38/38 loaded via the vendored decoder (I755 (G122.0 close, E122 CLOSED) DOCUMENTED RE-PIN WITH MEASUREMENT: 37 -> 38)  [ready=38]
+ok   total triangles 218,193 EXACT (I755 (G122.0 close, E122 CLOSED) DOCUMENTED RE-PIN WITH MEASUREMENT: I740 216,809 -> 218,193 = +1,384 (I754 +station: Hull 32 + Panel 560 + Struct 344 + Port 64 + Solar 96 + Window 288, per-node pins exact in tests/assetGlbs.test.js); re-verified on disk pre-run via node .evidence/I608/glbtris608.cjs = 218,193 t over 38 files)  [tris=218193]
+ok   unique-geometry meshes 84 (I755 (G122.0 close, E122 CLOSED) DOCUMENTED RE-PIN WITH MEASUREMENT: I740 78 -> 84 = +6 station [6 flat VR_Station_* prims, one unique geometry each]; pre-registered 79 assumed a single-prim GLB - the +5 delta documented in the I755 close entry; the harness reports the unique-geometry count)  [meshes=84]
+ok   all position floats finite  [bad=0]
+ok   0 real console errors (no 404s on dist)  [err=[]]
+ok   play segment: no NaN on ship/camera  [state=PLAYING]
+meshes=84 consoleErr=0 consoleWarn=0
+GLBSMOKE623 PASS
