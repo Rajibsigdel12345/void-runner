@@ -1286,6 +1286,27 @@ export const CONFIG = {
     color: 0x5cffc8,    // band-3 The Updraft accent (the band's own pre-validated readable accent)
     renderLumaGain: 1.0 // I764 FROZEN WITH MEASUREMENT (SMOKE764 render-luma check, see iteration note)
   },
+  shock: {
+    // ST-720 (E125): SHOCK - band-3 'The Updraft' expanding-ring DAMAGE hazard (w42+).
+    // ghost-ring telegraph at a seeded anchor (no collision) -> the ring expands r0 -> r1
+    // over expandDur (~8 u/s); ONE ship hit while |dist(ship, anchor) - r| <= width/2,
+    // knock FROM the anchor THROUGH the ship -> 0.8 s fade (no collision) -> idle +
+    // seeded 24-40 s rearm. Endless-only: campaign + replay stay NEUTRAL. Rocks pass
+    // through (a hazard, not a rock field); bullets are consumed silently (no score,
+    // wreck/gate/sweep pattern). Render: procedural vertical ring (ONE mesh) + a ghost
+    // anchor marker - documented asset-store fallback (no store VFX fit the anchored
+    // expanding-ring geometry; I768 recon, I759/I764 procedural precedent).
+    firstWave: 42,      // 42 % boss.everyWave(5) = 2 -> non-boss debut
+    intervalMin: 24,    // seconds between shocks (seeded roll, min)
+    intervalMax: 40,    // seeded roll, max
+    telegraph: 1.5,     // ghost-ring warning phase (no collision)
+    r0: 2,              // ring start radius (u)
+    r1: 28,             // ring end radius (u; just past the 26 rim)
+    expandDur: 3.2,     // seconds to expand r0 -> r1 (~8 u/s)
+    width: 1.6,         // hit band width (u); the hit test uses width/2 = 0.8
+    color: 0xd8ffe8,    // pale mint register (band-3 family); rendered-luma gated below
+    renderLumaGain: 0.6 // I768 FROZEN WITH MEASUREMENT (luma_audit768.mjs g1: 5-gain ladder 0.3/0.45/0.6/0.8/1.0 vs the arena-floor backdrop p50 35.34 - ALL candidates clean [visible + not-blown, 0 clip at every gain]; mid-ladder g0.6 picked for additive-stacking headroom: p50 188.59 / p90 191.23 / maxChan 197 / dlumaVsBg 153.25; I764 waiver: full-fleet AND-test waived, transient hazard + pre-validated band-3 accent family)
+  },
   combo: {
     window: 4.0,         // seconds to keep a chain alive
     capLow: 15,          // ST-233: W1-2 cap EXACT (onboarding band + demo-pin band; I92: 10->15)
