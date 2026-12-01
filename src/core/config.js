@@ -1486,6 +1486,11 @@ export const CONFIG = {
     particleLow: 16,          // burst size at FX quality Low
     particleOff: 0,           // burst size at FX quality Off (ST-224: zero FX-tier-gated particles)
     muzzle: { count: 4, speed: 4, life: 0.18 },  // I696/ST-651: player muzzle flash (data-driven; mirrors the enemy muzzle counts 4-5; FX-tier gated at dispatch - the player fires 5.5x/s)
+    muzzleByKind: {  // I771/ST-722 (E126): per-kind muzzle identity (cannon stays on fx.muzzle above, byte-identical)
+      rail:    { count: 3,  speed: 9,   life: 0.12, color: 'railBullet' },        // bright ice-white fast sparks
+      missile: { count: 8,  speed: 3,   life: 0.4,  color: 'missileBullet', shape: 'fountain' }, // slow amber fountain puff
+      plasma:  { count: 10, speed: 2.5, life: 0.5,  color: 'plasmaBullet', shape: 'ring' }        // slow violet ring
+    },
     particleSprite: {         // ST-394 (E53): soft radial sprite for the shared particle pool (was flat square points)
       enable: true,           // false = the legacy flat square point (the I423 ground-truth gap)
       size: 0.52,             // point size (world u, size-attenuated) - UP from 0.32 (the soft core is smaller than the full point)

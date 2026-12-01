@@ -109,20 +109,12 @@ export function createBulletPool(scene, max = CONFIG.weapon.maxBullets) { // ST-
       if (b.dead) continue;
       const m = pool[idx];
       const kind = b.kind;
-      m.material = kind === 'rail' ? railMat : kind === 'missile' ? missileMat : kind === 'plasma' ? plasmaMat : mat; // ST-694/ST-695/ST-696: per-kind head
-      m.scale.setScalar(kind === 'rail' ? 0.8 : kind === 'missile' ? 1.25 : kind === 'plasma' ? 1.9 : 1); // ST-695/ST-696: plasma orb bigger
-      m.position.set(b.pos.x, 0.4, b.pos.y);
-      m.visible = true;
-
-      // I61: orient a flat ribbon along the bullet velocity, front end at the head.
-      const t = trails[idx];
-      t.material = kind === 'rail' ? railTrailMat : kind === 'missile' ? missileTrailMat : kind === 'plasma' ? plasmaTrailMat : trailMat; // ST-694/ST-695/ST-696: per-kind trail
-      t.scale.set(kind === 'rail' ? 2.4 : kind === 'missile' ? 1.8 : kind === 'plasma' ? 1.5 : 1, 1, 1);       // ST-695/ST-696: plasma trail longer
+      // I771/ST-722 (E126): velocity basis computed first so the head can share it (rail stretch)
       const sp = Math.hypot(b.vel.x, b.vel.y) || 1;
       const dx = b.vel.x / sp;
       const dz = b.vel.y / sp; // three space: world y -> three z
-      _qx.set(dx, 0, dz);   // ribbon long axis -> velocity
-      _qz.set(0, 1, 0);     // ribbon normal -> up (lies flat in the arena)
+      _qx.set(dx, 0, dz);   // long axis -> velocity
+      _qz.set(0, 1, 0);     // normal -> up (lies flat in the arena)
       _qy.set(dz, 0, -dx);  // _qz x _qx (orthonormal)
       _basis.set(
         _qx.x, _qx.y, _qx.z, 0,
@@ -130,6 +122,18 @@ export function createBulletPool(scene, max = CONFIG.weapon.maxBullets) { // ST-
         _qz.x, _qz.y, _qz.z, 0,
         0, 0, 0, 1
       );
+      m.material = kind === 'rail' ? railMat : kind === 'missile' ? missileMat : kind === 'plasma' ? plasmaMat : mat; // ST-694/ST-695/ST-696: per-kind head
+      if (kind === 'rail') { m.quaternion.setFromRotationMatrix(_basis); m.scale.set(2.0, 0.7, 0.7); } // I771/ST-722: stretched along velocity
+      else if (kind === 'plasma') { m.quaternion.identity(); m.scale.setScalar(1.9 * (1 + 0.12 * Math.sin(performance.now() * 0.008 + idx))); } // I771/ST-722: slow wobble (render-only)
+      else { m.quaternion.identity(); m.scale.setScalar(kind === 'missile' ? 1.25 : 1); } // I771/ST-722: identity every frame - pooled meshes never leak
+      m.position.set(b.pos.x, 0.4, b.pos.y);
+      m.visible = true;
+
+      // I61: orient a flat ribbon along the bullet velocity, front end at the head.
+      const t = trails[idx];
+      t.material = kind === 'rail' ? railTrailMat : kind === 'missile' ? missileTrailMat : kind === 'plasma' ? plasmaTrailMat : trailMat; // ST-694/ST-695/ST-696: per-kind trail
+      t.scale.set(kind === 'rail' ? 2.4 : kind === 'missile' ? 1.8 : kind === 'plasma' ? 1.5 : 1, 1, 1);       // ST-695/ST-696: plasma trail longer
+      // (velocity basis above; I771/ST-722)
       t.quaternion.setFromRotationMatrix(_basis);
       t.position.set(b.pos.x - dx * (TAIL_LEN / 2), 0.4, b.pos.y - dz * (TAIL_LEN / 2));
       t.visible = true;

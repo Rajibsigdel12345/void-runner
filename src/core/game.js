@@ -142,7 +142,7 @@ this.pulses = new PulseField(rng, cfg); // ST-667 (E115)
   }
 
   /** I152: player bullet connected - mark it dead and count the hit for accuracy. */
-  onPlayerBulletHit(bulletId) { if (this.weapons.markHit(bulletId)) this.scoreKeeper.onShotHit(); else this.allyWeapons.markHit(bulletId); } // ST-702 (I750): ally shots die on hit but don't count player accuracy
+  onPlayerBulletHit(bulletId) { if (this.weapons.markHit(bulletId)) { this.scoreKeeper.onShotHit(); const _b = this.weapons.bullets.find(x => x.id === bulletId && !x.dead); if (_b && _b.kind === 'rail') this.emit('railPierce', { pos: _b.pos }); } else this.allyWeapons.markHit(bulletId); } // ST-702 (I750): ally shots die on hit but don't count player accuracy; I771/ST-722: rail pierce-through feedback
   get gameOver() { return this.game.in(STATE.GAME_OVER); }
 
   /** ST-122: current weapon level (1-based) from the wave - highest level whose minWave <= wave. */
@@ -659,7 +659,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
       const b = this.weapons.fire(this.ship.pos, this.ship.aim, rateMul, extra);
       shots = b ? [b] : [];
     }
-    for (const b of shots) this.emit('fire', { pos: b.pos, level: this.weaponLevel() }); // ST-122: level for render
+    for (const b of shots) this.emit('fire', { pos: b.pos, level: this.weaponLevel(), kind: b.kind }); // ST-122: level for render; I771/ST-722: kind for identity
     if (shots.length) this.scoreKeeper.onShotFired(shots.length); // I152: accuracy denominator
     if (shots.length) this.skill.onEvent('shot'); // ST-304 (I329)
   }

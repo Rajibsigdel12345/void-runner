@@ -11,6 +11,9 @@
 // cues (hit/bossDeath/bomb) are the loudest but trimmed so the limiter only tames the peak.
 const CUES = {
   shoot:     { type: 'square',   f0: 880, f1: 440, dur: 0.06, gain: 0.12, min: 0.04 },
+  // I771/ST-722 (E126): weapon identity - rail zap + plasma wobble (background tier)
+  railShot:  { type: 'sawtooth', f0: 2200, f1: 600, dur: 0.09, gain: 0.10, min: 0.06 },
+  plasmaShot: { type: 'sine',    f0: 220, f1: 90, dur: 0.25, gain: 0.12, min: 0.08 },
   kill:      { type: 'triangle', f0: 320, f1: 120, dur: 0.12, gain: 0.30, min: 0.05, noise: 0.08 },
   hit:       { type: 'sawtooth', f0: 110, f1: 55,  dur: 0.25, gain: 0.45, min: 0.05, noise: 0.2 },
   powerup:   { type: 'sine',     f0: 660, f1: 990, dur: 0.18, gain: 0.25, min: 0.05 },
