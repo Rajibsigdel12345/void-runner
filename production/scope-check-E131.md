@@ -35,3 +35,8 @@ Kit cloned from .evidence/I786/ -> .evidence/I789/ (6 markers verbatim: causal48
 - renderLumaGain FROZEN WITH MEASUREMENT at I788 (5-gain ladder; subject = the telegraph band on the Debris Sea floor).
 - SMOKE788 headless SwiftShader ?fx=webgl: at-rest +0 / arm +1 / surge +5 / reclaim 0 draw calls, console 0-0, no NaN.
 - dist WITH MEASUREMENT at each ship; budget ~+5-7 KB / +2-3 files; CEILING 8,000,000 HOLDS, re-pin higher only if running dist > close target 7,897,600 B.
+## SHIPPED (I788, P1)
+
+- P1 SHIPPED as frozen with two bug fixes WITH MEASUREMENT (surge-exit signed-projection; onEnd exact reclaim + ctor group.visible=false) and one contract erratum WITH MEASUREMENT: the frozen "arm +1 draw" becomes "arm +2 draw calls" - r187 renderObject draws transparent DoubleSide materials in two passes (BackSide then FrontSide; forceSinglePass opt-out exists but is NOT taken, because the frozen luma audit 71.16 dlumaVsBg at gain 0.6 was measured under exactly that two-pass additive brightness - a single pass halves the band luma below the frozen 40 threshold). Direct single-pass r.render(scene,camera) deltas: rest +0 / armed +2 / surge +5 / reclaim 0.
+- Numbers: 13 tests seeds 7871-7883 (npm test 1,634 -> 1,647/1,647), SMOKE788 PASS 9/9, luma_audit788 5-gain ladder -> renderLumaGain 0.6 FROZEN (g0.6 dlumaVsBg 71.16 >= 40, p90 121.28 < 245, clipFrac 0, all rungs clean), dist 7,624,169 -> 7,631,019 B / 253 -> 255 (+6,850 B / +2 files), CEILING 8,000,000 HOLDS (close target 7,897,600 B, headroom 266,581 B).
+- P2 (I789) G131.0 CLOSE: kit from .evidence/I786/, sweep band 78900 MEASUREMENT ONLY; CLOSE FLOOR E131 = 7,897,600 - 7,631,019 = 266,581 B >= 102,400 B floor, cut ladder NOT invoked (expected).

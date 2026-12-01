@@ -1359,7 +1359,34 @@ export const CONFIG = {
     slowFactor: 0.6,    // ship accel scale while inside (the I715 seam)
     color: 0xa98aff,    // band-0 violet register, distinct from the waygate crystal 0x8a7dff
     renderLumaGain: 0.6 // I774 FROZEN WITH MEASUREMENT (luma_audit774.mjs g1: 5-gain ladder 0.3/0.45/0.6/0.8/1.0 vs the arena-floor backdrop p50 39.2 - ALL candidates clean [visible + not-blown, 0 clip at every gain]; mid-ladder g0.6 picked for additive-stacking headroom: p50 141.01 / p90 148.94 / maxChan 211 / dlumaVsBg 101.81; I764 waiver: full-fleet AND-test waived, transient additive hazard + band-0 violet accent family)
-  },  sky: {
+  },
+  debrisTide: {
+    // ST-727 (E131): DEBRIS TIDE - band-1 "Debris Sea" (w20-27) signature
+    // hazard: weather with teeth. Every 18-26 s (seeded) a thin translucent
+    // telegraph band sweeps the floor (1.5 s, no collision), then a LINE of
+    // 5 rock_M (gap 3 u, hp 4, r 1.1) crosses on that axis at 9 u/s from
+    // outside the rim (r 30) to outside the other side (r 34). Contact = ONE
+    // ship hit per surge (invuln-gated; knock THROUGH the rock; rock
+    // destroyed). Bullets shatter the rocks (direct hits only; blasts
+    // excluded; no score/kill/drop/combo/killfeed). Endless-only: campaign +
+    // replay stay NEUTRAL. Render: procedural telegraph band (+1 draw while
+    // armed) + 5 rock_M meshes reusing the asteroid geo/material (+5 draws
+    // while surging, +0 at rest) - no new GLB, no new SFX.
+    firstWave: 20,    // band-1 Debris Sea debut (after the w11 ionBank / w20 batter register settles)
+    lastWave: 27,     // band-1 band end (w28+ = band 2 The Hollow)
+    idleMin: 18,      // seconds between tides (seeded roll, min)
+    idleMax: 26,      // seeded roll, max
+    arm: 1.5,         // telegraph duration (s, no collision)
+    count: 5,         // rocks per line (frozen)
+    gap: 3,           // spacing between rocks (u, frozen)
+    speed: 9,         // line crossing speed (u/s, frozen)
+    hp: 4,            // rock hit points (bullet dmg 1 -> 4 cannon hits)
+    r: 1.1,           // rock collision radius (u; rock_M mesh scaled 1.1/1.3)
+    offsetMax: 6,     // max line lateral offset from center (u, signed)
+    color: 0xd8a878,  // band-1 Debris Sea warm register
+    renderLumaGain: 0.6 // FROZEN WITH MEASUREMENT at I788 (luma_audit788 luma_g1: floor backdrop p50 39.2; @0.6 band dlumaVsBg 71.16 >= 40, p90 121.28 < 245, clipFrac 0, maxChan 155; full ladder 0.3-1.0 clean [42.32..99.29], 0 console errors)
+  },
+  sky: {
     // ST-726 (E130): SKY EVENTS - ambient sky theatre (endless-only, pure
     // VFX, zero sim / damage / balance). A private seeded sub-RNG (SALT
     // 0x5a5031e0, ctor 0 draws, 4 draws per spawn: type / param1 / param2 /

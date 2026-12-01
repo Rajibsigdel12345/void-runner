@@ -194,6 +194,8 @@ export function createAsteroidRenderer(scene) {
   // standard material (ship/belt want the nebula reflection); rocks get a lower fill so the
   // warm key light reads instead of the blue-violet nebula washing them periwinkle.
   function setEnvIntensity(v) { if (typeof v === 'number' && isFinite(v)) mat.envMapIntensity = v; }
+function getRockGeo(size) { return (glbGeo[size] && glbGeo[size][0]) || geos[size][0]; } // ST-727 (E131): tide rocks reuse the arena rock geometry (GLB-first, procedural fallback)
+function getRockMat() { return mat; } // ST-727 (E131): tide rocks share the arena rock material (+0 programs)
 
-  return { sync, pool, setGLB, setCometGLB, setShieldGLB, setShapeCues, setEnvIntensity, setRim, setStragglerBeacon }; // I640 (ST-598): +straggler beacon
+  return { sync, pool, setGLB, setCometGLB, setShieldGLB, setShapeCues, setEnvIntensity, setRim, setStragglerBeacon, getRockGeo, getRockMat }; // ST-727 (E131): +tide rock getters // I640 (ST-598): +straggler beacon
 }

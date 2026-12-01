@@ -41,6 +41,7 @@ import { ShockField } from './shock.js'; // ST-720 (E125)
 import { ChasmField } from './chasm.js'; // ST-724 (E128 P2)
 import { IonBankField } from './ionBank.js'; // ST-723 (E127)
 import { SkyEventsField } from './skyEvents.js'; // ST-726 (E130)
+import { TideField } from './debrisTide.js'; // ST-727 (E131)
 import { bulletHitRock, shipHitRock } from './collision.js';
 import { CONFIG } from './config.js';
 import { v2 } from './math.js';
@@ -96,6 +97,7 @@ this.pulses = new PulseField(rng, cfg); // ST-667 (E115)
     this.chasm = new ChasmField(rng, cfg); // ST-724 (E128 P2)
     this.ionBank = new IonBankField(rng, cfg); // ST-723 (E127)
     this.sky = new SkyEventsField(rng, cfg); // ST-726 (E130)
+    this.tide = new TideField(rng, cfg); // ST-727 (E131)
     this.bossFireTimer = this.cfg.boss.fireEvery; // ST-056
     this._bossPhaseEmitted = false; // ST-133: enrage event fires once per boss
     this.bossBurstTimer = this.cfg.boss.burst.every; // ST-134
@@ -383,6 +385,21 @@ this.pulses = new PulseField(rng, cfg); // ST-667 (E115)
           const nx = (this.ship.pos.x - bk.hit.x), ny = (this.ship.pos.y - bk.hit.y);
           const n = Math.hypot(nx, ny) || 1;
           this.emit('hit', { pos: { x: this.ship.pos.x, y: this.ship.pos.y }, knock: { x: nx/n, y: ny/n }, lives: livesLeft, source: 'ionBank' });
+          this.ship.damage(v2(nx/n, ny/n));
+          if (livesLeft <= 0) this._onLivesZero();
+        }
+      }
+    }
+    if (this.mode === 'endless' && !this.replayMode) { // ST-727 (E131): endless-only debris tide; campaign + replay stay NEUTRAL
+      const td = this.tide.step(edt, { wave: this.waves.wave, shipPos: this.ship.pos, shipR: this.cfg.ship.radius });
+      for (const ev of td.events) this.emit(ev.type, ev.data);
+      if (td.hit) {
+        if (!this.ship.isInvulnerable && this.lives > 0) {
+          const livesLeft = this.shipDamage();
+          this.scoreKeeper.onDamage();
+          const nx = (this.ship.pos.x - td.hit.x), ny = (this.ship.pos.y - td.hit.y);
+          const n = Math.hypot(nx, ny) || 1;
+          this.emit('hit', { pos: { x: this.ship.pos.x, y: this.ship.pos.y }, knock: { x: nx/n, y: ny/n }, lives: livesLeft, source: 'tide' });
           this.ship.damage(v2(nx/n, ny/n));
           if (livesLeft <= 0) this._onLivesZero();
         }
@@ -677,6 +694,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
     this.resolveShipBoss(); // ST-055
     this.resolveShipWarden(); // ST-136
     this.resolveShipEnemyBullets(); // ST-056
+    this.resolveBulletTide(); // ST-727 (E131): tide rocks shatter before arena rocks can eat the shot
     this.resolveBulletRocks();
     this.resolveShipRocks();
     this.resolveNearMisses(); // ST-053 (after ship hits: a hit-rock is destroyed, no double award)
@@ -2501,6 +2519,14 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
     for (const b of this._shots()) { if (b.dead) continue; if (this.ionBank.contains(b.pos.x, b.pos.y)) { b.dead = true; b.absorbed = true; } }
     this.weapons.compact();
   }
+  resolveBulletTide() { // ST-727 (E131): tide rocks shatter (hp 4, direct hits only; no score/kill/drop/combo/killfeed; blasts excluded by design)
+  if (this.tide.phase !== 'surge') return;
+  for (const b of this._shots()) { if (b.dead) continue;
+    const rock = this.tide.hitRock(b.pos.x, b.pos.y, b.radius, b.dmg);
+    if (!rock) continue;
+    this.onPlayerBulletHit(b.id); // pierce-aware markHit + accuracy + bulletImpact
+    if (rock.destroyed) this.emit('tideRockDead', { i: rock.i, pos: { x: rock.pos.x, y: rock.pos.y } });
+  } }
   resolveBulletWrecks() {
     if (this.wrecks.count === 0) return;
     const s = this.cfg.wreck;
@@ -2766,6 +2792,7 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
     this.shock.reset(); // ST-720 (E125)
     this.chasm.reset(); // ST-724 (E128 P2)
     this.ionBank.reset(); // ST-723 (E127)
+    this.tide.reset(); // ST-727 (E131)
     this.sky.reset(); // ST-726 (E130)
     this.bossFireTimer = this.cfg.boss.fireEvery; // ST-056
     this._bossPhaseEmitted = false; // ST-133

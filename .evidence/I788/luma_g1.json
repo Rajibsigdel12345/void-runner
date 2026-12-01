@@ -1,0 +1,85 @@
+{
+ "band": {
+  "g0_3": {
+   "n": 6561,
+   "areaFrac": 1,
+   "p50": 81.52,
+   "p90": 95.8,
+   "rgb": {
+    "r": 103.6,
+    "g": 80.1,
+    "b": 60.1
+   },
+   "hue": 27.5,
+   "maxChan": 129,
+   "clipFrac": 0,
+   "dlumaVsBg": 42.32
+  },
+  "g0_45": {
+   "n": 6561,
+   "areaFrac": 1,
+   "p50": 97.01,
+   "p90": 110.08,
+   "rgb": {
+    "r": 122.5,
+    "g": 95,
+    "b": 70.1
+   },
+   "hue": 28.5,
+   "maxChan": 143,
+   "clipFrac": 0,
+   "dlumaVsBg": 57.81
+  },
+  "g0_6": {
+   "n": 6561,
+   "areaFrac": 1,
+   "p50": 110.36,
+   "p90": 121.28,
+   "rgb": {
+    "r": 137.9,
+    "g": 107.8,
+    "b": 79.3
+   },
+   "hue": 29.2,
+   "maxChan": 155,
+   "clipFrac": 0,
+   "dlumaVsBg": 71.16
+  },
+  "g0_8": {
+   "n": 6561,
+   "areaFrac": 1,
+   "p50": 125.49,
+   "p90": 134.56,
+   "rgb": {
+    "r": 154.9,
+    "g": 122.6,
+    "b": 90.3
+   },
+   "hue": 30,
+   "maxChan": 169,
+   "clipFrac": 0,
+   "dlumaVsBg": 86.29
+  },
+  "g1": {
+   "n": 6561,
+   "areaFrac": 1,
+   "p50": 138.49,
+   "p90": 146.35,
+   "rgb": {
+    "r": 168.1,
+    "g": 135.1,
+    "b": 100.3
+   },
+   "hue": 30.8,
+   "maxChan": 179,
+   "clipFrac": 0,
+   "dlumaVsBg": 99.29
+  }
+ },
+ "bg": {
+  "p50": 39.2
+ },
+ "criteria": "visible iff dlumaVsBg >= 40; not-blown iff p90 < 245 and clipFrac < 0.05",
+ "i785Note": "focused floor-backdrop gain ladder for the rare telegraphed tide band; full fleet AND-test waived (transient additive telegraph, no fleet identity role)",
+ "consoleErrs": []
+}
