@@ -33,6 +33,7 @@ const CUE_NAMES = [
   'missileLaunch', 'railPierce', // I799/ST-731 (E135 P1): weapon identity cues
   'novaBurst', // I802/ST-732 (E136 P1): nova radial blast
   'phaseIn', // I803/ST-733 (E136 P2): phase shift pickup
+  'repairChime', // I806/ST-734 (E137 P1): repair pickup
 ];
 
 test('state() reports uninitialized before init', (t) => {

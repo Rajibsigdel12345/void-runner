@@ -63,6 +63,7 @@ const CUES = {
   bomb:      { type: 'sine',     f0: 90,  f1: 40,  dur: 0.5,  gain: 0.55, min: 0.1,  noise: 0.4 },  // ST-087 impact tier: trimmed 0.7->0.55 for limiter headroom
   novaBurst: { type: 'sine', f0: 180, f1: 55, dur: 0.35, gain: 0.40, min: 0.10, noise: 0.35 }, // I802/ST-732 (E136 P1): nova radial blast (under bomb 0.55)
   phaseIn: { type: 'sine', f0: 360, f1: 960, dur: 0.32, gain: 0.16, min: 0.10 }, // I803/ST-733 (E136 P2): phase shift pickup (rising shimmer, under novaBurst 0.40)
+  repairChime: { type: 'sine', f0: 523, f1: 784, dur: 0.30, gain: 0.20, min: 0.10 }, // I806/ST-734 (E137 P1): repair pickup (warm rising chime, min 0.10)
   wave:      { type: 'sine',     f0: 523, f1: 659, dur: 0.25, gain: 0.16, min: 0.1 },
   // ST-029 stingers: rising arpeggio on wave clear, falling motif on game over
   cleared:   { type: 'sine',     gain: 0.2,  min: 0.2, notes: [[523, 523, 0.12, 0, 0.2], [659, 659, 0.12, 0.09, 0.2], [784, 784, 0.12, 0.18, 0.2], [1046, 1046, 0.3, 0.27, 0.24]] }, // ST-083: 4-note rising jingle (C5-E5-G5-C6)

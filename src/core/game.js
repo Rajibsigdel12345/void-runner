@@ -466,6 +466,7 @@ this.pulses = new PulseField(rng, cfg); // ST-667 (E115)
     if (inst) {
       if (inst === 'bomb') this.bombBlast();
       else if (inst === 'nova') this.novaBlast(); // I802/ST-732 (E136 P1): instant radial blast
+      else if (inst === 'repair') this.repairPickup(); // I806/ST-734 (E137 P1): instant heal-or-bonus
       this.emit('instant', { type: inst });
     }
     this.scoreKeeper.tick(this.time);
@@ -828,6 +829,19 @@ this.pulses.step(edt, this.ship.pos); // ST-667 (E115; no RNG in step)
       if (dx * dx + dy * dy <= rad * rad) { b.dead = true; bolts++; } // field-clear: no score, no kill
     }
     this.emit('nova', { pos: { x: px, y: py }, rocks, bolts });
+  }
+
+  // I806/ST-734 (E137 P1): REPAIR - the instant heal-or-bonus. One life back if the pilot is
+  // below max (livesMgr.heal()); a flat 250-pt bonus if already at max (scoreKeeper.bonus -
+  // doubles under overdrive, touches no combo). Emits 'repair' { pos, healed } for the FX
+  // layer; the collect sparkle itself rides the generic per-type pickup branch (palette.pickup.repair).
+  repairPickup() {
+    const rp = this.cfg.powerup.types.repair || {};
+    const px = this.ship.pos.x, py = this.ship.pos.y;
+    const healed = this.livesMgr.count < this.livesMgr.max;
+    if (healed) this.livesMgr.heal();
+    else this.scoreKeeper.bonus(rp.points || 0);
+    this.emit('repair', { pos: { x: px, y: py }, healed });
   }
 
 ﻿  resolveBulletRocks() {

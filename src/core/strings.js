@@ -122,6 +122,7 @@ export const STRINGS = {
   'hud.pu.drone': 'DRONE',
   'hud.pu.nova': 'NOVA BURST',
   'hud.pu.phase': 'PHASE SHIFT',
+  'hud.pu.repair': 'REPAIR', // I806/ST-734
     'hud.mod.fast': 'FAST ROCKS',
     'hud.mod.small': 'SMALL ROCKS',
     'hud.mod.inward': 'INWARD DRIFT',
@@ -412,6 +413,7 @@ export const STRINGS = {
   'hud.pu.drone': '无人机',
   'hud.pu.nova': '新星爆发',
   'hud.pu.phase': '相位',
+  'hud.pu.repair': '修复', // I806/ST-734
     'hud.mod.fast': '快速岩石',
     'hud.mod.small': '小型岩石',
     'hud.mod.inward': '向内漂移',
@@ -693,6 +695,7 @@ export const STRINGS = {
   'hud.pu.drone': 'ドローン',
   'hud.pu.nova': 'ノヴァバースト',
   'hud.pu.phase': 'フェーズ',
+  'hud.pu.repair': '修復', // I806/ST-734
     'hud.mod.fast': '高速岩',
     'hud.mod.small': '小型岩',
     'hud.mod.inward': '内向き漂流',

@@ -8,6 +8,7 @@ import { PowerUpField, POWERUP_TYPES } from "../src/core/powerups.js";
 import { RNG } from "../src/core/rng.js";
 import { CONFIG } from "../src/core/config.js";
 import { v2 } from "../src/core/math.js";
+import { World } from "../src/core/game.js"; // I806/ST-734 (E137 P1): heal/bonus branch tests
 
 const DT = 1 / 60;
 const FAR = { pos: v2(100, 100) }; // outside the arena: no pickup, no magnet
@@ -112,7 +113,7 @@ test("nova: config pin (instant, wave-gated w12, second-to-last in the type orde
   assert.equal(CONFIG.powerup.waveWeights.nova, 6);
   assert.equal(CONFIG.powerup.weights.nova, undefined, "base weights table untouched (7 types)");
   assert.ok(POWERUP_TYPES.includes("nova"));
-  assert.equal(POWERUP_TYPES[POWERUP_TYPES.length - 2], "nova", "nova is second-to-last in the type order (pin; I803/ST-733 appended phase LAST)");
+  assert.equal(POWERUP_TYPES[POWERUP_TYPES.length - 3], "nova", "nova is third-to-last in the type order (pin; I803/ST-733 appended phase, I806/ST-734 appended repair LAST)");
   assert.equal(CONFIG.fx.shakeTable.nova, 0.82, "shake rung (0.8 bulwarkDeath < 0.82 < 0.85 gunshipDeath)");
   assert.equal(CONFIG.fx.flashTable.nova, 0.3, "flash rung (below the bomb 0.35)");
   assert.equal(CONFIG.fx.palette.pickup.nova, 0x7d9dff, "pickup color");
@@ -148,7 +149,7 @@ test("nova: post-gate weight 6/130 share over 20k draws (seed 12)", () => {
   let nova = 0;
   for (let i = 0; i < 20000; i++) if (f.pickType(12) === "nova") nova++;
   const p = nova / 20000;
-  assert.ok(Math.abs(p - 6 / 130) < 0.01, "nova share " + p + " ~ 0.0462 (I803/ST-733: phase fw10 also active at w12, +6 to the denominator)");
+  assert.ok(Math.abs(p - 6 / 137) < 0.01, "nova share " + p + " ~ 0.0438 (I803/ST-733: phase fw10 active at w12; I806/ST-734: repair fw8 also active, +7 to the denominator)");
 });
 
 test("nova: pickType determinism (same seed equal, diff seed unequal at w15)", () => {
@@ -167,7 +168,7 @@ test("phase: config pin (5 s, wave-gated w10, LAST in the type order)", () => {
   assert.equal(CONFIG.powerup.waveWeights.phase, 6);
   assert.equal(CONFIG.powerup.weights.phase, undefined, "base weights table untouched (7 types)");
   assert.ok(POWERUP_TYPES.includes("phase"));
-  assert.equal(POWERUP_TYPES[POWERUP_TYPES.length - 1], "phase", "phase is LAST in the type order (pin)");
+  assert.equal(POWERUP_TYPES[POWERUP_TYPES.length - 2], "phase", "phase is second-to-last in the type order (pin; I806/ST-734 appended repair LAST)");
   assert.equal(CONFIG.fx.palette.pickup.phase, 0xd0ffd8, "pickup color (luma 242.2 < 250, distinct from magnet 0x69f0ae)");
 });
 
@@ -189,7 +190,7 @@ test("phase: post-gate weight 6/124 share over 20k draws at w10 (seed 72)", () =
   let n = 0;
   for (let i = 0; i < 20000; i++) if (f.pickType(10) === "phase") n++;
   const p = n / 20000;
-  assert.ok(Math.abs(p - 6 / 124) < 0.01, "phase share " + p + " ~ 0.0484 (at w10: base 100 + overcharge 10 + drone 8 + phase 6; nova fw12 not yet)");
+  assert.ok(Math.abs(p - 6 / 131) < 0.01, "phase share " + p + " ~ 0.0458 (at w10: base 100 + overcharge 10 + drone 8 + repair 7 + phase 6; nova fw12 not yet)");
 });
 
 test("phase: is a timed effect with refresh-no-stack", () => {
@@ -204,3 +205,102 @@ test("phase: is a timed effect with refresh-no-stack", () => {
   assert.equal(f.timeLeft.phase, 5, "refresh, never stack (not 8)");
 });
 
+
+// ST-734 (I806): REPAIR - the 12th drop type: instant heal-or-bonus, wave-gated w8.
+const NEUTRAL = { thrust: { x: 0, y: 0 }, aimPoint: null, firing: false };
+function parkedWorld(seed) {
+  const w = new World(new RNG(seed));
+  w.begin();
+  w.waves.state = "intermission";
+  w.waves.intermission = 100;
+  return w;
+}
+
+test("repair: config pin (instant, wave-gated w8, LAST in the type order)", () => {
+  const t = CONFIG.powerup.types.repair;
+  assert.equal(t.dur, 0, "repair is instant (no active timer, like bomb)");
+  assert.equal(t.points, 250, "at-max bonus is 250 flat");
+  assert.equal(CONFIG.powerup.firstWave.repair, 8);
+  assert.equal(CONFIG.powerup.waveWeights.repair, 7);
+  assert.equal(CONFIG.powerup.weights.repair, undefined, "base weights table untouched (7 types)");
+  assert.ok(POWERUP_TYPES.includes("repair"));
+  assert.equal(POWERUP_TYPES[POWERUP_TYPES.length - 1], "repair", "repair is LAST in the type order (pin)");
+  assert.equal(CONFIG.fx.palette.pickup.repair, 0xff8fb0, "pickup color (rose, luma 169.2)");
+  const f = new PowerUpField(new RNG(21), CONFIG);
+  f.apply("repair");
+  assert.ok(!Object.prototype.hasOwnProperty.call(f.timeLeft, "repair"), "no timeLeft.repair property (not in TIMED)");
+  f.step(0.5, null);
+  assert.equal(f.active("repair"), false, "no active timer ever");
+});
+
+test("repair: apply queues an instant, not a timed effect (one-shot, single slot)", () => {
+  const f = new PowerUpField(new RNG(31), CONFIG);
+  f.apply("repair");
+  assert.equal(f.takeInstant(), "repair", "queued instant resolves");
+  assert.equal(f.takeInstant(), null, "one-shot");
+  f.apply("bomb");
+  f.apply("repair");
+  assert.equal(f.takeInstant(), "repair", "last instant wins (single slot)");
+});
+
+test("repair: pre-gate waves never roll repair and the base table still rolls", () => {
+  const f = new PowerUpField(new RNG(41), CONFIG);
+  const seen = {};
+  for (const wave of [0, 2, 4, 5, 7]) {
+    for (let i = 0; i < 3000; i++) {
+      const t = f.pickType(wave);
+      assert.notEqual(t, "repair", "repair rolled pre-gate at wave " + wave);
+      seen[t] = (seen[t] || 0) + 1;
+    }
+  }
+  assert.ok(seen.rapid > 0 && seen.spread > 0 && seen.bomb > 0, "base types still roll pre-gate: " + JSON.stringify(seen));
+});
+
+test("repair: post-gate weight 7/125 share over 20k draws at w8 (seed 42)", () => {
+  const f = new PowerUpField(new RNG(42), CONFIG);
+  let n = 0;
+  for (let i = 0; i < 20000; i++) if (f.pickType(8) === "repair") n++;
+  const p = n / 20000;
+  assert.ok(Math.abs(p - 7 / 125) < 0.01, "repair share " + p + " ~ 0.056 (at w8: base 100 + overcharge 10 + drone 8 + repair 7)");
+});
+
+test("repair: heal branch restores one life below max (no score)", () => {
+  const w = parkedWorld(51);
+  w.livesMgr.count = 1;
+  const s0 = w.scoreKeeper.score;
+  w.powerups.apply("repair");
+  w.step(DT, NEUTRAL);
+  assert.equal(w.livesMgr.count, 2, "one life restored");
+  assert.equal(w.scoreKeeper.score, s0, "no bonus when the heal lands");
+});
+
+test("repair: bonus branch at max lives (flat 250, count unchanged)", () => {
+  const w = parkedWorld(52);
+  w.livesMgr.count = w.livesMgr.max;
+  const s0 = w.scoreKeeper.score;
+  w.powerups.apply("repair");
+  w.step(DT, NEUTRAL);
+  assert.equal(w.livesMgr.count, w.livesMgr.max, "count unchanged at max");
+  assert.equal(w.scoreKeeper.score, s0 + 250, "flat 250 bonus");
+});
+
+test("repair: one-shot via step (no repeat effect on later frames)", () => {
+  const w = parkedWorld(53);
+  w.livesMgr.count = w.livesMgr.max;
+  const s0 = w.scoreKeeper.score;
+  w.powerups.apply("repair");
+  w.step(DT, NEUTRAL);
+  assert.equal(w.scoreKeeper.score, s0 + 250, "bonus paid once");
+  w.step(DT, NEUTRAL);
+  w.step(DT, NEUTRAL);
+  assert.equal(w.scoreKeeper.score, s0 + 250, "no repeat effect on later frames");
+});
+
+test("repair: pickType determinism (same seed equal, diff seed unequal at w8)", () => {
+  const a = new PowerUpField(new RNG(881), CONFIG);
+  const b = new PowerUpField(new RNG(881), CONFIG);
+  const c = new PowerUpField(new RNG(882), CONFIG);
+  const seq = (f) => { const out = []; for (let i = 0; i < 50; i++) out.push(f.pickType(8)); return out; };
+  assert.deepEqual(seq(a), seq(b), "same seed -> same sequence");
+  assert.notDeepEqual(seq(c), seq(a), "different seed -> different sequence");
+});

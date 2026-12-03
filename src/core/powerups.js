@@ -6,7 +6,7 @@
 import { CONFIG } from './config.js';
 import { v2, v2Len } from './math.js';
 
-export const POWERUP_TYPES = Object.freeze(['rapid', 'spread', 'shield', 'bomb', 'magnet', 'overdrive', 'slowmo', 'overcharge', 'drone', 'nova', 'phase']); // I802/ST-732: nova = instant (in POWERUP_TYPES, NOT in TIMED - same shape as bomb)
+export const POWERUP_TYPES = Object.freeze(['rapid', 'spread', 'shield', 'bomb', 'magnet', 'overdrive', 'slowmo', 'overcharge', 'drone', 'nova', 'phase', 'repair']); // I802/ST-732: nova = instant (in POWERUP_TYPES, NOT in TIMED - same shape as bomb)
 const TIMED = Object.freeze(['rapid', 'spread', 'shield', 'magnet', 'overdrive', 'slowmo', 'overcharge', 'drone', 'phase']);
 
 export class PowerUpField {

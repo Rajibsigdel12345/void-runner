@@ -12,5 +12,10 @@ export class Lives {
     if (this.count > 0) this.count -= 1;
     return this.count;
   }
+  /** Restore one life (E137 repair). Returns new count. */
+  heal() {
+    if (this.count < this.max) this.count += 1;
+    return this.count;
+  }
   reset() { this.count = this.max; }
 }

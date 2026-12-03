@@ -44,9 +44,10 @@ const TYPES = {
   drone: { color: 0xffe08a, emissive: 0x6d5a1a, make: () => new THREE.TorusGeometry(0.42, 0.10, 6, 14) }, // ST-702 (I750): amber full torus ring (distinct from the shield 3-seg cyan ring)
   nova: { color: 0x7d9dff, emissive: 0x1a2a6d, make: () => { const sh = new THREE.Shape(); for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2; const rad = (i % 2 === 0) ? 0.5 : 0.22; const x = Math.cos(a) * rad, y = Math.sin(a) * rad; if (i === 0) sh.moveTo(x, y); else sh.lineTo(x, y); } sh.closePath(); const g = new THREE.ExtrudeGeometry(sh, { depth: 0.12, bevelEnabled: false }); g.center(); return g; } }, // I802/ST-732 (E136 P1): procedural 8-point nova star (indigo, luma 157.3)
   phase: { color: 0xd0ffd8, emissive: 0x3a5d2a, make: () => new THREE.SphereGeometry(0.5, 14, 9, 0, Math.PI * 2, 0, 0.55 * Math.PI) }, // I803/ST-733 (E136 P2): ghost dome (pale green-white, luma 242.2; +Y pole up already sits dome-up on the XZ arena plane - no rotateX needed)
+  repair: { color: 0xff8fb0, emissive: 0x6d2038, make: () => { const sh = new THREE.Shape(); const w = 0.18, o = 0.5; sh.moveTo(-w, -o); sh.lineTo(w, -o); sh.lineTo(w, -w); sh.lineTo(o, -w); sh.lineTo(o, w); sh.lineTo(w, w); sh.lineTo(w, o); sh.lineTo(-w, o); sh.lineTo(-w, w); sh.lineTo(-o, w); sh.lineTo(-o, -w); sh.lineTo(-w, -w); sh.lineTo(-w, -o); sh.closePath(); const g = new THREE.ExtrudeGeometry(sh, { depth: 0.12, bevelEnabled: false }); g.center(); return g; } }, // I806/ST-734 (E137 P1): procedural medical cross (rose, luma 169.2; 12-vert plus outline, nova-star extrude idiom)
 };
 
-const LETTERS = { rapid: 'R', spread: 'S', shield: 'H', bomb: 'B', magnet: 'M', overdrive: 'O', slowmo: 'T', overcharge: 'C', drone: 'D', nova: 'N', phase: 'P' }; // I70 (+ST-115 slow-mo; +ST-701 overcharge)
+const LETTERS = { rapid: 'R', spread: 'S', shield: 'H', bomb: 'B', magnet: 'M', overdrive: 'O', slowmo: 'T', overcharge: 'C', drone: 'D', nova: 'N', phase: 'P', repair: '+' }; // I806/ST-734: repair badge letter // I70 (+ST-115 slow-mo; +ST-701 overcharge)
 
 export function createPowerupRenderer(scene) {
   const max = 4; // pool headroom over maxActiveDrops (I078 audits pools)
