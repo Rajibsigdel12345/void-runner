@@ -18,6 +18,22 @@ function makeWellTexture() {
   grad.addColorStop(1, 'rgba(255,255,255,0)');
   g.fillStyle = grad;
   g.fillRect(0, 0, S, S);
+  // E138 P2: inward-spiral arms - the active-phase spin needs a silhouette
+  // (white/alpha-only preserved: the luma ladder still tints via material.color)
+  g.strokeStyle = 'rgba(255,255,255,0.5)';
+  g.lineWidth = 3;
+  for (let a = 0; a < 4; a++) {
+    g.beginPath();
+    for (let i = 0; i <= 40; i++) {
+      const f = i / 40;
+      const r = (S / 2) * (0.12 + 0.82 * f);
+      const th = a * Math.PI / 2 + f * 2.6;
+      const x = S / 2 + Math.cos(th) * r;
+      const y = S / 2 + Math.sin(th) * r;
+      if (i) g.lineTo(x, y); else g.moveTo(x, y);
+    }
+    g.stroke();
+  }
   const tex = new THREE.CanvasTexture(cv);
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
@@ -73,6 +89,7 @@ export function createGravWellFx(scene, cfg) {
       ring.material.opacity = zr.opacity;
     } else if (phase === 'active') {
       disk.material.opacity = 0.55;
+      disk.rotation.z -= dt * 0.9; // E138 P2: inward spin (riftFx precedent: rotation.z under rotation.x = -PI/2)
       ring.scale.setScalar(R * (1 + 0.02 * Math.sin(t * 5)));
       ring.material.opacity = 0.55;
     } else if (phase === 'fade') {

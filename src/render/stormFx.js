@@ -46,7 +46,18 @@ export function createStormFx(scene, cfg) {
   );
   bolt.frustumCulled = false;
 
-  group.add(ring, disk, bolt);
+  // E138 P2: strike column - the bolt widened into a shaft (wider at the top,
+  // matching the bolt jitter profile). +1 draw call DURING strike/fade only.
+  const column = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.9, 0.35, 14, 12, 1, true),
+    new THREE.MeshBasicMaterial({ color: 0xbfe3ff, transparent: true, opacity: 0,
+      blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide,
+      forceSinglePass: true })
+  );
+  column.position.y = 7;
+  column.visible = false;
+
+  group.add(ring, disk, bolt, column);
   group.visible = false;
   scene.add(group);
 
@@ -72,13 +83,13 @@ export function createStormFx(scene, cfg) {
     boltGeo.attributes.position.needsUpdate = true;
   }
 
-  function onTelegraph(pos, red) { place(pos); reduced = red; phase = "telegraph"; t = 0; group.visible = true; ring.visible = true; disk.visible = false; bolt.visible = false; }
-  function onStart(pos, red) { place(pos); reduced = red; phase = "strike"; t = 0; group.visible = true; rebuildBolt(); ring.visible = true; disk.visible = true; bolt.visible = true; ring.scale.setScalar(R); }
+  function onTelegraph(pos, red) { place(pos); reduced = red; phase = "telegraph"; t = 0; group.visible = true; ring.visible = true; disk.visible = false; bolt.visible = false; column.visible = false; }
+  function onStart(pos, red) { place(pos); reduced = red; phase = "strike"; t = 0; group.visible = true; rebuildBolt(); ring.visible = true; disk.visible = true; bolt.visible = true; column.visible = true; ring.scale.setScalar(R); }
   function onEnd() { phase = "fade"; t = 0; }
   function hide() {
     phase = "idle"; t = 0; group.visible = false;
-    ring.visible = disk.visible = bolt.visible = false;
-    ring.material.opacity = 0; disk.material.opacity = 0; bolt.material.opacity = 0;
+    ring.visible = disk.visible = bolt.visible = column.visible = false;
+    ring.material.opacity = 0; disk.material.opacity = 0; bolt.material.opacity = 0; column.material.opacity = 0;
   }
   function update(dt) {
     if (phase === "idle") return;
@@ -97,8 +108,9 @@ export function createStormFx(scene, cfg) {
       ring.material.color.copy(COLD);
     } else if (phase === "strike") {
       const u = Math.min(1, t / cfg.strikeDur);
-      ring.visible = true; disk.visible = true; bolt.visible = true;
+      ring.visible = true; disk.visible = true; bolt.visible = true; column.visible = true;
       bolt.material.opacity = (reduced ? 0.5 : 0.85) * (1 - u);
+      column.material.opacity = (reduced ? 0.15 : 0.28) * (1 - u);
       disk.material.opacity = 0.5 * (1 - u * 0.6);
       disk.scale.setScalar(R * (0.6 + 0.5 * u));
       ring.material.opacity = 0.35 * (1 - u);
@@ -106,11 +118,12 @@ export function createStormFx(scene, cfg) {
     } else if (phase === "fade") {
       const u = Math.max(0, 1 - t / 0.35);
       const on = u > 0.001;
-      ring.visible = on; disk.visible = on; bolt.visible = on;
+      ring.visible = on; disk.visible = on; bolt.visible = on; column.visible = on;
       bolt.material.opacity = 0.4 * u;
+      column.material.opacity = 0.14 * u;
       disk.material.opacity = 0.2 * u;
       ring.material.opacity = 0.2 * u;
-      if (t >= 0.35) { phase = "idle"; group.visible = false; ring.visible = disk.visible = bolt.visible = false; }
+      if (t >= 0.35) { phase = "idle"; group.visible = false; ring.visible = disk.visible = bolt.visible = column.visible = false; }
     }
   }
   return { group, onTelegraph, onStart, onEnd, hide, update };
