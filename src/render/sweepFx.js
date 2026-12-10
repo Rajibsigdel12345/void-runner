@@ -10,6 +10,7 @@
 // centers the band on [a - bladeHalf, a + bladeHalf] (matches contains()).
 import * as THREE from "three";
 import { CONFIG } from "../core/config.js";
+import { telPulse, bandFlash } from "./fxGrammar.js";
 
 const TAU = Math.PI * 2;
 const FADE = 1.0; // mirrors the core fade length (frozen)
@@ -69,8 +70,8 @@ export function createSweepFx(scene) {
     if (phase === "telegraph") {
       aim(startA); // ghost blade at the sweep start
       const u = Math.min(1, t / C.telegraph);
-      const pulse = (t * 2.5 / C.telegraph) % 1;
-      bladeMat.opacity = (0.15 + 0.35 * u) * (1 - 0.5 * pulse);
+      const pulse = telPulse(t, C.telegraph); // E138: 2.5 -> 2 + band-flash form
+      bladeMat.opacity = bandFlash(u, pulse);
       bracketMat.opacity = 0.8;
     } else if (phase === "sweep") {
       const p = Math.min(t, C.arc / C.spinRate); // radians swept so far

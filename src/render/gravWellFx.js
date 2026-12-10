@@ -4,6 +4,7 @@
 // colored stops, so the luma ladder tints via material.color). Mirrors the
 // core phase machine (telegraph -> active -> fade) but is presentation-only.
 import * as THREE from 'three';
+import { telPulse, zoneRing } from './fxGrammar.js';
 
 function makeWellTexture() {
   const S = 256;
@@ -66,9 +67,10 @@ export function createGravWellFx(scene, cfg) {
     if (phase === 'telegraph') {
       const u = Math.min(1, t / telDur);
       disk.material.opacity = 0.55 * u;
-      const pulse = (t * 2 / telDur) % 1; // two warning pulses
-      ring.scale.setScalar(R * (0.35 + 0.65 * pulse));
-      ring.material.opacity = 0.7 * (1 - pulse);
+      const pulse = telPulse(t, telDur); // E138: shared heartbeat + zone-ring form
+      const zr = zoneRing(pulse);
+      ring.scale.setScalar(R * zr.scale);
+      ring.material.opacity = zr.opacity;
     } else if (phase === 'active') {
       disk.material.opacity = 0.55;
       ring.scale.setScalar(R * (1 + 0.02 * Math.sin(t * 5)));

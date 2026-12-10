@@ -11,6 +11,7 @@
 //
 // World mapping mirrors shockFx: game (x, y) -> world (x, 0, z = y).
 import * as THREE from "three";
+import { telPulse } from "./fxGrammar.js";
 import { CONFIG } from "../core/config.js";
 
 const CLOSE = 0.8; // mirrors the core close length (frozen)
@@ -79,7 +80,7 @@ export function createChasmFx(scene) {
     t += dt;
     if (phase === "telegraph") {
       const u = Math.min(1, t / C.telegraph);
-      const pulse = (t * 3 / C.telegraph) % 1;
+      const pulse = telPulse(t, C.telegraph); // E138: 3 -> 2, one heartbeat for danger
       ringMat.opacity = (0.25 + 0.45 * u) * (1 - 0.5 * pulse);
       pitMat.opacity = 0;
     } else if (phase === "open") {

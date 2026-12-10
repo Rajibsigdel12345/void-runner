@@ -8,6 +8,7 @@
 // World mapping mirrors gateFx/sweepFx: game (x, y) -> world (x, 0, z = y).
 import * as THREE from "three";
 import { CONFIG } from "../core/config.js";
+import { telPulse, bandFlash } from "./fxGrammar.js";
 
 const FADE = 0.8; // mirrors the core fade length (frozen)
 const RING_OPACITY = 0.55; // wall glow while expanding
@@ -64,8 +65,8 @@ export function createShockFx(scene) {
     t += dt;
     if (phase === "telegraph") {
       const u = Math.min(1, t / C.telegraph);
-      const pulse = (t * 2.5 / C.telegraph) % 1;
-      ghostMat.opacity = (0.15 + 0.35 * u) * (1 - 0.5 * pulse);
+      const pulse = telPulse(t, C.telegraph); // E138: 2.5 -> 2 + band-flash form
+      ghostMat.opacity = bandFlash(u, pulse);
       wallMat.opacity = 0;
     } else if (phase === "expand") {
       const p = Math.min(1, t / C.expandDur);

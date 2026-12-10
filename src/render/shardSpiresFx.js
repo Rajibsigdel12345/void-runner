@@ -6,6 +6,7 @@
 // precedent). group.visible=false at rest -> +0 draw calls at rest;
 // exact reclaim on end (the gravWellFx pattern).
 import * as THREE from 'three';
+import { telPulse } from './fxGrammar.js';
 
 export function createSpiresFx(scene, cfg) {
   const H = cfg.height;
@@ -74,7 +75,7 @@ export function createSpiresFx(scene, cfg) {
     t += dt;
     if (phase === 'telegraph') {
       ring.material.opacity = 0.7 * Math.min(1, t / telDur);
-      const pulse = (t * 2 / telDur) % 1; // two warning pulses (gravWellFx precedent)
+      const pulse = telPulse(t, telDur); // E138: shared heartbeat (own scale form stays local)
       ring.scale.setScalar(0.55 + 0.45 * pulse);
     } else if (phase === 'rise' || phase === 'active') {
       ring.material.opacity = 0.25;

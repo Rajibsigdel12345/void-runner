@@ -7,6 +7,7 @@
 import * as THREE from "three";
 import { CONFIG } from "../core/config.js";
 import { standardMat } from "./fxArm.js";
+import { telPulse, bandFlash } from "./fxGrammar.js";
 
 const TAU = Math.PI * 2;
 const FADE = 1.0; // mirrors the core fade length (frozen)
@@ -97,8 +98,8 @@ export function createGateFx(scene) {
     t += dt;
     if (phase === "telegraph") {
       const u = Math.min(1, t / C.telegraph);
-      const pulse = (t * 2.5 / C.telegraph) % 1;
-      arcMat.opacity = (0.15 + 0.35 * u) * (1 - 0.5 * pulse);
+      const pulse = telPulse(t, C.telegraph); // E138: 2.5 -> 2 + band-flash form
+      arcMat.opacity = bandFlash(u, pulse);
       bracketMat.opacity = 0.8;
     } else if (phase === "solid") {
       arcMat.opacity = 0.15;

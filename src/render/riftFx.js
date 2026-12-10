@@ -5,6 +5,7 @@
 // register (the band-1 "Debris Sea" accent 0xffb457) against the vortex's cold
 // purple - shape distinct: flaring OUTWARD spokes vs the vortex's inward spiral.
 import * as THREE from "three";
+import { telPulse } from "./fxGrammar.js";
 
 function makeFlareTexture() {
   const S = 256;
@@ -89,7 +90,7 @@ export function createRiftFx(scene, cfg) {
       disk.material.opacity = 0.2 * u;
       ring.scale.setScalar(R * (0.35 + 0.65 * u));
       ring.material.color.copy(teleCol).lerp(liveCol, u);
-      const pulse = (t * 2 / telDur) % 1; // two warning pulses on top of the growth
+      const pulse = telPulse(t, telDur); // E138: shared heartbeat on top of the growth
       ring.material.opacity = 0.45 + 0.35 * (1 - pulse);
     } else if (phase === "active") {
       disk.material.opacity = 0.5;

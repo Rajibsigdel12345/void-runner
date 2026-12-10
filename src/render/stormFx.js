@@ -5,6 +5,7 @@
 // on every strike via a render-local LCG (presentation only; the sim stays
 // deterministic). Hidden at rest = +0 draw calls.
 import * as THREE from "three";
+import { telPulse } from "./fxGrammar.js";
 
 const SEG = 6;
 
@@ -90,7 +91,7 @@ export function createStormFx(scene, cfg) {
         ring.material.opacity = 0.55;
       } else {
         ring.scale.setScalar(R * (0.35 + 0.65 * u));
-        const pulse = (t * 2 / telDur) % 1;
+        const pulse = telPulse(t, telDur); // E138: shared heartbeat
         ring.material.opacity = 0.4 + 0.3 * (1 - pulse);
       }
       ring.material.color.copy(COLD);
