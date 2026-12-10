@@ -1,0 +1,6370 @@
+{
+ "tag": "sweep808",
+ "dt": 0.016666666666666666,
+ "cap": 36000,
+ "seeds": [
+  80800,
+  80801,
+  80802,
+  80803,
+  80804,
+  80805,
+  80806,
+  80807,
+  80808,
+  80809,
+  80810,
+  80811,
+  80812,
+  80813,
+  80814,
+  80815,
+  80816,
+  80817,
+  80818,
+  80819,
+  80820,
+  80821,
+  80822,
+  80823,
+  80824,
+  80825,
+  80826,
+  80827,
+  80828,
+  80829
+ ],
+ "frozen": ".evidence/I697-e112-g2/README.md",
+ "runs": [
+  {
+   "seed": 80800,
+   "died": true,
+   "deathTick": 12778,
+   "ticks": 12778,
+   "totalHits": 3,
+   "killingBlow": {
+    "tick": 12778,
+    "source": "rock_S",
+    "clsExact": "rock_S",
+    "clsPrimary": "rock_S",
+    "monolithProbable": false,
+    "attribDetail": null,
+    "wave": 11,
+    "resources": {
+     "hitsTaken": 3,
+     "livesUsed": 3,
+     "weaponLevel": 3,
+     "shield": {
+      "hits": 0,
+      "timeLeft": 0
+     },
+     "activePowerups": [],
+     "bombs": null
+    },
+    "heavyweight": {
+     "boss": null,
+     "warden": null
+    },
+    "score": {
+     "kills": 459,
+     "score": 147874,
+     "combo": 0,
+     "maxCombo": 20
+    }
+   },
+   "bossDeaths": [
+    {
+     "kind": "monolith",
+     "tick": 6961
+    },
+    {
+     "kind": "splicer",
+     "tick": 11851
+    }
+   ],
+   "bossSpawns": [
+    {
+     "kind": "monolith",
+     "wave": 5,
+     "tick": 5671,
+     "hp": 64
+    },
+    {
+     "kind": "splicer",
+     "wave": 10,
+     "tick": 11474,
+     "hp": 18
+    }
+   ],
+   "hitLog": [
+    {
+     "tick": 9707,
+     "source": "rock_S",
+     "lives": 2,
+     "attributed": null
+    },
+    {
+     "tick": 10517,
+     "source": "bullet",
+     "lives": 1,
+     "attributed": "gunship"
+    },
+    {
+     "tick": 12778,
+     "source": "rock_S",
+     "lives": 0,
+     "attributed": null
+    }
+   ],
+   "waveTable": {
+    "1": {
+     "startTick": 133,
+     "clearTick": 1377,
+     "planned": 5,
+     "adj": null,
+     "fieldCountAtStart": 5,
+     "clearSecs": 20.733
+    },
+    "2": {
+     "startTick": 1510,
+     "clearTick": 2606,
+     "planned": 6,
+     "adj": null,
+     "fieldCountAtStart": 6,
+     "clearSecs": 18.267
+    },
+    "3": {
+     "startTick": 2739,
+     "clearTick": 4363,
+     "planned": 6,
+     "adj": {
+      "d": 0.890625,
+      "b": 0.98125,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 6,
+     "clearSecs": 27.067
+    },
+    "4": {
+     "startTick": 4496,
+     "clearTick": 5538,
+     "planned": 8,
+     "adj": {
+      "d": 0.9937499999999999,
+      "b": 1.0374999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 8,
+     "clearSecs": 17.367
+    },
+    "5": {
+     "startTick": 5671,
+     "clearTick": 7267,
+     "planned": 7,
+     "adj": {
+      "d": 1.096875,
+      "b": 1.09375,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 7,
+     "clearSecs": 26.6
+    },
+    "6": {
+     "startTick": 7400,
+     "clearTick": 8629,
+     "planned": 12,
+     "adj": {
+      "d": 1.2,
+      "b": 1.15,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 5,
+     "clearSecs": 20.483
+    },
+    "7": {
+     "startTick": 8762,
+     "clearTick": 9400,
+     "planned": 13,
+     "adj": {
+      "d": 1.2,
+      "b": 1.15,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 14,
+     "clearSecs": 10.633
+    },
+    "8": {
+     "startTick": 9533,
+     "clearTick": 10389,
+     "planned": 14,
+     "adj": {
+      "d": 1.2,
+      "b": 1.15,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 15,
+     "clearSecs": 14.267
+    },
+    "9": {
+     "startTick": 10522,
+     "clearTick": null,
+     "planned": 8,
+     "adj": {
+      "d": 0.6,
+      "b": 0.9,
+      "mod": "gentle",
+      "lull": true,
+      "reason": "hit"
+     },
+     "fieldCountAtStart": 10,
+     "clearSecs": null
+    },
+    "10": {
+     "startTick": 11474,
+     "clearTick": null,
+     "planned": 7,
+     "adj": {
+      "d": 0.753125,
+      "b": 0.90625,
+      "mod": "gentle",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 5,
+     "clearSecs": null
+    },
+    "11": {
+     "startTick": 12563,
+     "clearTick": null,
+     "planned": 13,
+     "adj": {
+      "d": 0.8562500000000001,
+      "b": 0.9624999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 5,
+     "clearSecs": null
+    }
+   }
+  },
+  {
+   "seed": 80801,
+   "died": true,
+   "deathTick": 11908,
+   "ticks": 11908,
+   "totalHits": 3,
+   "killingBlow": {
+    "tick": 11908,
+    "source": "rock_S",
+    "clsExact": "rock_S",
+    "clsPrimary": "rock_S",
+    "monolithProbable": false,
+    "attribDetail": null,
+    "wave": 9,
+    "resources": {
+     "hitsTaken": 3,
+     "livesUsed": 3,
+     "weaponLevel": 2,
+     "shield": {
+      "hits": 0,
+      "timeLeft": 0
+     },
+     "activePowerups": [],
+     "bombs": null
+    },
+    "heavyweight": {
+     "boss": null,
+     "warden": null
+    },
+    "score": {
+     "kills": 321,
+     "score": 100765,
+     "combo": 0,
+     "maxCombo": 20
+    }
+   },
+   "bossDeaths": [
+    {
+     "kind": "monolith",
+     "tick": 7933
+    }
+   ],
+   "bossSpawns": [
+    {
+     "kind": "monolith",
+     "wave": 5,
+     "tick": 7090,
+     "hp": 64
+    }
+   ],
+   "hitLog": [
+    {
+     "tick": 7368,
+     "source": "bullet",
+     "lives": 2,
+     "attributed": "boss_monolith"
+    },
+    {
+     "tick": 7786,
+     "source": "bullet",
+     "lives": 1,
+     "attributed": "boss_monolith"
+    },
+    {
+     "tick": 11908,
+     "source": "rock_S",
+     "lives": 0,
+     "attributed": null
+    }
+   ],
+   "waveTable": {
+    "1": {
+     "startTick": 133,
+     "clearTick": 1302,
+     "planned": 5,
+     "adj": null,
+     "fieldCountAtStart": 5,
+     "clearSecs": 19.483
+    },
+    "2": {
+     "startTick": 1435,
+     "clearTick": 3368,
+     "planned": 6,
+     "adj": null,
+     "fieldCountAtStart": 6,
+     "clearSecs": 32.217
+    },
+    "3": {
+     "startTick": 3501,
+     "clearTick": 5170,
+     "planned": 6,
+     "adj": {
+      "d": 0.890625,
+      "b": 0.98125,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 6,
+     "clearSecs": 27.817
+    },
+    "4": {
+     "startTick": 5303,
+     "clearTick": 6957,
+     "planned": 8,
+     "adj": {
+      "d": 0.9937499999999999,
+      "b": 1.0374999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 8,
+     "clearSecs": 27.567
+    },
+    "5": {
+     "startTick": 7090,
+     "clearTick": 8457,
+     "planned": 7,
+     "adj": {
+      "d": 1.096875,
+      "b": 1.09375,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 7,
+     "clearSecs": 22.783
+    },
+    "6": {
+     "startTick": 8590,
+     "clearTick": 9410,
+     "planned": 6,
+     "adj": {
+      "d": 0.6,
+      "b": 0.9,
+      "mod": "gentle",
+      "lull": true,
+      "reason": "hit"
+     },
+     "fieldCountAtStart": 5,
+     "clearSecs": 13.667
+    },
+    "7": {
+     "startTick": 9543,
+     "clearTick": 10400,
+     "planned": 8,
+     "adj": {
+      "d": 0.753125,
+      "b": 0.90625,
+      "mod": "gentle",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 8,
+     "clearSecs": 14.283
+    },
+    "8": {
+     "startTick": 10533,
+     "clearTick": null,
+     "planned": 10,
+     "adj": {
+      "d": 0.8562500000000001,
+      "b": 0.9624999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 11,
+     "clearSecs": null
+    },
+    "9": {
+     "startTick": 11806,
+     "clearTick": null,
+     "planned": 12,
+     "adj": {
+      "d": 0.959375,
+      "b": 1.0187499999999998,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 3,
+     "clearSecs": null
+    }
+   }
+  },
+  {
+   "seed": 80802,
+   "died": true,
+   "deathTick": 13879,
+   "ticks": 13879,
+   "totalHits": 3,
+   "killingBlow": {
+    "tick": 13879,
+    "source": "ionBank",
+    "clsExact": "ionBank",
+    "clsPrimary": "ionBank",
+    "monolithProbable": false,
+    "attribDetail": null,
+    "wave": 12,
+    "resources": {
+     "hitsTaken": 3,
+     "livesUsed": 3,
+     "weaponLevel": 3,
+     "shield": {
+      "hits": 0,
+      "timeLeft": 0
+     },
+     "activePowerups": [],
+     "bombs": null
+    },
+    "heavyweight": {
+     "boss": null,
+     "warden": null
+    },
+    "score": {
+     "kills": 416,
+     "score": 150639,
+     "combo": 0,
+     "maxCombo": 20
+    }
+   },
+   "bossDeaths": [
+    {
+     "kind": "monolith",
+     "tick": 5486
+    },
+    {
+     "kind": "splicer",
+     "tick": 11972
+    }
+   ],
+   "bossSpawns": [
+    {
+     "kind": "monolith",
+     "wave": 5,
+     "tick": 5036,
+     "hp": 64
+    },
+    {
+     "kind": "splicer",
+     "wave": 10,
+     "tick": 11571,
+     "hp": 18
+    }
+   ],
+   "hitLog": [
+    {
+     "tick": 5455,
+     "source": "bullet",
+     "lives": 2,
+     "attributed": "boss_monolith"
+    },
+    {
+     "tick": 13472,
+     "source": "bullet",
+     "lives": 1,
+     "attributed": "gunship"
+    },
+    {
+     "tick": 13879,
+     "source": "ionBank",
+     "lives": 0,
+     "attributed": null
+    }
+   ],
+   "waveTable": {
+    "1": {
+     "startTick": 133,
+     "clearTick": 1156,
+     "planned": 5,
+     "adj": null,
+     "fieldCountAtStart": 5,
+     "clearSecs": 17.05
+    },
+    "2": {
+     "startTick": 1289,
+     "clearTick": 2592,
+     "planned": 6,
+     "adj": null,
+     "fieldCountAtStart": 6,
+     "clearSecs": 21.717
+    },
+    "3": {
+     "startTick": 2725,
+     "clearTick": 3868,
+     "planned": 6,
+     "adj": {
+      "d": 0.890625,
+      "b": 0.98125,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 6,
+     "clearSecs": 19.05
+    },
+    "4": {
+     "startTick": 4001,
+     "clearTick": 4903,
+     "planned": 8,
+     "adj": {
+      "d": 0.9937499999999999,
+      "b": 1.0374999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 8,
+     "clearSecs": 15.033
+    },
+    "5": {
+     "startTick": 5036,
+     "clearTick": 6152,
+     "planned": 7,
+     "adj": {
+      "d": 1.096875,
+      "b": 1.09375,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 7,
+     "clearSecs": 18.6
+    },
+    "6": {
+     "startTick": 6285,
+     "clearTick": 6877,
+     "planned": 6,
+     "adj": {
+      "d": 0.6,
+      "b": 0.9,
+      "mod": "gentle",
+      "lull": true,
+      "reason": "hit"
+     },
+     "fieldCountAtStart": 5,
+     "clearSecs": 9.867
+    },
+    "7": {
+     "startTick": 7010,
+     "clearTick": 7783,
+     "planned": 8,
+     "adj": {
+      "d": 0.753125,
+      "b": 0.90625,
+      "mod": "gentle",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 8,
+     "clearSecs": 12.883
+    },
+    "8": {
+     "startTick": 7916,
+     "clearTick": 8941,
+     "planned": 10,
+     "adj": {
+      "d": 0.8562500000000001,
+      "b": 0.9624999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 11,
+     "clearSecs": 17.083
+    },
+    "9": {
+     "startTick": 9074,
+     "clearTick": 11438,
+     "planned": 12,
+     "adj": {
+      "d": 0.959375,
+      "b": 1.0187499999999998,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 14,
+     "clearSecs": 39.4
+    },
+    "10": {
+     "startTick": 11571,
+     "clearTick": 12449,
+     "planned": 10,
+     "adj": {
+      "d": 1.0625,
+      "b": 1.075,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 11,
+     "clearSecs": 14.633
+    },
+    "11": {
+     "startTick": 12577,
+     "clearTick": null,
+     "planned": 17,
+     "adj": {
+      "d": 1.165625,
+      "b": 1.1312499999999999,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 11,
+     "clearSecs": null
+    },
+    "12": {
+     "startTick": 13850,
+     "clearTick": null,
+     "planned": 10,
+     "adj": {
+      "d": 0.6,
+      "b": 0.9,
+      "mod": "gentle",
+      "lull": true,
+      "reason": "hit"
+     },
+     "fieldCountAtStart": 8,
+     "clearSecs": null
+    }
+   }
+  },
+  {
+   "seed": 80803,
+   "died": true,
+   "deathTick": 9884,
+   "ticks": 9884,
+   "totalHits": 3,
+   "killingBlow": {
+    "tick": 9884,
+    "source": "rock_S",
+    "clsExact": "rock_S",
+    "clsPrimary": "rock_S",
+    "monolithProbable": false,
+    "attribDetail": null,
+    "wave": 8,
+    "resources": {
+     "hitsTaken": 3,
+     "livesUsed": 3,
+     "weaponLevel": 2,
+     "shield": {
+      "hits": 0,
+      "timeLeft": 0
+     },
+     "activePowerups": [],
+     "bombs": null
+    },
+    "heavyweight": {
+     "boss": null,
+     "warden": null
+    },
+    "score": {
+     "kills": 346,
+     "score": 104797,
+     "combo": 0,
+     "maxCombo": 20
+    }
+   },
+   "bossDeaths": [
+    {
+     "kind": "monolith",
+     "tick": 7700
+    }
+   ],
+   "bossSpawns": [
+    {
+     "kind": "monolith",
+     "wave": 5,
+     "tick": 6773,
+     "hp": 64
+    }
+   ],
+   "hitLog": [
+    {
+     "tick": 7229,
+     "source": "bullet",
+     "lives": 2,
+     "attributed": "boss_monolith"
+    },
+    {
+     "tick": 7434,
+     "source": "bullet",
+     "lives": 1,
+     "attributed": "boss_monolith"
+    },
+    {
+     "tick": 9884,
+     "source": "rock_S",
+     "lives": 0,
+     "attributed": null
+    }
+   ],
+   "waveTable": {
+    "1": {
+     "startTick": 133,
+     "clearTick": null,
+     "planned": 5,
+     "adj": null,
+     "fieldCountAtStart": 5,
+     "clearSecs": null
+    },
+    "2": {
+     "startTick": 1788,
+     "clearTick": 2972,
+     "planned": 6,
+     "adj": null,
+     "fieldCountAtStart": 1,
+     "clearSecs": 19.733
+    },
+    "3": {
+     "startTick": 3105,
+     "clearTick": 4665,
+     "planned": 6,
+     "adj": {
+      "d": 0.890625,
+      "b": 0.98125,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 6,
+     "clearSecs": 26
+    },
+    "4": {
+     "startTick": 4798,
+     "clearTick": 6640,
+     "planned": 8,
+     "adj": {
+      "d": 0.9937499999999999,
+      "b": 1.0374999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 8,
+     "clearSecs": 30.7
+    },
+    "5": {
+     "startTick": 6773,
+     "clearTick": 7325,
+     "planned": 7,
+     "adj": {
+      "d": 1.096875,
+      "b": 1.09375,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 7,
+     "clearSecs": 9.2
+    },
+    "6": {
+     "startTick": 7458,
+     "clearTick": 8508,
+     "planned": 6,
+     "adj": {
+      "d": 0.6,
+      "b": 0.9,
+      "mod": "gentle",
+      "lull": true,
+      "reason": "hit"
+     },
+     "fieldCountAtStart": 13,
+     "clearSecs": 17.5
+    },
+    "7": {
+     "startTick": 8641,
+     "clearTick": 9478,
+     "planned": 8,
+     "adj": {
+      "d": 0.753125,
+      "b": 0.90625,
+      "mod": "gentle",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 8,
+     "clearSecs": 13.95
+    },
+    "8": {
+     "startTick": 9611,
+     "clearTick": null,
+     "planned": 10,
+     "adj": {
+      "d": 0.8562500000000001,
+      "b": 0.9624999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 11,
+     "clearSecs": null
+    }
+   }
+  },
+  {
+   "seed": 80804,
+   "died": true,
+   "deathTick": 17579,
+   "ticks": 17579,
+   "totalHits": 3,
+   "killingBlow": {
+    "tick": 17579,
+    "source": "bullet",
+    "clsExact": "bullet_unknown",
+    "clsPrimary": "bullet_unknown",
+    "monolithProbable": false,
+    "attribDetail": {
+     "v": 11.499999999999998,
+     "r": 0.22,
+     "recentMul": [
+      1.15
+     ],
+     "matched": [
+      10
+     ],
+     "ambiguity": false
+    },
+    "wave": 15,
+    "resources": {
+     "hitsTaken": 3,
+     "livesUsed": 3,
+     "weaponLevel": 3,
+     "shield": {
+      "hits": 0,
+      "timeLeft": 0
+     },
+     "activePowerups": [],
+     "bombs": null
+    },
+    "heavyweight": {
+     "boss": {
+      "kind": "wraith",
+      "alive": true,
+      "hp": 86,
+      "maxHp": 86,
+      "spawnWave": 15
+     },
+     "warden": null
+    },
+    "score": {
+     "kills": 709,
+     "score": 255537,
+     "combo": 0,
+     "maxCombo": 20
+    }
+   },
+   "bossDeaths": [
+    {
+     "kind": "monolith",
+     "tick": 6364
+    },
+    {
+     "kind": "splicer",
+     "tick": 12131
+    }
+   ],
+   "bossSpawns": [
+    {
+     "kind": "monolith",
+     "wave": 5,
+     "tick": 5723,
+     "hp": 64
+    },
+    {
+     "kind": "splicer",
+     "wave": 10,
+     "tick": 11903,
+     "hp": 18
+    },
+    {
+     "kind": "wraith",
+     "wave": 15,
+     "tick": 17380,
+     "hp": 86
+    }
+   ],
+   "hitLog": [
+    {
+     "tick": 6291,
+     "source": "bullet",
+     "lives": 2,
+     "attributed": "boss_monolith"
+    },
+    {
+     "tick": 17418,
+     "source": "ionBank",
+     "lives": 1,
+     "attributed": null
+    },
+    {
+     "tick": 17579,
+     "source": "bullet",
+     "lives": 0,
+     "attributed": "bullet_unknown"
+    }
+   ],
+   "waveTable": {
+    "1": {
+     "startTick": 133,
+     "clearTick": 1290,
+     "planned": 5,
+     "adj": null,
+     "fieldCountAtStart": 5,
+     "clearSecs": 19.283
+    },
+    "2": {
+     "startTick": 1423,
+     "clearTick": 3242,
+     "planned": 6,
+     "adj": null,
+     "fieldCountAtStart": 6,
+     "clearSecs": 30.317
+    },
+    "3": {
+     "startTick": 3375,
+     "clearTick": 4407,
+     "planned": 6,
+     "adj": {
+      "d": 0.890625,
+      "b": 0.98125,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 6,
+     "clearSecs": 17.2
+    },
+    "4": {
+     "startTick": 4540,
+     "clearTick": 5590,
+     "planned": 8,
+     "adj": {
+      "d": 0.9937499999999999,
+      "b": 1.0374999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 8,
+     "clearSecs": 17.5
+    },
+    "5": {
+     "startTick": 5723,
+     "clearTick": 6774,
+     "planned": 7,
+     "adj": {
+      "d": 1.096875,
+      "b": 1.09375,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 7,
+     "clearSecs": 17.517
+    },
+    "6": {
+     "startTick": 6907,
+     "clearTick": 7718,
+     "planned": 6,
+     "adj": {
+      "d": 0.6,
+      "b": 0.9,
+      "mod": "gentle",
+      "lull": true,
+      "reason": "hit"
+     },
+     "fieldCountAtStart": 5,
+     "clearSecs": 13.517
+    },
+    "7": {
+     "startTick": 7851,
+     "clearTick": 8250,
+     "planned": 8,
+     "adj": {
+      "d": 0.753125,
+      "b": 0.90625,
+      "mod": "gentle",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 8,
+     "clearSecs": 6.65
+    },
+    "8": {
+     "startTick": 8383,
+     "clearTick": null,
+     "planned": 10,
+     "adj": {
+      "d": 0.8562500000000001,
+      "b": 0.9624999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 11,
+     "clearSecs": null
+    },
+    "9": {
+     "startTick": 9524,
+     "clearTick": 11770,
+     "planned": 12,
+     "adj": {
+      "d": 0.959375,
+      "b": 1.0187499999999998,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 4,
+     "clearSecs": 37.433
+    },
+    "10": {
+     "startTick": 11903,
+     "clearTick": 12506,
+     "planned": 10,
+     "adj": {
+      "d": 1.0625,
+      "b": 1.075,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 13,
+     "clearSecs": 10.05
+    },
+    "11": {
+     "startTick": 12634,
+     "clearTick": 13232,
+     "planned": 17,
+     "adj": {
+      "d": 1.165625,
+      "b": 1.1312499999999999,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 11,
+     "clearSecs": 9.967
+    },
+    "12": {
+     "startTick": 13355,
+     "clearTick": 14842,
+     "planned": 19,
+     "adj": {
+      "d": 1.2,
+      "b": 1.15,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 22,
+     "clearSecs": 24.783
+    },
+    "13": {
+     "startTick": 14960,
+     "clearTick": 16110,
+     "planned": 20,
+     "adj": {
+      "d": 1.2,
+      "b": 1.15,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 22,
+     "clearSecs": 19.167
+    },
+    "14": {
+     "startTick": 16223,
+     "clearTick": 17271,
+     "planned": 22,
+     "adj": {
+      "d": 1.2,
+      "b": 1.15,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 20,
+     "clearSecs": 17.467
+    },
+    "15": {
+     "startTick": 17380,
+     "clearTick": null,
+     "planned": 16,
+     "adj": {
+      "d": 1.2,
+      "b": 1.15,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 21,
+     "clearSecs": null
+    }
+   }
+  },
+  {
+   "seed": 80805,
+   "died": true,
+   "deathTick": 6534,
+   "ticks": 6534,
+   "totalHits": 3,
+   "killingBlow": {
+    "tick": 6534,
+    "source": "bullet",
+    "clsExact": "bullet_unknown",
+    "clsPrimary": "bullet_unknown",
+    "monolithProbable": false,
+    "attribDetail": {
+     "v": 6.5625,
+     "r": 0.22,
+     "recentMul": [
+      1.09375
+     ],
+     "matched": [
+      6
+     ],
+     "ambiguity": false
+    },
+    "wave": 5,
+    "resources": {
+     "hitsTaken": 3,
+     "livesUsed": 3,
+     "weaponLevel": 2,
+     "shield": {
+      "hits": 0,
+      "timeLeft": 0
+     },
+     "activePowerups": [
+      "rapid"
+     ],
+     "bombs": null
+    },
+    "heavyweight": {
+     "boss": null,
+     "warden": null
+    },
+    "score": {
+     "kills": 183,
+     "score": 48687,
+     "combo": 0,
+     "maxCombo": 20
+    }
+   },
+   "bossDeaths": [
+    {
+     "kind": "monolith",
+     "tick": 6440
+    }
+   ],
+   "bossSpawns": [
+    {
+     "kind": "monolith",
+     "wave": 5,
+     "tick": 5373,
+     "hp": 64
+    }
+   ],
+   "hitLog": [
+    {
+     "tick": 6016,
+     "source": "bullet",
+     "lives": 2,
+     "attributed": "boss_monolith"
+    },
+    {
+     "tick": 6270,
+     "source": "bullet",
+     "lives": 1,
+     "attributed": "boss_monolith"
+    },
+    {
+     "tick": 6534,
+     "source": "bullet",
+     "lives": 0,
+     "attributed": "bullet_unknown"
+    }
+   ],
+   "waveTable": {
+    "1": {
+     "startTick": 133,
+     "clearTick": null,
+     "planned": 5,
+     "adj": null,
+     "fieldCountAtStart": 5,
+     "clearSecs": null
+    },
+    "2": {
+     "startTick": 1252,
+     "clearTick": 3462,
+     "planned": 6,
+     "adj": null,
+     "fieldCountAtStart": 1,
+     "clearSecs": 36.833
+    },
+    "3": {
+     "startTick": 3595,
+     "clearTick": 4298,
+     "planned": 6,
+     "adj": {
+      "d": 0.890625,
+      "b": 0.98125,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 6,
+     "clearSecs": 11.717
+    },
+    "4": {
+     "startTick": 4431,
+     "clearTick": 5240,
+     "planned": 8,
+     "adj": {
+      "d": 0.9937499999999999,
+      "b": 1.0374999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 8,
+     "clearSecs": 13.483
+    },
+    "5": {
+     "startTick": 5373,
+     "clearTick": null,
+     "planned": 7,
+     "adj": {
+      "d": 1.096875,
+      "b": 1.09375,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 7,
+     "clearSecs": null
+    }
+   }
+  },
+  {
+   "seed": 80806,
+   "died": true,
+   "deathTick": 15903,
+   "ticks": 15903,
+   "totalHits": 3,
+   "killingBlow": {
+    "tick": 15903,
+    "source": "ionBank",
+    "clsExact": "ionBank",
+    "clsPrimary": "ionBank",
+    "monolithProbable": false,
+    "attribDetail": null,
+    "wave": 13,
+    "resources": {
+     "hitsTaken": 3,
+     "livesUsed": 3,
+     "weaponLevel": 3,
+     "shield": {
+      "hits": 0,
+      "timeLeft": 0
+     },
+     "activePowerups": [],
+     "bombs": null
+    },
+    "heavyweight": {
+     "boss": null,
+     "warden": null
+    },
+    "score": {
+     "kills": 592,
+     "score": 208326,
+     "combo": 0,
+     "maxCombo": 20
+    }
+   },
+   "bossDeaths": [
+    {
+     "kind": "monolith",
+     "tick": 6878
+    },
+    {
+     "kind": "splicer",
+     "tick": 12193
+    }
+   ],
+   "bossSpawns": [
+    {
+     "kind": "monolith",
+     "wave": 5,
+     "tick": 5846,
+     "hp": 64
+    },
+    {
+     "kind": "splicer",
+     "wave": 10,
+     "tick": 11802,
+     "hp": 18
+    }
+   ],
+   "hitLog": [
+    {
+     "tick": 7015,
+     "source": "bullet",
+     "lives": 2,
+     "attributed": "bullet_unknown"
+    },
+    {
+     "tick": 11856,
+     "source": "rock_S",
+     "lives": 1,
+     "attributed": null
+    },
+    {
+     "tick": 15903,
+     "source": "ionBank",
+     "lives": 0,
+     "attributed": null
+    }
+   ],
+   "waveTable": {
+    "1": {
+     "startTick": 133,
+     "clearTick": 1540,
+     "planned": 5,
+     "adj": null,
+     "fieldCountAtStart": 5,
+     "clearSecs": 23.45
+    },
+    "2": {
+     "startTick": 1673,
+     "clearTick": 3015,
+     "planned": 6,
+     "adj": null,
+     "fieldCountAtStart": 6,
+     "clearSecs": 22.367
+    },
+    "3": {
+     "startTick": 3148,
+     "clearTick": 4564,
+     "planned": 6,
+     "adj": {
+      "d": 0.890625,
+      "b": 0.98125,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 6,
+     "clearSecs": 23.6
+    },
+    "4": {
+     "startTick": 4697,
+     "clearTick": 5713,
+     "planned": 8,
+     "adj": {
+      "d": 0.9937499999999999,
+      "b": 1.0374999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 8,
+     "clearSecs": 16.933
+    },
+    "5": {
+     "startTick": 5846,
+     "clearTick": 7320,
+     "planned": 7,
+     "adj": {
+      "d": 1.096875,
+      "b": 1.09375,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 7,
+     "clearSecs": 24.567
+    },
+    "6": {
+     "startTick": 7453,
+     "clearTick": 7915,
+     "planned": 6,
+     "adj": {
+      "d": 0.6,
+      "b": 0.9,
+      "mod": "gentle",
+      "lull": true,
+      "reason": "hit"
+     },
+     "fieldCountAtStart": 5,
+     "clearSecs": 7.7
+    },
+    "7": {
+     "startTick": 8048,
+     "clearTick": 8898,
+     "planned": 8,
+     "adj": {
+      "d": 0.753125,
+      "b": 0.90625,
+      "mod": "gentle",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 8,
+     "clearSecs": 14.167
+    },
+    "8": {
+     "startTick": 9031,
+     "clearTick": 10028,
+     "planned": 10,
+     "adj": {
+      "d": 0.8562500000000001,
+      "b": 0.9624999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 11,
+     "clearSecs": 16.617
+    },
+    "9": {
+     "startTick": 10161,
+     "clearTick": null,
+     "planned": 12,
+     "adj": {
+      "d": 0.959375,
+      "b": 1.0187499999999998,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 14,
+     "clearSecs": null
+    },
+    "10": {
+     "startTick": 11802,
+     "clearTick": 12868,
+     "planned": 10,
+     "adj": {
+      "d": 1.0625,
+      "b": 1.075,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 6,
+     "clearSecs": 17.767
+    },
+    "11": {
+     "startTick": 12996,
+     "clearTick": 13793,
+     "planned": 9,
+     "adj": {
+      "d": 0.6,
+      "b": 0.9,
+      "mod": "gentle",
+      "lull": true,
+      "reason": "hit"
+     },
+     "fieldCountAtStart": 11,
+     "clearSecs": 13.283
+    },
+    "12": {
+     "startTick": 13916,
+     "clearTick": 15352,
+     "planned": 12,
+     "adj": {
+      "d": 0.753125,
+      "b": 0.90625,
+      "mod": "gentle",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 17,
+     "clearSecs": 23.933
+    },
+    "13": {
+     "startTick": 15470,
+     "clearTick": null,
+     "planned": 15,
+     "adj": {
+      "d": 0.8562500000000001,
+      "b": 0.9624999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 17,
+     "clearSecs": null
+    }
+   }
+  },
+  {
+   "seed": 80807,
+   "died": true,
+   "deathTick": 15738,
+   "ticks": 15738,
+   "totalHits": 3,
+   "killingBlow": {
+    "tick": 15738,
+    "source": "bullet",
+    "clsExact": "sentry",
+    "clsPrimary": "sentry",
+    "monolithProbable": false,
+    "attribDetail": {
+     "v": 8.156250000000002,
+     "r": 0.22,
+     "recentMul": [
+      0.90625
+     ],
+     "matched": [
+      9
+     ],
+     "ambiguity": false
+    },
+    "wave": 12,
+    "resources": {
+     "hitsTaken": 3,
+     "livesUsed": 3,
+     "weaponLevel": 3,
+     "shield": {
+      "hits": 0,
+      "timeLeft": 0
+     },
+     "activePowerups": [],
+     "bombs": null
+    },
+    "heavyweight": {
+     "boss": null,
+     "warden": {
+      "alive": true,
+      "armor": 0,
+      "hp": 1,
+      "maxHp": 12
+     }
+    },
+    "score": {
+     "kills": 607,
+     "score": 204675,
+     "combo": 0,
+     "maxCombo": 20
+    }
+   },
+   "bossDeaths": [
+    {
+     "kind": "monolith",
+     "tick": 6937
+    },
+    {
+     "kind": "splicer",
+     "tick": 13737
+    }
+   ],
+   "bossSpawns": [
+    {
+     "kind": "monolith",
+     "wave": 5,
+     "tick": 6335,
+     "hp": 64
+    },
+    {
+     "kind": "splicer",
+     "wave": 10,
+     "tick": 12987,
+     "hp": 18
+    }
+   ],
+   "hitLog": [
+    {
+     "tick": 11749,
+     "source": "rock_S",
+     "lives": 2,
+     "attributed": null
+    },
+    {
+     "tick": 13332,
+     "source": "bullet",
+     "lives": 1,
+     "attributed": "boss_splicer"
+    },
+    {
+     "tick": 15738,
+     "source": "bullet",
+     "lives": 0,
+     "attributed": "sentry"
+    }
+   ],
+   "waveTable": {
+    "1": {
+     "startTick": 133,
+     "clearTick": 1692,
+     "planned": 5,
+     "adj": null,
+     "fieldCountAtStart": 5,
+     "clearSecs": 25.983
+    },
+    "2": {
+     "startTick": 1825,
+     "clearTick": 3319,
+     "planned": 6,
+     "adj": null,
+     "fieldCountAtStart": 6,
+     "clearSecs": 24.9
+    },
+    "3": {
+     "startTick": 3452,
+     "clearTick": 5055,
+     "planned": 6,
+     "adj": {
+      "d": 0.890625,
+      "b": 0.98125,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 6,
+     "clearSecs": 26.717
+    },
+    "4": {
+     "startTick": 5188,
+     "clearTick": 6202,
+     "planned": 8,
+     "adj": {
+      "d": 0.9937499999999999,
+      "b": 1.0374999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 8,
+     "clearSecs": 16.9
+    },
+    "5": {
+     "startTick": 6335,
+     "clearTick": 7664,
+     "planned": 7,
+     "adj": {
+      "d": 1.096875,
+      "b": 1.09375,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 7,
+     "clearSecs": 22.15
+    },
+    "6": {
+     "startTick": 7797,
+     "clearTick": 8780,
+     "planned": 12,
+     "adj": {
+      "d": 1.2,
+      "b": 1.15,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 5,
+     "clearSecs": 16.383
+    },
+    "7": {
+     "startTick": 8913,
+     "clearTick": 10156,
+     "planned": 13,
+     "adj": {
+      "d": 1.2,
+      "b": 1.15,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 13,
+     "clearSecs": 20.717
+    },
+    "8": {
+     "startTick": 10289,
+     "clearTick": null,
+     "planned": 14,
+     "adj": {
+      "d": 1.2,
+      "b": 1.15,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 15,
+     "clearSecs": null
+    },
+    "9": {
+     "startTick": 11616,
+     "clearTick": null,
+     "planned": 16,
+     "adj": {
+      "d": 1.2,
+      "b": 1.15,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 3,
+     "clearSecs": null
+    },
+    "10": {
+     "startTick": 12987,
+     "clearTick": 14126,
+     "planned": 5,
+     "adj": {
+      "d": 0.6,
+      "b": 0.9,
+      "mod": "gentle",
+      "lull": true,
+      "reason": "hit"
+     },
+     "fieldCountAtStart": 5,
+     "clearSecs": 18.983
+    },
+    "11": {
+     "startTick": 14254,
+     "clearTick": 15196,
+     "planned": 9,
+     "adj": {
+      "d": 0.6,
+      "b": 0.9,
+      "mod": "gentle",
+      "lull": true,
+      "reason": "hit"
+     },
+     "fieldCountAtStart": 13,
+     "clearSecs": 15.7
+    },
+    "12": {
+     "startTick": 15319,
+     "clearTick": null,
+     "planned": 12,
+     "adj": {
+      "d": 0.753125,
+      "b": 0.90625,
+      "mod": "gentle",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 18,
+     "clearSecs": null
+    }
+   }
+  },
+  {
+   "seed": 80808,
+   "died": true,
+   "deathTick": 11406,
+   "ticks": 11406,
+   "totalHits": 3,
+   "killingBlow": {
+    "tick": 11406,
+    "source": "bullet",
+    "clsExact": "boss_splicer",
+    "clsPrimary": "SPLICER",
+    "monolithProbable": false,
+    "attribDetail": {
+     "v": 6.45,
+     "r": 0.22,
+     "recentMul": [
+      1.075
+     ],
+     "matched": [
+      6
+     ],
+     "ambiguity": false
+    },
+    "wave": 10,
+    "resources": {
+     "hitsTaken": 3,
+     "livesUsed": 3,
+     "weaponLevel": 3,
+     "shield": {
+      "hits": 0,
+      "timeLeft": 0
+     },
+     "activePowerups": [],
+     "bombs": null
+    },
+    "heavyweight": {
+     "boss": {
+      "kind": "splicer",
+      "alive": true,
+      "hp": 3,
+      "maxHp": 18,
+      "phase": 2,
+      "spawnWave": 10
+     },
+     "warden": null
+    },
+    "score": {
+     "kills": 396,
+     "score": 132993,
+     "combo": 0,
+     "maxCombo": 20
+    }
+   },
+   "bossDeaths": [
+    {
+     "kind": "monolith",
+     "tick": 6195
+    }
+   ],
+   "bossSpawns": [
+    {
+     "kind": "monolith",
+     "wave": 5,
+     "tick": 5480,
+     "hp": 64
+    },
+    {
+     "kind": "splicer",
+     "wave": 10,
+     "tick": 10811,
+     "hp": 18
+    }
+   ],
+   "hitLog": [
+    {
+     "tick": 5831,
+     "source": "bullet",
+     "lives": 2,
+     "attributed": "boss_monolith"
+    },
+    {
+     "tick": 6208,
+     "source": "bullet",
+     "lives": 1,
+     "attributed": "bullet_unknown"
+    },
+    {
+     "tick": 11406,
+     "source": "bullet",
+     "lives": 0,
+     "attributed": "boss_splicer"
+    }
+   ],
+   "waveTable": {
+    "1": {
+     "startTick": 133,
+     "clearTick": 1209,
+     "planned": 5,
+     "adj": null,
+     "fieldCountAtStart": 5,
+     "clearSecs": 17.933
+    },
+    "2": {
+     "startTick": 1342,
+     "clearTick": 2156,
+     "planned": 6,
+     "adj": null,
+     "fieldCountAtStart": 6,
+     "clearSecs": 13.567
+    },
+    "3": {
+     "startTick": 2289,
+     "clearTick": 3657,
+     "planned": 6,
+     "adj": {
+      "d": 0.890625,
+      "b": 0.98125,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 6,
+     "clearSecs": 22.8
+    },
+    "4": {
+     "startTick": 3790,
+     "clearTick": 5347,
+     "planned": 8,
+     "adj": {
+      "d": 0.9937499999999999,
+      "b": 1.0374999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 8,
+     "clearSecs": 25.95
+    },
+    "5": {
+     "startTick": 5480,
+     "clearTick": 6629,
+     "planned": 7,
+     "adj": {
+      "d": 1.096875,
+      "b": 1.09375,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 7,
+     "clearSecs": 19.15
+    },
+    "6": {
+     "startTick": 6762,
+     "clearTick": 7530,
+     "planned": 6,
+     "adj": {
+      "d": 0.6,
+      "b": 0.9,
+      "mod": "gentle",
+      "lull": true,
+      "reason": "hit"
+     },
+     "fieldCountAtStart": 5,
+     "clearSecs": 12.8
+    },
+    "7": {
+     "startTick": 7663,
+     "clearTick": 8161,
+     "planned": 8,
+     "adj": {
+      "d": 0.753125,
+      "b": 0.90625,
+      "mod": "gentle",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 8,
+     "clearSecs": 8.3
+    },
+    "8": {
+     "startTick": 8294,
+     "clearTick": 9359,
+     "planned": 10,
+     "adj": {
+      "d": 0.8562500000000001,
+      "b": 0.9624999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 11,
+     "clearSecs": 17.75
+    },
+    "9": {
+     "startTick": 9492,
+     "clearTick": 10678,
+     "planned": 12,
+     "adj": {
+      "d": 0.959375,
+      "b": 1.0187499999999998,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 14,
+     "clearSecs": 19.767
+    },
+    "10": {
+     "startTick": 10811,
+     "clearTick": 11319,
+     "planned": 10,
+     "adj": {
+      "d": 1.0625,
+      "b": 1.075,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 11,
+     "clearSecs": 8.467
+    }
+   }
+  },
+  {
+   "seed": 80809,
+   "died": true,
+   "deathTick": 11771,
+   "ticks": 11771,
+   "totalHits": 3,
+   "killingBlow": {
+    "tick": 11771,
+    "source": "bullet",
+    "clsExact": "bullet_unknown",
+    "clsPrimary": "bullet_unknown",
+    "monolithProbable": false,
+    "attribDetail": {
+     "v": 9.674999999999999,
+     "r": 0.22,
+     "recentMul": [
+      1.075
+     ],
+     "matched": [
+      9
+     ],
+     "ambiguity": false
+    },
+    "wave": 10,
+    "resources": {
+     "hitsTaken": 3,
+     "livesUsed": 3,
+     "weaponLevel": 3,
+     "shield": {
+      "hits": 0,
+      "timeLeft": 0
+     },
+     "activePowerups": [],
+     "bombs": null
+    },
+    "heavyweight": {
+     "boss": null,
+     "warden": null
+    },
+    "score": {
+     "kills": 407,
+     "score": 133584,
+     "combo": 0,
+     "maxCombo": 20
+    }
+   },
+   "bossDeaths": [
+    {
+     "kind": "monolith",
+     "tick": 5406
+    },
+    {
+     "kind": "splicer",
+     "tick": 11699
+    }
+   ],
+   "bossSpawns": [
+    {
+     "kind": "monolith",
+     "wave": 5,
+     "tick": 4133,
+     "hp": 64
+    },
+    {
+     "kind": "splicer",
+     "wave": 10,
+     "tick": 10835,
+     "hp": 18
+    }
+   ],
+   "hitLog": [
+    {
+     "tick": 4625,
+     "source": "bullet",
+     "lives": 2,
+     "attributed": "boss_monolith"
+    },
+    {
+     "tick": 5283,
+     "source": "bullet",
+     "lives": 1,
+     "attributed": "boss_monolith"
+    },
+    {
+     "tick": 11771,
+     "source": "bullet",
+     "lives": 0,
+     "attributed": "bullet_unknown"
+    }
+   ],
+   "waveTable": {
+    "1": {
+     "startTick": 133,
+     "clearTick": 694,
+     "planned": 5,
+     "adj": null,
+     "fieldCountAtStart": 5,
+     "clearSecs": 9.35
+    },
+    "2": {
+     "startTick": 827,
+     "clearTick": 2333,
+     "planned": 6,
+     "adj": null,
+     "fieldCountAtStart": 6,
+     "clearSecs": 25.1
+    },
+    "3": {
+     "startTick": 2466,
+     "clearTick": 2563,
+     "planned": 6,
+     "adj": {
+      "d": 0.890625,
+      "b": 0.98125,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 6,
+     "clearSecs": 1.617
+    },
+    "4": {
+     "startTick": 2696,
+     "clearTick": null,
+     "planned": 8,
+     "adj": {
+      "d": 0.9937499999999999,
+      "b": 1.0374999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 8,
+     "clearSecs": null
+    },
+    "5": {
+     "startTick": 4133,
+     "clearTick": 5703,
+     "planned": 7,
+     "adj": {
+      "d": 1.096875,
+      "b": 1.09375,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 1,
+     "clearSecs": 26.167
+    },
+    "6": {
+     "startTick": 5836,
+     "clearTick": 6460,
+     "planned": 6,
+     "adj": {
+      "d": 0.6,
+      "b": 0.9,
+      "mod": "gentle",
+      "lull": true,
+      "reason": "hit"
+     },
+     "fieldCountAtStart": 5,
+     "clearSecs": 10.4
+    },
+    "7": {
+     "startTick": 6593,
+     "clearTick": 7253,
+     "planned": 8,
+     "adj": {
+      "d": 0.753125,
+      "b": 0.90625,
+      "mod": "gentle",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 8,
+     "clearSecs": 11
+    },
+    "8": {
+     "startTick": 7386,
+     "clearTick": 8664,
+     "planned": 10,
+     "adj": {
+      "d": 0.8562500000000001,
+      "b": 0.9624999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 11,
+     "clearSecs": 21.3
+    },
+    "9": {
+     "startTick": 8797,
+     "clearTick": 10702,
+     "planned": 12,
+     "adj": {
+      "d": 0.959375,
+      "b": 1.0187499999999998,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 15,
+     "clearSecs": 31.75
+    },
+    "10": {
+     "startTick": 10835,
+     "clearTick": null,
+     "planned": 10,
+     "adj": {
+      "d": 1.0625,
+      "b": 1.075,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 13,
+     "clearSecs": null
+    }
+   }
+  },
+  {
+   "seed": 80810,
+   "died": true,
+   "deathTick": 15239,
+   "ticks": 15239,
+   "totalHits": 3,
+   "killingBlow": {
+    "tick": 15239,
+    "source": "bullet",
+    "clsExact": "sentry",
+    "clsPrimary": "sentry",
+    "monolithProbable": false,
+    "attribDetail": {
+     "v": 10.349999999999998,
+     "r": 0.22,
+     "recentMul": [
+      1.15
+     ],
+     "matched": [
+      9
+     ],
+     "ambiguity": false
+    },
+    "wave": 12,
+    "resources": {
+     "hitsTaken": 3,
+     "livesUsed": 3,
+     "weaponLevel": 3,
+     "shield": {
+      "hits": 0,
+      "timeLeft": 0
+     },
+     "activePowerups": [],
+     "bombs": null
+    },
+    "heavyweight": {
+     "boss": null,
+     "warden": null
+    },
+    "score": {
+     "kills": 550,
+     "score": 194179,
+     "combo": 0,
+     "maxCombo": 20
+    }
+   },
+   "bossDeaths": [
+    {
+     "kind": "monolith",
+     "tick": 7448
+    },
+    {
+     "kind": "splicer",
+     "tick": 12930
+    }
+   ],
+   "bossSpawns": [
+    {
+     "kind": "monolith",
+     "wave": 5,
+     "tick": 6423,
+     "hp": 64
+    },
+    {
+     "kind": "splicer",
+     "wave": 10,
+     "tick": 12602,
+     "hp": 18
+    }
+   ],
+   "hitLog": [
+    {
+     "tick": 7306,
+     "source": "bullet",
+     "lives": 2,
+     "attributed": "boss_monolith"
+    },
+    {
+     "tick": 14929,
+     "source": "rock_M",
+     "lives": 1,
+     "attributed": null
+    },
+    {
+     "tick": 15239,
+     "source": "bullet",
+     "lives": 0,
+     "attributed": "sentry"
+    }
+   ],
+   "waveTable": {
+    "1": {
+     "startTick": 133,
+     "clearTick": 1533,
+     "planned": 5,
+     "adj": null,
+     "fieldCountAtStart": 5,
+     "clearSecs": 23.333
+    },
+    "2": {
+     "startTick": 1666,
+     "clearTick": 3168,
+     "planned": 6,
+     "adj": null,
+     "fieldCountAtStart": 6,
+     "clearSecs": 25.033
+    },
+    "3": {
+     "startTick": 3301,
+     "clearTick": null,
+     "planned": 6,
+     "adj": {
+      "d": 0.890625,
+      "b": 0.98125,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 6,
+     "clearSecs": null
+    },
+    "4": {
+     "startTick": 4621,
+     "clearTick": 6290,
+     "planned": 8,
+     "adj": {
+      "d": 0.9937499999999999,
+      "b": 1.0374999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 1,
+     "clearSecs": 27.817
+    },
+    "5": {
+     "startTick": 6423,
+     "clearTick": 7753,
+     "planned": 7,
+     "adj": {
+      "d": 1.096875,
+      "b": 1.09375,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 7,
+     "clearSecs": 22.167
+    },
+    "6": {
+     "startTick": 7886,
+     "clearTick": 8596,
+     "planned": 6,
+     "adj": {
+      "d": 0.6,
+      "b": 0.9,
+      "mod": "gentle",
+      "lull": true,
+      "reason": "hit"
+     },
+     "fieldCountAtStart": 5,
+     "clearSecs": 11.833
+    },
+    "7": {
+     "startTick": 8729,
+     "clearTick": 9690,
+     "planned": 8,
+     "adj": {
+      "d": 0.753125,
+      "b": 0.90625,
+      "mod": "gentle",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 8,
+     "clearSecs": 16.017
+    },
+    "8": {
+     "startTick": 9823,
+     "clearTick": null,
+     "planned": 10,
+     "adj": {
+      "d": 0.8562500000000001,
+      "b": 0.9624999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 11,
+     "clearSecs": null
+    },
+    "9": {
+     "startTick": 10999,
+     "clearTick": 12469,
+     "planned": 12,
+     "adj": {
+      "d": 0.959375,
+      "b": 1.0187499999999998,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 3,
+     "clearSecs": 24.5
+    },
+    "10": {
+     "startTick": 12602,
+     "clearTick": 13557,
+     "planned": 10,
+     "adj": {
+      "d": 1.0625,
+      "b": 1.075,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 13,
+     "clearSecs": 15.917
+    },
+    "11": {
+     "startTick": 13685,
+     "clearTick": 14650,
+     "planned": 17,
+     "adj": {
+      "d": 1.165625,
+      "b": 1.1312499999999999,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 11,
+     "clearSecs": 16.083
+    },
+    "12": {
+     "startTick": 14773,
+     "clearTick": null,
+     "planned": 19,
+     "adj": {
+      "d": 1.2,
+      "b": 1.15,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 23,
+     "clearSecs": null
+    }
+   }
+  },
+  {
+   "seed": 80811,
+   "died": true,
+   "deathTick": 13709,
+   "ticks": 13709,
+   "totalHits": 3,
+   "killingBlow": {
+    "tick": 13709,
+    "source": "bullet",
+    "clsExact": "sentry",
+    "clsPrimary": "sentry",
+    "monolithProbable": false,
+    "attribDetail": {
+     "v": 8.6625,
+     "r": 0.22,
+     "recentMul": [
+      0.9624999999999999
+     ],
+     "matched": [
+      9
+     ],
+     "ambiguity": false
+    },
+    "wave": 11,
+    "resources": {
+     "hitsTaken": 3,
+     "livesUsed": 3,
+     "weaponLevel": 3,
+     "shield": {
+      "hits": 0,
+      "timeLeft": 0
+     },
+     "activePowerups": [],
+     "bombs": null
+    },
+    "heavyweight": {
+     "boss": null,
+     "warden": null
+    },
+    "score": {
+     "kills": 482,
+     "score": 166049,
+     "combo": 0,
+     "maxCombo": 20
+    }
+   },
+   "bossDeaths": [
+    {
+     "kind": "monolith",
+     "tick": 6995
+    },
+    {
+     "kind": "splicer",
+     "tick": 12569
+    }
+   ],
+   "bossSpawns": [
+    {
+     "kind": "monolith",
+     "wave": 5,
+     "tick": 5917,
+     "hp": 64
+    },
+    {
+     "kind": "splicer",
+     "wave": 10,
+     "tick": 12246,
+     "hp": 18
+    }
+   ],
+   "hitLog": [
+    {
+     "tick": 6119,
+     "source": "rock_S",
+     "lives": 2,
+     "attributed": null
+    },
+    {
+     "tick": 9710,
+     "source": "rock_S",
+     "lives": 1,
+     "attributed": null
+    },
+    {
+     "tick": 13709,
+     "source": "bullet",
+     "lives": 0,
+     "attributed": "sentry"
+    }
+   ],
+   "waveTable": {
+    "1": {
+     "startTick": 133,
+     "clearTick": 1191,
+     "planned": 5,
+     "adj": null,
+     "fieldCountAtStart": 5,
+     "clearSecs": 17.633
+    },
+    "2": {
+     "startTick": 1324,
+     "clearTick": 3061,
+     "planned": 6,
+     "adj": null,
+     "fieldCountAtStart": 6,
+     "clearSecs": 28.95
+    },
+    "3": {
+     "startTick": 3194,
+     "clearTick": 4216,
+     "planned": 6,
+     "adj": {
+      "d": 0.890625,
+      "b": 0.98125,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 6,
+     "clearSecs": 17.033
+    },
+    "4": {
+     "startTick": 4349,
+     "clearTick": 5784,
+     "planned": 8,
+     "adj": {
+      "d": 0.9937499999999999,
+      "b": 1.0374999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 8,
+     "clearSecs": 23.917
+    },
+    "5": {
+     "startTick": 5917,
+     "clearTick": 7410,
+     "planned": 7,
+     "adj": {
+      "d": 1.096875,
+      "b": 1.09375,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 7,
+     "clearSecs": 24.883
+    },
+    "6": {
+     "startTick": 7543,
+     "clearTick": 8117,
+     "planned": 6,
+     "adj": {
+      "d": 0.6,
+      "b": 0.9,
+      "mod": "gentle",
+      "lull": true,
+      "reason": "hit"
+     },
+     "fieldCountAtStart": 5,
+     "clearSecs": 9.567
+    },
+    "7": {
+     "startTick": 8250,
+     "clearTick": 9355,
+     "planned": 8,
+     "adj": {
+      "d": 0.753125,
+      "b": 0.90625,
+      "mod": "gentle",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 8,
+     "clearSecs": 18.417
+    },
+    "8": {
+     "startTick": 9488,
+     "clearTick": null,
+     "planned": 10,
+     "adj": {
+      "d": 0.8562500000000001,
+      "b": 0.9624999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 11,
+     "clearSecs": null
+    },
+    "9": {
+     "startTick": 11103,
+     "clearTick": 12113,
+     "planned": 8,
+     "adj": {
+      "d": 0.6,
+      "b": 0.9,
+      "mod": "gentle",
+      "lull": true,
+      "reason": "hit"
+     },
+     "fieldCountAtStart": 3,
+     "clearSecs": 16.833
+    },
+    "10": {
+     "startTick": 12246,
+     "clearTick": 13282,
+     "planned": 7,
+     "adj": {
+      "d": 0.753125,
+      "b": 0.90625,
+      "mod": "gentle",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 10,
+     "clearSecs": 17.267
+    },
+    "11": {
+     "startTick": 13410,
+     "clearTick": null,
+     "planned": 13,
+     "adj": {
+      "d": 0.8562500000000001,
+      "b": 0.9624999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 11,
+     "clearSecs": null
+    }
+   }
+  },
+  {
+   "seed": 80812,
+   "died": true,
+   "deathTick": 9191,
+   "ticks": 9191,
+   "totalHits": 3,
+   "killingBlow": {
+    "tick": 9191,
+    "source": "rock_L",
+    "clsExact": "rock_L",
+    "clsPrimary": "rock_L",
+    "monolithProbable": false,
+    "attribDetail": null,
+    "wave": 8,
+    "resources": {
+     "hitsTaken": 3,
+     "livesUsed": 3,
+     "weaponLevel": 2,
+     "shield": {
+      "hits": 0,
+      "timeLeft": 0
+     },
+     "activePowerups": [],
+     "bombs": null
+    },
+    "heavyweight": {
+     "boss": null,
+     "warden": null
+    },
+    "score": {
+     "kills": 252,
+     "score": 73351,
+     "combo": 0,
+     "maxCombo": 20
+    }
+   },
+   "bossDeaths": [
+    {
+     "kind": "monolith",
+     "tick": 6422
+    }
+   ],
+   "bossSpawns": [
+    {
+     "kind": "monolith",
+     "wave": 5,
+     "tick": 5775,
+     "hp": 64
+    }
+   ],
+   "hitLog": [
+    {
+     "tick": 6301,
+     "source": "bullet",
+     "lives": 2,
+     "attributed": "boss_monolith"
+    },
+    {
+     "tick": 6456,
+     "source": "bullet",
+     "lives": 1,
+     "attributed": "bullet_unknown"
+    },
+    {
+     "tick": 9191,
+     "source": "rock_L",
+     "lives": 0,
+     "attributed": null
+    }
+   ],
+   "waveTable": {
+    "1": {
+     "startTick": 133,
+     "clearTick": 1296,
+     "planned": 5,
+     "adj": null,
+     "fieldCountAtStart": 5,
+     "clearSecs": 19.383
+    },
+    "2": {
+     "startTick": 1429,
+     "clearTick": 3020,
+     "planned": 6,
+     "adj": null,
+     "fieldCountAtStart": 6,
+     "clearSecs": 26.517
+    },
+    "3": {
+     "startTick": 3153,
+     "clearTick": 4561,
+     "planned": 6,
+     "adj": {
+      "d": 0.890625,
+      "b": 0.98125,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 6,
+     "clearSecs": 23.467
+    },
+    "4": {
+     "startTick": 4694,
+     "clearTick": 5642,
+     "planned": 8,
+     "adj": {
+      "d": 0.9937499999999999,
+      "b": 1.0374999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 8,
+     "clearSecs": 15.8
+    },
+    "5": {
+     "startTick": 5775,
+     "clearTick": 7397,
+     "planned": 7,
+     "adj": {
+      "d": 1.096875,
+      "b": 1.09375,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 7,
+     "clearSecs": 27.033
+    },
+    "6": {
+     "startTick": 7530,
+     "clearTick": 8174,
+     "planned": 6,
+     "adj": {
+      "d": 0.6,
+      "b": 0.9,
+      "mod": "gentle",
+      "lull": true,
+      "reason": "hit"
+     },
+     "fieldCountAtStart": 5,
+     "clearSecs": 10.733
+    },
+    "7": {
+     "startTick": 8307,
+     "clearTick": 8874,
+     "planned": 8,
+     "adj": {
+      "d": 0.753125,
+      "b": 0.90625,
+      "mod": "gentle",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 9,
+     "clearSecs": 9.45
+    },
+    "8": {
+     "startTick": 9007,
+     "clearTick": null,
+     "planned": 10,
+     "adj": {
+      "d": 0.8562500000000001,
+      "b": 0.9624999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 11,
+     "clearSecs": null
+    }
+   }
+  },
+  {
+   "seed": 80813,
+   "died": true,
+   "deathTick": 9509,
+   "ticks": 9509,
+   "totalHits": 3,
+   "killingBlow": {
+    "tick": 9509,
+    "source": "bullet",
+    "clsExact": "gunship",
+    "clsPrimary": "gunship",
+    "monolithProbable": false,
+    "attribDetail": {
+     "v": 4.812499999999999,
+     "r": 0.5,
+     "why": "heavy-radius"
+    },
+    "wave": 8,
+    "resources": {
+     "hitsTaken": 3,
+     "livesUsed": 3,
+     "weaponLevel": 2,
+     "shield": {
+      "hits": 0,
+      "timeLeft": 0
+     },
+     "activePowerups": [],
+     "bombs": null
+    },
+    "heavyweight": {
+     "boss": null,
+     "warden": null
+    },
+    "score": {
+     "kills": 274,
+     "score": 89397,
+     "combo": 0,
+     "maxCombo": 20
+    }
+   },
+   "bossDeaths": [
+    {
+     "kind": "monolith",
+     "tick": 6117
+    }
+   ],
+   "bossSpawns": [
+    {
+     "kind": "monolith",
+     "wave": 5,
+     "tick": 5548,
+     "hp": 64
+    }
+   ],
+   "hitLog": [
+    {
+     "tick": 5929,
+     "source": "bullet",
+     "lives": 2,
+     "attributed": "boss_monolith"
+    },
+    {
+     "tick": 6093,
+     "source": "bullet",
+     "lives": 1,
+     "attributed": "boss_monolith"
+    },
+    {
+     "tick": 9509,
+     "source": "bullet",
+     "lives": 0,
+     "attributed": "gunship"
+    }
+   ],
+   "waveTable": {
+    "1": {
+     "startTick": 133,
+     "clearTick": 1283,
+     "planned": 5,
+     "adj": null,
+     "fieldCountAtStart": 5,
+     "clearSecs": 19.167
+    },
+    "2": {
+     "startTick": 1416,
+     "clearTick": 2924,
+     "planned": 6,
+     "adj": null,
+     "fieldCountAtStart": 8,
+     "clearSecs": 25.133
+    },
+    "3": {
+     "startTick": 3057,
+     "clearTick": 4062,
+     "planned": 6,
+     "adj": {
+      "d": 0.890625,
+      "b": 0.98125,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 8,
+     "clearSecs": 16.75
+    },
+    "4": {
+     "startTick": 4195,
+     "clearTick": null,
+     "planned": 8,
+     "adj": {
+      "d": 0.9937499999999999,
+      "b": 1.0374999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 8,
+     "clearSecs": null
+    },
+    "5": {
+     "startTick": 5548,
+     "clearTick": 6954,
+     "planned": 7,
+     "adj": {
+      "d": 1.096875,
+      "b": 1.09375,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 1,
+     "clearSecs": 23.433
+    },
+    "6": {
+     "startTick": 7087,
+     "clearTick": 7462,
+     "planned": 6,
+     "adj": {
+      "d": 0.6,
+      "b": 0.9,
+      "mod": "gentle",
+      "lull": true,
+      "reason": "hit"
+     },
+     "fieldCountAtStart": 5,
+     "clearSecs": 6.25
+    },
+    "7": {
+     "startTick": 7595,
+     "clearTick": 8314,
+     "planned": 8,
+     "adj": {
+      "d": 0.753125,
+      "b": 0.90625,
+      "mod": "gentle",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 8,
+     "clearSecs": 11.983
+    },
+    "8": {
+     "startTick": 8447,
+     "clearTick": null,
+     "planned": 10,
+     "adj": {
+      "d": 0.8562500000000001,
+      "b": 0.9624999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 11,
+     "clearSecs": null
+    }
+   }
+  },
+  {
+   "seed": 80814,
+   "died": true,
+   "deathTick": 7441,
+   "ticks": 7441,
+   "totalHits": 3,
+   "killingBlow": {
+    "tick": 7441,
+    "source": "bullet",
+    "clsExact": "bullet_unknown",
+    "clsPrimary": "bullet_unknown",
+    "monolithProbable": false,
+    "attribDetail": {
+     "v": 6.562499999999999,
+     "r": 0.22,
+     "recentMul": [
+      1.09375
+     ],
+     "matched": [
+      6
+     ],
+     "ambiguity": false
+    },
+    "wave": 5,
+    "resources": {
+     "hitsTaken": 3,
+     "livesUsed": 3,
+     "weaponLevel": 2,
+     "shield": {
+      "hits": 0,
+      "timeLeft": 0
+     },
+     "activePowerups": [],
+     "bombs": null
+    },
+    "heavyweight": {
+     "boss": null,
+     "warden": null
+    },
+    "score": {
+     "kills": 194,
+     "score": 56330,
+     "combo": 0,
+     "maxCombo": 20
+    }
+   },
+   "bossDeaths": [
+    {
+     "kind": "monolith",
+     "tick": 7431
+    }
+   ],
+   "bossSpawns": [
+    {
+     "kind": "monolith",
+     "wave": 5,
+     "tick": 6365,
+     "hp": 64
+    }
+   ],
+   "hitLog": [
+    {
+     "tick": 6666,
+     "source": "bullet",
+     "lives": 2,
+     "attributed": "boss_monolith"
+    },
+    {
+     "tick": 7051,
+     "source": "bullet",
+     "lives": 1,
+     "attributed": "boss_monolith"
+    },
+    {
+     "tick": 7441,
+     "source": "bullet",
+     "lives": 0,
+     "attributed": "bullet_unknown"
+    }
+   ],
+   "waveTable": {
+    "1": {
+     "startTick": 133,
+     "clearTick": 1540,
+     "planned": 5,
+     "adj": null,
+     "fieldCountAtStart": 5,
+     "clearSecs": 23.45
+    },
+    "2": {
+     "startTick": 1673,
+     "clearTick": 3658,
+     "planned": 6,
+     "adj": null,
+     "fieldCountAtStart": 6,
+     "clearSecs": 33.083
+    },
+    "3": {
+     "startTick": 3791,
+     "clearTick": 5192,
+     "planned": 6,
+     "adj": {
+      "d": 0.890625,
+      "b": 0.98125,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 6,
+     "clearSecs": 23.35
+    },
+    "4": {
+     "startTick": 5325,
+     "clearTick": 6232,
+     "planned": 8,
+     "adj": {
+      "d": 0.9937499999999999,
+      "b": 1.0374999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 8,
+     "clearSecs": 15.117
+    },
+    "5": {
+     "startTick": 6365,
+     "clearTick": null,
+     "planned": 7,
+     "adj": {
+      "d": 1.096875,
+      "b": 1.09375,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 7,
+     "clearSecs": null
+    }
+   }
+  },
+  {
+   "seed": 80815,
+   "died": true,
+   "deathTick": 13835,
+   "ticks": 13835,
+   "totalHits": 3,
+   "killingBlow": {
+    "tick": 13835,
+    "source": "warden",
+    "clsExact": "WARDEN",
+    "clsPrimary": "WARDEN",
+    "monolithProbable": false,
+    "attribDetail": null,
+    "wave": 13,
+    "resources": {
+     "hitsTaken": 3,
+     "livesUsed": 3,
+     "weaponLevel": 3,
+     "shield": {
+      "hits": 0,
+      "timeLeft": 0
+     },
+     "activePowerups": [],
+     "bombs": null
+    },
+    "heavyweight": {
+     "boss": null,
+     "warden": {
+      "alive": true,
+      "armor": 2,
+      "hp": 12,
+      "maxHp": 12
+     }
+    },
+    "score": {
+     "kills": 535,
+     "score": 191571,
+     "combo": 0,
+     "maxCombo": 20
+    }
+   },
+   "bossDeaths": [
+    {
+     "kind": "monolith",
+     "tick": 6074
+    },
+    {
+     "kind": "splicer",
+     "tick": 10967
+    }
+   ],
+   "bossSpawns": [
+    {
+     "kind": "monolith",
+     "wave": 5,
+     "tick": 5194,
+     "hp": 64
+    },
+    {
+     "kind": "splicer",
+     "wave": 10,
+     "tick": 10816,
+     "hp": 18
+    }
+   ],
+   "hitLog": [
+    {
+     "tick": 5857,
+     "source": "bullet",
+     "lives": 2,
+     "attributed": "boss_monolith"
+    },
+    {
+     "tick": 6042,
+     "source": "bullet",
+     "lives": 1,
+     "attributed": "boss_monolith"
+    },
+    {
+     "tick": 13835,
+     "source": "warden",
+     "lives": 0,
+     "attributed": null
+    }
+   ],
+   "waveTable": {
+    "1": {
+     "startTick": 133,
+     "clearTick": 1223,
+     "planned": 5,
+     "adj": null,
+     "fieldCountAtStart": 5,
+     "clearSecs": 18.167
+    },
+    "2": {
+     "startTick": 1356,
+     "clearTick": 2780,
+     "planned": 6,
+     "adj": null,
+     "fieldCountAtStart": 6,
+     "clearSecs": 23.733
+    },
+    "3": {
+     "startTick": 2913,
+     "clearTick": 3521,
+     "planned": 6,
+     "adj": {
+      "d": 0.890625,
+      "b": 0.98125,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 6,
+     "clearSecs": 10.133
+    },
+    "4": {
+     "startTick": 3654,
+     "clearTick": 5061,
+     "planned": 8,
+     "adj": {
+      "d": 0.9937499999999999,
+      "b": 1.0374999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 8,
+     "clearSecs": 23.45
+    },
+    "5": {
+     "startTick": 5194,
+     "clearTick": 6681,
+     "planned": 7,
+     "adj": {
+      "d": 1.096875,
+      "b": 1.09375,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 7,
+     "clearSecs": 24.783
+    },
+    "6": {
+     "startTick": 6814,
+     "clearTick": 7533,
+     "planned": 6,
+     "adj": {
+      "d": 0.6,
+      "b": 0.9,
+      "mod": "gentle",
+      "lull": true,
+      "reason": "hit"
+     },
+     "fieldCountAtStart": 5,
+     "clearSecs": 11.983
+    },
+    "7": {
+     "startTick": 7666,
+     "clearTick": 8499,
+     "planned": 8,
+     "adj": {
+      "d": 0.753125,
+      "b": 0.90625,
+      "mod": "gentle",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 8,
+     "clearSecs": 13.883
+    },
+    "8": {
+     "startTick": 8632,
+     "clearTick": 9720,
+     "planned": 10,
+     "adj": {
+      "d": 0.8562500000000001,
+      "b": 0.9624999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 11,
+     "clearSecs": 18.133
+    },
+    "9": {
+     "startTick": 9853,
+     "clearTick": 10683,
+     "planned": 12,
+     "adj": {
+      "d": 0.959375,
+      "b": 1.0187499999999998,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 14,
+     "clearSecs": 13.833
+    },
+    "10": {
+     "startTick": 10816,
+     "clearTick": 11829,
+     "planned": 10,
+     "adj": {
+      "d": 1.0625,
+      "b": 1.075,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 13,
+     "clearSecs": 16.883
+    },
+    "11": {
+     "startTick": 11957,
+     "clearTick": 12576,
+     "planned": 17,
+     "adj": {
+      "d": 1.165625,
+      "b": 1.1312499999999999,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 11,
+     "clearSecs": 10.317
+    },
+    "12": {
+     "startTick": 12699,
+     "clearTick": 13633,
+     "planned": 19,
+     "adj": {
+      "d": 1.2,
+      "b": 1.15,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 22,
+     "clearSecs": 15.567
+    },
+    "13": {
+     "startTick": 13751,
+     "clearTick": null,
+     "planned": 20,
+     "adj": {
+      "d": 1.2,
+      "b": 1.15,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 21,
+     "clearSecs": null
+    }
+   }
+  },
+  {
+   "seed": 80816,
+   "died": true,
+   "deathTick": 13492,
+   "ticks": 13492,
+   "totalHits": 3,
+   "killingBlow": {
+    "tick": 13492,
+    "source": "bullet",
+    "clsExact": "boss_splicer",
+    "clsPrimary": "SPLICER",
+    "monolithProbable": false,
+    "attribDetail": {
+     "v": 6.449999999999999,
+     "r": 0.22,
+     "recentMul": [
+      1.075
+     ],
+     "matched": [
+      6
+     ],
+     "ambiguity": false
+    },
+    "wave": 10,
+    "resources": {
+     "hitsTaken": 3,
+     "livesUsed": 3,
+     "weaponLevel": 3,
+     "shield": {
+      "hits": 0,
+      "timeLeft": 0
+     },
+     "activePowerups": [],
+     "bombs": null
+    },
+    "heavyweight": {
+     "boss": {
+      "kind": "splicer",
+      "alive": true,
+      "hp": 1,
+      "maxHp": 18,
+      "phase": 2,
+      "spawnWave": 10
+     },
+     "warden": null
+    },
+    "score": {
+     "kills": 422,
+     "score": 133657,
+     "combo": 0,
+     "maxCombo": 20
+    }
+   },
+   "bossDeaths": [
+    {
+     "kind": "monolith",
+     "tick": 7393
+    }
+   ],
+   "bossSpawns": [
+    {
+     "kind": "monolith",
+     "wave": 5,
+     "tick": 6569,
+     "hp": 64
+    },
+    {
+     "kind": "splicer",
+     "wave": 10,
+     "tick": 12981,
+     "hp": 18
+    }
+   ],
+   "hitLog": [
+    {
+     "tick": 3769,
+     "source": "rock_M",
+     "lives": 2,
+     "attributed": null
+    },
+    {
+     "tick": 7390,
+     "source": "bullet",
+     "lives": 1,
+     "attributed": "boss_monolith"
+    },
+    {
+     "tick": 13492,
+     "source": "bullet",
+     "lives": 0,
+     "attributed": "boss_splicer"
+    }
+   ],
+   "waveTable": {
+    "1": {
+     "startTick": 133,
+     "clearTick": 1824,
+     "planned": 5,
+     "adj": null,
+     "fieldCountAtStart": 5,
+     "clearSecs": 28.183
+    },
+    "2": {
+     "startTick": 1957,
+     "clearTick": 3451,
+     "planned": 6,
+     "adj": null,
+     "fieldCountAtStart": 6,
+     "clearSecs": 24.9
+    },
+    "3": {
+     "startTick": 3584,
+     "clearTick": 4837,
+     "planned": 6,
+     "adj": {
+      "d": 0.890625,
+      "b": 0.98125,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 6,
+     "clearSecs": 20.883
+    },
+    "4": {
+     "startTick": 4970,
+     "clearTick": null,
+     "planned": 5,
+     "adj": {
+      "d": 0.6,
+      "b": 0.9,
+      "mod": "gentle",
+      "lull": true,
+      "reason": "hit"
+     },
+     "fieldCountAtStart": 5,
+     "clearSecs": null
+    },
+    "5": {
+     "startTick": 6569,
+     "clearTick": 8234,
+     "planned": 5,
+     "adj": {
+      "d": 0.753125,
+      "b": 0.90625,
+      "mod": "gentle",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 1,
+     "clearSecs": 27.75
+    },
+    "6": {
+     "startTick": 8367,
+     "clearTick": 8993,
+     "planned": 6,
+     "adj": {
+      "d": 0.6,
+      "b": 0.9,
+      "mod": "gentle",
+      "lull": true,
+      "reason": "hit"
+     },
+     "fieldCountAtStart": 5,
+     "clearSecs": 10.433
+    },
+    "7": {
+     "startTick": 9126,
+     "clearTick": 9848,
+     "planned": 8,
+     "adj": {
+      "d": 0.753125,
+      "b": 0.90625,
+      "mod": "gentle",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 8,
+     "clearSecs": 12.033
+    },
+    "8": {
+     "startTick": 9981,
+     "clearTick": 10678,
+     "planned": 10,
+     "adj": {
+      "d": 0.8562500000000001,
+      "b": 0.9624999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 11,
+     "clearSecs": 11.617
+    },
+    "9": {
+     "startTick": 10811,
+     "clearTick": null,
+     "planned": 12,
+     "adj": {
+      "d": 0.959375,
+      "b": 1.0187499999999998,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 14,
+     "clearSecs": null
+    },
+    "10": {
+     "startTick": 12981,
+     "clearTick": null,
+     "planned": 10,
+     "adj": {
+      "d": 1.0625,
+      "b": 1.075,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 5,
+     "clearSecs": null
+    }
+   }
+  },
+  {
+   "seed": 80817,
+   "died": true,
+   "deathTick": 12624,
+   "ticks": 12624,
+   "totalHits": 3,
+   "killingBlow": {
+    "tick": 12624,
+    "source": "bullet",
+    "clsExact": "boss_splicer",
+    "clsPrimary": "SPLICER",
+    "monolithProbable": false,
+    "attribDetail": {
+     "v": 9.674999999999997,
+     "r": 0.22,
+     "recentMul": [
+      1.075
+     ],
+     "matched": [
+      9
+     ],
+     "ambiguity": false
+    },
+    "wave": 10,
+    "resources": {
+     "hitsTaken": 3,
+     "livesUsed": 3,
+     "weaponLevel": 3,
+     "shield": {
+      "hits": 0,
+      "timeLeft": 0
+     },
+     "activePowerups": [],
+     "bombs": null
+    },
+    "heavyweight": {
+     "boss": {
+      "kind": "splicer",
+      "alive": true,
+      "hp": 16,
+      "maxHp": 18,
+      "phase": 1,
+      "spawnWave": 10
+     },
+     "warden": null
+    },
+    "score": {
+     "kills": 382,
+     "score": 128361,
+     "combo": 0,
+     "maxCombo": 20
+    }
+   },
+   "bossDeaths": [
+    {
+     "kind": "monolith",
+     "tick": 6377
+    }
+   ],
+   "bossSpawns": [
+    {
+     "kind": "monolith",
+     "wave": 5,
+     "tick": 5582,
+     "hp": 64
+    },
+    {
+     "kind": "splicer",
+     "wave": 10,
+     "tick": 11993,
+     "hp": 18
+    }
+   ],
+   "hitLog": [
+    {
+     "tick": 6314,
+     "source": "bullet",
+     "lives": 2,
+     "attributed": "boss_monolith"
+    },
+    {
+     "tick": 6432,
+     "source": "bullet",
+     "lives": 1,
+     "attributed": "bullet_unknown"
+    },
+    {
+     "tick": 12624,
+     "source": "bullet",
+     "lives": 0,
+     "attributed": "boss_splicer"
+    }
+   ],
+   "waveTable": {
+    "1": {
+     "startTick": 133,
+     "clearTick": 1597,
+     "planned": 5,
+     "adj": null,
+     "fieldCountAtStart": 5,
+     "clearSecs": 24.4
+    },
+    "2": {
+     "startTick": 1730,
+     "clearTick": 3538,
+     "planned": 6,
+     "adj": null,
+     "fieldCountAtStart": 6,
+     "clearSecs": 30.133
+    },
+    "3": {
+     "startTick": 3671,
+     "clearTick": 4309,
+     "planned": 6,
+     "adj": {
+      "d": 0.890625,
+      "b": 0.98125,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 6,
+     "clearSecs": 10.633
+    },
+    "4": {
+     "startTick": 4442,
+     "clearTick": null,
+     "planned": 8,
+     "adj": {
+      "d": 0.9937499999999999,
+      "b": 1.0374999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 8,
+     "clearSecs": null
+    },
+    "5": {
+     "startTick": 5582,
+     "clearTick": 7007,
+     "planned": 7,
+     "adj": {
+      "d": 1.096875,
+      "b": 1.09375,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 1,
+     "clearSecs": 23.75
+    },
+    "6": {
+     "startTick": 7140,
+     "clearTick": 7594,
+     "planned": 6,
+     "adj": {
+      "d": 0.6,
+      "b": 0.9,
+      "mod": "gentle",
+      "lull": true,
+      "reason": "hit"
+     },
+     "fieldCountAtStart": 5,
+     "clearSecs": 7.567
+    },
+    "7": {
+     "startTick": 7727,
+     "clearTick": 8283,
+     "planned": 8,
+     "adj": {
+      "d": 0.753125,
+      "b": 0.90625,
+      "mod": "gentle",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 8,
+     "clearSecs": 9.267
+    },
+    "8": {
+     "startTick": 8416,
+     "clearTick": 9667,
+     "planned": 10,
+     "adj": {
+      "d": 0.8562500000000001,
+      "b": 0.9624999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 11,
+     "clearSecs": 20.85
+    },
+    "9": {
+     "startTick": 9800,
+     "clearTick": 11860,
+     "planned": 12,
+     "adj": {
+      "d": 0.959375,
+      "b": 1.0187499999999998,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 14,
+     "clearSecs": 34.333
+    },
+    "10": {
+     "startTick": 11993,
+     "clearTick": null,
+     "planned": 10,
+     "adj": {
+      "d": 1.0625,
+      "b": 1.075,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 13,
+     "clearSecs": null
+    }
+   }
+  },
+  {
+   "seed": 80818,
+   "died": true,
+   "deathTick": 10499,
+   "ticks": 10499,
+   "totalHits": 3,
+   "killingBlow": {
+    "tick": 10499,
+    "source": "bullet",
+    "clsExact": "bullet_unknown",
+    "clsPrimary": "bullet_unknown",
+    "monolithProbable": false,
+    "attribDetail": {
+     "v": 9.674999999999999,
+     "r": 0.22,
+     "recentMul": [
+      1.075
+     ],
+     "matched": [
+      9
+     ],
+     "ambiguity": false
+    },
+    "wave": 10,
+    "resources": {
+     "hitsTaken": 3,
+     "livesUsed": 3,
+     "weaponLevel": 3,
+     "shield": {
+      "hits": 0,
+      "timeLeft": 0
+     },
+     "activePowerups": [],
+     "bombs": null
+    },
+    "heavyweight": {
+     "boss": null,
+     "warden": null
+    },
+    "score": {
+     "kills": 402,
+     "score": 135694,
+     "combo": 0,
+     "maxCombo": 20
+    }
+   },
+   "bossDeaths": [
+    {
+     "kind": "monolith",
+     "tick": 4736
+    },
+    {
+     "kind": "splicer",
+     "tick": 10415
+    }
+   ],
+   "bossSpawns": [
+    {
+     "kind": "monolith",
+     "wave": 5,
+     "tick": 3904,
+     "hp": 64
+    },
+    {
+     "kind": "splicer",
+     "wave": 10,
+     "tick": 9685,
+     "hp": 18
+    }
+   ],
+   "hitLog": [
+    {
+     "tick": 4348,
+     "source": "bullet",
+     "lives": 2,
+     "attributed": "boss_monolith"
+    },
+    {
+     "tick": 4758,
+     "source": "bullet",
+     "lives": 1,
+     "attributed": "bullet_unknown"
+    },
+    {
+     "tick": 10499,
+     "source": "bullet",
+     "lives": 0,
+     "attributed": "bullet_unknown"
+    }
+   ],
+   "waveTable": {
+    "1": {
+     "startTick": 133,
+     "clearTick": 938,
+     "planned": 5,
+     "adj": null,
+     "fieldCountAtStart": 5,
+     "clearSecs": 13.417
+    },
+    "2": {
+     "startTick": 1071,
+     "clearTick": 2265,
+     "planned": 6,
+     "adj": null,
+     "fieldCountAtStart": 6,
+     "clearSecs": 19.9
+    },
+    "3": {
+     "startTick": 2398,
+     "clearTick": null,
+     "planned": 6,
+     "adj": {
+      "d": 0.890625,
+      "b": 0.98125,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 6,
+     "clearSecs": null
+    },
+    "4": {
+     "startTick": 3579,
+     "clearTick": 3771,
+     "planned": 8,
+     "adj": {
+      "d": 0.9937499999999999,
+      "b": 1.0374999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 1,
+     "clearSecs": 3.2
+    },
+    "5": {
+     "startTick": 3904,
+     "clearTick": 5207,
+     "planned": 7,
+     "adj": {
+      "d": 1.096875,
+      "b": 1.09375,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 7,
+     "clearSecs": 21.717
+    },
+    "6": {
+     "startTick": 5340,
+     "clearTick": 6075,
+     "planned": 6,
+     "adj": {
+      "d": 0.6,
+      "b": 0.9,
+      "mod": "gentle",
+      "lull": true,
+      "reason": "hit"
+     },
+     "fieldCountAtStart": 5,
+     "clearSecs": 12.25
+    },
+    "7": {
+     "startTick": 6208,
+     "clearTick": 6845,
+     "planned": 8,
+     "adj": {
+      "d": 0.753125,
+      "b": 0.90625,
+      "mod": "gentle",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 8,
+     "clearSecs": 10.617
+    },
+    "8": {
+     "startTick": 6978,
+     "clearTick": 7757,
+     "planned": 10,
+     "adj": {
+      "d": 0.8562500000000001,
+      "b": 0.9624999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 11,
+     "clearSecs": 12.983
+    },
+    "9": {
+     "startTick": 7890,
+     "clearTick": 9552,
+     "planned": 12,
+     "adj": {
+      "d": 0.959375,
+      "b": 1.0187499999999998,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 14,
+     "clearSecs": 27.7
+    },
+    "10": {
+     "startTick": 9685,
+     "clearTick": 10398,
+     "planned": 10,
+     "adj": {
+      "d": 1.0625,
+      "b": 1.075,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 12,
+     "clearSecs": 11.883
+    }
+   }
+  },
+  {
+   "seed": 80819,
+   "died": true,
+   "deathTick": 12682,
+   "ticks": 12682,
+   "totalHits": 3,
+   "killingBlow": {
+    "tick": 12682,
+    "source": "boss_splicer",
+    "clsExact": "SPLICER",
+    "clsPrimary": "SPLICER",
+    "monolithProbable": false,
+    "attribDetail": null,
+    "wave": 10,
+    "resources": {
+     "hitsTaken": 3,
+     "livesUsed": 3,
+     "weaponLevel": 3,
+     "shield": {
+      "hits": 0,
+      "timeLeft": 0
+     },
+     "activePowerups": [],
+     "bombs": null
+    },
+    "heavyweight": {
+     "boss": {
+      "kind": "splicer",
+      "alive": true,
+      "hp": 17,
+      "maxHp": 18,
+      "phase": 1,
+      "spawnWave": 10
+     },
+     "warden": null
+    },
+    "score": {
+     "kills": 361,
+     "score": 114236,
+     "combo": 0,
+     "maxCombo": 20
+    }
+   },
+   "bossDeaths": [
+    {
+     "kind": "monolith",
+     "tick": 7759
+    }
+   ],
+   "bossSpawns": [
+    {
+     "kind": "monolith",
+     "wave": 5,
+     "tick": 7122,
+     "hp": 64
+    },
+    {
+     "kind": "splicer",
+     "wave": 10,
+     "tick": 12656,
+     "hp": 18
+    }
+   ],
+   "hitLog": [
+    {
+     "tick": 7282,
+     "source": "rock_S",
+     "lives": 2,
+     "attributed": null
+    },
+    {
+     "tick": 7689,
+     "source": "bullet",
+     "lives": 1,
+     "attributed": "boss_monolith"
+    },
+    {
+     "tick": 12682,
+     "source": "boss_splicer",
+     "lives": 0,
+     "attributed": null
+    }
+   ],
+   "waveTable": {
+    "1": {
+     "startTick": 133,
+     "clearTick": 1222,
+     "planned": 5,
+     "adj": null,
+     "fieldCountAtStart": 7,
+     "clearSecs": 18.15
+    },
+    "2": {
+     "startTick": 1355,
+     "clearTick": 2444,
+     "planned": 6,
+     "adj": null,
+     "fieldCountAtStart": 6,
+     "clearSecs": 18.15
+    },
+    "3": {
+     "startTick": 2577,
+     "clearTick": 4289,
+     "planned": 6,
+     "adj": {
+      "d": 0.890625,
+      "b": 0.98125,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 6,
+     "clearSecs": 28.533
+    },
+    "4": {
+     "startTick": 4422,
+     "clearTick": null,
+     "planned": 8,
+     "adj": {
+      "d": 0.9937499999999999,
+      "b": 1.0374999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 8,
+     "clearSecs": null
+    },
+    "5": {
+     "startTick": 7122,
+     "clearTick": 8327,
+     "planned": 7,
+     "adj": {
+      "d": 1.096875,
+      "b": 1.09375,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 2,
+     "clearSecs": 20.083
+    },
+    "6": {
+     "startTick": 8460,
+     "clearTick": 8867,
+     "planned": 6,
+     "adj": {
+      "d": 0.6,
+      "b": 0.9,
+      "mod": "gentle",
+      "lull": true,
+      "reason": "hit"
+     },
+     "fieldCountAtStart": 5,
+     "clearSecs": 6.783
+    },
+    "7": {
+     "startTick": 9000,
+     "clearTick": 10087,
+     "planned": 8,
+     "adj": {
+      "d": 0.753125,
+      "b": 0.90625,
+      "mod": "gentle",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 9,
+     "clearSecs": 18.117
+    },
+    "8": {
+     "startTick": 10220,
+     "clearTick": 11554,
+     "planned": 10,
+     "adj": {
+      "d": 0.8562500000000001,
+      "b": 0.9624999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 11,
+     "clearSecs": 22.233
+    },
+    "9": {
+     "startTick": 11687,
+     "clearTick": 12523,
+     "planned": 12,
+     "adj": {
+      "d": 0.959375,
+      "b": 1.0187499999999998,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 14,
+     "clearSecs": 13.933
+    },
+    "10": {
+     "startTick": 12656,
+     "clearTick": null,
+     "planned": 10,
+     "adj": {
+      "d": 1.0625,
+      "b": 1.075,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 13,
+     "clearSecs": null
+    }
+   }
+  },
+  {
+   "seed": 80820,
+   "died": true,
+   "deathTick": 7759,
+   "ticks": 7759,
+   "totalHits": 3,
+   "killingBlow": {
+    "tick": 7759,
+    "source": "bullet",
+    "clsExact": "boss_monolith",
+    "clsPrimary": "MONOLITH",
+    "monolithProbable": false,
+    "attribDetail": {
+     "v": 6.562500000000001,
+     "r": 0.22,
+     "recentMul": [
+      1.09375
+     ],
+     "matched": [
+      6
+     ],
+     "ambiguity": false
+    },
+    "wave": 5,
+    "resources": {
+     "hitsTaken": 3,
+     "livesUsed": 3,
+     "weaponLevel": 2,
+     "shield": {
+      "hits": 0,
+      "timeLeft": 0
+     },
+     "activePowerups": [],
+     "bombs": null
+    },
+    "heavyweight": {
+     "boss": {
+      "kind": "monolith",
+      "alive": true,
+      "hp": 4,
+      "maxHp": 64,
+      "phase": 2,
+      "spawnWave": 5
+     },
+     "warden": null
+    },
+    "score": {
+     "kills": 186,
+     "score": 45897,
+     "combo": 0,
+     "maxCombo": 20
+    }
+   },
+   "bossDeaths": [],
+   "bossSpawns": [
+    {
+     "kind": "monolith",
+     "wave": 5,
+     "tick": 7076,
+     "hp": 64
+    }
+   ],
+   "hitLog": [
+    {
+     "tick": 7253,
+     "source": "rock_M",
+     "lives": 2,
+     "attributed": null
+    },
+    {
+     "tick": 7404,
+     "source": "bullet",
+     "lives": 1,
+     "attributed": "boss_monolith"
+    },
+    {
+     "tick": 7759,
+     "source": "bullet",
+     "lives": 0,
+     "attributed": "boss_monolith"
+    }
+   ],
+   "waveTable": {
+    "1": {
+     "startTick": 133,
+     "clearTick": 1622,
+     "planned": 5,
+     "adj": null,
+     "fieldCountAtStart": 5,
+     "clearSecs": 24.817
+    },
+    "2": {
+     "startTick": 1755,
+     "clearTick": null,
+     "planned": 6,
+     "adj": null,
+     "fieldCountAtStart": 6,
+     "clearSecs": null
+    },
+    "3": {
+     "startTick": 3473,
+     "clearTick": null,
+     "planned": 6,
+     "adj": {
+      "d": 0.890625,
+      "b": 0.98125,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 2,
+     "clearSecs": null
+    },
+    "4": {
+     "startTick": 5020,
+     "clearTick": 6943,
+     "planned": 8,
+     "adj": {
+      "d": 0.9937499999999999,
+      "b": 1.0374999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 1,
+     "clearSecs": 32.05
+    },
+    "5": {
+     "startTick": 7076,
+     "clearTick": null,
+     "planned": 7,
+     "adj": {
+      "d": 1.096875,
+      "b": 1.09375,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 7,
+     "clearSecs": null
+    }
+   }
+  },
+  {
+   "seed": 80821,
+   "died": true,
+   "deathTick": 12801,
+   "ticks": 12801,
+   "totalHits": 3,
+   "killingBlow": {
+    "tick": 12801,
+    "source": "bullet",
+    "clsExact": "sentry",
+    "clsPrimary": "sentry",
+    "monolithProbable": false,
+    "attribDetail": {
+     "v": 10.18125,
+     "r": 0.22,
+     "recentMul": [
+      1.1312499999999999
+     ],
+     "matched": [
+      9
+     ],
+     "ambiguity": false
+    },
+    "wave": 11,
+    "resources": {
+     "hitsTaken": 3,
+     "livesUsed": 3,
+     "weaponLevel": 3,
+     "shield": {
+      "hits": 0,
+      "timeLeft": 0
+     },
+     "activePowerups": [],
+     "bombs": null
+    },
+    "heavyweight": {
+     "boss": null,
+     "warden": null
+    },
+    "score": {
+     "kills": 458,
+     "score": 150746,
+     "combo": 0,
+     "maxCombo": 20
+    }
+   },
+   "bossDeaths": [
+    {
+     "kind": "monolith",
+     "tick": 6675
+    },
+    {
+     "kind": "splicer",
+     "tick": 11469
+    }
+   ],
+   "bossSpawns": [
+    {
+     "kind": "monolith",
+     "wave": 5,
+     "tick": 5768,
+     "hp": 64
+    },
+    {
+     "kind": "splicer",
+     "wave": 10,
+     "tick": 10809,
+     "hp": 18
+    }
+   ],
+   "hitLog": [
+    {
+     "tick": 6430,
+     "source": "bullet",
+     "lives": 2,
+     "attributed": "boss_monolith"
+    },
+    {
+     "tick": 6644,
+     "source": "bullet",
+     "lives": 1,
+     "attributed": "boss_monolith"
+    },
+    {
+     "tick": 12801,
+     "source": "bullet",
+     "lives": 0,
+     "attributed": "sentry"
+    }
+   ],
+   "waveTable": {
+    "1": {
+     "startTick": 133,
+     "clearTick": null,
+     "planned": 5,
+     "adj": null,
+     "fieldCountAtStart": 5,
+     "clearSecs": null
+    },
+    "2": {
+     "startTick": 1227,
+     "clearTick": 2736,
+     "planned": 6,
+     "adj": null,
+     "fieldCountAtStart": 2,
+     "clearSecs": 25.15
+    },
+    "3": {
+     "startTick": 2869,
+     "clearTick": 4109,
+     "planned": 6,
+     "adj": {
+      "d": 0.890625,
+      "b": 0.98125,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 6,
+     "clearSecs": 20.667
+    },
+    "4": {
+     "startTick": 4242,
+     "clearTick": null,
+     "planned": 8,
+     "adj": {
+      "d": 0.9937499999999999,
+      "b": 1.0374999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 8,
+     "clearSecs": null
+    },
+    "5": {
+     "startTick": 5768,
+     "clearTick": 7241,
+     "planned": 7,
+     "adj": {
+      "d": 1.096875,
+      "b": 1.09375,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 1,
+     "clearSecs": 24.55
+    },
+    "6": {
+     "startTick": 7374,
+     "clearTick": 7991,
+     "planned": 6,
+     "adj": {
+      "d": 0.6,
+      "b": 0.9,
+      "mod": "gentle",
+      "lull": true,
+      "reason": "hit"
+     },
+     "fieldCountAtStart": 5,
+     "clearSecs": 10.283
+    },
+    "7": {
+     "startTick": 8124,
+     "clearTick": 8927,
+     "planned": 8,
+     "adj": {
+      "d": 0.753125,
+      "b": 0.90625,
+      "mod": "gentle",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 8,
+     "clearSecs": 13.383
+    },
+    "8": {
+     "startTick": 9060,
+     "clearTick": 9883,
+     "planned": 10,
+     "adj": {
+      "d": 0.8562500000000001,
+      "b": 0.9624999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 11,
+     "clearSecs": 13.717
+    },
+    "9": {
+     "startTick": 10016,
+     "clearTick": 10676,
+     "planned": 12,
+     "adj": {
+      "d": 0.959375,
+      "b": 1.0187499999999998,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 14,
+     "clearSecs": 11
+    },
+    "10": {
+     "startTick": 10809,
+     "clearTick": null,
+     "planned": 10,
+     "adj": {
+      "d": 1.0625,
+      "b": 1.075,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 14,
+     "clearSecs": null
+    },
+    "11": {
+     "startTick": 12238,
+     "clearTick": null,
+     "planned": 17,
+     "adj": {
+      "d": 1.165625,
+      "b": 1.1312499999999999,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 5,
+     "clearSecs": null
+    }
+   }
+  },
+  {
+   "seed": 80822,
+   "died": true,
+   "deathTick": 14527,
+   "ticks": 14527,
+   "totalHits": 3,
+   "killingBlow": {
+    "tick": 14527,
+    "source": "rock_M",
+    "clsExact": "rock_M",
+    "clsPrimary": "rock_M",
+    "monolithProbable": false,
+    "attribDetail": null,
+    "wave": 12,
+    "resources": {
+     "hitsTaken": 3,
+     "livesUsed": 3,
+     "weaponLevel": 3,
+     "shield": {
+      "hits": 0,
+      "timeLeft": 0
+     },
+     "activePowerups": [],
+     "bombs": null
+    },
+    "heavyweight": {
+     "boss": null,
+     "warden": null
+    },
+    "score": {
+     "kills": 432,
+     "score": 146105,
+     "combo": 0,
+     "maxCombo": 20
+    }
+   },
+   "bossDeaths": [
+    {
+     "kind": "monolith",
+     "tick": 6538
+    },
+    {
+     "kind": "splicer",
+     "tick": 12028
+    }
+   ],
+   "bossSpawns": [
+    {
+     "kind": "monolith",
+     "wave": 5,
+     "tick": 6167,
+     "hp": 64
+    },
+    {
+     "kind": "splicer",
+     "wave": 10,
+     "tick": 11668,
+     "hp": 18
+    }
+   ],
+   "hitLog": [
+    {
+     "tick": 6444,
+     "source": "bullet",
+     "lives": 2,
+     "attributed": "boss_monolith"
+    },
+    {
+     "tick": 6553,
+     "source": "bullet",
+     "lives": 1,
+     "attributed": "bullet_unknown"
+    },
+    {
+     "tick": 14527,
+     "source": "rock_M",
+     "lives": 0,
+     "attributed": null
+    }
+   ],
+   "waveTable": {
+    "1": {
+     "startTick": 133,
+     "clearTick": null,
+     "planned": 5,
+     "adj": null,
+     "fieldCountAtStart": 5,
+     "clearSecs": null
+    },
+    "2": {
+     "startTick": 1862,
+     "clearTick": 3277,
+     "planned": 6,
+     "adj": null,
+     "fieldCountAtStart": 1,
+     "clearSecs": 23.583
+    },
+    "3": {
+     "startTick": 3410,
+     "clearTick": null,
+     "planned": 6,
+     "adj": {
+      "d": 0.890625,
+      "b": 0.98125,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 7,
+     "clearSecs": null
+    },
+    "4": {
+     "startTick": 5267,
+     "clearTick": null,
+     "planned": 7,
+     "adj": {
+      "d": 0.890625,
+      "b": 0.98125,
+      "mod": "none",
+      "lull": false,
+      "reason": "hold"
+     },
+     "fieldCountAtStart": 4,
+     "clearSecs": null
+    },
+    "5": {
+     "startTick": 6167,
+     "clearTick": 7140,
+     "planned": 6,
+     "adj": {
+      "d": 0.9937499999999999,
+      "b": 1.0374999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 2,
+     "clearSecs": 16.217
+    },
+    "6": {
+     "startTick": 7273,
+     "clearTick": 7680,
+     "planned": 6,
+     "adj": {
+      "d": 0.6,
+      "b": 0.9,
+      "mod": "gentle",
+      "lull": true,
+      "reason": "hit"
+     },
+     "fieldCountAtStart": 5,
+     "clearSecs": 6.783
+    },
+    "7": {
+     "startTick": 7813,
+     "clearTick": 8882,
+     "planned": 8,
+     "adj": {
+      "d": 0.753125,
+      "b": 0.90625,
+      "mod": "gentle",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 8,
+     "clearSecs": 17.817
+    },
+    "8": {
+     "startTick": 9015,
+     "clearTick": 10296,
+     "planned": 10,
+     "adj": {
+      "d": 0.8562500000000001,
+      "b": 0.9624999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 11,
+     "clearSecs": 21.35
+    },
+    "9": {
+     "startTick": 10429,
+     "clearTick": null,
+     "planned": 12,
+     "adj": {
+      "d": 0.959375,
+      "b": 1.0187499999999998,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 14,
+     "clearSecs": null
+    },
+    "10": {
+     "startTick": 11668,
+     "clearTick": null,
+     "planned": 10,
+     "adj": {
+      "d": 1.0625,
+      "b": 1.075,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 4,
+     "clearSecs": null
+    },
+    "11": {
+     "startTick": 12905,
+     "clearTick": 14251,
+     "planned": 17,
+     "adj": {
+      "d": 1.165625,
+      "b": 1.1312499999999999,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 5,
+     "clearSecs": 22.433
+    },
+    "12": {
+     "startTick": 14374,
+     "clearTick": null,
+     "planned": 19,
+     "adj": {
+      "d": 1.2,
+      "b": 1.15,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 21,
+     "clearSecs": null
+    }
+   }
+  },
+  {
+   "seed": 80823,
+   "died": true,
+   "deathTick": 8934,
+   "ticks": 8934,
+   "totalHits": 3,
+   "killingBlow": {
+    "tick": 8934,
+    "source": "rock_M",
+    "clsExact": "rock_M",
+    "clsPrimary": "rock_M",
+    "monolithProbable": false,
+    "attribDetail": null,
+    "wave": 8,
+    "resources": {
+     "hitsTaken": 3,
+     "livesUsed": 3,
+     "weaponLevel": 2,
+     "shield": {
+      "hits": 0,
+      "timeLeft": 0
+     },
+     "activePowerups": [],
+     "bombs": null
+    },
+    "heavyweight": {
+     "boss": null,
+     "warden": null
+    },
+    "score": {
+     "kills": 276,
+     "score": 80306,
+     "combo": 0,
+     "maxCombo": 20
+    }
+   },
+   "bossDeaths": [
+    {
+     "kind": "monolith",
+     "tick": 6301
+    }
+   ],
+   "bossSpawns": [
+    {
+     "kind": "monolith",
+     "wave": 5,
+     "tick": 5743,
+     "hp": 64
+    }
+   ],
+   "hitLog": [
+    {
+     "tick": 6185,
+     "source": "bullet",
+     "lives": 2,
+     "attributed": "boss_monolith"
+    },
+    {
+     "tick": 6344,
+     "source": "bullet",
+     "lives": 1,
+     "attributed": "bullet_unknown"
+    },
+    {
+     "tick": 8934,
+     "source": "rock_M",
+     "lives": 0,
+     "attributed": null
+    }
+   ],
+   "waveTable": {
+    "1": {
+     "startTick": 133,
+     "clearTick": 1270,
+     "planned": 5,
+     "adj": null,
+     "fieldCountAtStart": 5,
+     "clearSecs": 18.95
+    },
+    "2": {
+     "startTick": 1403,
+     "clearTick": 3048,
+     "planned": 6,
+     "adj": null,
+     "fieldCountAtStart": 6,
+     "clearSecs": 27.417
+    },
+    "3": {
+     "startTick": 3181,
+     "clearTick": 4159,
+     "planned": 6,
+     "adj": {
+      "d": 0.890625,
+      "b": 0.98125,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 6,
+     "clearSecs": 16.3
+    },
+    "4": {
+     "startTick": 4292,
+     "clearTick": 5610,
+     "planned": 8,
+     "adj": {
+      "d": 0.9937499999999999,
+      "b": 1.0374999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 8,
+     "clearSecs": 21.967
+    },
+    "5": {
+     "startTick": 5743,
+     "clearTick": 6919,
+     "planned": 7,
+     "adj": {
+      "d": 1.096875,
+      "b": 1.09375,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 7,
+     "clearSecs": 19.6
+    },
+    "6": {
+     "startTick": 7052,
+     "clearTick": 7396,
+     "planned": 6,
+     "adj": {
+      "d": 0.6,
+      "b": 0.9,
+      "mod": "gentle",
+      "lull": true,
+      "reason": "hit"
+     },
+     "fieldCountAtStart": 5,
+     "clearSecs": 5.733
+    },
+    "7": {
+     "startTick": 7529,
+     "clearTick": 8600,
+     "planned": 8,
+     "adj": {
+      "d": 0.753125,
+      "b": 0.90625,
+      "mod": "gentle",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 8,
+     "clearSecs": 17.85
+    },
+    "8": {
+     "startTick": 8733,
+     "clearTick": null,
+     "planned": 10,
+     "adj": {
+      "d": 0.8562500000000001,
+      "b": 0.9624999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 11,
+     "clearSecs": null
+    }
+   }
+  },
+  {
+   "seed": 80824,
+   "died": true,
+   "deathTick": 20634,
+   "ticks": 20634,
+   "totalHits": 3,
+   "killingBlow": {
+    "tick": 20634,
+    "source": "bullet",
+    "clsExact": "gunship",
+    "clsPrimary": "gunship",
+    "monolithProbable": false,
+    "attribDetail": {
+     "v": 4.5,
+     "r": 0.5,
+     "why": "heavy-radius"
+    },
+    "wave": 16,
+    "resources": {
+     "hitsTaken": 3,
+     "livesUsed": 3,
+     "weaponLevel": 3,
+     "shield": {
+      "hits": 0,
+      "timeLeft": 0
+     },
+     "activePowerups": [],
+     "bombs": null
+    },
+    "heavyweight": {
+     "boss": null,
+     "warden": null
+    },
+    "score": {
+     "kills": 873,
+     "score": 317898,
+     "combo": 0,
+     "maxCombo": 20
+    }
+   },
+   "bossDeaths": [
+    {
+     "kind": "monolith",
+     "tick": 6092
+    },
+    {
+     "kind": "splicer",
+     "tick": 12130
+    },
+    {
+     "kind": "wraith",
+     "tick": 19104
+    }
+   ],
+   "bossSpawns": [
+    {
+     "kind": "monolith",
+     "wave": 5,
+     "tick": 5133,
+     "hp": 64
+    },
+    {
+     "kind": "splicer",
+     "wave": 10,
+     "tick": 11527,
+     "hp": 18
+    },
+    {
+     "kind": "wraith",
+     "wave": 15,
+     "tick": 18072,
+     "hp": 86
+    }
+   ],
+   "hitLog": [
+    {
+     "tick": 18291,
+     "source": "bullet",
+     "lives": 2,
+     "attributed": "bullet_unknown"
+    },
+    {
+     "tick": 18760,
+     "source": "bullet",
+     "lives": 1,
+     "attributed": "bullet_unknown"
+    },
+    {
+     "tick": 20634,
+     "source": "bullet",
+     "lives": 0,
+     "attributed": "gunship"
+    }
+   ],
+   "waveTable": {
+    "1": {
+     "startTick": 133,
+     "clearTick": 1287,
+     "planned": 5,
+     "adj": null,
+     "fieldCountAtStart": 5,
+     "clearSecs": 19.233
+    },
+    "2": {
+     "startTick": 1420,
+     "clearTick": 2493,
+     "planned": 6,
+     "adj": null,
+     "fieldCountAtStart": 6,
+     "clearSecs": 17.883
+    },
+    "3": {
+     "startTick": 2626,
+     "clearTick": null,
+     "planned": 6,
+     "adj": {
+      "d": 0.890625,
+      "b": 0.98125,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 6,
+     "clearSecs": null
+    },
+    "4": {
+     "startTick": 3618,
+     "clearTick": 5000,
+     "planned": 8,
+     "adj": {
+      "d": 0.9937499999999999,
+      "b": 1.0374999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 1,
+     "clearSecs": 23.033
+    },
+    "5": {
+     "startTick": 5133,
+     "clearTick": 6451,
+     "planned": 7,
+     "adj": {
+      "d": 1.096875,
+      "b": 1.09375,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 7,
+     "clearSecs": 21.967
+    },
+    "6": {
+     "startTick": 6584,
+     "clearTick": 7666,
+     "planned": 12,
+     "adj": {
+      "d": 1.2,
+      "b": 1.15,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 5,
+     "clearSecs": 18.033
+    },
+    "7": {
+     "startTick": 7799,
+     "clearTick": 8641,
+     "planned": 13,
+     "adj": {
+      "d": 1.2,
+      "b": 1.15,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 13,
+     "clearSecs": 14.033
+    },
+    "8": {
+     "startTick": 8774,
+     "clearTick": null,
+     "planned": 14,
+     "adj": {
+      "d": 1.2,
+      "b": 1.15,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 15,
+     "clearSecs": null
+    },
+    "9": {
+     "startTick": 10201,
+     "clearTick": 11394,
+     "planned": 16,
+     "adj": {
+      "d": 1.2,
+      "b": 1.15,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 4,
+     "clearSecs": 19.883
+    },
+    "10": {
+     "startTick": 11527,
+     "clearTick": 12365,
+     "planned": 11,
+     "adj": {
+      "d": 1.2,
+      "b": 1.15,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 13,
+     "clearSecs": 13.967
+    },
+    "11": {
+     "startTick": 12493,
+     "clearTick": null,
+     "planned": 18,
+     "adj": {
+      "d": 1.2,
+      "b": 1.15,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 11,
+     "clearSecs": null
+    },
+    "12": {
+     "startTick": 13736,
+     "clearTick": null,
+     "planned": 19,
+     "adj": {
+      "d": 1.2,
+      "b": 1.15,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 7,
+     "clearSecs": null
+    },
+    "13": {
+     "startTick": 15256,
+     "clearTick": null,
+     "planned": 20,
+     "adj": {
+      "d": 1.2,
+      "b": 1.15,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 6,
+     "clearSecs": null
+    },
+    "14": {
+     "startTick": 17011,
+     "clearTick": 17963,
+     "planned": 22,
+     "adj": {
+      "d": 1.2,
+      "b": 1.15,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 6,
+     "clearSecs": 15.867
+    },
+    "15": {
+     "startTick": 18072,
+     "clearTick": 19896,
+     "planned": 16,
+     "adj": {
+      "d": 1.2,
+      "b": 1.15,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 21,
+     "clearSecs": 30.4
+    },
+    "16": {
+     "startTick": 20000,
+     "clearTick": null,
+     "planned": 12,
+     "adj": {
+      "d": 0.6,
+      "b": 0.9,
+      "mod": "gentle",
+      "lull": true,
+      "reason": "hit"
+     },
+     "fieldCountAtStart": 13,
+     "clearSecs": null
+    }
+   }
+  },
+  {
+   "seed": 80825,
+   "died": true,
+   "deathTick": 11750,
+   "ticks": 11750,
+   "totalHits": 3,
+   "killingBlow": {
+    "tick": 11750,
+    "source": "boss_splicer",
+    "clsExact": "SPLICER",
+    "clsPrimary": "SPLICER",
+    "monolithProbable": false,
+    "attribDetail": null,
+    "wave": 10,
+    "resources": {
+     "hitsTaken": 3,
+     "livesUsed": 3,
+     "weaponLevel": 3,
+     "shield": {
+      "hits": 0,
+      "timeLeft": 0
+     },
+     "activePowerups": [],
+     "bombs": null
+    },
+    "heavyweight": {
+     "boss": {
+      "kind": "splicer",
+      "alive": true,
+      "hp": 15,
+      "maxHp": 18,
+      "phase": 1,
+      "spawnWave": 10
+     },
+     "warden": null
+    },
+    "score": {
+     "kills": 342,
+     "score": 108422,
+     "combo": 0,
+     "maxCombo": 20
+    }
+   },
+   "bossDeaths": [
+    {
+     "kind": "monolith",
+     "tick": 6968
+    }
+   ],
+   "bossSpawns": [
+    {
+     "kind": "monolith",
+     "wave": 5,
+     "tick": 5719,
+     "hp": 64
+    },
+    {
+     "kind": "splicer",
+     "wave": 10,
+     "tick": 11724,
+     "hp": 18
+    }
+   ],
+   "hitLog": [
+    {
+     "tick": 5941,
+     "source": "rock_M",
+     "lives": 2,
+     "attributed": null
+    },
+    {
+     "tick": 6881,
+     "source": "bullet",
+     "lives": 1,
+     "attributed": "boss_monolith"
+    },
+    {
+     "tick": 11750,
+     "source": "boss_splicer",
+     "lives": 0,
+     "attributed": null
+    }
+   ],
+   "waveTable": {
+    "1": {
+     "startTick": 133,
+     "clearTick": 1314,
+     "planned": 5,
+     "adj": null,
+     "fieldCountAtStart": 6,
+     "clearSecs": 19.683
+    },
+    "2": {
+     "startTick": 1447,
+     "clearTick": 2739,
+     "planned": 6,
+     "adj": null,
+     "fieldCountAtStart": 6,
+     "clearSecs": 21.533
+    },
+    "3": {
+     "startTick": 2872,
+     "clearTick": null,
+     "planned": 6,
+     "adj": {
+      "d": 0.890625,
+      "b": 0.98125,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 6,
+     "clearSecs": null
+    },
+    "4": {
+     "startTick": 4112,
+     "clearTick": 5586,
+     "planned": 8,
+     "adj": {
+      "d": 0.9937499999999999,
+      "b": 1.0374999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 1,
+     "clearSecs": 24.567
+    },
+    "5": {
+     "startTick": 5719,
+     "clearTick": 7340,
+     "planned": 7,
+     "adj": {
+      "d": 1.096875,
+      "b": 1.09375,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 7,
+     "clearSecs": 27.017
+    },
+    "6": {
+     "startTick": 7473,
+     "clearTick": 8471,
+     "planned": 6,
+     "adj": {
+      "d": 0.6,
+      "b": 0.9,
+      "mod": "gentle",
+      "lull": true,
+      "reason": "hit"
+     },
+     "fieldCountAtStart": 5,
+     "clearSecs": 16.633
+    },
+    "7": {
+     "startTick": 8604,
+     "clearTick": 8679,
+     "planned": 8,
+     "adj": {
+      "d": 0.753125,
+      "b": 0.90625,
+      "mod": "gentle",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 8,
+     "clearSecs": 1.25
+    },
+    "8": {
+     "startTick": 8812,
+     "clearTick": 10028,
+     "planned": 10,
+     "adj": {
+      "d": 0.8562500000000001,
+      "b": 0.9624999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 11,
+     "clearSecs": 20.267
+    },
+    "9": {
+     "startTick": 10161,
+     "clearTick": 11591,
+     "planned": 12,
+     "adj": {
+      "d": 0.959375,
+      "b": 1.0187499999999998,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 14,
+     "clearSecs": 23.833
+    },
+    "10": {
+     "startTick": 11724,
+     "clearTick": null,
+     "planned": 10,
+     "adj": {
+      "d": 1.0625,
+      "b": 1.075,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 12,
+     "clearSecs": null
+    }
+   }
+  },
+  {
+   "seed": 80826,
+   "died": true,
+   "deathTick": 9485,
+   "ticks": 9485,
+   "totalHits": 3,
+   "killingBlow": {
+    "tick": 9485,
+    "source": "hunter",
+    "clsExact": "hunter",
+    "clsPrimary": "hunter",
+    "monolithProbable": false,
+    "attribDetail": null,
+    "wave": 8,
+    "resources": {
+     "hitsTaken": 3,
+     "livesUsed": 3,
+     "weaponLevel": 2,
+     "shield": {
+      "hits": 0,
+      "timeLeft": 0
+     },
+     "activePowerups": [],
+     "bombs": null
+    },
+    "heavyweight": {
+     "boss": null,
+     "warden": null
+    },
+    "score": {
+     "kills": 277,
+     "score": 90161,
+     "combo": 0,
+     "maxCombo": 20
+    }
+   },
+   "bossDeaths": [
+    {
+     "kind": "monolith",
+     "tick": 6964
+    }
+   ],
+   "bossSpawns": [
+    {
+     "kind": "monolith",
+     "wave": 5,
+     "tick": 6364,
+     "hp": 64
+    }
+   ],
+   "hitLog": [
+    {
+     "tick": 6793,
+     "source": "bullet",
+     "lives": 2,
+     "attributed": "boss_monolith"
+    },
+    {
+     "tick": 6928,
+     "source": "bullet",
+     "lives": 1,
+     "attributed": "boss_monolith"
+    },
+    {
+     "tick": 9485,
+     "source": "hunter",
+     "lives": 0,
+     "attributed": null
+    }
+   ],
+   "waveTable": {
+    "1": {
+     "startTick": 133,
+     "clearTick": 1261,
+     "planned": 5,
+     "adj": null,
+     "fieldCountAtStart": 5,
+     "clearSecs": 18.8
+    },
+    "2": {
+     "startTick": 1394,
+     "clearTick": 3329,
+     "planned": 6,
+     "adj": null,
+     "fieldCountAtStart": 6,
+     "clearSecs": 32.25
+    },
+    "3": {
+     "startTick": 3462,
+     "clearTick": 4642,
+     "planned": 6,
+     "adj": {
+      "d": 0.890625,
+      "b": 0.98125,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 6,
+     "clearSecs": 19.667
+    },
+    "4": {
+     "startTick": 4775,
+     "clearTick": 6231,
+     "planned": 8,
+     "adj": {
+      "d": 0.9937499999999999,
+      "b": 1.0374999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 8,
+     "clearSecs": 24.267
+    },
+    "5": {
+     "startTick": 6364,
+     "clearTick": 7475,
+     "planned": 7,
+     "adj": {
+      "d": 1.096875,
+      "b": 1.09375,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 7,
+     "clearSecs": 18.517
+    },
+    "6": {
+     "startTick": 7608,
+     "clearTick": 8157,
+     "planned": 6,
+     "adj": {
+      "d": 0.6,
+      "b": 0.9,
+      "mod": "gentle",
+      "lull": true,
+      "reason": "hit"
+     },
+     "fieldCountAtStart": 5,
+     "clearSecs": 9.15
+    },
+    "7": {
+     "startTick": 8290,
+     "clearTick": 9108,
+     "planned": 8,
+     "adj": {
+      "d": 0.753125,
+      "b": 0.90625,
+      "mod": "gentle",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 8,
+     "clearSecs": 13.633
+    },
+    "8": {
+     "startTick": 9241,
+     "clearTick": null,
+     "planned": 10,
+     "adj": {
+      "d": 0.8562500000000001,
+      "b": 0.9624999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 11,
+     "clearSecs": null
+    }
+   }
+  },
+  {
+   "seed": 80827,
+   "died": true,
+   "deathTick": 6349,
+   "ticks": 6349,
+   "totalHits": 3,
+   "killingBlow": {
+    "tick": 6349,
+    "source": "bullet",
+    "clsExact": "bullet_unknown",
+    "clsPrimary": "bullet_unknown",
+    "monolithProbable": false,
+    "attribDetail": {
+     "v": 9.84375,
+     "r": 0.22,
+     "recentMul": [
+      1.09375
+     ],
+     "matched": [
+      9
+     ],
+     "ambiguity": false
+    },
+    "wave": 5,
+    "resources": {
+     "hitsTaken": 3,
+     "livesUsed": 3,
+     "weaponLevel": 2,
+     "shield": {
+      "hits": 0,
+      "timeLeft": 0
+     },
+     "activePowerups": [],
+     "bombs": null
+    },
+    "heavyweight": {
+     "boss": null,
+     "warden": null
+    },
+    "score": {
+     "kills": 164,
+     "score": 45965,
+     "combo": 0,
+     "maxCombo": 20
+    }
+   },
+   "bossDeaths": [
+    {
+     "kind": "monolith",
+     "tick": 6325
+    }
+   ],
+   "bossSpawns": [
+    {
+     "kind": "monolith",
+     "wave": 5,
+     "tick": 5547,
+     "hp": 64
+    }
+   ],
+   "hitLog": [
+    {
+     "tick": 6018,
+     "source": "bullet",
+     "lives": 2,
+     "attributed": "boss_monolith"
+    },
+    {
+     "tick": 6196,
+     "source": "bullet",
+     "lives": 1,
+     "attributed": "boss_monolith"
+    },
+    {
+     "tick": 6349,
+     "source": "bullet",
+     "lives": 0,
+     "attributed": "bullet_unknown"
+    }
+   ],
+   "waveTable": {
+    "1": {
+     "startTick": 133,
+     "clearTick": null,
+     "planned": 5,
+     "adj": null,
+     "fieldCountAtStart": 5,
+     "clearSecs": null
+    },
+    "2": {
+     "startTick": 1701,
+     "clearTick": 3247,
+     "planned": 6,
+     "adj": null,
+     "fieldCountAtStart": 2,
+     "clearSecs": 25.767
+    },
+    "3": {
+     "startTick": 3380,
+     "clearTick": 3906,
+     "planned": 6,
+     "adj": {
+      "d": 0.890625,
+      "b": 0.98125,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 6,
+     "clearSecs": 8.767
+    },
+    "4": {
+     "startTick": 4039,
+     "clearTick": 5414,
+     "planned": 8,
+     "adj": {
+      "d": 0.9937499999999999,
+      "b": 1.0374999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 8,
+     "clearSecs": 22.917
+    },
+    "5": {
+     "startTick": 5547,
+     "clearTick": null,
+     "planned": 7,
+     "adj": {
+      "d": 1.096875,
+      "b": 1.09375,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 7,
+     "clearSecs": null
+    }
+   }
+  },
+  {
+   "seed": 80828,
+   "died": true,
+   "deathTick": 13034,
+   "ticks": 13034,
+   "totalHits": 3,
+   "killingBlow": {
+    "tick": 13034,
+    "source": "bullet",
+    "clsExact": "boss_splicer",
+    "clsPrimary": "SPLICER",
+    "monolithProbable": false,
+    "attribDetail": {
+     "v": 6.449999999999999,
+     "r": 0.22,
+     "recentMul": [
+      1.075
+     ],
+     "matched": [
+      6
+     ],
+     "ambiguity": false
+    },
+    "wave": 10,
+    "resources": {
+     "hitsTaken": 3,
+     "livesUsed": 3,
+     "weaponLevel": 3,
+     "shield": {
+      "hits": 0,
+      "timeLeft": 0
+     },
+     "activePowerups": [],
+     "bombs": null
+    },
+    "heavyweight": {
+     "boss": {
+      "kind": "splicer",
+      "alive": true,
+      "hp": 5,
+      "maxHp": 18,
+      "phase": 2,
+      "spawnWave": 10
+     },
+     "warden": null
+    },
+    "score": {
+     "kills": 481,
+     "score": 155852,
+     "combo": 0,
+     "maxCombo": 20
+    }
+   },
+   "bossDeaths": [
+    {
+     "kind": "monolith",
+     "tick": 7672
+    }
+   ],
+   "bossSpawns": [
+    {
+     "kind": "monolith",
+     "wave": 5,
+     "tick": 6370,
+     "hp": 64
+    },
+    {
+     "kind": "splicer",
+     "wave": 10,
+     "tick": 12732,
+     "hp": 18
+    }
+   ],
+   "hitLog": [
+    {
+     "tick": 7530,
+     "source": "bullet",
+     "lives": 2,
+     "attributed": "boss_monolith"
+    },
+    {
+     "tick": 7745,
+     "source": "bullet",
+     "lives": 1,
+     "attributed": "bullet_unknown"
+    },
+    {
+     "tick": 13034,
+     "source": "bullet",
+     "lives": 0,
+     "attributed": "boss_splicer"
+    }
+   ],
+   "waveTable": {
+    "1": {
+     "startTick": 133,
+     "clearTick": 1114,
+     "planned": 5,
+     "adj": null,
+     "fieldCountAtStart": 5,
+     "clearSecs": 16.35
+    },
+    "2": {
+     "startTick": 1247,
+     "clearTick": 3028,
+     "planned": 6,
+     "adj": null,
+     "fieldCountAtStart": 6,
+     "clearSecs": 29.683
+    },
+    "3": {
+     "startTick": 3161,
+     "clearTick": 4275,
+     "planned": 6,
+     "adj": {
+      "d": 0.890625,
+      "b": 0.98125,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 6,
+     "clearSecs": 18.567
+    },
+    "4": {
+     "startTick": 4408,
+     "clearTick": null,
+     "planned": 8,
+     "adj": {
+      "d": 0.9937499999999999,
+      "b": 1.0374999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 8,
+     "clearSecs": null
+    },
+    "5": {
+     "startTick": 6370,
+     "clearTick": 8047,
+     "planned": 7,
+     "adj": {
+      "d": 1.096875,
+      "b": 1.09375,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 2,
+     "clearSecs": 27.95
+    },
+    "6": {
+     "startTick": 8180,
+     "clearTick": 8680,
+     "planned": 6,
+     "adj": {
+      "d": 0.6,
+      "b": 0.9,
+      "mod": "gentle",
+      "lull": true,
+      "reason": "hit"
+     },
+     "fieldCountAtStart": 5,
+     "clearSecs": 8.333
+    },
+    "7": {
+     "startTick": 8813,
+     "clearTick": 9784,
+     "planned": 8,
+     "adj": {
+      "d": 0.753125,
+      "b": 0.90625,
+      "mod": "gentle",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 8,
+     "clearSecs": 16.183
+    },
+    "8": {
+     "startTick": 9917,
+     "clearTick": 11235,
+     "planned": 10,
+     "adj": {
+      "d": 0.8562500000000001,
+      "b": 0.9624999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 11,
+     "clearSecs": 21.967
+    },
+    "9": {
+     "startTick": 11368,
+     "clearTick": 12599,
+     "planned": 12,
+     "adj": {
+      "d": 0.959375,
+      "b": 1.0187499999999998,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 14,
+     "clearSecs": 20.517
+    },
+    "10": {
+     "startTick": 12732,
+     "clearTick": null,
+     "planned": 10,
+     "adj": {
+      "d": 1.0625,
+      "b": 1.075,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 13,
+     "clearSecs": null
+    }
+   }
+  },
+  {
+   "seed": 80829,
+   "died": true,
+   "deathTick": 7424,
+   "ticks": 7424,
+   "totalHits": 3,
+   "killingBlow": {
+    "tick": 7424,
+    "source": "bullet",
+    "clsExact": "bullet_unknown",
+    "clsPrimary": "bullet_unknown",
+    "monolithProbable": false,
+    "attribDetail": {
+     "v": 6.5625,
+     "r": 0.22,
+     "recentMul": [
+      1.09375
+     ],
+     "matched": [
+      6
+     ],
+     "ambiguity": false
+    },
+    "wave": 5,
+    "resources": {
+     "hitsTaken": 3,
+     "livesUsed": 3,
+     "weaponLevel": 2,
+     "shield": {
+      "hits": 0,
+      "timeLeft": 0
+     },
+     "activePowerups": [],
+     "bombs": null
+    },
+    "heavyweight": {
+     "boss": null,
+     "warden": null
+    },
+    "score": {
+     "kills": 202,
+     "score": 57455,
+     "combo": 0,
+     "maxCombo": 20
+    }
+   },
+   "bossDeaths": [
+    {
+     "kind": "monolith",
+     "tick": 7420
+    }
+   ],
+   "bossSpawns": [
+    {
+     "kind": "monolith",
+     "wave": 5,
+     "tick": 6264,
+     "hp": 64
+    }
+   ],
+   "hitLog": [
+    {
+     "tick": 6631,
+     "source": "bullet",
+     "lives": 2,
+     "attributed": "boss_monolith"
+    },
+    {
+     "tick": 7210,
+     "source": "bullet",
+     "lives": 1,
+     "attributed": "boss_monolith"
+    },
+    {
+     "tick": 7424,
+     "source": "bullet",
+     "lives": 0,
+     "attributed": "bullet_unknown"
+    }
+   ],
+   "waveTable": {
+    "1": {
+     "startTick": 133,
+     "clearTick": 1510,
+     "planned": 5,
+     "adj": null,
+     "fieldCountAtStart": 5,
+     "clearSecs": 22.95
+    },
+    "2": {
+     "startTick": 1643,
+     "clearTick": 3212,
+     "planned": 6,
+     "adj": null,
+     "fieldCountAtStart": 6,
+     "clearSecs": 26.15
+    },
+    "3": {
+     "startTick": 3345,
+     "clearTick": 4346,
+     "planned": 6,
+     "adj": {
+      "d": 0.890625,
+      "b": 0.98125,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 6,
+     "clearSecs": 16.683
+    },
+    "4": {
+     "startTick": 4479,
+     "clearTick": 6131,
+     "planned": 8,
+     "adj": {
+      "d": 0.9937499999999999,
+      "b": 1.0374999999999999,
+      "mod": "none",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 8,
+     "clearSecs": 27.533
+    },
+    "5": {
+     "startTick": 6264,
+     "clearTick": null,
+     "planned": 7,
+     "adj": {
+      "d": 1.096875,
+      "b": 1.09375,
+      "mod": "hard",
+      "lull": false,
+      "reason": "skilled"
+     },
+     "fieldCountAtStart": 7,
+     "clearSecs": null
+    }
+   }
+  }
+ ]
+}
