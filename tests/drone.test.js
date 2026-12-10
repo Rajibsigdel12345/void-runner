@@ -24,7 +24,7 @@ test("config: drone is a timed orbiting-ally type, wave-gated w8 with weight 8",
   assert.equal(CONFIG.powerup.firstWave.drone, 8);
   assert.equal(CONFIG.powerup.waveWeights.drone, 8);
   assert.ok(POWERUP_TYPES.includes("drone"));
-  assert.ok(POWERUP_TYPES[POWERUP_TYPES.length - 4] === "drone", "fourth-to-last (type order is a pin; ST-732/I802 appended nova, ST-733/I803 appended phase, ST-734/I806 appended repair LAST)");
+  assert.ok(POWERUP_TYPES[POWERUP_TYPES.length - 5] === "drone", "fifth-to-last (type order is a pin; ST-732/I802 appended nova, ST-733/I803 appended phase, ST-734/I806 appended repair, ST-735/I807 appended mirror LAST)");
   assert.ok(CONFIG.powerup.weights.drone === undefined, "base weights table untouched (7 types)");
   assert.equal(CONFIG.fx.palette.pickup.drone, 0xffe08a, "pickup palette pin");
 });

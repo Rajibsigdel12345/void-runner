@@ -1203,7 +1203,7 @@ function tick(dt, intent) {
   for (const e of world.drainEvents()) {
     eventTally[e.type] = (eventTally[e.type] || 0) + 1;
     const _fk = e.type === 'fire' && e.data && e.data.kind ? (e.data.kind === 'rail' ? 'railShot' : e.data.kind === 'plasma' ? 'plasmaShot' : e.data.kind === 'missile' ? 'missileLaunch' : 'shoot') : null; // I771/ST-722: per-weapon identity (cannon unchanged)
-    const cue = _fk || (e.type === 'powerup' && e.data && e.data.type === 'slowmo' ? 'slowmo' : e.type === 'powerup' && e.data && e.data.type === 'overdrive' ? 'overdrive' : e.type === 'powerup' && e.data && e.data.type === 'phase' ? 'phaseIn' : SFX_CUES[e.type]); // ST-057, I173: slow-mo pickup gets the cold shimmer; I803/ST-733: phase pickup gets the rising shimmer
+    const cue = _fk || (e.type === 'powerup' && e.data && e.data.type === 'slowmo' ? 'slowmo' : e.type === 'powerup' && e.data && e.data.type === 'overdrive' ? 'overdrive' : e.type === 'powerup' && e.data && e.data.type === 'phase' ? 'phaseIn' : e.type === 'powerup' && e.data && e.data.type === 'mirror' ? 'mirrorOn' : SFX_CUES[e.type]); // ST-057, I173: slow-mo pickup gets the cold shimmer; I803/ST-733: phase pickup gets the rising shimmer; I807/ST-735: mirror pickup gets the glass tick
     if (cue) audio.sfx(cue, e.data && e.data.pos ? e.data.pos : null);
     const haptic = e.type === 'hit' ? 'hit' : (e.type === 'gameover' || e.type === 'timeup') ? 'death' : e.type === 'bomb' ? 'bomb' : e.type === 'nova' ? 'bomb' : e.type === 'powerup' ? 'pickup' : null; // ST-322 (I353): touch haptics at the SFX dispatch (coarse + feature-gated inside haptics)
     if (haptic) haptics.pulse(haptic);

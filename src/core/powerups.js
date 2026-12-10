@@ -6,15 +6,15 @@
 import { CONFIG } from './config.js';
 import { v2, v2Len } from './math.js';
 
-export const POWERUP_TYPES = Object.freeze(['rapid', 'spread', 'shield', 'bomb', 'magnet', 'overdrive', 'slowmo', 'overcharge', 'drone', 'nova', 'phase', 'repair']); // I802/ST-732: nova = instant (in POWERUP_TYPES, NOT in TIMED - same shape as bomb)
-const TIMED = Object.freeze(['rapid', 'spread', 'shield', 'magnet', 'overdrive', 'slowmo', 'overcharge', 'drone', 'phase']);
+export const POWERUP_TYPES = Object.freeze(['rapid', 'spread', 'shield', 'bomb', 'magnet', 'overdrive', 'slowmo', 'overcharge', 'drone', 'nova', 'phase', 'repair', 'mirror']); // I802/ST-732: nova = instant (in POWERUP_TYPES, NOT in TIMED - same shape as bomb); I807/ST-735: mirror 13th (timed rim reflection)
+const TIMED = Object.freeze(['rapid', 'spread', 'shield', 'magnet', 'overdrive', 'slowmo', 'overcharge', 'drone', 'phase', 'mirror']); // I807/ST-735 (E137 P2): mirror is the 10th timed type (repair is instant - not here)
 
 export class PowerUpField {
   constructor(rng, cfg = CONFIG) {
     this.rng = rng;
     this.cfg = cfg;
     this.drops = [];
-    this.timeLeft = { rapid: 0, spread: 0, shield: 0, magnet: 0, overdrive: 0, slowmo: 0, overcharge: 0, drone: 0, phase: 0 };
+    this.timeLeft = { rapid: 0, spread: 0, shield: 0, magnet: 0, overdrive: 0, slowmo: 0, overcharge: 0, drone: 0, phase: 0, mirror: 0 };
     this.shieldHits = 0; // hits absorbed while the shield timer is alive
     this.pendingInstant = null; // 'bomb' queued for World
     this.nextId = 1;
@@ -151,7 +151,7 @@ export class PowerUpField {
 
   clear() {
     this.drops.length = 0; this.nextId = 1; // I190: fresh ID space per run
-    this.timeLeft = { rapid: 0, spread: 0, shield: 0, magnet: 0, overdrive: 0, slowmo: 0, overcharge: 0, drone: 0, phase: 0 };
+    this.timeLeft = { rapid: 0, spread: 0, shield: 0, magnet: 0, overdrive: 0, slowmo: 0, overcharge: 0, drone: 0, phase: 0, mirror: 0 };
     this.shieldHits = 0;
     this.pendingInstant = null;
   }

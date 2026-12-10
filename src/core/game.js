@@ -451,7 +451,7 @@ this.pulses = new PulseField(rng, cfg); // ST-667 (E115)
     }
     this.ship.step(dt, intent.thrust, intent.aimPoint);
     if (intent.firing) this.fireWeapon();
-    this.weapons.step(dt, this.powerups.active('magnet'), this.field.rocks);
+    this.weapons.step(dt, this.powerups.active('magnet'), this.field.rocks, this.powerups.active('mirror') ? { bounces: this.cfg.powerup.types.mirror.bounces, radius: this.cfg.arena.radius } : null); // I807/ST-735 (E137 P2): mirror rim reflection (player bullets only; allyWeapons L455 untouched)
     this.allyWeapons.step(dt, this.powerups.active('magnet'), this.field.rocks); // ST-702 (I750): age ally bullets (in-flight shots outlive the power-up)
     const droneOn = this.powerups.active('drone'); // ST-702 (I750)
     const allyShot = this.ally.step(dt, this.ship.pos, this.field.rocks, droneOn ? this._allyTargets() : [], droneOn);

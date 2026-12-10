@@ -34,6 +34,7 @@ const CUE_NAMES = [
   'novaBurst', // I802/ST-732 (E136 P1): nova radial blast
   'phaseIn', // I803/ST-733 (E136 P2): phase shift pickup
   'repairChime', // I806/ST-734 (E137 P1): repair pickup
+  'mirrorOn', // I807/ST-735 (E137 P2): mirror pickup (descending glass tick)
 ];
 
 test('state() reports uninitialized before init', (t) => {

@@ -18,6 +18,7 @@ const PU_STYLE = {
   overcharge: { letter: 'C', color: '#b06bff' }, // ST-701 (I749)
   drone: { letter: 'D', color: '#ffe08a' }, // ST-702 (I750)
   phase: { letter: 'P', color: '#d0ffd8' }, // I803/ST-733 (E136 P2)
+  mirror: { letter: 'K', color: '#dfe9ff' }, // I807/ST-735 (E137 P2): timed rim reflection (chip + drain bar via the chip builder)
 };
 
 const MOD_TAG = { fast: '#ff9a6b', small: '#6fe3ff', inward: '#8bff9e', big: '#c99eff' }; // I93: persistent active-modifier tag (labels -> strings.js I404); ST-228: big

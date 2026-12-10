@@ -104,7 +104,7 @@ test("drop cap: a full pool returns null without perturbing the RNG", () => {
 
 
 // ST-732 (I802): NOVA BURST - the 10th drop type: instant (like bomb), wave-gated w12.
-test("nova: config pin (instant, wave-gated w12, second-to-last in the type order)", () => {
+test("nova: config pin (instant, wave-gated w12, fourth-to-last in the type order)", () => {
   const t = CONFIG.powerup.types.nova;
   assert.equal(t.dur, 0, "nova is instant (no active timer, like bomb)");
   assert.equal(t.radius, 6.5);
@@ -113,7 +113,7 @@ test("nova: config pin (instant, wave-gated w12, second-to-last in the type orde
   assert.equal(CONFIG.powerup.waveWeights.nova, 6);
   assert.equal(CONFIG.powerup.weights.nova, undefined, "base weights table untouched (7 types)");
   assert.ok(POWERUP_TYPES.includes("nova"));
-  assert.equal(POWERUP_TYPES[POWERUP_TYPES.length - 3], "nova", "nova is third-to-last in the type order (pin; I803/ST-733 appended phase, I806/ST-734 appended repair LAST)");
+  assert.equal(POWERUP_TYPES[POWERUP_TYPES.length - 4], "nova", "nova is fourth-to-last in the type order (pin; I803/ST-733 appended phase, I806/ST-734 appended repair, I807/ST-735 appended mirror LAST)");
   assert.equal(CONFIG.fx.shakeTable.nova, 0.82, "shake rung (0.8 bulwarkDeath < 0.82 < 0.85 gunshipDeath)");
   assert.equal(CONFIG.fx.flashTable.nova, 0.3, "flash rung (below the bomb 0.35)");
   assert.equal(CONFIG.fx.palette.pickup.nova, 0x7d9dff, "pickup color");
@@ -161,14 +161,14 @@ test("nova: pickType determinism (same seed equal, diff seed unequal at w15)", (
   assert.notDeepEqual(seq(c), seq(a), "different seed -> different sequence");
 });
 // ST-733 (I803): PHASE SHIFT - the 11th drop type: 5 s intangibility, wave-gated w10.
-test("phase: config pin (5 s, wave-gated w10, LAST in the type order)", () => {
+test("phase: config pin (5 s, wave-gated w10, third-to-last in the type order)", () => {
   const t = CONFIG.powerup.types.phase;
   assert.equal(t.dur, 5, "phase lasts 5 s");
   assert.equal(CONFIG.powerup.firstWave.phase, 10);
   assert.equal(CONFIG.powerup.waveWeights.phase, 6);
   assert.equal(CONFIG.powerup.weights.phase, undefined, "base weights table untouched (7 types)");
   assert.ok(POWERUP_TYPES.includes("phase"));
-  assert.equal(POWERUP_TYPES[POWERUP_TYPES.length - 2], "phase", "phase is second-to-last in the type order (pin; I806/ST-734 appended repair LAST)");
+  assert.equal(POWERUP_TYPES[POWERUP_TYPES.length - 3], "phase", "phase is third-to-last in the type order (pin; I806/ST-734 appended repair, I807/ST-735 appended mirror LAST)");
   assert.equal(CONFIG.fx.palette.pickup.phase, 0xd0ffd8, "pickup color (luma 242.2 < 250, distinct from magnet 0x69f0ae)");
 });
 
@@ -216,7 +216,7 @@ function parkedWorld(seed) {
   return w;
 }
 
-test("repair: config pin (instant, wave-gated w8, LAST in the type order)", () => {
+test("repair: config pin (instant, wave-gated w8, second-to-last in the type order)", () => {
   const t = CONFIG.powerup.types.repair;
   assert.equal(t.dur, 0, "repair is instant (no active timer, like bomb)");
   assert.equal(t.points, 250, "at-max bonus is 250 flat");
@@ -224,7 +224,7 @@ test("repair: config pin (instant, wave-gated w8, LAST in the type order)", () =
   assert.equal(CONFIG.powerup.waveWeights.repair, 7);
   assert.equal(CONFIG.powerup.weights.repair, undefined, "base weights table untouched (7 types)");
   assert.ok(POWERUP_TYPES.includes("repair"));
-  assert.equal(POWERUP_TYPES[POWERUP_TYPES.length - 1], "repair", "repair is LAST in the type order (pin)");
+  assert.equal(POWERUP_TYPES[POWERUP_TYPES.length - 2], "repair", "repair is second-to-last in the type order (pin; I807/ST-735 appended mirror LAST)");
   assert.equal(CONFIG.fx.palette.pickup.repair, 0xff8fb0, "pickup color (rose, luma 169.2)");
   const f = new PowerUpField(new RNG(21), CONFIG);
   f.apply("repair");
@@ -301,6 +301,65 @@ test("repair: pickType determinism (same seed equal, diff seed unequal at w8)", 
   const b = new PowerUpField(new RNG(881), CONFIG);
   const c = new PowerUpField(new RNG(882), CONFIG);
   const seq = (f) => { const out = []; for (let i = 0; i < 50; i++) out.push(f.pickType(8)); return out; };
+  assert.deepEqual(seq(a), seq(b), "same seed -> same sequence");
+  assert.notDeepEqual(seq(c), seq(a), "different seed -> different sequence");
+});
+
+// I807/ST-735 (E137 P2): MIRROR - 10 s timed rim reflection, wave-gated w15, LAST in the type order
+test("mirror: config pin (10 s timed, wave-gated w15, LAST in the type order)", () => {
+  const t = CONFIG.powerup.types.mirror;
+  assert.equal(t.dur, 10, "mirror lasts 10 s");
+  assert.equal(t.bounces, 1, "one reflection per bullet");
+  assert.equal(CONFIG.powerup.firstWave.mirror, 15);
+  assert.equal(CONFIG.powerup.waveWeights.mirror, 6);
+  assert.equal(CONFIG.powerup.weights.mirror, undefined, "base weights table untouched (7 types)");
+  assert.ok(POWERUP_TYPES.includes("mirror"));
+  assert.equal(POWERUP_TYPES[POWERUP_TYPES.length - 1], "mirror", "mirror is LAST in the type order (pin)");
+  assert.equal(CONFIG.fx.palette.pickup.mirror, 0xdfe9ff, "pickup color (pale steel, luma 232.4)");
+  const f = new PowerUpField(new RNG(8071), CONFIG);
+  f.apply("mirror");
+  assert.ok(Object.prototype.hasOwnProperty.call(f.timeLeft, "mirror"), "mirror is TIMED (timeLeft set, unlike instant repair)");
+});
+
+test("mirror: pre-gate waves never roll mirror and the base table still rolls", () => {
+  const f = new PowerUpField(new RNG(8072), CONFIG);
+  const seen = {};
+  for (const wave of [0, 3, 5, 8, 14]) {
+    for (let i = 0; i < 3000; i++) {
+      const t = f.pickType(wave);
+      assert.notEqual(t, "mirror", "mirror rolled pre-gate at wave " + wave);
+      seen[t] = (seen[t] || 0) + 1;
+    }
+  }
+  assert.ok(seen.rapid > 0 && seen.spread > 0 && seen.bomb > 0, "base types still roll pre-gate: " + JSON.stringify(seen));
+});
+
+test("mirror: post-gate weight 6/143 share over 20k draws at w15 (seed 8073)", () => {
+  const f = new PowerUpField(new RNG(8073), CONFIG);
+  let n = 0;
+  for (let i = 0; i < 20000; i++) if (f.pickType(15) === "mirror") n++;
+  const p = n / 20000;
+  assert.ok(Math.abs(p - 6 / 143) < 0.01, "mirror share " + p + " ~ 0.042 (at w15: base 100 + overcharge 10 + drone 8 + nova 6 + phase 6 + repair 7 + mirror 6)");
+});
+
+test("mirror: active until expiry, refreshes (no stack), expires (seed 8074)", () => {
+  const f = new PowerUpField(new RNG(8074), CONFIG);
+  f.apply("mirror");
+  assert.ok(f.active("mirror"), "active right after pickup");
+  f.step(9, null);
+  assert.ok(f.active("mirror"), "still active at 9 s");
+  f.apply("mirror");
+  f.step(9, null);
+  assert.ok(f.active("mirror"), "refreshed - never stacks past dur");
+  f.step(2, null);
+  assert.equal(f.active("mirror"), false, "expired after refresh + 10 s");
+});
+
+test("mirror: determinism - same seed -> same w15 sequence (seeds 8075/8076)", () => {
+  const a = new PowerUpField(new RNG(8075), CONFIG);
+  const b = new PowerUpField(new RNG(8075), CONFIG);
+  const c = new PowerUpField(new RNG(8076), CONFIG);
+  const seq = (f) => { const out = []; for (let i = 0; i < 50; i++) out.push(f.pickType(15)); return out; };
   assert.deepEqual(seq(a), seq(b), "same seed -> same sequence");
   assert.notDeepEqual(seq(c), seq(a), "different seed -> different sequence");
 });

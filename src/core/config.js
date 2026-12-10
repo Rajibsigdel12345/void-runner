@@ -1463,9 +1463,10 @@ export const CONFIG = {
       drone: { dur: 10, orbitR: 1.6, spin: 1.6, range: 10, interval: 0.5, dmg: 1 }, // ST-702 (I750): orbiting support drone (10 s; fires 1 dmg cannon shots at nearby targets)
       phase: { dur: 5 }, // I803/ST-733 (E136 P2): phase shift - 5 s intangibility (isInvulnerable OR-gate)
       repair: { dur: 0, points: 250 }, // I806/ST-734 (E137 P1): repair - instant heal-or-bonus (one life back if count<max, else flat 250-pt bonus; NOT in TIMED - bomb/nova shape)
+      mirror: { dur: 10, bounces: 1 }, // I807/ST-735 (E137 P2): mirror - 10 s timed rim reflection (IN TIMED)
     },
-    firstWave: { overcharge: 4, drone: 8, nova: 12, phase: 10, repair: 8 }, // I802/ST-732: nova gates at w12 (zero-weight pre-gate keeps pre-gate rolls bit-identical)    // ST-701 (I749): wave gate - below it (or no wave arg) the type's weight is 0, so pre-gate tables are bit-identical (I130 zero-weight rule)
-    waveWeights: { overcharge: 10, drone: 8, nova: 6, phase: 6, repair: 7 } // ST-701 (I749): weight active from firstWave[t]; base weights table untouched; I802/ST-732: nova 6
+    firstWave: { overcharge: 4, drone: 8, nova: 12, phase: 10, repair: 8, mirror: 15 }, // I802/ST-732: nova gates at w12 (zero-weight pre-gate keeps pre-gate rolls bit-identical)    // ST-701 (I749): wave gate - below it (or no wave arg) the type's weight is 0, so pre-gate tables are bit-identical (I130 zero-weight rule)
+    waveWeights: { overcharge: 10, drone: 8, nova: 6, phase: 6, repair: 7, mirror: 6 } // ST-701 (I749): weight active from firstWave[t]; base weights table untouched; I802/ST-732: nova 6
   },
 
   // ST-073: adaptive quality - a rolling FPS monitor auto-downgrades FX high -> low
@@ -1684,7 +1685,7 @@ export const CONFIG = {
       hit:      [0xff6b57, 0xff8f7a, 0xffb4a4],  // ship damage
       bomb:     [0xfff3b0, 0xffd27a, 0xffffff],  // bright blast
       nova:     [0x7d9dff, 0x9db4ff, 0xcdd9ff],  // I802/ST-732: nova burst ramp (cool indigo->ice; NO luma-250 white - that stays with the bomb)
-      pickup: { rapid: 0xffc300, spread: 0xff9f43, shield: 0x53d8ff, bomb: 0xff5252, magnet: 0x69f0ae, overdrive: 0xff4dd8, slowmo: 0x9fe8ff, overcharge: 0xb06bff, drone: 0xffe08a, nova: 0x7d9dff, phase: 0xd0ffd8, repair: 0xff8fb0 }, // I802/ST-732: nova sparkle (luma 157.3, hue ~227 deg - >=30 deg from shield cyan / overdrive violet) // ST-177: per-type collect sparkle (matches powerupMesh orb colors); I308/ST-288: rapid synced 0xffe066 -> 0xffc300 to the I288/ST-272 mesh orb (collect-sparkle was flashing the pre-I288 yellow)
+      pickup: { rapid: 0xffc300, spread: 0xff9f43, shield: 0x53d8ff, bomb: 0xff5252, magnet: 0x69f0ae, overdrive: 0xff4dd8, slowmo: 0x9fe8ff, overcharge: 0xb06bff, drone: 0xffe08a, nova: 0x7d9dff, phase: 0xd0ffd8, repair: 0xff8fb0, mirror: 0xdfe9ff }, // I802/ST-732: nova sparkle (luma 157.3, hue ~227 deg - >=30 deg from shield cyan / overdrive violet) // ST-177: per-type collect sparkle (matches powerupMesh orb colors); I308/ST-288: rapid synced 0xffe066 -> 0xffc300 to the I288/ST-272 mesh orb (collect-sparkle was flashing the pre-I288 yellow)
       power:    [0xff5ad8, 0xff8ae8, 0xffb6f2],   // magenta overdrive
       bulletLevel: [0x7fe4ff, 0x8affc0, 0xd6f6ff],   // ST-123 weapon L1/L2/L3; ST-248: L1 = cockpit-cyan accent (0x59d8ff family, brighter for the bullet read); I460/ST-429 A1: L3 amber 0xffd27a -> ice-white 0xd6f6ff (hue ~205 deg vs threat red ~9 deg = ~164 deg separation; restores the cool-vs-warm bullet contract at max weapon - E59 research finding)
       railBullet: 0xffffff, // E133 (I793, ST-729): rail bolt head+trail (pure white energy beam; distinct from L1 0x7fe4ff / L2 0x8affc0 / L3 0xd6f6ff / hazard 0xff4a2a - separation table FROZEN WITH MEASUREMENT; was 0xd8f6ff ice-white-blue ST-694)

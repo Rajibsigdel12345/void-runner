@@ -61,6 +61,7 @@ export class Weapons {
       radius: w.bulletRadius,
       dmg: extra && typeof extra.dmg === 'number' ? extra.dmg : 1,
       pierce: extra && typeof extra.pierce === 'number' ? extra.pierce : 0,
+      bounces: 0, // I807/ST-735 (E137 P2): mirror rim-reflection budget (0 when mirror off)
       kind: w.kind,
       blastRadius: extra && typeof extra.blastRadius === 'number' ? extra.blastRadius : (w.blastRadius || 0), // ST-696 (I744): plasma AoE (0 = no blast; cannon/rail/missile bit-identical)
       dead: false,
@@ -71,7 +72,7 @@ export class Weapons {
 
   /** Step bullets; while `homing` (MAGNET) is on, each bullet gently steers toward the
    * nearest rock within homing.range (max turn homing.turn rad/s, speed preserved). */
-  step(dt, homing = false, rocks = null) {
+  step(dt, homing = false, rocks = null, mirror = null) {
     this.cooldown = Math.max(0, this.cooldown - dt);
     const hasRocks = !!(rocks && rocks.length);
     const hw = hasRocks ? this.spec.homing : null;
@@ -103,6 +104,24 @@ export class Weapons {
       }
       b.pos.x += b.vel.x * dt;
       b.pos.y += b.vel.y * dt;
+      // I807/ST-735 (E137 P2): MIRROR rim reflection - a bullet leaving the arena rim
+      // (dot > 0 radial out) reflects once per bullet; the dot > 0 guard spares inward-moving
+      // bullets (e.g. homing missiles outside the rim turning back in). Deterministic, no RNG.
+      if (mirror && b.bounces < mirror.bounces) {
+        const d = Math.hypot(b.pos.x, b.pos.y);
+        if (d > mirror.radius) {
+          const inv = 1 / (d || 1);
+          const nx = b.pos.x * inv, ny = b.pos.y * inv;
+          const dot = b.vel.x * nx + b.vel.y * ny;
+          if (dot > 0) {
+            b.vel.x -= 2 * dot * nx;
+            b.vel.y -= 2 * dot * ny;
+            b.pos.x = nx * mirror.radius;
+            b.pos.y = ny * mirror.radius;
+            b.bounces++;
+          }
+        }
+      }
       b.life -= dt;
       if (b.life <= 0) b.dead = true;
     }

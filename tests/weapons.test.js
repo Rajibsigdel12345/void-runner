@@ -134,3 +134,42 @@ test("weapons: default no-spec cannon bullet is dmg 1 pierce 0 kind cannon", () 
   assert.equal(b.pierce, 0);
   assert.equal(b.kind, "cannon");
 });
+
+// I807/ST-735 (E137 P2): MIRROR rim reflection (weapons.step 4th arg {bounces, radius})
+const MIR = { bounces: 1, radius: 2 };
+
+test('weapons: mirror reflects an outward rim bullet once (specular, snapped to rim)', () => {
+  const w = new Weapons();
+  const b = w.fire(v2(0, 0), 0); // +x
+  b.pos.x = MIR.radius + 0.1; // just outside the rim, moving out
+  const sp = Math.hypot(b.vel.x, b.vel.y);
+  w.step(DT, false, null, MIR);
+  assert.equal(b.bounces, 1, 'reflected once');
+  assert.ok(Math.abs(b.pos.x - MIR.radius) < 1e-9, 'snapped back onto the rim');
+  assert.ok(b.vel.x < 0, 'radial velocity reversed (inward)');
+  assert.ok(Math.abs(Math.hypot(b.vel.x, b.vel.y) - sp) < 1e-9, 'speed preserved');
+  // budget spent: a second rim crossing passes through
+  b.pos.x = MIR.radius + 0.5;
+  w.step(DT, false, null, MIR);
+  assert.equal(b.bounces, 1, 'budget exhausted - no second reflection');
+});
+
+test('weapons: mirror null leaves the bullet unreflected (pre-mirror path bit-identical)', () => {
+  const w = new Weapons();
+  const b = w.fire(v2(0, 0), 0);
+  b.pos.x = MIR.radius + 0.1;
+  w.step(DT, false, null, null);
+  assert.equal(b.bounces, 0, 'no bounce spent');
+  assert.ok(b.pos.x > MIR.radius, 'passed straight through the rim');
+  assert.ok(b.vel.x > 0, 'velocity unchanged');
+});
+
+test('weapons: inward-moving bullet beyond the rim is spared (dot>0 guard)', () => {
+  const w = new Weapons();
+  const b = w.fire(v2(0, 0), 0);
+  b.pos.x = MIR.radius + 0.5;
+  b.vel.x = -Math.abs(b.vel.x); // heading inward (e.g. a homing missile turning back)
+  w.step(DT, false, null, MIR);
+  assert.equal(b.bounces, 0, 'inward bullet not reflected');
+  assert.ok(b.vel.x < 0, 'velocity unchanged');
+});
