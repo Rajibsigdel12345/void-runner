@@ -1649,7 +1649,10 @@ if (st === STATE.PLAYING) spiresFx.update(dt); // ST-730 (E134, frozen while pau
     heldRadialAzR2.a = r2o.a;
     endlessBackDirOutR2 = r2o.backDir;
   }
-  chaseTargets(ship.pos, f, spdFrac, shipDistR2, CONFIG.arena.radius, CONFIG.camera, camModelOut, onPath ? railBackDir : endlessBackDirOutR2); // ST-525 (I559) campaign rail-aligned; ST-572 (I606, E87) endless damped radial direction (null inside the deadband -> bit-identical legacy)
+  // I820/ST-744 (improvement-pass item 7 V5): boss readability - reduce dolly during boss fights so the boss reads bigger on screen; temporarily swap rimScale to bossRimScale when a boss is alive, call, swap back (non-boss frames bit-identical)
+  const bossAlive = world.boss && world.boss.alive;
+  if (bossAlive) { const _rs = CONFIG.camera.dolly.rimScale; CONFIG.camera.dolly.rimScale = CONFIG.camera.dolly.bossRimScale; chaseTargets(ship.pos, f, spdFrac, shipDistR2, CONFIG.arena.radius, CONFIG.camera, camModelOut, onPath ? railBackDir : endlessBackDirOutR2); CONFIG.camera.dolly.rimScale = _rs; }
+  else chaseTargets(ship.pos, f, spdFrac, shipDistR2, CONFIG.arena.radius, CONFIG.camera, camModelOut, onPath ? railBackDir : endlessBackDirOutR2); // ST-525 (I559) campaign rail-aligned; ST-572 (I606, E87) endless damped radial direction (null inside the deadband -> bit-identical legacy)
   // ST-219: state-tied camera feel - MENU orbit drift + 2-5% aim lead (eased + capped; dodge-read rule)
   if (st === STATE.MENU && !motionOff) menuOrbitA += dt * CONFIG.camera.menuOrbitRate; // slow drift, motion-gated
   let camTX = camModelOut.camX, camTY = camModelOut.camY, camTZ = camModelOut.camZ;

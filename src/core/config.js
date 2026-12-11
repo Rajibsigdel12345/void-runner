@@ -1800,6 +1800,7 @@ export const CONFIG = {
     dolly: {
       startFrac: 0.55,     // dolly begins past this dist/arenaR fraction (0..1)
       rimScale: 1.7,       // offset + look-ahead scale at the rim (9 -> 15.3, 13 -> 22.1)
+      bossRimScale: 1.2,   // I820/ST-744 (improvement-pass item 7 V5): boss readability - reduce dolly during boss fights so the boss reads bigger on screen; 1.2 vs the normal 1.7 rimScale pulls the camera closer during boss fights (render/feel-only, zero core/RNG/draw-call changes; non-boss frames bit-identical via the swap gate in main.js)
       pow: 2,              // smoothstep shaping exponent (soft ramp into the rim)
       speed: {             // ST-525 (I559): speed dolly (CAM-1 "zoom out on the boost")
         boost: 1.10        // uniform extra scale of height+dolly-back at full speed; ss = 1 at rest (rest pins stay EXACT). Audit-tuned I559: rim dolly dormant on the campaign rail (s = 1.000 across all 5 levels) -> boost dolly is the primary depth lever there
