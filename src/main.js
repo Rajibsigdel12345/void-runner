@@ -612,12 +612,20 @@ toastEl.setAttribute('aria-live', 'polite');
 toastEl.style.cssText = 'position:fixed;left:50%;bottom:calc(9% + 40px);transform:translateX(-50%);z-index:60;font:calc(12px * var(--vr-fs,1))/1.4 ui-monospace,monospace;letter-spacing:.08em;color:#9fb4d8;background:rgba(4,6,15,0.7);padding:6px 12px;border-radius:4px;pointer-events:none;opacity:0;transition:opacity .25s;';
 document.body.appendChild(toastEl);
 let toastTimer = 0;
+const toastQueue = []; // ST-749 (V8): toast queue so SLOWMO + WEAPON LEVEL don't collide
 function toast(msg) {
-  toastEl.textContent = msg;
-  if (motionOff) toastEl.style.transition = 'none'; // reduced motion: no fade
-  toastEl.style.opacity = '1';
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { toastEl.style.opacity = '0'; }, 3000);
+  toastQueue.push(msg);
+  if (toastQueue.length > 1) return; // already showing one; wait for it to clear
+  const next = () => {
+    if (toastQueue.length === 0) return;
+    const msg = toastQueue.shift();
+    toastEl.textContent = msg;
+    if (motionOff) toastEl.style.transition = 'none'; // reduced motion: no fade
+    toastEl.style.opacity = '1';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toastEl.style.opacity = '0'; next(); }, 3000);
+  };
+  next();
 }
 // ST-443 (I476): pooled top-center camera-mode chip - ONE element, opacity-only fade ~1.2 s, reduced-motion safe (mirrors the toast pattern)
 const camChipEl = document.createElement('div');

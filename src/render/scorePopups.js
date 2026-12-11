@@ -9,6 +9,7 @@ export function createScorePopups(root, camera) {
   const scratch = new THREE.Vector3();
   const els = [];
   const items = [];
+  let now = 0; // ST-748 (V8): wall-clock for popup stagger window
 
   for (let i = 0; i < POOL; i++) {
     const el = document.createElement('div');
@@ -21,8 +22,11 @@ export function createScorePopups(root, camera) {
     ].join(';');
     root.appendChild(el);
     els.push(el);
-    items.push({ t: 0, x: 0, y: 0, active: false, big: false, gold: false, od: false, color: null, small: false }); // I799/ST-731: damage-type tells
+    items.push({ t: 0, x: 0, y: 0, active: false, big: false, gold: false, od: false, color: null, small: false, stagger: 0 }); // I799/ST-731: damage-type tells; ST-748 V8: popup stagger
   }
+
+  let lastAdd = -10; // ST-748 (V8): popup stagger clock - two adds within 0.18 s get a small vertical offset
+  let stagger = 0;
 
   // add(x, y, text, {big}): world coords, y is the arena z axis.
   function add(x, y, text, opts) {
@@ -33,6 +37,9 @@ export function createScorePopups(root, camera) {
       for (const o of items) if (o.t > it.t) it = o;
     }
     it.x = x; it.y = y; it.t = 0; it.active = true; it.big = !!(opts && opts.big); it.gold = !!(opts && opts.gold); it.od = !!(opts && opts.od); it.color = (opts && opts.color) || null; it.small = !!(opts && opts.small); // ST-057 + I799/ST-731 (E135 P1): tell color/size
+    // ST-748 (V8): simultaneous popups stagger vertically (up to 40 px, one step per recent add) so they don't overlap.
+    it.stagger = (now - lastAdd < 0.35) ? (stagger++ % 5) * 10 : 0;
+    lastAdd = now;
     const el = els[items.indexOf(it)];
     el.textContent = text;
     el.style.fontSize = it.small ? 'calc(12px * var(--vr-fs,1))' : it.big ? 'calc(22px * var(--vr-fs,1))' : 'calc(15px * var(--vr-fs,1))'; // I161: font-scale + I799: small tells
@@ -42,10 +49,12 @@ export function createScorePopups(root, camera) {
   function clear() {
     for (const it of items) it.active = false;
     for (const el of els) el.style.opacity = '0';
+    lastAdd = -10; stagger = 0; // ST-748 (V8): reset stagger clock on run reset
   }
 
   // sync(dt, motionOff): advance ages and reproject active popups.
   function sync(dt, motionOff) {
+    now += dt;
     let any = false;
     for (const it of items) { if (it.active) { any = true; break; } }
     if (!any) return;
@@ -70,8 +79,10 @@ export function createScorePopups(root, camera) {
       const popP = Math.min(1, p / 0.3);
       const scale = motionOff ? 1 : 0.5 + 0.5 * (1 - Math.pow(1 - popP, 3));
       const fade = p < 0.12 ? p / 0.12 : p < 0.55 ? 1 : Math.pow(Math.max(0, (1 - p) / 0.45), 1.4);
+      // ST-748 (V8): vertical stagger for simultaneous popups (skipped under reduced motion)
+      const stagger = motionOff ? 0 : (it.stagger || 0);
       el.style.left = sx.toFixed(1) + 'px';
-      el.style.top = (sy - rise).toFixed(1) + 'px';
+      el.style.top = (sy - rise - stagger).toFixed(1) + 'px';
       el.style.transform = 'translate(-50%,-50%) scale(' + scale.toFixed(3) + ')';
       el.style.opacity = String(fade);
     }
