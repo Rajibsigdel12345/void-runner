@@ -6,7 +6,7 @@ export function createTutorialHint(root, opts = {}) {
   const el = document.createElement('div');
   el.id = 'tutorial-hint';
   el.style.cssText = [
-    'position:fixed', 'left:0', 'right:0', 'bottom:9%', 'z-index:9',
+    'position:fixed', 'left:0', 'right:0', touch ? 'bottom:max(9%,100px)' : 'bottom:9%', 'z-index:9', // ST-740 (I816) G3: on touch, lift above the corner-button band - the ~95-char hint spans full width at bottom:9% (35px at 390h landscape), landing inside the FIRE/PAUSE band (16-92px from bottom); 100px clears the 92px button top in both orientations; desktop unchanged
     'pointer-events:none', 'text-align:center', 'user-select:none',
     'font-family:"Segoe UI",system-ui,sans-serif', 'font-weight:600',
     'font-size:calc(15px * var(--vr-fs,1))', 'letter-spacing:3px', 'color:#9fd0ff',

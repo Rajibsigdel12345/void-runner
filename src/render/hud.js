@@ -199,6 +199,7 @@ export function createHUD(root) {
     const brOn = world.mode === 'bossrush';
     if (brOn !== this._brOn) {
       this._brOn = brOn;
+      wave.style.display = brOn ? 'none' : ''; // ST-740 (I816) G2: suppress the WAVE label in boss rush - the 2nd waveBox line (#hud-bosses ~42-61px) collided with the bossHealth nameplate pinned top:54px center (bossHealth.js L6); hidden, the chip is the 1st line (20-39px), clearing the nameplate by 15px; wave number still announced by the wave banner
       bossBox.style.display = brOn ? 'block' : 'none';
       cache['brN'] = null;
     }
