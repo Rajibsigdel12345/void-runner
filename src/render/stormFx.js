@@ -110,8 +110,10 @@ export function createStormFx(scene, cfg) {
       const u = Math.min(1, t / cfg.strikeDur);
       ring.visible = true; disk.visible = true; bolt.visible = true; column.visible = true;
       bolt.material.opacity = (reduced ? 0.5 : 0.85) * (1 - u);
-      column.material.opacity = (reduced ? 0.15 : 0.28) * (1 - u);
-      disk.material.opacity = 0.5 * (1 - u * 0.6);
+      // ST-746 (V6): strike column brighter (0.28 -> 0.5) + a white-hot core
+      // flash at impact so the column reads "danger now" vs the warm sky, not a faint band
+      column.material.opacity = (reduced ? 0.15 : 0.5) * (1 - u);
+      disk.material.opacity = (0.5 + 0.4 * (1 - u)) * (1 - u * 0.6);
       disk.scale.setScalar(R * (0.6 + 0.5 * u));
       ring.material.opacity = 0.35 * (1 - u);
       ring.material.color.copy(COLD);
