@@ -1,0 +1,11 @@
+{
+ "tag": "base",
+ "nan": 0,
+ "brightFrac": 0.05928,
+ "hotFrac": 0.19246,
+ "p50": 54.66,
+ "p99": 221.44,
+ "max": 255,
+ "consoleErrs": 0,
+ "errs": []
+}

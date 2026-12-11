@@ -1,0 +1,11 @@
+{
+ "tag": "tuned",
+ "nan": 0,
+ "brightFrac": 0.0587,
+ "hotFrac": 0.19108,
+ "p50": 54.23,
+ "p99": 221.44,
+ "max": 246.8,
+ "consoleErrs": 0,
+ "errs": []
+}

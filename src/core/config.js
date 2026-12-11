@@ -1763,8 +1763,8 @@ export const CONFIG = {
   // ONLY the starfield RNG (isolated; sim stream untouched).
   starfield: {
     seed: 1337,                 // I04-era seed; drives only the starfield RNG
-    near: { count: 280, rMin: 90, rMax: 130, size: 3.2, color: 0xe8f1ff, opacity: 0.95, parallax: 0.25 },
-    far:  { count: 520, rMin: 140, rMax: 230, size: 2.2, color: 0x9db4ff, opacity: 0.7, parallax: 0.6 },
+    near: { count: 280, rMin: 90, rMax: 130, size: 1.8, color: 0xe8f1ff, opacity: 0.75, parallax: 0.25 }, // ST-741 (I817) V1: size 3.2->1.8 (-44%) / opacity 0.95->0.75 (tame the bokeh)
+    far:  { count: 520, rMin: 140, rMax: 230, size: 1.2, color: 0x9db4ff, opacity: 0.55, parallax: 0.6 }, // ST-741 (I817) V1: size 2.2->1.2 (-45%) / opacity 0.7->0.55
     knot: { u: 0.65, latDeg: 4, sizeUDeg: 24, sizeLatDeg: 16, p: 0.25, bright: 1.15 },
     secondary: { u: 0.18, latDeg: 4, sizeUDeg: 10, sizeLatDeg: 7, p: 0.05, bright: 1.12 }, // v6 secondary knot (ST-434 B3 below)
     // ST-434 (I466) B3: 3-layer star pattern (core/glow/flare) - the flare layer for the

@@ -282,7 +282,7 @@ function makeShell(cfg, rng, glow) {
     pos[i * 3 + 2] = s * Math.sin(theta) * r;
     phase[i] = rng.next() * Math.PI * 2;
     speed[i] = rng.range(0.5, 2.2);
-    scale[i] = rng.range(0.7, 1.4) * bright; // I366: clump stars slightly brighter
+    scale[i] = rng.range(0.85, 1.2) * bright; // I366: clump stars slightly brighter; ST-741 (I817) V1: variance 0.7-1.4 -> 0.85-1.2 (spread 2.0x -> 1.4x)
   }
   if (isWebGPU()) {
     // I497 (ST-463): TSL instanced sprite shell (webgpu arm only) - probe-verified recipe
