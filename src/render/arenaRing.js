@@ -8,7 +8,8 @@
 // slim (I264: 0x4059e0 op 0.42; pre-I264 0x4a6cff op 0.55; DoubleSide, depthWrite false, y 0.03) and
 // VR_ArenaRing_Ticks (12 wedge ticks at the major seams, r 0.895-0.93) renders
 // a brighter MeshBasic that CROSSES the 0.72 bloom threshold = the intended
-// neon accent (band luma stays below). Ticks sit 5 mm above the band -
+// neon accent (band luma stays below). BUG813: the "neon" read as white-square
+// artifacts in play - softened to opacity 0.1 (see tickMat). Ticks sit 5 mm above the band -
 // no z-fight. Fallback: if the ticks node is missing (v1 GLB) the old
 // single-mesh behavior is kept.
 import * as THREE from 'three';
@@ -28,7 +29,7 @@ export function createArenaRing(scene, radius) {
   const tickMat = new THREE.MeshBasicMaterial({
     color: TICK_COLOR,
     transparent: true,
-    opacity: 0.9,
+    opacity: 0.1, // BUG813 side patch: 0.9 rendered as white blobs ("white squares on the rim") - bloom saturates the core at any opacity >= ~0.2 (measured: 0.35/0.5 cores identical at ~210 luma regardless of color); 0.1 = pale-blue rim accent (measured core 163,170,224 vs band 99,100,206), no white-square read
     vertexColors: true, // I299 (ST-281): read the baked COLOR_0 (bright neon rim)
     side: THREE.DoubleSide,
     depthWrite: false,
