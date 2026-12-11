@@ -98,6 +98,13 @@ export const CONFIG = {
       rim: 0x0b0908,    // edge base; sRGB luma 9.4 - recedes into the boundary ring
       midT: 0.65,       // mid-stop position along the center->rim radius
       y: -0.02,         // just below the grid lines (y=0) - no z-fight
+      // I819 (ST-743, improvement-pass V2+V3): identity floor tint - the disc renders
+      // floor_surface.png x this multiplier (MeshBasicMaterial color, theme-driven per
+      // frame). floor_surface.png is warm brown (mean RGB 20/17/15, R>G>B), so the
+      // untinted identity disc (white = no tint) is the "muddy brown smudge" the
+      // figure-ground report flags; a cool B>=R multiplier flips the rendered mottling
+      // cool so the warm Mk.II ship separates by hue. Dark-but-cool base, not brown.
+      tint: 0xa8c4dc, // cool steel-blue identity tint (B/R 1.31 flips the warm PNG cool)
     },
   },
 

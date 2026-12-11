@@ -255,7 +255,7 @@ function applyTheme(theme) {
   stars.uniforms[1].uColor.value.setHex(theme ? theme.stars : _starFar.getHex());
   if (stars.uniforms[2]) stars.uniforms[2].uColor.value.setHex(theme ? theme.stars : _starFlare.getHex()); // ST-434 (I466) B3: flare follows the star tint
   grid.material.color.setHex(theme ? theme.grid : 0xffffff);
-  if (floorDisc) floorDisc.material.color.setHex(theme ? theme.floor : 0xffffff);
+  if (floorDisc) floorDisc.material.color.setHex(theme ? theme.floor : CONFIG.arena.floorDisc.tint); // I819 (ST-743): identity disc = cool tint (floor_surface.png is warm brown; the tint flips the figure-ground)
 }
 
 // --- gameplay (I12: World orchestrates core; render layer only syncs visuals) ---
@@ -292,7 +292,7 @@ const zoneTheme = createZoneTheme( // ST-455 (I488): zone palette crossfade driv
     dust.setOpacity(s.opacity * 0.18); // ST-682: band 0 / MENU paint opacity 0 -> hidden
   },
   CONFIG.zoneTheme.blendDur,
-  { sky: 0x000000, grid: 0xffffff, floor: 0xffffff, accent: 0xdfe9ff }, // identity bases (E60: dome sky irrelevant at opacity 0)
+  { sky: 0x000000, grid: 0xffffff, floor: CONFIG.arena.floorDisc.tint, accent: 0xdfe9ff }, // identity bases (E60: dome sky irrelevant at opacity 0); I819 (ST-743): floor = cool identity tint (floor_surface.png is warm brown - the figure-ground report's "muddy brown base")
   (theme) => { // discrete star tint on target change (E60 precedent; stars not blended)
     stars.uniforms[0].uColor.value.setHex(theme ? theme.stars : _starNear.getHex());
     stars.uniforms[1].uColor.value.setHex(theme ? theme.stars : _starFar.getHex());
