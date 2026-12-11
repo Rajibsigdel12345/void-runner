@@ -1620,7 +1620,7 @@ export const CONFIG = {
     },
     particleSprite: {         // ST-394 (E53): soft radial sprite for the shared particle pool (was flat square points)
       enable: true,           // false = the legacy flat square point (the I423 ground-truth gap)
-      size: 0.52,             // point size (world u, size-attenuated) - UP from 0.32 (the soft core is smaller than the full point)
+      size: 0.4,              // point size (world u, size-attenuated) - DOWN from 0.52 (ST-746 V4: the shared sprite size was the "white blob" - a smaller soft core lets the per-kind muzzle colors [I771] read instead of a saturated white dot)
     },
     engineTrail: {           // I213: engine trail emission (ST-213; core/engineTrail.js)
       rate: 14,               // puffs/s at full thrust
