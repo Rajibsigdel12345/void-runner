@@ -1,0 +1,10 @@
+ok   clickedReplays
+ok   clickedDemo
+ok   kill.hitStop > 0 (trigger fires on kill)
+ok   console 0 err
+ok   ship x finite
+ok   ship y finite
+ok   ship z finite
+killRow={"flash":0,"shake":0,"punch":1,"hitStop":1,"fovKick":0,"ring":1} hitStopCount=1 polls=1 state=REPLAY console err/warn=0/0
+SMOKE818 PASS
+EXIT=0

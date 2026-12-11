@@ -1594,6 +1594,7 @@ export const CONFIG = {
       bossDeath: 0.09,        // hit-stop when the boss dies
       bomb: 0.07,             // hit-stop on a bomb blast
       bossPhase2: 0.04,       // ST-217: hit-stop on boss enrage (phase 2) entry (30-50 ms research window)
+      kill: 0.02,             // ST-742 (I818): hit-stop on a kill - Nijman ~20 ms impact pause (fxCount>0 gate = skipped at FX off)
     },
     fovKick: {                // ST-082: dynamic FOV kick on high-impact events (degrees)
       decay: 5,               // kick decay (1/s, exponential)

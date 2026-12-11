@@ -1,0 +1,24 @@
+{
+ "hitStopCount": 1,
+ "polls": 1,
+ "S": {
+  "state": "REPLAY",
+  "killRow": {
+   "flash": 0,
+   "shake": 0,
+   "punch": 1,
+   "hitStop": 1,
+   "fovKick": 0,
+   "ring": 1
+  },
+  "ship": {
+   "x": 14.956068947862905,
+   "y": 0.4,
+   "z": 15.789952596923754
+  }
+ },
+ "console": {
+  "errors": [],
+  "warnings": []
+ }
+}
