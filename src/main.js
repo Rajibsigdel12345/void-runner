@@ -519,6 +519,7 @@ let fxCount = 0;
 let _exhaustAcc = 0; // I771/ST-722: missile exhaust throttle
 let _burnEmberAcc = 0; let _burnEmberIdx = 0; let _lastBurnKey = null; // E133 (I793, ST-729): plasma-burn ember throttle + change-driven coat key
 let motionOff = false;
+let shakeBoot = false; // I815 R2: createShake lands at L842 - applySettings guards its setMaster call until then
 let camMode = 'chase'; // ST-416 (I446): active camera mode ('chase'|'overview'|'cockpit'); set in applySettings, cycled by V
 let camModeBooted = false; // ST-443 (I476): the boot applySettings (persisted mode) is not a user change - never chip
 let liveSettings = storage.getSettings(); // ST-026: settings panel keeps this fresh (audio consumes in I27)
@@ -587,6 +588,7 @@ function applySettings(s) {
   // ST-225: FX tier state (fxCount / bloom / DPR) now lives in applyFxTier below - unrelated
   // settings changes (volume etc.) can no longer revert an auto-downgraded tier.
   motionOff = s.reducedMotion === true;
+  if (shakeBoot) shake.setMaster(s.screenShake !== false ? CONFIG.fx.shake : 0); // I815 R2: camera shake on/off (independent of reducedMotion; master 0 = trigger no-ops)
   const prevCamMode = camMode;
   camMode = (s.cameraMode === 'overview' || s.cameraMode === 'cockpit') ? s.cameraMode : 'chase'; // ST-416 (I446): validate + fall back to chase
   if (camModeBooted && camMode !== prevCamMode) camChip(tr('toast.cammode', { mode: tr('settings.camera_mode.' + camMode) })); // ST-443 (I476): chip on change from BOTH the V hotkey and the settings panel (both land here); boot never fires
@@ -841,6 +843,7 @@ fxPreviewFn = (tier) => { // ST-067: show the new tier immediately (arena center
 // Screen shake (ST-025): core envelope, render layer applies the camera offset.
 const shake = createShake({ master: CONFIG.fx.shake, decay: CONFIG.fx.shakeDecay, amplitude: CONFIG.fx.shakeAmplitude }, new RNG(0x57ab));
 const shakeOff = { x: 0, y: 0, z: 0 };
+shakeBoot = true; shake.setMaster(liveSettings.screenShake !== false ? CONFIG.fx.shake : 0); // I815 R2: apply the saved shake setting now that shake exists
 const punch = createPunch({ decay: CONFIG.fx.punch.decay, amplitude: CONFIG.fx.punch.amplitude }); // ST-081: directed camera jolt
 const _kpd = { x: 0, y: 0, z: 0 }; // ST-221 (I224): kill-punch direction scratch (no per-kill allocation)
 const _killCh = { punch: 0, ring: 0 }; // ST-238 (I245): kill juice-channel scratch (no per-kill allocation)

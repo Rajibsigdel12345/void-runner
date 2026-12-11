@@ -122,6 +122,13 @@ export function createSettingsPanel(storage, onChange, onFxPreview) {
   rm.addEventListener('change', () => emit({ reducedMotion: rm.checked }));
   visCard.appendChild(rm);
 
+  const ssRow = row(t('settings.screen_shake'), visCard); // I815 R2: camera shake on/off (Nuclear Throne nausea precedent; independent of reducedMotion)
+  const ss = document.createElement('input');
+  ss.type = 'checkbox'; ss.checked = s0.screenShake !== false;
+  ss.setAttribute('aria-label', t('settings.screen_shake_aria'));
+  ss.addEventListener('change', () => emit({ screenShake: ss.checked }));
+  visCard.appendChild(ss);
+
   const fontRow = row(t('settings.font_scale'), visCard); // I70: UI text scale (applied as --vr-fs); ST-375
   const fontSel = document.createElement('select');
   for (const sc of FONT_SCALES) {
@@ -248,6 +255,7 @@ export function createSettingsPanel(storage, onChange, onFxPreview) {
     sfx.checked = s.sfx;
     fxSel.value = s.fx;
     rm.checked = s.reducedMotion;
+    ss.checked = s.screenShake !== false; // I815 R2
     fontSel.value = String(s.fontScale); // I70
     cues.checked = s.shapeCues; // I155
     music.checked = s.music; // I158
@@ -273,6 +281,7 @@ export function createSettingsPanel(storage, onChange, onFxPreview) {
     fxRow.firstChild.data = t('settings.fx'); // firstChild = the label text node (the fxAuto marker span is a child)
     for (const opt of fxSel.options) opt.textContent = t('settings.fx.' + opt.value);
     rmRow.textContent = t('settings.reduced_motion'); rm.setAttribute('aria-label', t('settings.reduced_motion_aria'));
+    ssRow.textContent = t('settings.screen_shake'); ss.setAttribute('aria-label', t('settings.screen_shake_aria')); // I815 R2
     fontRow.textContent = t('settings.font_scale'); fontSel.setAttribute('aria-label', t('settings.font_scale_aria'));
     for (const opt of fontSel.options) opt.textContent = t('settings.font_scale.' + (opt.value === '1' ? 'normal' : opt.value === '1.25' ? 'large' : 'xl'));
     cuesRow.textContent = t('settings.shape_cues'); cues.setAttribute('aria-label', t('settings.shape_cues_aria'));

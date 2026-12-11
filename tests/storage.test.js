@@ -93,6 +93,7 @@ test('storage: settings validate and clamp bad values', () => {
   assert.equal(a.setSettings({ volume: -1 }).volume, 0);
   assert.equal(a.setSettings({ fx: 'ultra' }).fx, DEFAULT_SETTINGS.fx);
   assert.equal(a.setSettings({ reducedMotion: 'yes' }).reducedMotion, DEFAULT_SETTINGS.reducedMotion);
+  assert.equal(a.setSettings({ screenShake: 'yes' }).screenShake, DEFAULT_SETTINGS.screenShake); // I815 R2: bad value rejected -> default true
 });
 
 

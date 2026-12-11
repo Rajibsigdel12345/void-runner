@@ -200,6 +200,7 @@ export const STRINGS = {
     'settings.fx.low': 'LOW',
     'settings.fx.off': 'OFF',
     'settings.reduced_motion': 'REDUCED MOTION',
+    'settings.screen_shake': 'SCREEN SHAKE',
     'settings.camera_mode': 'CAMERA',
     'settings.camera_mode.chase': 'CHASE',
     'settings.camera_mode.overview': 'OVERVIEW',
@@ -214,6 +215,7 @@ export const STRINGS = {
     'settings.aim_sens': 'TOUCH AIM',
     'settings.aim_sens_aria': 'Touch aim sensitivity', // I685 (side patch 3)
     'settings.reduced_motion_aria': 'Reduced motion',
+    'settings.screen_shake_aria': 'Screen shake',
     'settings.font_scale': 'FONT SCALE',
     'settings.font_scale_aria': 'Font scale',
     'settings.font_scale.normal': 'NORMAL',
@@ -487,6 +489,7 @@ export const STRINGS = {
     'settings.fx.low': '低',
     'settings.fx.off': '关',
     'settings.reduced_motion': '减弱动态',
+    'settings.screen_shake': '屏幕震动',
     'settings.camera_mode': '相机',
     'settings.camera_mode.chase': '跟随',
     'settings.camera_mode.overview': '总览',
@@ -501,6 +504,7 @@ export const STRINGS = {
     'settings.aim_sens': '触屏视准',
     'settings.aim_sens_aria': '触屏视准灵敏度', // I685 (side patch 3)
     'settings.reduced_motion_aria': '减弱动态',
+    'settings.screen_shake_aria': '屏幕震动',
     'settings.font_scale': '字体缩放',
     'settings.font_scale_aria': '字体缩放',
     'settings.font_scale.normal': '正常',
@@ -770,6 +774,7 @@ export const STRINGS = {
     'settings.fx.low': '低',
     'settings.fx.off': 'オフ',
     'settings.reduced_motion': 'モーション軽減',
+    'settings.screen_shake': '画面シェイク',
     'settings.camera_mode': 'カメラ',
     'settings.camera_mode.chase': '追差',
     'settings.camera_mode.overview': '全体',
@@ -784,6 +789,7 @@ export const STRINGS = {
     'settings.aim_sens': 'タッチエイム',
     'settings.aim_sens_aria': 'タッチエイムの感度', // I685 (side patch 3)
     'settings.reduced_motion_aria': 'モーション軽減',
+    'settings.screen_shake_aria': '画面シェイク',
     'settings.font_scale': 'フォントサイズ',
     'settings.font_scale_aria': 'フォントサイズ',
     'settings.font_scale.normal': '標準',

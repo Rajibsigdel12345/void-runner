@@ -23,6 +23,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   sfx: true,        // sound effects on/off (I27 consumes)
   fx: 'high',       // 'high' | 'low' | 'off' particle/fx tier (I26 panel, I25 particles honor, ST-224 off)
   reducedMotion: false, // disable shake/flash (I25 honors)
+  screenShake: true,    // camera shake on/off (I815 R2; finer than reducedMotion - particles/flash stay; Nuclear Throne nausea precedent)
   cameraMode: 'chase',    // ST-416 (I446): 'chase'|'overview'|'cockpit' (V cycles; panel select)
   cockpitThrust: 'screen',  // I692 (side patch 4): 'nose'|'screen'|'view' cockpit thrust basis (default = screen: the I685 chase standard in the cockpit)
   fontScale: 1,         // UI text scale 1 | 1.25 | 1.5 (I70; applied as --vr-fs)
@@ -152,6 +153,7 @@ this.campaignKey = keys.campaignKey || 'voidrunner.campaign'; // ST-457 (E64): c
     if (d.cameraMode === 'chase' || d.cameraMode === 'overview' || d.cameraMode === 'cockpit') out.cameraMode = d.cameraMode; // ST-416 (I446)
     if (d.cockpitThrust === 'nose' || d.cockpitThrust === 'screen' || d.cockpitThrust === 'view') out.cockpitThrust = d.cockpitThrust; // ST-587 (I627) + I692: 3-way thrust basis
     if (typeof d.reducedMotion === 'boolean') out.reducedMotion = d.reducedMotion;
+    if (typeof d.screenShake === 'boolean') out.screenShake = d.screenShake; // I815 R2
     if (FONT_SCALES.includes(d.fontScale)) out.fontScale = d.fontScale; // I70
     if (typeof d.shapeCues === "boolean") out.shapeCues = d.shapeCues; // I155
     if (typeof d.music === "boolean") out.music = d.music; // I158
@@ -176,6 +178,7 @@ this.campaignKey = keys.campaignKey || 'voidrunner.campaign'; // ST-457 (E64): c
     if (merged.cameraMode === 'chase' || merged.cameraMode === 'overview' || merged.cameraMode === 'cockpit') clean.cameraMode = merged.cameraMode; // ST-416 (I446)
     if (merged.cockpitThrust === 'nose' || merged.cockpitThrust === 'screen' || merged.cockpitThrust === 'view') clean.cockpitThrust = merged.cockpitThrust; // ST-587 (I627) + I692: 3-way
     if (typeof merged.reducedMotion === 'boolean') clean.reducedMotion = merged.reducedMotion;
+    if (typeof merged.screenShake === 'boolean') clean.screenShake = merged.screenShake; // I815 R2
     if (FONT_SCALES.includes(merged.fontScale)) clean.fontScale = merged.fontScale; // I70
     if (typeof merged.shapeCues === "boolean") clean.shapeCues = merged.shapeCues; // I155
     if (typeof merged.music === "boolean") clean.music = merged.music; // I158
