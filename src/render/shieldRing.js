@@ -13,7 +13,7 @@ export function createShieldRing(scene) {
     emissive: 0x53d8ff,
     emissiveIntensity: 0.9,
     transparent: true,
-    opacity: 0.5,
+    opacity: 0.65, // ST-749 (G4): raise shield opacity 0.5 -> 0.65 so it reads clearly vs the arena backdrop
     metalness: 0.2,
     roughness: 0.4,
   });
@@ -73,7 +73,7 @@ export function createShieldRing(scene) {
       const b = 0.5 + 0.5 * Math.sin((phase / BREATH) * Math.PI * 2);
       const rs = 1 + 0.045 * b;
       ring.scale.set(rs, rs, rs);
-      mat.opacity = 0.42 + 0.2 * b;
+      mat.opacity = 0.55 + 0.2 * b; // ST-750 (G4): raise shield ring opacity 0.42 -> 0.55 floor so it reads clearly
       mat.emissiveIntensity = 0.75 + 0.65 * b;
       const w = (phase % PULSE_PERIOD) / PULSE_PERIOD; // 0..1
       const ws = 1 + w * 1.3;
@@ -82,7 +82,7 @@ export function createShieldRing(scene) {
     } else {
       // reduced motion: static shield, faint static outer ring
       ring.scale.set(1, 1, 1);
-      mat.opacity = 0.5;
+      mat.opacity = 0.65; // ST-751 (G4): raise static shield opacity 0.5 -> 0.65
       mat.emissiveIntensity = 0.9;
       wave.scale.set(1.4, 1.4, 1.4);
       pMat.opacity = 0.2;
