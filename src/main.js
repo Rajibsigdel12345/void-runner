@@ -910,8 +910,8 @@ window.addEventListener('keydown', (e) => {
     togglePause();
   } else if (e.key === 'r' || e.key === 'R') { // I68: restart from pause
     if (st === STATE.PAUSED) { if (replayView) restartReplay(); else restartRun(); } // ST-190: restart the replay; ST-141: reseed when daily
-  } else if (e.key === 'q' || e.key === 'Q') { // I68: quit from pause
-    if (st === STATE.PAUSED) { if (replayView) exitReplayView(); else { newBest = false; popups.clear(); vortexFx.hide(); riftFx.hide(); stormFx.hide(); gateFx.hide(); sweepFx.hide(); shockFx.hide(); chasmFx.hide(); ionBankFx.hide(); skyFx.hide(); tideFx.hide(); wellFx.hide(); spiresFx.hide(); recorder = null; recStopped = false; watchSavedRun = false; recChip.hide(); applyTheme(null); world.quitToMenu(); } } else if (st === STATE.GAME_OVER && replayView) exitReplayView(); // ST-190/ST-191; ST-420 (I450): identity tints on quit
+  } else if (e.key === 'q' || e.key === 'Q') { // I68: quit from pause; I814 G1: also from GAME_OVER (the state machine already allowed it, no path back existed)
+    if (st === STATE.PAUSED || st === STATE.GAME_OVER) { if (replayView) exitReplayView(); else { newBest = false; popups.clear(); vortexFx.hide(); riftFx.hide(); stormFx.hide(); gateFx.hide(); sweepFx.hide(); shockFx.hide(); chasmFx.hide(); ionBankFx.hide(); skyFx.hide(); tideFx.hide(); wellFx.hide(); spiresFx.hide(); recorder = null; recStopped = false; watchSavedRun = false; recChip.hide(); applyTheme(null); world.quitToMenu(); } } // ST-190/ST-191; ST-420 (I450): identity tints on quit
   } else if (e.key === '1' || e.key === '2' || e.key === '3') { // ST-190: replay speed x1/x2/x4
     if (replayView && st === STATE.REPLAY) replayView.speed = e.key === '1' ? 1 : e.key === '2' ? 2 : 4;
   } else if (e.key === 'o' || e.key === 'O') { toggleRecording(); // ST-191: toggle run recording

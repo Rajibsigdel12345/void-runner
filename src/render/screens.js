@@ -387,6 +387,13 @@ export function createScreens(root, settings = {}) {
   } else {
     goPrompt = line(gameOver, tr('over.restart_key'), 'font-size:calc(16px * var(--vr-fs,1));font-weight:700;letter-spacing:4px;margin-top:10px;animation:vrPulse 1.6s ease-in-out infinite;'); // ST-190
   }
+  const quitBtn = document.createElement('button'); // I814 G1: game-over path back to MENU (the state machine already allowed it; Q hotkey + this button)
+  quitBtn.type = 'button';
+  quitBtn.className = 'vr-pause-btn';
+  quitBtn.textContent = tr('pause.quit');
+  quitBtn.style.cssText = 'margin-top:10px;letter-spacing:3px;';
+  quitBtn.addEventListener('click', (e) => { e.stopPropagation(); if (settings.actions && settings.actions.quit) settings.actions.quit(); quitBtn.blur(); });
+  gameOver.appendChild(quitBtn);
 
   // ST-159: shareable result - copy the reproducible result code (ST-142 codec) to the clipboard.
   let goShare = '';
@@ -511,6 +518,7 @@ export function createScreens(root, settings = {}) {
     if (shareBtn && !shareBtn.disabled) { shareBtn.textContent = tr('over.copy'); shareBtn.setAttribute('aria-label', tr('over.copy_aria')); } // never clobber the transient COPIED/FAILED feedback
     copyCaption.textContent = tr('over.copy_caption');
     if (overRestartBtn) overRestartBtn.textContent = tr('over.restart_tap');
+    quitBtn.textContent = tr('pause.quit'); // I814 G1
     if (watchRunBtn) { watchRunBtn.textContent = tr('over.watch_run'); watchRunBtn.setAttribute('aria-label', tr('over.watch_run_aria')); }
     replaysTitle.textContent = tr('replays.title');
     replaysSub.textContent = tr('replays.sub');
