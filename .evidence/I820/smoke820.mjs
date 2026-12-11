@@ -4,39 +4,42 @@
 // this test just verifies the game still boots and runs (wave 1 has no boss, swap gate stays dormant).
 import { chromium } from 'playwright-core';
 
-const PORT = 5173;
-const url = `http://localhost:${PORT}/`;
-
-const browser = await chromium.launch({ headless: true });
-const page = await browser.newPage();
+const CHROME = 'C:/Users/rajib/AppData/Local/Google/Chrome/Application/chrome.exe';
+const BASE = 'http://localhost:5173';
+const browser = await chromium.launch({ executablePath: CHROME, headless: true, args: ['--no-sandbox', '--enable-unsafe-swiftshader', '--force-color-profile=srgb'] });
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const ctx = await browser.newContext({ viewport: { width: 1120, height: 630 } });
+const page = await ctx.newPage();
 
 const errors = [];
-page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()); });
-page.on('pageerror', err => errors.push(err.message));
+page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+page.on('pageerror', (e) => errors.push(String(e)));
 
-await page.goto(url, { waitUntil: 'networkidle' });
-
-// Wait for boot + assets loaded
+await page.goto(BASE + '/?nocache=smoke820', { waitUntil: 'load' });
 await page.waitForFunction(() => {
   const vr = window.__vr;
   if (!vr || !vr.assetLoader) return false;
   try { return vr.assetLoader.names.every((n) => { const e = vr.assetLoader.get(n); return e && e.ready; }); } catch (e) { return false; }
 }, { timeout: 90000 });
 
-// Click ENDLESS to start gameplay
-await page.click('text=ENDLESS');
-await page.waitForFunction(() => window.__vr.world.state === 'PLAYING', { timeout: 5000 });
+await page.evaluate(() => window.__vr.storage.setTutorialSeen());
+const clicked = await page.evaluate(() => {
+  const b = [...document.querySelectorAll('button')].find((x) => /ENDLESS/i.test(x.textContent || ''));
+  if (b) { b.click(); return (b.textContent || '').trim(); }
+  return null;
+});
+if (!clicked) throw new Error('ENDLESS button not found');
 
-// Let the game run for a few seconds
-await page.waitForTimeout(2000);
+await page.waitForFunction(() => window.__vr.world.game.state === 'PLAYING', undefined, { timeout: 10000 });
+await sleep(1800);
 
-// Check ship position is finite (no NaN)
+// Check ship position is finite (no NaN) - world.ship.pos is a Vec3 with .x/.y
 const shipPos = await page.evaluate(() => {
-  const ship = window.__vr.world.ship;
-  return { x: ship.pos.x, y: ship.pos.y, z: ship.pos.z };
+  const sp = window.__vr.world.ship.pos;
+  return { x: sp.x, y: sp.y };
 });
 
-if (!Number.isFinite(shipPos.x) || !Number.isFinite(shipPos.y) || !Number.isFinite(shipPos.z)) {
+if (!Number.isFinite(shipPos.x) || !Number.isFinite(shipPos.y)) {
   throw new Error(`Ship position NaN: ${JSON.stringify(shipPos)}`);
 }
 
@@ -48,5 +51,5 @@ if (errors.length > 0) {
 await browser.close();
 
 console.log('SMOKE820 PASS');
-console.log(`  ship pos: ${shipPos.x.toFixed(2)}, ${shipPos.y.toFixed(2)}, ${shipPos.z.toFixed(2)}`);
+console.log(`  ship pos: ${shipPos.x.toFixed(2)}, ${shipPos.y.toFixed(2)}`);
 console.log(`  console errors: ${errors.length}`);
