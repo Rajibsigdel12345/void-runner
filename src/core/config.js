@@ -1147,9 +1147,9 @@ export const CONFIG = {
     spin: 0.05,  // Rotor local-Z spin rad/s (RM-frozen; reduced-motion static)
     renderLumaGain: 0.6, // FROZEN WITH MEASUREMENT (luma_g2.json, E57 AND-test vs 21 targets x sky: 0.5/0.6 CLEAN; 0.7/0.8 COLLIDE hunter+pulse [dluma<=7.6 dhue<=13]+pulse; 0.9 wasp+pulse; at 0.6 nearest luma = phantom dluma 1.8 dhue 103 -> clean, all 20 others dluma > 6)
     partColors: {
-      Base: 0xdfe3e6,    // weathered white tower
-      Nacelle: 0xccd1d6, // weathered grey nacelle
-      Rotor: 0xe8ecef,   // weathered white blades
+      Base: 0xc8d4cc,    // ST-750 (V7): weathered green-white tower (band-3 "The Updraft" tint, was 0xdfe3e6)
+      Nacelle: 0x9aa89e, // ST-750 (V7): weathered grey-green nacelle (was 0xccd1d6)
+      Rotor: 0xd0dcd4,   // ST-750 (V7): weathered green-white blades (was 0xe8ecef)
     },
   },
 
